@@ -67,7 +67,9 @@
 
 发布 job 已配置 `id-token: write`，使用 GitHub 托管 runner 和 Node 24（npm 必须 ≥ 11.5.1），关闭 npm 缓存，并提交 provenance。包的 `repository.url` 与实际 GitHub 仓库一致。[npm trusted publishing](https://docs.npmjs.com/trusted-publishers/)
 
-也可在 `npmjs` 环境配置具备该包发布权限的 granular `NPM_TOKEN`，确保权限、有效期和无人值守 2FA 策略允许发布。首次发布还需要该身份有权创建包名。脚本的临时 npmrc 只保存环境变量引用，结束时删除；不会保存 token 值。现有 `LICENSE` 和 `UNLICENSED` 元数据需由维护者按已审批的许可证同步，本次 CI 迁移不猜测许可类型。
+也可在 `npmjs` 环境配置具备该包发布权限的 granular `NPM_TOKEN`，确保权限、有效期和无人值守 2FA 策略允许发布。首次发布还需要该身份有权创建包名。脚本的临时 npmrc 只保存环境变量引用，结束时删除；不会保存 token 值。
+
+SDK 采用已审批的 Apache-2.0 许可证，`package.json`、lockfile 根包元数据与仓库 `LICENSE` 保持一致。发布包包含许可证全文及 `THIRD_PARTY_NOTICES.md` 中的第三方声明。已发布版本不会因仓库文档或许可证更新而改变；需要发布新版本才能更新 npm 制品和对应版本的元数据。
 
 ## 版本规则与 Release 操作
 
