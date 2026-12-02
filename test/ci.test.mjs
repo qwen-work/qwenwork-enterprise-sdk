@@ -74,6 +74,33 @@ test('the offline CI suite includes package consumers and both TypeScript compil
   );
 });
 
+test('preinstalled browsers still run the full browser suite and propagate failures', async (t) => {
+  const { cwd, run, commands } = await fixture(t);
+  await mkdir(join(cwd, 'node_modules/playwright'), { recursive: true });
+  await writeFile(join(cwd, 'node_modules/playwright/package.json'), '{"version":"1.65.1"}');
+  const result = run('browser', {
+    SDK_CI_BROWSER_IMAGE_VERSION: '1.65.1',
+    FAIL_SCRIPT: 'test:browser',
+  });
+  assert.equal(result.status, 1);
+  assert.deepEqual(await commands(), [
+    ['ci', '--no-audit', '--no-fund'],
+    ['run', 'build'],
+    ['run', 'test:package'],
+    ['run', 'test:browser'],
+  ]);
+});
+
+test('CI rejects a browser image that differs from the installed Playwright version', async (t) => {
+  const { cwd, run, commands } = await fixture(t);
+  await mkdir(join(cwd, 'node_modules/playwright'), { recursive: true });
+  await writeFile(join(cwd, 'node_modules/playwright/package.json'), '{"version":"1.65.1"}');
+  const result = run('browser', { SDK_CI_BROWSER_IMAGE_VERSION: '1.64.1' });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /image 1\.64\.1 does not match installed package 1\.65\.1/);
+  assert.deepEqual(await commands(), [['ci', '--no-audit', '--no-fund']]);
+});
+
 test('CI integration cannot silently skip missing secrets or load .env.local', async (t) => {
   const { cwd, run } = await fixture(t);
   await writeFile(

@@ -43,6 +43,12 @@ jobs:
     name: SDK browser checks
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --init --shm-size=1g
+    env:
+      SDK_CI_BROWSER_IMAGE_VERSION: '1.65.1'
+      PLAYWRIGHT_BROWSERS_PATH: /ms-playwright
     steps:
       - uses: actions/checkout@v6
         with:

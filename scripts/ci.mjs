@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const mode = process.argv[2];
@@ -29,16 +30,26 @@ if (mode === 'required') {
     for (const script of ['check', 'typecheck:current', 'test:package']) npm(script);
   } else if (mode === 'browser') {
     process.env.PLAYWRIGHT_BROWSERS_PATH ??= resolve('.cache/ms-playwright');
+    const imageVersion = process.env.SDK_CI_BROWSER_IMAGE_VERSION;
+    if (imageVersion) {
+      const { version } = JSON.parse(readFileSync('node_modules/playwright/package.json', 'utf8'));
+      if (imageVersion !== version)
+        throw new Error(
+          `Playwright image ${imageVersion} does not match installed package ${version}`,
+        );
+      console.log(`Using preinstalled Playwright ${version} browsers and system dependencies`);
+    }
     npm('build');
     npm('test:package');
-    run(process.execPath, [
-      'node_modules/playwright/cli.js',
-      'install',
-      '--with-deps',
-      'chromium',
-      'firefox',
-      'webkit',
-    ]);
+    if (!imageVersion)
+      run(process.execPath, [
+        'node_modules/playwright/cli.js',
+        'install',
+        '--with-deps',
+        'chromium',
+        'firefox',
+        'webkit',
+      ]);
     npm('test:browser');
   } else {
     npm('build');
