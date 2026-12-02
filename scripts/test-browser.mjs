@@ -1,12 +1,16 @@
 import { createServer } from 'node:http';
 import { createServer as createSecureServer } from 'node:https';
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import assert from 'node:assert/strict';
 import { build } from 'esbuild';
 process.env.PLAYWRIGHT_BROWSERS_PATH ??= resolve('.cache/ms-playwright');
-const temporaryDirectory = resolve('.cache/agent-build/tasks/sdk/browser/tmp');
+// Chromium's Unix socket path exceeds Linux's limit under long checkout paths.
+const temporaryDirectory =
+  process.platform === 'linux'
+    ? await mkdtemp('/tmp/qwen-sdk-browser-')
+    : resolve('.cache/agent-build/tasks/sdk/browser/tmp');
 await mkdir(temporaryDirectory, { recursive: true });
 process.env.TMPDIR = temporaryDirectory;
 const { chromium, firefox, webkit } = await import('playwright');
@@ -365,4 +369,5 @@ try {
   );
 } finally {
   await Promise.all([close(api), close(objects), close(ui)]);
+  if (process.platform === 'linux') await rm(temporaryDirectory, { recursive: true, force: true });
 }
