@@ -2,29 +2,47 @@ import { execFileSync } from 'node:child_process';
 import { access, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import {
-  nextReleaseVersion,
+  nextDevVersion,
   packageName,
   publishedVersions,
   registry,
-  releaseChannel,
+  readReleaseContext,
+  repository,
   validateReleaseVersion,
 } from './release-policy.mjs';
 
-const tag = releaseChannel(process.env);
-if (!process.env.NPM_TOKEN?.trim() || /[\r\n]/.test(process.env.NPM_TOKEN))
-  throw new Error('NPM_TOKEN must be provided by a masked, protected GitLab CI variable');
+const context = await readReleaseContext();
+const { tag } = context;
+const token = process.env.NPM_TOKEN;
+if (token && (!token.trim() || /[\r\n]/.test(token)))
+  throw new Error('NPM_TOKEN must be nonempty and contain no newlines');
+if (
+  !token &&
+  (!process.env.ACTIONS_ID_TOKEN_REQUEST_URL || !process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN)
+)
+  throw new Error('Configure npm trusted publishing (id-token: write) or the NPM_TOKEN secret');
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
 const commit = git('rev-parse', 'HEAD');
-if (commit !== process.env.CI_COMMIT_SHA)
+if (commit !== process.env.GITHUB_SHA)
   throw new Error('Checkout does not match the pipeline commit');
 
-// Do not let a slower, superseded pipeline move a dist-tag back to older code.
-const remoteHead = () =>
-  git('ls-remote', '--exit-code', 'origin', `refs/heads/${process.env.CI_COMMIT_BRANCH}`).split(
-    /\s+/,
-  )[0];
-if (remoteHead() !== commit)
-  throw new Error('Branch has advanced; publish from its newer pipeline');
+const verifyRef = () => {
+  const refs = new Map(
+    git('ls-remote', '--exit-code', 'origin', context.ref, `${context.ref}^{}`)
+      .split('\n')
+      .map((line) => {
+        const [sha, ref] = line.split(/\s+/);
+        return [ref, sha];
+      }),
+  );
+  if ((refs.get(`${context.ref}^{}`) ?? refs.get(context.ref)) !== commit)
+    throw new Error('Remote ref changed; refusing to publish a stale commit');
+};
+verifyRef();
+if (context.kind === 'release') {
+  git('fetch', '--no-tags', 'origin', '+refs/heads/main:refs/remotes/origin/main');
+  git('merge-base', '--is-ancestor', commit, 'refs/remotes/origin/main');
+}
 for (const path of [
   'dist/esm/admin/index.js',
   'dist/esm/app/index.js',
@@ -37,10 +55,14 @@ const pkg = JSON.parse(await readFile('package.json', 'utf8'));
 if (
   pkg.name !== packageName ||
   pkg.publishConfig?.registry !== registry ||
-  pkg.publishConfig?.access !== 'public'
+  pkg.publishConfig?.access !== 'public' ||
+  pkg.repository?.url !== `git+https://github.com/${repository}.git`
 )
   throw new Error('Unexpected package name or publish destination');
-const version = nextReleaseVersion(pkg.version, tag, await publishedVersions());
+const versions = await publishedVersions();
+const version = context.version ?? nextDevVersion(pkg.version, versions);
+if (versions.includes(version))
+  throw new Error(`Version ${version} is already published; create a Release with a new version`);
 validateReleaseVersion(version, tag);
 const task = resolve('.cache/agent-build/tasks/npm-release');
 await mkdir(task, { recursive: true });
@@ -58,7 +80,7 @@ try {
   // Only the environment variable reference is written; the token stays in memory.
   await writeFile(
     config,
-    `registry=${registry}\n//registry.npmjs.org/:_authToken=\${NPM_TOKEN}\n`,
+    `registry=${registry}\n${token ? '//registry.npmjs.org/:_authToken=${NPM_TOKEN}\n' : ''}`,
     { mode: 0o600 },
   );
   npm(['version', version, '--no-git-tag-version', '--allow-same-version', '--ignore-scripts']);
@@ -78,7 +100,7 @@ try {
     )
       throw new Error('Unexpected file in the release tarball');
   }
-  if (remoteHead() !== commit) throw new Error('Branch advanced while preparing the tarball');
+  verifyRef();
   npm([
     'publish',
     join(task, packed.filename),
@@ -88,6 +110,7 @@ try {
     tag,
     '--access',
     'public',
+    '--provenance',
   ]);
   await writeFile(
     join(task, 'publish-result.json'),
@@ -98,7 +121,10 @@ try {
         tag,
         registry,
         commit,
-        pipelineId: process.env.CI_PIPELINE_ID,
+        runId: process.env.GITHUB_RUN_ID,
+        runAttempt: process.env.GITHUB_RUN_ATTEMPT,
+        ref: context.ref,
+        releaseId: context.releaseId,
         tarball: packed.filename,
         integrity: packed.integrity,
       },

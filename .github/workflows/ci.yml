@@ -1,0 +1,97 @@
+name: SDK CI
+
+on:
+  pull_request:
+  merge_group:
+    types: [checks_requested]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: SDK checks (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22', '24']
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: node scripts/ci.mjs check
+      - uses: actions/upload-artifact@v4
+        if: matrix.node == '24' && (github.event_name == 'push' || github.event_name == 'release')
+        with:
+          name: sdk-dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  browser:
+    name: SDK browser checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: node scripts/ci.mjs browser
+
+  integration:
+    name: SDK integration checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: sdk-integration
+    # Let fixture cleanup finish, and serialize tests sharing the test identity.
+    concurrency:
+      group: sdk-integration
+      cancel-in-progress: false
+      queue: max
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: node scripts/ci.mjs integration
+        env:
+          QWENWORK_BASE_URL: ${{ vars.QWENWORK_BASE_URL }}
+          QWENWORK_TEST_QID: ${{ vars.QWENWORK_TEST_QID }}
+          QWENWORK_OPENAPI_API_KEY: ${{ secrets.QWENWORK_OPENAPI_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sdk-integration-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .cache/agent-build/tasks/sdk-integration/
+          include-hidden-files: true
+          retention-days: 7
+
+  required:
+    name: SDK CI
+    if: always()
+    needs: [checks, browser, integration]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: node scripts/ci.mjs required
+        env:
+          SDK_CI_RESULTS: ${{ toJSON(needs) }}

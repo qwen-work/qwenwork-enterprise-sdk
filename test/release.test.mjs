@@ -4,67 +4,108 @@ import { spawnSync } from 'node:child_process';
 import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import {
-  nextReleaseVersion,
+  nextDevVersion,
+  parseReleaseTag,
   publishedVersions,
   registry,
-  releaseChannel,
+  releaseContext,
+  repository,
   validateReleaseVersion,
 } from '../scripts/release-policy.mjs';
 
 const pipeline = {
-  GITLAB_CI: 'true',
-  CI_PIPELINE_SOURCE: 'push',
-  CI_COMMIT_BRANCH: 'develop',
-  CI_COMMIT_REF_PROTECTED: 'true',
-  CI_COMMIT_SHA: '1234567890abcdef',
+  GITHUB_ACTIONS: 'true',
+  GITHUB_REPOSITORY: repository,
+  GITHUB_EVENT_NAME: 'push',
+  GITHUB_REF: 'refs/heads/main',
+  GITHUB_REF_PROTECTED: 'true',
+  GITHUB_SHA: '1234567890abcdef',
 };
 
-test('only protected develop/main push pipelines select a publish channel', () => {
-  assert.equal(releaseChannel(pipeline), 'dev');
-  assert.equal(releaseChannel({ ...pipeline, CI_COMMIT_BRANCH: 'main' }), 'latest');
+const releaseEvent = (tag = 'release/0.1.0') => ({
+  action: 'published',
+  release: { id: 42, name: tag, tag_name: tag, draft: false, prerelease: tag.includes('-') },
+});
+
+test('only protected main pushes in the canonical GitHub repository publish dev', () => {
+  assert.equal(releaseContext(pipeline).tag, 'dev');
   for (const override of [
-    { GITLAB_CI: '' },
-    { CI_PIPELINE_SOURCE: 'merge_request_event' },
-    { CI_PIPELINE_SOURCE: 'schedule' },
-    { CI_PIPELINE_SOURCE: 'web' },
-    { CI_COMMIT_TAG: 'v1.0.0' },
-    { CI_COMMIT_BRANCH: 'feature/sdk' },
-    { CI_COMMIT_BRANCH: 'toString' },
-    { CI_COMMIT_REF_PROTECTED: 'false' },
+    { GITHUB_ACTIONS: '' },
+    { GITHUB_REPOSITORY: 'someone/fork' },
+    { GITHUB_EVENT_NAME: 'pull_request' },
+    { GITHUB_EVENT_NAME: 'pull_request_target' },
+    { GITHUB_EVENT_NAME: 'workflow_dispatch' },
+    { GITHUB_EVENT_NAME: 'schedule' },
+    { GITHUB_REF: 'refs/tags/release/1.0.0' },
+    { GITHUB_REF: 'refs/heads/develop' },
+    { GITHUB_REF_PROTECTED: 'false' },
   ])
-    assert.throws(() => releaseChannel({ ...pipeline, ...override }));
+    assert.throws(() => releaseContext({ ...pipeline, ...override }));
+  assert.throws(() => releaseContext(pipeline, { deleted: true }));
+});
+
+test('Release and Git tag names select exact npm versions and dist-tags', () => {
+  for (const [version, tag] of [
+    ['0.1.0', 'latest'],
+    ['0.1.0-beta', 'beta'],
+    ['0.1.0-beta1', 'beta1'],
+    ['0.1.0-rc', 'rc'],
+    ['0.1.0-rc1', 'rc1'],
+    ['0.1.0-rc.1', 'rc.1'],
+  ]) {
+    const ref = `release/${version}`;
+    assert.deepEqual(parseReleaseTag(ref), { version, tag });
+    const env = { ...pipeline, GITHUB_EVENT_NAME: 'release', GITHUB_REF: `refs/tags/${ref}` };
+    assert.deepEqual(releaseContext(env, releaseEvent(ref)), {
+      kind: 'release',
+      version,
+      tag,
+      ref: env.GITHUB_REF,
+      releaseId: 42,
+    });
+    validateReleaseVersion(version, tag);
+  }
+  for (const name of [
+    'v0.1.0',
+    'release/v0.1.0',
+    'release/01.1.0',
+    'release/0.1.0-dev.1',
+    'release/0.1.0-beta01',
+    'release/0.1.0-rc.01',
+    'release/0.1.0-unknown',
+    'release/0.1.0+build',
+    'release/0.1.0-rc\n',
+    'release/9007199254740992.0.0',
+  ])
+    assert.throws(() => parseReleaseTag(name));
+});
+
+test('draft, edited, mismatched-name and mismatched-ref Releases are rejected', () => {
+  const event = releaseEvent();
+  const env = { ...pipeline, GITHUB_EVENT_NAME: 'release', GITHUB_REF: 'refs/tags/release/0.1.0' };
+  for (const invalid of [
+    {},
+    { ...event, action: 'created' },
+    { ...event, action: 'edited' },
+    { ...event, release: { ...event.release, draft: true } },
+    { ...event, release: { ...event.release, name: '0.1.0' } },
+    { ...event, release: { ...event.release, name: '' } },
+  ])
+    assert.throws(() => releaseContext(env, invalid));
+  assert.throws(() => releaseContext({ ...env, GITHUB_REF: 'refs/tags/release/0.2.0' }, event));
 });
 
 test('dev versions use the source base and avoid already-published timestamps', () => {
-  assert.equal(nextReleaseVersion('1.2.3-dev.0', 'dev', [], 1234), '1.2.3-dev.1234');
+  assert.equal(nextDevVersion('1.2.3-dev.0', [], 1234), '1.2.3-dev.1234');
   assert.equal(
-    nextReleaseVersion('1.2.3', 'dev', ['1.2.3-dev.1234', '1.2.3-dev.1235'], 1234),
+    nextDevVersion('1.2.3', ['1.2.3-dev.1234', '1.2.3-dev.1235'], 1234),
     '1.2.3-dev.1236',
   );
   for (const timestamp of [0, -1, 1.5, Number.MAX_SAFE_INTEGER + 1])
-    assert.throws(() => nextReleaseVersion('1.2.3', 'dev', [], timestamp));
+    assert.throws(() => nextDevVersion('1.2.3', [], timestamp));
   assert.throws(() =>
-    nextReleaseVersion(
-      '1.2.3',
-      'dev',
-      [`1.2.3-dev.${Number.MAX_SAFE_INTEGER}`],
-      Number.MAX_SAFE_INTEGER,
-    ),
+    nextDevVersion('1.2.3', [`1.2.3-dev.${Number.MAX_SAFE_INTEGER}`], Number.MAX_SAFE_INTEGER),
   );
-});
-
-test('stable releases use a higher explicit base or increment the highest stable patch', () => {
-  assert.equal(nextReleaseVersion('0.1.0-dev.0', 'latest', []), '0.1.0');
-  assert.equal(nextReleaseVersion('1.3.0', 'latest', ['1.2.9', '9.0.0-dev.1234']), '1.3.0');
-  assert.equal(nextReleaseVersion('1.2.3-dev.0', 'latest', ['1.2.3']), '1.2.4');
-  assert.equal(
-    nextReleaseVersion('1.2.0', 'latest', ['1.9.99', '1.10.3', '1.10.10', '1.10.9']),
-    '1.10.11',
-  );
-  assert.equal(nextReleaseVersion('1.2.0', 'latest', ['2.0.0', '1.20.0']), '2.0.1');
-  assert.throws(() => nextReleaseVersion('1.2.3', 'latest', [`1.2.${Number.MAX_SAFE_INTEGER}`]));
-  assert.throws(() => nextReleaseVersion('01.2.3', 'latest', []));
-  assert.throws(() => nextReleaseVersion('1.2.3', 'beta', []));
 });
 
 test('release versions must match their dist-tag exactly', () => {
@@ -75,11 +116,14 @@ test('release versions must match their dist-tag exactly', () => {
     ['1.2.3', 'dev'],
     ['1.2.3-dev.0', 'dev'],
     ['1.2.3-dev.01', 'dev'],
+    ['1.2.3-dev.1234\n', 'dev'],
     ['1.2.3-dev.1-dev.2', 'dev'],
     ['1.2.3-dev.9007199254740992', 'dev'],
     ['1.2.3+metadata', 'latest'],
     ['01.2.3', 'latest'],
     ['1.2.3', 'beta'],
+    ['1.2.3-beta1', 'beta'],
+    ['1.2.3-rc', 'latest'],
   ])
     assert.throws(() => validateReleaseVersion(version, tag));
 });
@@ -118,7 +162,7 @@ test('registry errors never become an empty package history', async () => {
 
 // Execute the real publish entrypoint in an isolated checkout. Every external command
 // and metadata request is replaced; these tests cannot reach git or an npm registry.
-async function fixture(t, scenario = 'success', branch = 'develop') {
+async function fixture(t, scenario = 'success', channel = 'dev') {
   const base = resolve('.cache/agent-build/tasks/sdk/release-tests');
   await mkdir(base, { recursive: true });
   const cwd = await mkdtemp(join(base, 'release-'));
@@ -133,6 +177,7 @@ async function fixture(t, scenario = 'success', branch = 'develop') {
       name: 'qwenwork-enterprise-sdk',
       version: '0.1.0-dev.0',
       publishConfig: { registry, access: 'public' },
+      repository: { type: 'git', url: `git+https://github.com/${repository}.git` },
     }),
   );
   for (const format of ['esm', 'cjs'])
@@ -146,7 +191,7 @@ async function fixture(t, scenario = 'success', branch = 'develop') {
     `
     globalThis.fetch = async () => {
       if (process.env.RELEASE_TEST_SCENARIO === 'metadata-error') return new Response(null, { status: 503 });
-      return Response.json({ versions: { '0.1.0': {} } });
+      return Response.json({ versions: { [process.env.RELEASE_TEST_SCENARIO === 'duplicate' ? '0.1.0' : '0.0.9']: {} } });
     };
   `,
   );
@@ -154,12 +199,20 @@ async function fixture(t, scenario = 'success', branch = 'develop') {
     join(cwd, 'bin/git'),
     `#!${process.execPath}
     const fs = require('node:fs');
-    if (process.argv[2] === 'rev-parse') console.log(process.env.CI_COMMIT_SHA);
+    fs.appendFileSync('git-commands.jsonl', JSON.stringify(process.argv.slice(2)) + '\\n');
+    if (process.argv[2] === 'rev-parse') console.log(process.env.RELEASE_TEST_SCENARIO === 'wrong-commit' ? 'wrong-commit' : process.env.GITHUB_SHA);
     else if (process.argv[2] === 'ls-remote') {
       const count = fs.existsSync('remote-count') ? Number(fs.readFileSync('remote-count', 'utf8')) : 0;
       fs.writeFileSync('remote-count', String(count + 1));
       const stale = process.env.RELEASE_TEST_SCENARIO === 'stale' || (process.env.RELEASE_TEST_SCENARIO === 'advanced' && count > 0);
-      console.log((stale ? 'newer-commit' : process.env.CI_COMMIT_SHA) + '\\trefs/heads/' + process.env.CI_COMMIT_BRANCH);
+      const sha = stale ? 'newer-commit' : process.env.GITHUB_SHA;
+      const ref = process.env.GITHUB_REF;
+      if (process.env.RELEASE_TEST_SCENARIO === 'annotated') console.log('tag-object\\t' + ref + '\\n' + sha + '\\t' + ref + '^{}');
+      else console.log(sha + '\\t' + ref);
+    } else if (process.argv[2] === 'fetch') {
+      process.exit(0);
+    } else if (process.argv[2] === 'merge-base') {
+      process.exit(process.env.RELEASE_TEST_SCENARIO === 'off-main' ? 1 : 0);
     } else process.exit(71);
   `,
     { mode: 0o755 },
@@ -172,8 +225,13 @@ async function fixture(t, scenario = 'success', branch = 'develop') {
     const assert = require('node:assert/strict');
     const args = process.argv.slice(2);
     const config = fs.readFileSync(process.env.npm_config_userconfig, 'utf8');
-    assert.ok(config.includes('_authToken=\u0024{NPM_TOKEN}'));
-    assert.ok(!config.includes(process.env.NPM_TOKEN));
+    if (process.env.NPM_TOKEN) {
+      assert.ok(config.includes('_authToken=\u0024{NPM_TOKEN}'));
+      assert.ok(!config.includes(process.env.NPM_TOKEN));
+    } else {
+      assert.ok(!config.includes('_authToken'));
+      assert.ok(process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN);
+    }
     assert.equal(process.env.QWENWORK_OPENAPI_API_KEY, undefined);
     fs.appendFileSync('commands.jsonl', JSON.stringify(args) + '\\n');
     const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
@@ -195,12 +253,21 @@ async function fixture(t, scenario = 'success', branch = 'develop') {
   const env = {
     PATH: `${join(cwd, 'bin')}:${process.env.PATH}`,
     ...pipeline,
-    CI_COMMIT_BRANCH: branch,
-    CI_PIPELINE_ID: 'test-pipeline',
+    GITHUB_RUN_ID: 'test-pipeline',
+    GITHUB_RUN_ATTEMPT: '1',
+    GITHUB_EVENT_PATH: join(cwd, 'event.json'),
     RELEASE_TEST_SCENARIO: scenario,
     NPM_TOKEN: 'release-test-token',
     QWENWORK_OPENAPI_API_KEY: 'integration-test-credential',
   };
+  let event = {};
+  if (channel !== 'dev') {
+    const tag = `release/0.1.0${channel === 'latest' ? '' : `-${channel}`}`;
+    env.GITHUB_EVENT_NAME = 'release';
+    env.GITHUB_REF = `refs/tags/${tag}`;
+    event = releaseEvent(tag);
+  }
+  await writeFile(env.GITHUB_EVENT_PATH, JSON.stringify(event));
   const run = (script, overrides = {}) =>
     spawnSync(process.execPath, ['--import', join(cwd, 'metadata.mjs'), `scripts/${script}.mjs`], {
       cwd,
@@ -211,12 +278,9 @@ async function fixture(t, scenario = 'success', branch = 'develop') {
   return { cwd, run };
 }
 
-for (const [branch, tag] of [
-  ['develop', 'dev'],
-  ['main', 'latest'],
-]) {
-  test(`publish orchestration for ${branch} uses the right version/tag and cleans credentials`, async (t) => {
-    const { cwd, run } = await fixture(t, 'success', branch);
+for (const tag of ['dev', 'latest', 'beta', 'beta1', 'rc']) {
+  test(`publish orchestration for ${tag} uses the exact version/tag and cleans credentials`, async (t) => {
+    const { cwd, run } = await fixture(t, 'success', tag);
     const result = run('publish-ci');
     assert.equal(result.status, 0, result.stderr);
     const task = join(cwd, '.cache/agent-build/tasks/npm-release');
@@ -224,8 +288,9 @@ for (const [branch, tag] of [
     const report = JSON.parse(reportText);
     assert.equal(report.tag, tag);
     validateReleaseVersion(report.version, tag);
-    if (tag === 'latest') assert.equal(report.version, '0.1.1');
-    assert.equal(report.commit, pipeline.CI_COMMIT_SHA);
+    if (tag !== 'dev') assert.equal(report.version, `0.1.0${tag === 'latest' ? '' : `-${tag}`}`);
+    assert.equal(report.commit, pipeline.GITHUB_SHA);
+    assert.equal(report.runId, 'test-pipeline');
     assert.equal(report.registry, registry);
     const commands = (await readFile(join(cwd, 'commands.jsonl'), 'utf8'))
       .trim()
@@ -245,6 +310,7 @@ for (const [branch, tag] of [
       tag,
       '--access',
       'public',
+      '--provenance',
     ]);
     assert.equal(
       JSON.parse(await readFile(join(cwd, 'package.json'), 'utf8')).version,
@@ -257,8 +323,9 @@ for (const [branch, tag] of [
 
 for (const [scenario, pattern, reachedPublish] of [
   ['metadata-error', /metadata lookup failed/, false],
-  ['stale', /Branch has advanced/, false],
-  ['advanced', /Branch advanced while preparing/, false],
+  ['stale', /Remote ref changed/, false],
+  ['advanced', /Remote ref changed/, false],
+  ['wrong-commit', /Checkout does not match/, false],
   ['bad-pack', /Unexpected file/, false],
   ['publish-error', /Command failed/, true],
 ]) {
@@ -275,12 +342,12 @@ for (const [scenario, pattern, reachedPublish] of [
   });
 }
 
-test('direct publish gate rejects local, MR, prerelease/latest and mismatched tag invocations', async (t) => {
+test('direct publish gate rejects local, PR, prerelease/latest and mismatched tag invocations', async (t) => {
   const { cwd, run } = await fixture(t);
   for (const overrides of [
-    { GITLAB_CI: '' },
-    { CI_PIPELINE_SOURCE: 'merge_request_event' },
-    { CI_COMMIT_BRANCH: 'main', npm_config_tag: 'latest' },
+    { GITHUB_ACTIONS: '' },
+    { GITHUB_EVENT_NAME: 'pull_request' },
+    { npm_config_tag: 'latest' },
   ]) {
     assert.equal(run('release-gate', overrides).status, 1);
   }
@@ -289,4 +356,60 @@ test('direct publish gate rejects local, MR, prerelease/latest and mismatched ta
   await writeFile(join(cwd, 'package.json'), JSON.stringify(pkg));
   assert.equal(run('release-gate', { npm_config_tag: 'latest' }).status, 1);
   assert.equal(run('release-gate', { npm_config_tag: 'dev' }).status, 0);
+});
+
+test('OIDC publishing works without a stored npm token', async (t) => {
+  const { cwd, run } = await fixture(t);
+  const result = run('publish-ci', {
+    NPM_TOKEN: '',
+    ACTIONS_ID_TOKEN_REQUEST_URL: 'https://oidc.example.test/token',
+    ACTIONS_ID_TOKEN_REQUEST_TOKEN: 'oidc-test-credential',
+  });
+  assert.equal(result.status, 0, result.stderr);
+  await assert.rejects(readFile(join(cwd, '.cache/agent-build/tasks/npm-release/npmrc')));
+});
+
+test('missing or malformed publishing credentials fail before invoking npm', async (t) => {
+  const { cwd, run } = await fixture(t);
+  for (const NPM_TOKEN of ['', ' ', 'token\n']) {
+    const result = run('publish-ci', { NPM_TOKEN });
+    assert.equal(result.status, 1);
+    await assert.rejects(readFile(join(cwd, 'commands.jsonl')));
+  }
+});
+
+for (const [scenario, pattern] of [
+  ['duplicate', /already published/],
+  ['off-main', /Command failed/],
+]) {
+  test(`Release ${scenario} fails without changing or publishing the version`, async (t) => {
+    const { cwd, run } = await fixture(t, scenario, 'latest');
+    const result = run('publish-ci');
+    assert.equal(result.status, 1, result.stderr);
+    assert.match(result.stderr, pattern);
+    await assert.rejects(readFile(join(cwd, 'commands.jsonl')));
+  });
+}
+
+test('annotated Release tags are compared using the peeled commit', async (t) => {
+  const { cwd, run } = await fixture(t, 'annotated', 'rc');
+  const result = run('publish-ci');
+  assert.equal(result.status, 0, result.stderr);
+  const commands = (await readFile(join(cwd, 'git-commands.jsonl'), 'utf8'))
+    .trim()
+    .split('\n')
+    .map(JSON.parse);
+  assert.ok(commands.some((args) => args[0] === 'fetch'));
+  assert.ok(commands.some((args) => args[0] === 'merge-base' && args[1] === '--is-ancestor'));
+});
+
+test('release gate requires the exact version from the event, not only its channel', async (t) => {
+  const { cwd, run } = await fixture(t, 'success', 'rc');
+  const pkg = JSON.parse(await readFile(join(cwd, 'package.json'), 'utf8'));
+  pkg.version = '0.2.0-rc';
+  await writeFile(join(cwd, 'package.json'), JSON.stringify(pkg));
+  assert.equal(run('release-gate', { npm_config_tag: 'rc' }).status, 1);
+  pkg.version = '0.1.0-rc';
+  await writeFile(join(cwd, 'package.json'), JSON.stringify(pkg));
+  assert.equal(run('release-gate', { npm_config_tag: 'rc' }).status, 0);
 });

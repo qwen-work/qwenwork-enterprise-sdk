@@ -4,6 +4,14 @@
   "description": "TypeScript clients for QwenWork Enterprise Admin and App APIs",
   "type": "module",
   "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/qwen-work/qwenwork-enterprise-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/qwen-work/qwenwork-enterprise-sdk/issues"
+  },
+  "homepage": "https://github.com/qwen-work/qwenwork-enterprise-sdk#readme",
   "publishConfig": {
     "registry": "https://registry.npmjs.org/",
     "access": "public"
@@ -52,8 +60,8 @@
     }
   },
   "scripts": {
-    "format": "prettier --write 'src/{core,helpers,admin,app}/**/*.ts' src/index.ts 'scripts/*.mjs' 'test/*.{mjs,ts,json}' 'examples/*.ts' package.json tsconfig.json .prettierrc.json .gitlab-ci.yml",
-    "format:check": "prettier --check 'src/{core,helpers,admin,app}/**/*.ts' src/index.ts 'scripts/*.mjs' 'test/*.{mjs,ts,json}' 'examples/*.ts' package.json tsconfig.json .prettierrc.json .gitlab-ci.yml",
+    "format": "prettier --write 'src/{core,helpers,admin,app}/**/*.ts' src/index.ts 'scripts/*.mjs' 'test/*.{mjs,ts,json}' 'examples/*.ts' package.json tsconfig.json .prettierrc.json '.github/workflows/*.yml'",
+    "format:check": "prettier --check 'src/{core,helpers,admin,app}/**/*.ts' src/index.ts 'scripts/*.mjs' 'test/*.{mjs,ts,json}' 'examples/*.ts' package.json tsconfig.json .prettierrc.json '.github/workflows/*.yml'",
     "sync-openapi": "node scripts/sync-openapi.mjs",
     "generate": "node scripts/generate.mjs",
     "check-generated": "node scripts/check-generated.mjs",
@@ -66,6 +74,7 @@
     "test:browser": "node scripts/test-browser.mjs",
     "test:integration": "node scripts/test-integration.mjs",
     "test:standalone": "node scripts/test-standalone.mjs",
+    "ci": "node scripts/ci.mjs check",
     "publish:ci": "node scripts/publish-ci.mjs",
     "typecheck:current": "node node_modules/typescript-current/bin/tsc --noEmit && node node_modules/typescript-current/bin/tsc -p test/tsconfig.json",
     "prepublishOnly": "node scripts/release-gate.mjs"

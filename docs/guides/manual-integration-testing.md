@@ -36,7 +36,7 @@ npm test
 | Managed 专用夹具 | `--managed-fixtures` 提供专用 Console 发布 Agent 后验证下线/回滚申请、幂等重放、拒绝审批与清理；提供独立 API-key 连接器测试账号后验证固定版本授权查询/发起/取消/完成/断开清理。缺少夹具明确 SKIP |
 | 拒绝路径 | 无效 Key 401、错误分页 400/422、同幂等键异内容 409、分类旧 revision 冲突、删除后 404；负向成功不算该 operation 的成功路径通过 |
 
-无需再附加 `--department-crud --app-flow`，CI 的两类测试 job 都使用上述默认范围。现有参数仍兼容：
+无需再附加 `--department-crud --app-flow`，GitHub Actions 的真实集成 job 使用上述默认范围，并阻断未通过测试的合并和发布。现有参数仍兼容：
 
 | 参数 | 作用 |
 | --- | --- |

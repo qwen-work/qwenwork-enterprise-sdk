@@ -1,0 +1,56 @@
+name: Publish npm package
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+# Keep every Release queued; never cancel a running npm publication.
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    name: Publish npm package
+    needs: checks
+    if: github.repository == 'qwen-work/qwenwork-enterprise-sdk'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npmjs
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: sdk-dist
+          path: dist/
+      - run: node scripts/publish-ci.mjs
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-release-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .cache/agent-build/tasks/npm-release/*.tgz
+            .cache/agent-build/tasks/npm-release/publish-result.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30

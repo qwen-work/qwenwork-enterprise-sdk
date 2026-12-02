@@ -7,7 +7,7 @@ const checkout = await mkdtemp(join(task, 'checkout-'));
 for (const name of [
   'package.json',
   '.prettierrc.json',
-  '.gitlab-ci.yml',
+  '.github',
   'package-lock.json',
   'tsconfig.json',
   'LICENSE',
