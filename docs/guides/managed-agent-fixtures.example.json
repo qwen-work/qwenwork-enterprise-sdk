@@ -1,0 +1,20 @@
+{
+  "model": "qwen3.8-flash",
+  "app": {
+    "agent_id": "agent_REPLACE_WITH_VISIBLE_TEST_AGENT",
+    "agent_version": 1
+  },
+  "governance": {
+    "agent_id": "agent_REPLACE_WITH_DEDICATED_CONSOLE_AGENT",
+    "expected_published_version": "v1.1",
+    "target_published_version": "v1.0"
+  },
+  "connector": {
+    "agent_id": "agent_REPLACE_WITH_FIXED_DEPENDENCY_AGENT",
+    "agent_version": 1,
+    "origin": "org",
+    "connector_id": "REPLACE_WITH_CONNECTOR_UUID",
+    "disposable": true,
+    "api_key": ""
+  }
+}

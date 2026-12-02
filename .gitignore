@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.cache/
+*.tgz
+coverage/
+.DS_Store
+playwright-report/
+test-results/
+# Local credentials, including .env.local; only the example may be tracked.
+.env
+.env.*
+!.env.example

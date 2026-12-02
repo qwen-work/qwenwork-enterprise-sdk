@@ -1,0 +1,6466 @@
+[
+  {
+    "source": "admin",
+    "operationId": "openAPIListAdminMenuPermissions",
+    "method": "GET",
+    "path": "/api/openapi/v1/admin-menu-permissions",
+    "plane": "admin",
+    "resource": "adminMenuPermissions.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListAdminMenuPermissions",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListAdminRoles",
+    "method": "GET",
+    "path": "/api/openapi/v1/admin-roles",
+    "plane": "admin",
+    "resource": "adminRoles.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total_items"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListAdminRoles",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateAdminRole",
+    "method": "POST",
+    "path": "/api/openapi/v1/admin-roles",
+    "plane": "admin",
+    "resource": "adminRoles.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreateAdminRole",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateAdminRole",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/admin-roles/{roleId}",
+    "plane": "admin",
+    "resource": "adminRoles.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateAdminRole",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeleteAdminRole",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/admin-roles/{roleId}",
+    "plane": "admin",
+    "resource": "adminRoles.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#openAPIDeleteAdminRole",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListAILogs",
+    "method": "GET",
+    "path": "/api/openapi/v1/ai-logs",
+    "plane": "admin",
+    "resource": "aiLogs.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListAILogs",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIExportAILogs",
+    "method": "GET",
+    "path": "/api/openapi/v1/ai-logs/export",
+    "plane": "admin",
+    "resource": "aiLogs.export.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "text/csv"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIExportAILogs",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetAILog",
+    "method": "GET",
+    "path": "/api/openapi/v1/ai-logs/{event_id}",
+    "plane": "admin",
+    "resource": "aiLogs.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIGetAILog",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetAnalyticsDashboardLatestDS",
+    "method": "GET",
+    "path": "/api/openapi/v1/analytics/dashboard/latest-ds",
+    "plane": "admin",
+    "resource": "analytics.dashboard.latestDs.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIGetAnalyticsDashboardLatestDS",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetAnalyticsOrgOverview",
+    "method": "GET",
+    "path": "/api/openapi/v1/analytics/dashboard/overview",
+    "plane": "admin",
+    "resource": "analytics.dashboard.overview.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIGetAnalyticsOrgOverview",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListAnalyticsDepartmentUsage",
+    "method": "GET",
+    "path": "/api/openapi/v1/analytics/usage/departments",
+    "plane": "admin",
+    "resource": "analytics.usage.departments.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListAnalyticsDepartmentUsage",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetAnalyticsUsageLatestDS",
+    "method": "GET",
+    "path": "/api/openapi/v1/analytics/usage/latest-ds",
+    "plane": "admin",
+    "resource": "analytics.usage.latestDs.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIGetAnalyticsUsageLatestDS",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIExportAnalyticsMemberUsage",
+    "method": "POST",
+    "path": "/api/openapi/v1/analytics/usage/member-export",
+    "plane": "admin",
+    "resource": "analytics.usage.memberExport.create",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "text/csv"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIExportAnalyticsMemberUsage",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListAnalyticsMemberUsage",
+    "method": "GET",
+    "path": "/api/openapi/v1/analytics/usage/members",
+    "plane": "admin",
+    "resource": "analytics.usage.members.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListAnalyticsMemberUsage",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetAnalyticsMemberDailyTrend",
+    "method": "GET",
+    "path": "/api/openapi/v1/analytics/usage/members/{user_id}/daily-trend",
+    "plane": "admin",
+    "resource": "analytics.usage.members.dailyTrend.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIGetAnalyticsMemberDailyTrend",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIIssueAppUserToken",
+    "method": "POST",
+    "path": "/api/openapi/v1/app-user-tokens",
+    "plane": "admin",
+    "resource": "appUserTokens.create",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIIssueAppUserToken",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIPullAuditLogs",
+    "method": "GET",
+    "path": "/api/openapi/v1/audit-logs",
+    "plane": "admin",
+    "resource": "auditLogs.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "cursor",
+      "items": "items",
+      "cursor": "cursor",
+      "next": "next_cursor",
+      "hasMore": "has_more"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIPullAuditLogs",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPISearchAuditLogs",
+    "method": "GET",
+    "path": "/api/openapi/v1/audit-logs/search",
+    "plane": "admin",
+    "resource": "auditLogs.search.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPISearchAuditLogs",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListClientAppVersions",
+    "method": "GET",
+    "path": "/api/openapi/v1/client-app-versions",
+    "plane": "admin",
+    "resource": "clientAppVersions.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListClientAppVersions",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListClientDownloads",
+    "method": "GET",
+    "path": "/api/openapi/v1/client-downloads",
+    "plane": "admin",
+    "resource": "clientDownloads.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListClientDownloads",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIPullFeedback",
+    "method": "GET",
+    "path": "/api/openapi/v1/client-feedback",
+    "plane": "admin",
+    "resource": "clientFeedback.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "cursor",
+      "items": "items",
+      "cursor": "cursor",
+      "next": "next_cursor",
+      "hasMore": "has_more"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIPullFeedback",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIReadFeedback",
+    "method": "POST",
+    "path": "/api/openapi/v1/client-feedback/{feedback_id}/read",
+    "plane": "admin",
+    "resource": "clientFeedback.read.create",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIReadFeedback",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetConnectorAccessPolicy",
+    "method": "GET",
+    "path": "/api/openapi/v1/connector-access-policy",
+    "plane": "admin",
+    "resource": "connectorAccessPolicy.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIGetConnectorAccessPolicy",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateConnectorAccessPolicy",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/connector-access-policy",
+    "plane": "admin",
+    "resource": "connectorAccessPolicy.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateConnectorAccessPolicy",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListConnectorCategories",
+    "method": "GET",
+    "path": "/api/openapi/v1/connector-categories",
+    "plane": "admin",
+    "resource": "connectorCategories.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListConnectorCategories",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateConnectorCategory",
+    "method": "POST",
+    "path": "/api/openapi/v1/connector-categories",
+    "plane": "admin",
+    "resource": "connectorCategories.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreateConnectorCategory",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateConnectorCategory",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/connector-categories/{categoryId}",
+    "plane": "admin",
+    "resource": "connectorCategories.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateConnectorCategory",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeleteConnectorCategory",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/connector-categories/{categoryId}",
+    "plane": "admin",
+    "resource": "connectorCategories.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#openAPIDeleteConnectorCategory",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListConnectorPolicies",
+    "method": "GET",
+    "path": "/api/openapi/v1/connector-policies",
+    "plane": "admin",
+    "resource": "connectorPolicies.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total_items"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListConnectorPolicies",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateConnectorPolicy",
+    "method": "POST",
+    "path": "/api/openapi/v1/connector-policies",
+    "plane": "admin",
+    "resource": "connectorPolicies.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreateConnectorPolicy",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateConnectorPolicy",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/connector-policies/{policyId}",
+    "plane": "admin",
+    "resource": "connectorPolicies.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateConnectorPolicy",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeleteConnectorPolicy",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/connector-policies/{policyId}",
+    "plane": "admin",
+    "resource": "connectorPolicies.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#openAPIDeleteConnectorPolicy",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListConnectors",
+    "method": "GET",
+    "path": "/api/openapi/v1/connectors",
+    "plane": "admin",
+    "resource": "connectors.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total_rows"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListConnectors",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateConnector",
+    "method": "POST",
+    "path": "/api/openapi/v1/connectors",
+    "plane": "admin",
+    "resource": "connectors.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreateConnector",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateConnector",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/connectors/{resourceId}",
+    "plane": "admin",
+    "resource": "connectors.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateConnector",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeleteConnector",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/connectors/{resourceId}",
+    "plane": "admin",
+    "resource": "connectors.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#openAPIDeleteConnector",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListDepartments",
+    "method": "GET",
+    "path": "/api/openapi/v1/departments",
+    "plane": "admin",
+    "resource": "departments.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListDepartments",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateDepartment",
+    "method": "POST",
+    "path": "/api/openapi/v1/departments",
+    "plane": "admin",
+    "resource": "departments.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreateDepartment",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateDepartment",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/departments/{departmentId}",
+    "plane": "admin",
+    "resource": "departments.update",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateDepartment",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeleteDepartment",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/departments/{departmentId}",
+    "plane": "admin",
+    "resource": "departments.delete",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#openAPIDeleteDepartment",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIRunDirectorySync",
+    "method": "POST",
+    "path": "/api/openapi/v1/directory-sync/runs",
+    "plane": "admin",
+    "resource": "directorySync.runs.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIRunDirectorySync",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetDirectorySyncRun",
+    "method": "GET",
+    "path": "/api/openapi/v1/directory-sync/runs/{runId}",
+    "plane": "admin",
+    "resource": "directorySync.runs.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIGetDirectorySyncRun",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListDirectorySyncSources",
+    "method": "GET",
+    "path": "/api/openapi/v1/directory-sync/sources",
+    "plane": "admin",
+    "resource": "directorySync.sources.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListDirectorySyncSources",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIPutDirectorySyncSource",
+    "method": "PUT",
+    "path": "/api/openapi/v1/directory-sync/sources/{sourceId}",
+    "plane": "admin",
+    "resource": "directorySync.sources.update",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIPutDirectorySyncSource",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeleteDirectorySyncSource",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/directory-sync/sources/{sourceId}",
+    "plane": "admin",
+    "resource": "directorySync.sources.delete",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#openAPIDeleteDirectorySyncSource",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListEnvironmentPackages",
+    "method": "GET",
+    "path": "/api/openapi/v1/environment-packages",
+    "plane": "admin",
+    "resource": "environmentPackages.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListEnvironmentPackages",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateEnvironmentPackage",
+    "method": "POST",
+    "path": "/api/openapi/v1/environment-packages",
+    "plane": "admin",
+    "resource": "environmentPackages.create",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreateEnvironmentPackage",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUploadEnvironmentPackageFile",
+    "method": "POST",
+    "path": "/api/openapi/v1/environment-packages/uploads",
+    "plane": "admin",
+    "resource": "environmentPackages.uploads.create",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUploadEnvironmentPackageFile",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIReplaceEnvironmentPackage",
+    "method": "PUT",
+    "path": "/api/openapi/v1/environment-packages/{id}",
+    "plane": "admin",
+    "resource": "environmentPackages.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIReplaceEnvironmentPackage",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeleteEnvironmentPackage",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/environment-packages/{id}",
+    "plane": "admin",
+    "resource": "environmentPackages.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#openAPIDeleteEnvironmentPackage",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPISetEnvironmentPackageEnabled",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/environment-packages/{id}/enabled",
+    "plane": "admin",
+    "resource": "environmentPackages.enabled.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPISetEnvironmentPackageEnabled",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListEnvironmentVariables",
+    "method": "GET",
+    "path": "/api/openapi/v1/environment-variables",
+    "plane": "admin",
+    "resource": "environmentVariables.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListEnvironmentVariables",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateEnvironmentCustom",
+    "method": "POST",
+    "path": "/api/openapi/v1/environment-variables/custom",
+    "plane": "admin",
+    "resource": "environmentVariables.custom.create",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreateEnvironmentCustom",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateEnvironmentCustom",
+    "method": "PUT",
+    "path": "/api/openapi/v1/environment-variables/custom/{id}",
+    "plane": "admin",
+    "resource": "environmentVariables.custom.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateEnvironmentCustom",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeleteEnvironmentCustom",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/environment-variables/custom/{id}",
+    "plane": "admin",
+    "resource": "environmentVariables.custom.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIDeleteEnvironmentCustom",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPISetEnvironmentCustomEnabled",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/environment-variables/custom/{id}/enabled",
+    "plane": "admin",
+    "resource": "environmentVariables.custom.enabled.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPISetEnvironmentCustomEnabled",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPISetEnvironmentSystemEnabled",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/environment-variables/system/{key}/enabled",
+    "plane": "admin",
+    "resource": "environmentVariables.system.enabled.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPISetEnvironmentSystemEnabled",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListExpertSuiteCategories",
+    "method": "GET",
+    "path": "/api/openapi/v1/expert-suite-categories",
+    "plane": "admin",
+    "resource": "expertSuiteCategories.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListExpertSuiteCategories",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateExpertSuiteCategory",
+    "method": "POST",
+    "path": "/api/openapi/v1/expert-suite-categories",
+    "plane": "admin",
+    "resource": "expertSuiteCategories.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreateExpertSuiteCategory",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateExpertSuiteCategory",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/expert-suite-categories/{categoryId}",
+    "plane": "admin",
+    "resource": "expertSuiteCategories.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateExpertSuiteCategory",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeleteExpertSuiteCategory",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/expert-suite-categories/{categoryId}",
+    "plane": "admin",
+    "resource": "expertSuiteCategories.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#openAPIDeleteExpertSuiteCategory",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListExpertSuitePolicies",
+    "method": "GET",
+    "path": "/api/openapi/v1/expert-suite-policies",
+    "plane": "admin",
+    "resource": "expertSuitePolicies.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total_items"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListExpertSuitePolicies",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateExpertSuitePolicy",
+    "method": "POST",
+    "path": "/api/openapi/v1/expert-suite-policies",
+    "plane": "admin",
+    "resource": "expertSuitePolicies.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreateExpertSuitePolicy",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateExpertSuitePolicy",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/expert-suite-policies/{policyId}",
+    "plane": "admin",
+    "resource": "expertSuitePolicies.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateExpertSuitePolicy",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeleteExpertSuitePolicy",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/expert-suite-policies/{policyId}",
+    "plane": "admin",
+    "resource": "expertSuitePolicies.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#openAPIDeleteExpertSuitePolicy",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListExpertSuiteUploadReviews",
+    "method": "GET",
+    "path": "/api/openapi/v1/expert-suite-upload-reviews",
+    "plane": "admin",
+    "resource": "expertSuiteUploadReviews.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total_rows"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListExpertSuiteUploadReviews",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDecideExpertSuiteUploadReview",
+    "method": "POST",
+    "path": "/api/openapi/v1/expert-suite-upload-reviews/{reviewId}/decision",
+    "plane": "admin",
+    "resource": "expertSuiteUploadReviews.decision",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIDecideExpertSuiteUploadReview",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListExpertSuites",
+    "method": "GET",
+    "path": "/api/openapi/v1/expert-suites",
+    "plane": "admin",
+    "resource": "expertSuites.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total_rows"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListExpertSuites",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateExpertSuite",
+    "method": "POST",
+    "path": "/api/openapi/v1/expert-suites",
+    "plane": "admin",
+    "resource": "expertSuites.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreateExpertSuite",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateExpertSuite",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/expert-suites/{resourceId}",
+    "plane": "admin",
+    "resource": "expertSuites.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateExpertSuite",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeleteExpertSuite",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/expert-suites/{resourceId}",
+    "plane": "admin",
+    "resource": "expertSuites.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#openAPIDeleteExpertSuite",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListForceLogoutTasks",
+    "method": "GET",
+    "path": "/api/openapi/v1/force-logout-tasks",
+    "plane": "admin",
+    "resource": "forceLogoutTasks.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListForceLogoutTasks",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateForceLogoutTask",
+    "method": "POST",
+    "path": "/api/openapi/v1/force-logout-tasks",
+    "plane": "admin",
+    "resource": "forceLogoutTasks.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreateForceLogoutTask",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetForceLogoutTask",
+    "method": "GET",
+    "path": "/api/openapi/v1/force-logout-tasks/{taskId}",
+    "plane": "admin",
+    "resource": "forceLogoutTasks.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIGetForceLogoutTask",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateForceLogoutTask",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/force-logout-tasks/{taskId}",
+    "plane": "admin",
+    "resource": "forceLogoutTasks.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateForceLogoutTask",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICancelForceLogoutTask",
+    "method": "POST",
+    "path": "/api/openapi/v1/force-logout-tasks/{taskId}/cancellations",
+    "plane": "admin",
+    "resource": "forceLogoutTasks.cancellations.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#openAPICancelForceLogoutTask",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListForceLogoutTaskExecutionUsers",
+    "method": "GET",
+    "path": "/api/openapi/v1/force-logout-tasks/{taskId}/execution-users",
+    "plane": "admin",
+    "resource": "forceLogoutTasks.executionUsers.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListForceLogoutTaskExecutionUsers",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIExportForceLogoutTaskExecutionUsers",
+    "method": "GET",
+    "path": "/api/openapi/v1/force-logout-tasks/{taskId}/execution-users/export",
+    "plane": "admin",
+    "resource": "forceLogoutTasks.executionUsers.export.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "text/csv"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIExportForceLogoutTaskExecutionUsers",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListHookPolicies",
+    "method": "GET",
+    "path": "/api/openapi/v1/hook-policies",
+    "plane": "admin",
+    "resource": "hookPolicies.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total_items"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListHookPolicies",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateHookPolicy",
+    "method": "POST",
+    "path": "/api/openapi/v1/hook-policies",
+    "plane": "admin",
+    "resource": "hookPolicies.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreateHookPolicy",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateHookPolicy",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/hook-policies/{policyId}",
+    "plane": "admin",
+    "resource": "hookPolicies.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateHookPolicy",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeleteHookPolicy",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/hook-policies/{policyId}",
+    "plane": "admin",
+    "resource": "hookPolicies.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#openAPIDeleteHookPolicy",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListIMChannels",
+    "method": "GET",
+    "path": "/api/openapi/v1/im-channels",
+    "plane": "admin",
+    "resource": "imChannels.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total_items"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListIMChannels",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateIMChannel",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/im-channels/{channelId}",
+    "plane": "admin",
+    "resource": "imChannels.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateIMChannel",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListIndividualQuotas",
+    "method": "GET",
+    "path": "/api/openapi/v1/individual-quota-configs",
+    "plane": "admin",
+    "resource": "individualQuotaConfigs.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListIndividualQuotas",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateIndividualQuota",
+    "method": "POST",
+    "path": "/api/openapi/v1/individual-quota-configs",
+    "plane": "admin",
+    "resource": "individualQuotaConfigs.create",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreateIndividualQuota",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetIndividualQuota",
+    "method": "GET",
+    "path": "/api/openapi/v1/individual-quota-configs/{user_id}",
+    "plane": "admin",
+    "resource": "individualQuotaConfigs.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIGetIndividualQuota",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateIndividualQuota",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/individual-quota-configs/{user_id}",
+    "plane": "admin",
+    "resource": "individualQuotaConfigs.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateIndividualQuota",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeleteIndividualQuota",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/individual-quota-configs/{user_id}",
+    "plane": "admin",
+    "resource": "individualQuotaConfigs.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#openAPIDeleteIndividualQuota",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListJoinRequests",
+    "method": "GET",
+    "path": "/api/openapi/v1/join-requests",
+    "plane": "admin",
+    "resource": "joinRequests.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total_items"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListJoinRequests",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDecideJoinRequest",
+    "method": "POST",
+    "path": "/api/openapi/v1/join-requests/{requestId}/decision",
+    "plane": "admin",
+    "resource": "joinRequests.decision",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIDecideJoinRequest",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetMailServer",
+    "method": "GET",
+    "path": "/api/openapi/v1/mail-servers/current",
+    "plane": "admin",
+    "resource": "mailServers.current.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIGetMailServer",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateMailServer",
+    "method": "PUT",
+    "path": "/api/openapi/v1/mail-servers/current",
+    "plane": "admin",
+    "resource": "mailServers.current.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateMailServer",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPISetMailServerActivation",
+    "method": "PUT",
+    "path": "/api/openapi/v1/mail-servers/current/activation",
+    "plane": "admin",
+    "resource": "mailServers.current.activation.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPISetMailServerActivation",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListMailTemplates",
+    "method": "GET",
+    "path": "/api/openapi/v1/mail-templates",
+    "plane": "admin",
+    "resource": "mailTemplates.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListMailTemplates",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateMailTemplate",
+    "method": "PUT",
+    "path": "/api/openapi/v1/mail-templates/{template_id}",
+    "plane": "admin",
+    "resource": "mailTemplates.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateMailTemplate",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIPreviewMailTemplate",
+    "method": "POST",
+    "path": "/api/openapi/v1/mail-templates/{template_id}/preview",
+    "plane": "admin",
+    "resource": "mailTemplates.preview",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIPreviewMailTemplate",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateMailTest",
+    "method": "POST",
+    "path": "/api/openapi/v1/mail-tests",
+    "plane": "admin",
+    "resource": "mailTests.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreateMailTest",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListManagedAgentPolicies",
+    "method": "GET",
+    "path": "/api/openapi/v1/managed-agent-policies",
+    "plane": "admin",
+    "resource": "managedAgentPolicies.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total_items"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListManagedAgentPolicies",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateManagedAgentPolicy",
+    "method": "POST",
+    "path": "/api/openapi/v1/managed-agent-policies",
+    "plane": "admin",
+    "resource": "managedAgentPolicies.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreateManagedAgentPolicy",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateManagedAgentPolicy",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/managed-agent-policies/{policyId}",
+    "plane": "admin",
+    "resource": "managedAgentPolicies.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateManagedAgentPolicy",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeleteManagedAgentPolicy",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/managed-agent-policies/{policyId}",
+    "plane": "admin",
+    "resource": "managedAgentPolicies.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#openAPIDeleteManagedAgentPolicy",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListManagedAgents",
+    "method": "GET",
+    "path": "/api/openapi/v1/managed-agents",
+    "plane": "admin",
+    "resource": "managedAgents.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "cursor",
+      "items": "data",
+      "cursor": "page",
+      "next": "next_page"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListManagedAgents",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateManagedAgent",
+    "method": "POST",
+    "path": "/api/openapi/v1/managed-agents",
+    "plane": "admin",
+    "resource": "managedAgents.create",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreateManagedAgent",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListManagedAgentOptions",
+    "method": "GET",
+    "path": "/api/openapi/v1/managed-agents/options",
+    "plane": "admin",
+    "resource": "managedAgents.options.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListManagedAgentOptions",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetManagedAgent",
+    "method": "GET",
+    "path": "/api/openapi/v1/managed-agents/{id}",
+    "plane": "admin",
+    "resource": "managedAgents.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIGetManagedAgent",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateManagedAgent",
+    "method": "POST",
+    "path": "/api/openapi/v1/managed-agents/{id}",
+    "plane": "admin",
+    "resource": "managedAgents.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateManagedAgent",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIArchiveManagedAgent",
+    "method": "POST",
+    "path": "/api/openapi/v1/managed-agents/{id}/archive",
+    "plane": "admin",
+    "resource": "managedAgents.archive",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIArchiveManagedAgent",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListManagedAgentVersions",
+    "method": "GET",
+    "path": "/api/openapi/v1/managed-agents/{id}/versions",
+    "plane": "admin",
+    "resource": "managedAgents.versions.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "cursor",
+      "items": "data",
+      "cursor": "page",
+      "next": "next_page"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListManagedAgentVersions",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetMeteringPolicy",
+    "method": "GET",
+    "path": "/api/openapi/v1/metering-policy",
+    "plane": "admin",
+    "resource": "meteringPolicy.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIGetMeteringPolicy",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListModelPolicies",
+    "method": "GET",
+    "path": "/api/openapi/v1/model-policies",
+    "plane": "admin",
+    "resource": "modelPolicies.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total_items"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListModelPolicies",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateModelPolicy",
+    "method": "POST",
+    "path": "/api/openapi/v1/model-policies",
+    "plane": "admin",
+    "resource": "modelPolicies.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreateModelPolicy",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateModelPolicy",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/model-policies/{policyId}",
+    "plane": "admin",
+    "resource": "modelPolicies.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateModelPolicy",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeleteModelPolicy",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/model-policies/{policyId}",
+    "plane": "admin",
+    "resource": "modelPolicies.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#openAPIDeleteModelPolicy",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPITestModelConnection",
+    "method": "POST",
+    "path": "/api/openapi/v1/models/connection-tests",
+    "plane": "admin",
+    "resource": "models.connectionTests.create",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPITestModelConnection",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListCustomModels",
+    "method": "GET",
+    "path": "/api/openapi/v1/models/custom",
+    "plane": "admin",
+    "resource": "models.custom.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total_rows"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListCustomModels",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateCustomModel",
+    "method": "POST",
+    "path": "/api/openapi/v1/models/custom",
+    "plane": "admin",
+    "resource": "models.custom.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreateCustomModel",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetCustomModel",
+    "method": "GET",
+    "path": "/api/openapi/v1/models/custom/{id}",
+    "plane": "admin",
+    "resource": "models.custom.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIGetCustomModel",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateCustomModel",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/models/custom/{id}",
+    "plane": "admin",
+    "resource": "models.custom.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateCustomModel",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeleteCustomModel",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/models/custom/{id}",
+    "plane": "admin",
+    "resource": "models.custom.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#openAPIDeleteCustomModel",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIActivateCustomModel",
+    "method": "POST",
+    "path": "/api/openapi/v1/models/custom/{id}/activate",
+    "plane": "admin",
+    "resource": "models.custom.activate",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIActivateCustomModel",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDisableCustomModel",
+    "method": "POST",
+    "path": "/api/openapi/v1/models/custom/{id}/disable",
+    "plane": "admin",
+    "resource": "models.custom.disable",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIDisableCustomModel",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListSystemModels",
+    "method": "GET",
+    "path": "/api/openapi/v1/models/system",
+    "plane": "admin",
+    "resource": "models.system.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListSystemModels",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetNetworkRanges",
+    "method": "GET",
+    "path": "/api/openapi/v1/network-ranges",
+    "plane": "admin",
+    "resource": "networkRanges.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIGetNetworkRanges",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIReplaceNetworkRanges",
+    "method": "PUT",
+    "path": "/api/openapi/v1/network-ranges",
+    "plane": "admin",
+    "resource": "networkRanges.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIReplaceNetworkRanges",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListOpenPlatformApps",
+    "method": "GET",
+    "path": "/api/openapi/v1/open-platform/apps",
+    "plane": "admin",
+    "resource": "openPlatform.apps.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListOpenPlatformApps",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetOrganization",
+    "method": "GET",
+    "path": "/api/openapi/v1/organization",
+    "plane": "admin",
+    "resource": "organization.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIGetOrganization",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateOrganization",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/organization",
+    "plane": "admin",
+    "resource": "organization.update",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateOrganization",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetOrganizationAccessDomain",
+    "method": "GET",
+    "path": "/api/openapi/v1/organization/access-domain",
+    "plane": "admin",
+    "resource": "organization.accessDomain.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIGetOrganizationAccessDomain",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetPersonalizationHomepage",
+    "method": "GET",
+    "path": "/api/openapi/v1/personalization/configs/homepage",
+    "plane": "admin",
+    "resource": "personalization.configs.homepage.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIGetPersonalizationHomepage",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIPublishPersonalizationHomepage",
+    "method": "POST",
+    "path": "/api/openapi/v1/personalization/configs/homepage/publications",
+    "plane": "admin",
+    "resource": "personalization.configs.homepage.publications",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIPublishPersonalizationHomepage",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetPersonalizationInputPlaceholder",
+    "method": "GET",
+    "path": "/api/openapi/v1/personalization/configs/input-placeholder",
+    "plane": "admin",
+    "resource": "personalization.configs.inputPlaceholder.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIGetPersonalizationInputPlaceholder",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIPublishPersonalizationInputPlaceholder",
+    "method": "POST",
+    "path": "/api/openapi/v1/personalization/configs/input-placeholder/publications",
+    "plane": "admin",
+    "resource": "personalization.configs.inputPlaceholder.publications",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIPublishPersonalizationInputPlaceholder",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetPersonalizationLogin",
+    "method": "GET",
+    "path": "/api/openapi/v1/personalization/configs/login",
+    "plane": "admin",
+    "resource": "personalization.configs.login.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIGetPersonalizationLogin",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIPublishPersonalizationLogin",
+    "method": "POST",
+    "path": "/api/openapi/v1/personalization/configs/login/publications",
+    "plane": "admin",
+    "resource": "personalization.configs.login.publications",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIPublishPersonalizationLogin",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateLoginBackgroundUploadSession",
+    "method": "POST",
+    "path": "/api/openapi/v1/personalization/login-background-upload-sessions",
+    "plane": "admin",
+    "resource": "personalization.loginBackgroundUploadSessions.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreateLoginBackgroundUploadSession",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIMatchPersonalizationPolicyGroup",
+    "method": "GET",
+    "path": "/api/openapi/v1/personalization/policy-group-matches",
+    "plane": "admin",
+    "resource": "personalization.policyGroupMatches.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIMatchPersonalizationPolicyGroup",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListPersonalizationPolicyGroups",
+    "method": "GET",
+    "path": "/api/openapi/v1/personalization/policy-groups",
+    "plane": "admin",
+    "resource": "personalization.policyGroups.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListPersonalizationPolicyGroups",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreatePersonalizationPolicyGroup",
+    "method": "POST",
+    "path": "/api/openapi/v1/personalization/policy-groups",
+    "plane": "admin",
+    "resource": "personalization.policyGroups.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreatePersonalizationPolicyGroup",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetPersonalizationPolicyGroup",
+    "method": "GET",
+    "path": "/api/openapi/v1/personalization/policy-groups/{group_id}",
+    "plane": "admin",
+    "resource": "personalization.policyGroups.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIGetPersonalizationPolicyGroup",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdatePersonalizationPolicyGroup",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/personalization/policy-groups/{group_id}",
+    "plane": "admin",
+    "resource": "personalization.policyGroups.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdatePersonalizationPolicyGroup",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeletePersonalizationPolicyGroup",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/personalization/policy-groups/{group_id}",
+    "plane": "admin",
+    "resource": "personalization.policyGroups.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIDeletePersonalizationPolicyGroup",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreatePolicyWebPluginBundleUploadSession",
+    "method": "POST",
+    "path": "/api/openapi/v1/personalization/policy-groups/{group_id}/web-plugin-bundle-upload-sessions",
+    "plane": "admin",
+    "resource": "personalization.policyGroups.webPluginBundleUploadSessions.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreatePolicyWebPluginBundleUploadSession",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListPolicyDeliveryConfigs",
+    "method": "GET",
+    "path": "/api/openapi/v1/policy-delivery-configs",
+    "plane": "admin",
+    "resource": "policyDeliveryConfigs.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListPolicyDeliveryConfigs",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIPutPolicyDeliveryConfig",
+    "method": "PUT",
+    "path": "/api/openapi/v1/policy-delivery-configs/{policy_id}",
+    "plane": "admin",
+    "resource": "policyDeliveryConfigs.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIPutPolicyDeliveryConfig",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetQuotaBalance",
+    "method": "GET",
+    "path": "/api/openapi/v1/quota-balance",
+    "plane": "admin",
+    "resource": "quotaBalance.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIGetQuotaBalance",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListQuotaPolicies",
+    "method": "GET",
+    "path": "/api/openapi/v1/quota-policies",
+    "plane": "admin",
+    "resource": "quotaPolicies.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total_items"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListQuotaPolicies",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateQuotaPolicy",
+    "method": "POST",
+    "path": "/api/openapi/v1/quota-policies",
+    "plane": "admin",
+    "resource": "quotaPolicies.create",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreateQuotaPolicy",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateQuotaPolicy",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/quota-policies/{policyId}",
+    "plane": "admin",
+    "resource": "quotaPolicies.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateQuotaPolicy",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeleteQuotaPolicy",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/quota-policies/{policyId}",
+    "plane": "admin",
+    "resource": "quotaPolicies.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#openAPIDeleteQuotaPolicy",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIBatchUserQuotas",
+    "method": "POST",
+    "path": "/api/openapi/v1/resolved-user-quota-queries",
+    "plane": "admin",
+    "resource": "resolvedUserQuotaQueries.create",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIBatchUserQuotas",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateResourceUpload",
+    "method": "POST",
+    "path": "/api/openapi/v1/resource-uploads",
+    "plane": "admin",
+    "resource": "resourceUploads.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreateResourceUpload",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetResourceUpload",
+    "method": "GET",
+    "path": "/api/openapi/v1/resource-uploads/{uploadId}",
+    "plane": "admin",
+    "resource": "resourceUploads.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIGetResourceUpload",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICompleteResourceUpload",
+    "method": "POST",
+    "path": "/api/openapi/v1/resource-uploads/{uploadId}/complete",
+    "plane": "admin",
+    "resource": "resourceUploads.complete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICompleteResourceUpload",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListSeatRequests",
+    "method": "GET",
+    "path": "/api/openapi/v1/seat-requests",
+    "plane": "admin",
+    "resource": "seatRequests.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total_items"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListSeatRequests",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDecideSeatRequest",
+    "method": "POST",
+    "path": "/api/openapi/v1/seat-requests/{requestId}/decision",
+    "plane": "admin",
+    "resource": "seatRequests.decision",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIDecideSeatRequest",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListSeats",
+    "method": "GET",
+    "path": "/api/openapi/v1/seats",
+    "plane": "admin",
+    "resource": "seats.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListSeats",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListSensitiveWordLibraries",
+    "method": "GET",
+    "path": "/api/openapi/v1/sensitive-word-libraries",
+    "plane": "admin",
+    "resource": "sensitiveWordLibraries.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total_items"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListSensitiveWordLibraries",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateSensitiveWordLibrary",
+    "method": "POST",
+    "path": "/api/openapi/v1/sensitive-word-libraries",
+    "plane": "admin",
+    "resource": "sensitiveWordLibraries.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreateSensitiveWordLibrary",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPITestSensitiveWords",
+    "method": "POST",
+    "path": "/api/openapi/v1/sensitive-word-libraries/test",
+    "plane": "admin",
+    "resource": "sensitiveWordLibraries.test.create",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPITestSensitiveWords",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateSensitiveWordLibrary",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/sensitive-word-libraries/{libraryId}",
+    "plane": "admin",
+    "resource": "sensitiveWordLibraries.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateSensitiveWordLibrary",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeleteSensitiveWordLibrary",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/sensitive-word-libraries/{libraryId}",
+    "plane": "admin",
+    "resource": "sensitiveWordLibraries.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#openAPIDeleteSensitiveWordLibrary",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListSkillCategories",
+    "method": "GET",
+    "path": "/api/openapi/v1/skill-categories",
+    "plane": "admin",
+    "resource": "skillCategories.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListSkillCategories",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateSkillCategory",
+    "method": "POST",
+    "path": "/api/openapi/v1/skill-categories",
+    "plane": "admin",
+    "resource": "skillCategories.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreateSkillCategory",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateSkillCategory",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/skill-categories/{categoryId}",
+    "plane": "admin",
+    "resource": "skillCategories.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateSkillCategory",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeleteSkillCategory",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/skill-categories/{categoryId}",
+    "plane": "admin",
+    "resource": "skillCategories.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#openAPIDeleteSkillCategory",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListSkillPolicies",
+    "method": "GET",
+    "path": "/api/openapi/v1/skill-policies",
+    "plane": "admin",
+    "resource": "skillPolicies.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total_items"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListSkillPolicies",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateSkillPolicy",
+    "method": "POST",
+    "path": "/api/openapi/v1/skill-policies",
+    "plane": "admin",
+    "resource": "skillPolicies.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreateSkillPolicy",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateSkillPolicy",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/skill-policies/{policyId}",
+    "plane": "admin",
+    "resource": "skillPolicies.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateSkillPolicy",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeleteSkillPolicy",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/skill-policies/{policyId}",
+    "plane": "admin",
+    "resource": "skillPolicies.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#openAPIDeleteSkillPolicy",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListSkillUploadReviews",
+    "method": "GET",
+    "path": "/api/openapi/v1/skill-upload-reviews",
+    "plane": "admin",
+    "resource": "skillUploadReviews.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total_rows"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListSkillUploadReviews",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDecideSkillUploadReview",
+    "method": "POST",
+    "path": "/api/openapi/v1/skill-upload-reviews/{reviewId}/decision",
+    "plane": "admin",
+    "resource": "skillUploadReviews.decision",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIDecideSkillUploadReview",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListSkills",
+    "method": "GET",
+    "path": "/api/openapi/v1/skills",
+    "plane": "admin",
+    "resource": "skills.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total_rows"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListSkills",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateSkill",
+    "method": "POST",
+    "path": "/api/openapi/v1/skills",
+    "plane": "admin",
+    "resource": "skills.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreateSkill",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateSkill",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/skills/{resourceId}",
+    "plane": "admin",
+    "resource": "skills.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateSkill",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeleteSkill",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/skills/{resourceId}",
+    "plane": "admin",
+    "resource": "skills.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#openAPIDeleteSkill",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListTrustedDevicePolicies",
+    "method": "GET",
+    "path": "/api/openapi/v1/trusted-device-policies",
+    "plane": "admin",
+    "resource": "trustedDevicePolicies.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListTrustedDevicePolicies",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateTrustedDevicePolicy",
+    "method": "POST",
+    "path": "/api/openapi/v1/trusted-device-policies",
+    "plane": "admin",
+    "resource": "trustedDevicePolicies.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreateTrustedDevicePolicy",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIEvaluateTrustedDevicePolicy",
+    "method": "POST",
+    "path": "/api/openapi/v1/trusted-device-policies/evaluations",
+    "plane": "admin",
+    "resource": "trustedDevicePolicies.evaluations",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIEvaluateTrustedDevicePolicy",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateTrustedDevicePolicy",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/trusted-device-policies/{policyId}",
+    "plane": "admin",
+    "resource": "trustedDevicePolicies.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateTrustedDevicePolicy",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeleteTrustedDevicePolicy",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/trusted-device-policies/{policyId}",
+    "plane": "admin",
+    "resource": "trustedDevicePolicies.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#openAPIDeleteTrustedDevicePolicy",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListTrustRequests",
+    "method": "GET",
+    "path": "/api/openapi/v1/trusted-device-requests",
+    "plane": "admin",
+    "resource": "trustedDeviceRequests.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListTrustRequests",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIReviewTrustRequests",
+    "method": "POST",
+    "path": "/api/openapi/v1/trusted-device-requests/reviews",
+    "plane": "admin",
+    "resource": "trustedDeviceRequests.reviews.create",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIReviewTrustRequests",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIInspectTrustRequest",
+    "method": "POST",
+    "path": "/api/openapi/v1/trusted-device-requests/{id}/inspections",
+    "plane": "admin",
+    "resource": "trustedDeviceRequests.inspections",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIInspectTrustRequest",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListTrustRequestDevices",
+    "method": "GET",
+    "path": "/api/openapi/v1/trusted-device-requests/{id}/trusted-devices",
+    "plane": "admin",
+    "resource": "trustedDeviceRequests.trustedDevices.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListTrustRequestDevices",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListTrustedDevices",
+    "method": "GET",
+    "path": "/api/openapi/v1/trusted-devices",
+    "plane": "admin",
+    "resource": "trustedDevices.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListTrustedDevices",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateTrustedDevice",
+    "method": "POST",
+    "path": "/api/openapi/v1/trusted-devices",
+    "plane": "admin",
+    "resource": "trustedDevices.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreateTrustedDevice",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIBatchDeleteTrustedDevices",
+    "method": "POST",
+    "path": "/api/openapi/v1/trusted-devices/batch-deletions",
+    "plane": "admin",
+    "resource": "trustedDevices.batchDeletions.create",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIBatchDeleteTrustedDevices",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIExportTrustedDevices",
+    "method": "GET",
+    "path": "/api/openapi/v1/trusted-devices/export",
+    "plane": "admin",
+    "resource": "trustedDevices.export.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "text/csv"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIExportTrustedDevices",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDownloadTrustedDeviceImportTemplate",
+    "method": "GET",
+    "path": "/api/openapi/v1/trusted-devices/import-template",
+    "plane": "admin",
+    "resource": "trustedDevices.importTemplate.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIDownloadTrustedDeviceImportTemplate",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIImportTrustedDevices",
+    "method": "POST",
+    "path": "/api/openapi/v1/trusted-devices/imports",
+    "plane": "admin",
+    "resource": "trustedDevices.imports.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIImportTrustedDevices",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeleteTrustedDevice",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/trusted-devices/{id}",
+    "plane": "admin",
+    "resource": "trustedDevices.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#openAPIDeleteTrustedDevice",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPISetTrustedDeviceState",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/trusted-devices/{id}/trusted-state",
+    "plane": "admin",
+    "resource": "trustedDevices.trustedState.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPISetTrustedDeviceState",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListUserGroups",
+    "method": "GET",
+    "path": "/api/openapi/v1/user-groups",
+    "plane": "admin",
+    "resource": "userGroups.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total_items"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListUserGroups",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateUserGroup",
+    "method": "POST",
+    "path": "/api/openapi/v1/user-groups",
+    "plane": "admin",
+    "resource": "userGroups.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreateUserGroup",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateUserGroup",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/user-groups/{groupId}",
+    "plane": "admin",
+    "resource": "userGroups.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateUserGroup",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeleteUserGroup",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/user-groups/{groupId}",
+    "plane": "admin",
+    "resource": "userGroups.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#openAPIDeleteUserGroup",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListUserLogs",
+    "method": "GET",
+    "path": "/api/openapi/v1/user-logs",
+    "plane": "admin",
+    "resource": "userLogs.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListUserLogs",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIExportUserLogs",
+    "method": "GET",
+    "path": "/api/openapi/v1/user-logs/export",
+    "plane": "admin",
+    "resource": "userLogs.export.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "text/csv"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIExportUserLogs",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetUserLog",
+    "method": "GET",
+    "path": "/api/openapi/v1/user-logs/{event_id}",
+    "plane": "admin",
+    "resource": "userLogs.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIGetUserLog",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListUsers",
+    "method": "GET",
+    "path": "/api/openapi/v1/users",
+    "plane": "admin",
+    "resource": "users.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListUsers",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateUser",
+    "method": "POST",
+    "path": "/api/openapi/v1/users",
+    "plane": "admin",
+    "resource": "users.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPICreateUser",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateUser",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/users/{userId}",
+    "plane": "admin",
+    "resource": "users.update",
+    "idempotency": "optional",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateUser",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeleteUser",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/users/{userId}",
+    "plane": "admin",
+    "resource": "users.delete",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#openAPIDeleteUser",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIActivateUser",
+    "method": "POST",
+    "path": "/api/openapi/v1/users/{userId}/activate",
+    "plane": "admin",
+    "resource": "users.activate",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#openAPIActivateUser",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateUserSeat",
+    "method": "PUT",
+    "path": "/api/openapi/v1/users/{userId}/seat",
+    "plane": "admin",
+    "resource": "users.seat.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateUserSeat",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateUserStatus",
+    "method": "PUT",
+    "path": "/api/openapi/v1/users/{userId}/status",
+    "plane": "admin",
+    "resource": "users.status.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIUpdateUserStatus",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "sessions",
+    "operationId": "list-sessions",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/sessions",
+    "plane": "app",
+    "resource": "sessions.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "cursor",
+      "items": "items",
+      "cursor": "cursor",
+      "next": "next_cursor",
+      "hasMore": "has_more"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#list-sessions",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "sessions",
+    "operationId": "create-session",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/sessions",
+    "plane": "app",
+    "resource": "sessions.create",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#create-session",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "sessions",
+    "operationId": "list-pinned-sessions",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/sessions/pinned",
+    "plane": "app",
+    "resource": "sessions.pinned.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "cursor",
+      "items": "items",
+      "cursor": "cursor",
+      "next": "next_cursor",
+      "hasMore": "has_more"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#list-pinned-sessions",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "sessions",
+    "operationId": "list-recent-sessions",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/sessions/recent",
+    "plane": "app",
+    "resource": "sessions.recent.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "cursor",
+      "items": "items",
+      "cursor": "cursor",
+      "next": "next_cursor",
+      "hasMore": "has_more"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#list-recent-sessions",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "sessions",
+    "operationId": "get-sandbox-info",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/sessions/sandboxes/{sandbox_id}/info",
+    "plane": "app",
+    "resource": "sessions.sandboxes.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#get-sandbox-info",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "sessions",
+    "operationId": "list-modes",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/sessions/session-modes",
+    "plane": "app",
+    "resource": "sessions.modes.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#list-modes",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "sessions",
+    "operationId": "polish-voice-input",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/sessions/voice-input/polish",
+    "plane": "app",
+    "resource": "sessions.voiceInput.polish",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#polish-voice-input",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "sessions",
+    "operationId": "get-session",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/sessions/{session_id}",
+    "plane": "app",
+    "resource": "sessions.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#get-session",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "sessions",
+    "operationId": "rename-session",
+    "method": "PATCH",
+    "path": "/api/openapi/app/v1/sessions/{session_id}",
+    "plane": "app",
+    "resource": "sessions.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#rename-session",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "sessions",
+    "operationId": "delete-session",
+    "method": "DELETE",
+    "path": "/api/openapi/app/v1/sessions/{session_id}",
+    "plane": "app",
+    "resource": "sessions.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#delete-session",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "sessions",
+    "operationId": "cancel-turn",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/sessions/{session_id}/cancel",
+    "plane": "app",
+    "resource": "sessions.cancel",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#cancel-turn",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "sessions",
+    "operationId": "list-child-sessions",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/sessions/{session_id}/children",
+    "plane": "app",
+    "resource": "sessions.children.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "cursor",
+      "items": "items",
+      "cursor": "cursor",
+      "next": "next_cursor",
+      "hasMore": "has_more"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#list-child-sessions",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "sessions",
+    "operationId": "list-events",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/sessions/{session_id}/events",
+    "plane": "app",
+    "resource": "sessions.events.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "cursor",
+      "items": "items",
+      "cursor": "cursor",
+      "next": "next_cursor",
+      "hasMore": "has_more"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#list-events",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "sessions",
+    "operationId": "stream-events",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/sessions/{session_id}/events/stream",
+    "plane": "app",
+    "resource": "sessions.events.stream",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "text/event-stream"
+    ],
+    "mockTest": "test/contract.test.mjs#stream-events",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "sessions",
+    "operationId": "collect-feedback-logs",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/sessions/{session_id}/feedback-logs",
+    "plane": "app",
+    "resource": "sessions.feedbackLogs.create",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#collect-feedback-logs",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "sessions",
+    "operationId": "get-session-output",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/sessions/{session_id}/output",
+    "plane": "app",
+    "resource": "sessions.output.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#get-session-output",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "sessions",
+    "operationId": "pin-session",
+    "method": "PATCH",
+    "path": "/api/openapi/app/v1/sessions/{session_id}/pin",
+    "plane": "app",
+    "resource": "sessions.pin",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#pin-session",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "sessions",
+    "operationId": "send-prompt",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/sessions/{session_id}/prompt",
+    "plane": "app",
+    "resource": "sessions.prompts.create",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#send-prompt",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "sessions",
+    "operationId": "list-prompt-queue",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/sessions/{session_id}/prompt-queue",
+    "plane": "app",
+    "resource": "sessions.promptQueue.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#list-prompt-queue",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "sessions",
+    "operationId": "edit-queued-prompt",
+    "method": "PATCH",
+    "path": "/api/openapi/app/v1/sessions/{session_id}/prompt-queue/{prompt_id}",
+    "plane": "app",
+    "resource": "sessions.promptQueue.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#edit-queued-prompt",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "sessions",
+    "operationId": "remove-queued-prompt",
+    "method": "DELETE",
+    "path": "/api/openapi/app/v1/sessions/{session_id}/prompt-queue/{prompt_id}",
+    "plane": "app",
+    "resource": "sessions.promptQueue.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#remove-queued-prompt",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "sessions",
+    "operationId": "answer-question",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/sessions/{session_id}/question-response",
+    "plane": "app",
+    "resource": "sessions.questions.respond",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#answer-question",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "sessions",
+    "operationId": "list-turns",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/sessions/{session_id}/turns",
+    "plane": "app",
+    "resource": "sessions.turns.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "cursor",
+      "items": "items",
+      "cursor": "cursor",
+      "next": "next_cursor",
+      "hasMore": "has_more"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#list-turns",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "sessions",
+    "operationId": "get-turn",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/sessions/{session_id}/turns/{turn_id}",
+    "plane": "app",
+    "resource": "sessions.turns.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#get-turn",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "scheduler",
+    "operationId": "list-scheduled-executions",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/scheduler/executions",
+    "plane": "app",
+    "resource": "scheduler.executions.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "offset",
+      "items": "items",
+      "offset": "offset",
+      "size": "limit"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#list-scheduled-executions",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "scheduler",
+    "operationId": "rerun-scheduled-execution",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/scheduler/executions/{execution_id}/rerun",
+    "plane": "app",
+    "resource": "scheduler.executions.rerun",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#rerun-scheduled-execution",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "scheduler",
+    "operationId": "list-scheduled-session-groups",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/scheduler/session-groups",
+    "plane": "app",
+    "resource": "scheduler.sessionGroups.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "offset",
+      "items": "items",
+      "offset": "offset",
+      "size": "limit"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#list-scheduled-session-groups",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "scheduler",
+    "operationId": "delete-scheduled-session-group",
+    "method": "DELETE",
+    "path": "/api/openapi/app/v1/scheduler/session-groups/{task_id}",
+    "plane": "app",
+    "resource": "scheduler.sessionGroups.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#delete-scheduled-session-group",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "scheduler",
+    "operationId": "list-scheduled-session-group-items",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/scheduler/session-groups/{task_id}/sessions",
+    "plane": "app",
+    "resource": "scheduler.sessionGroups.sessions.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "offset",
+      "items": "items",
+      "offset": "offset",
+      "size": "limit"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#list-scheduled-session-group-items",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "scheduler",
+    "operationId": "list-single-scheduled-tasks",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/scheduler/tasks",
+    "plane": "app",
+    "resource": "scheduler.tasks.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "offset",
+      "items": "items",
+      "offset": "offset",
+      "size": "limit"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#list-single-scheduled-tasks",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "scheduler",
+    "operationId": "create-single-scheduled-task",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/scheduler/tasks",
+    "plane": "app",
+    "resource": "scheduler.tasks.create",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#create-single-scheduled-task",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "scheduler",
+    "operationId": "get-single-scheduled-task",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/scheduler/tasks/{task_id}",
+    "plane": "app",
+    "resource": "scheduler.tasks.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#get-single-scheduled-task",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "scheduler",
+    "operationId": "update-scheduled-task",
+    "method": "PATCH",
+    "path": "/api/openapi/app/v1/scheduler/tasks/{task_id}",
+    "plane": "app",
+    "resource": "scheduler.tasks.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#update-scheduled-task",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "scheduler",
+    "operationId": "delete-single-scheduled-task",
+    "method": "DELETE",
+    "path": "/api/openapi/app/v1/scheduler/tasks/{task_id}",
+    "plane": "app",
+    "resource": "scheduler.tasks.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#delete-single-scheduled-task",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "scheduler",
+    "operationId": "list-single-scheduled-task-executions",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/scheduler/tasks/{task_id}/executions",
+    "plane": "app",
+    "resource": "scheduler.tasks.executions.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "offset",
+      "items": "items",
+      "offset": "offset",
+      "size": "limit"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#list-single-scheduled-task-executions",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "scheduler",
+    "operationId": "pause-single-scheduled-task",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/scheduler/tasks/{task_id}/pause",
+    "plane": "app",
+    "resource": "scheduler.tasks.pause",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#pause-single-scheduled-task",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "scheduler",
+    "operationId": "resume-single-scheduled-task",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/scheduler/tasks/{task_id}/resume",
+    "plane": "app",
+    "resource": "scheduler.tasks.resume",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#resume-single-scheduled-task",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "scheduler",
+    "operationId": "run-scheduled-task-once",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/scheduler/tasks/{task_id}/run-once",
+    "plane": "app",
+    "resource": "scheduler.tasks.runOnce",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#run-scheduled-task-once",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "scheduler",
+    "operationId": "list-scheduled-task-sessions",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/scheduler/tasks/{task_id}/sessions",
+    "plane": "app",
+    "resource": "scheduler.tasks.sessions.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "offset",
+      "items": "items",
+      "offset": "offset",
+      "size": "limit"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#list-scheduled-task-sessions",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appCancelManagedConnectorAuthorization",
+    "method": "DELETE",
+    "path": "/api/openapi/app/v1/ai-assets/agent-authorizations/{agent_id}/versions/{agent_version}/connectors/{origin}/{id}/authorization-attempts/{attempt_id}",
+    "plane": "app",
+    "resource": "aiAssets.agentAuthorizations.versions.connectors.authorizationAttempts.delete",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appCancelManagedConnectorAuthorization",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appCompleteManagedConnectorAuthorization",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/ai-assets/agent-authorizations/{agent_id}/versions/{agent_version}/connectors/{origin}/{id}/authorization-attempts/{attempt_id}/complete",
+    "plane": "app",
+    "resource": "aiAssets.agentAuthorizations.versions.connectors.authorizationAttempts.complete",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appCompleteManagedConnectorAuthorization",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appCreateManagedConnectorConnectSession",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/ai-assets/agent-authorizations/{agent_id}/versions/{agent_version}/connectors/{origin}/{id}/connect-sessions",
+    "plane": "app",
+    "resource": "aiAssets.agentAuthorizations.versions.connectors.connectSessions.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appCreateManagedConnectorConnectSession",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appGetManagedConnectorConnection",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/ai-assets/agent-authorizations/{agent_id}/versions/{agent_version}/connectors/{origin}/{id}/connection",
+    "plane": "app",
+    "resource": "aiAssets.agentAuthorizations.versions.connectors.connection.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appGetManagedConnectorConnection",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appListManagedAgents",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/ai-assets/agents",
+    "plane": "app",
+    "resource": "aiAssets.agents.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "cursor",
+      "items": "data",
+      "cursor": "page",
+      "next": "next_page"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appListManagedAgents",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appPreflightManagedAgent",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/ai-assets/agents/preflight",
+    "plane": "app",
+    "resource": "aiAssets.agents.preflight",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appPreflightManagedAgent",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appGetManagedAgents",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/ai-assets/agents/{id}",
+    "plane": "app",
+    "resource": "aiAssets.agents.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appGetManagedAgents",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appListBuiltinConnectors",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/ai-assets/builtin-connectors",
+    "plane": "app",
+    "resource": "aiAssets.builtinConnectors.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appListBuiltinConnectors",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appGetBuiltinConnector",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/ai-assets/builtin-connectors/{key}",
+    "plane": "app",
+    "resource": "aiAssets.builtinConnectors.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appGetBuiltinConnector",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appConfigureBuiltinConnector",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/ai-assets/builtin-connectors/{key}/configuration",
+    "plane": "app",
+    "resource": "aiAssets.builtinConnectors.configuration.create",
+    "idempotency": "required",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appConfigureBuiltinConnector",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appInstallBuiltinConnector",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/ai-assets/builtin-connectors/{key}/installations",
+    "plane": "app",
+    "resource": "aiAssets.builtinConnectors.installations.create",
+    "idempotency": "required",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appInstallBuiltinConnector",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appUninstallBuiltinConnector",
+    "method": "DELETE",
+    "path": "/api/openapi/app/v1/ai-assets/builtin-connectors/{key}/installations",
+    "plane": "app",
+    "resource": "aiAssets.builtinConnectors.installations.delete",
+    "idempotency": "required",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appUninstallBuiltinConnector",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appListAIAssetConnectors",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/ai-assets/connectors",
+    "plane": "app",
+    "resource": "aiAssets.connectors.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "responseSize": "page.page_size",
+      "total": "page.total_size"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appListAIAssetConnectors",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appGetAIAssetConnectors",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/ai-assets/connectors/{origin}/{id}",
+    "plane": "app",
+    "resource": "aiAssets.connectors.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appGetAIAssetConnectors",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appCancelConnectorAuthorization",
+    "method": "DELETE",
+    "path": "/api/openapi/app/v1/ai-assets/connectors/{origin}/{id}/authorization-attempts/{attempt_id}",
+    "plane": "app",
+    "resource": "aiAssets.connectors.authorizationAttempts.delete",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appCancelConnectorAuthorization",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appCompleteConnectorAuthorization",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/ai-assets/connectors/{origin}/{id}/authorization-attempts/{attempt_id}/complete",
+    "plane": "app",
+    "resource": "aiAssets.connectors.authorizationAttempts.complete",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appCompleteConnectorAuthorization",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appCreateConnectorConnectSession",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/ai-assets/connectors/{origin}/{id}/connect-sessions",
+    "plane": "app",
+    "resource": "aiAssets.connectors.connectSessions.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appCreateConnectorConnectSession",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appGetConnectorConnection",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/ai-assets/connectors/{origin}/{id}/connection",
+    "plane": "app",
+    "resource": "aiAssets.connectors.connection.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appGetConnectorConnection",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appDisconnectConnector",
+    "method": "DELETE",
+    "path": "/api/openapi/app/v1/ai-assets/connectors/{origin}/{id}/connection",
+    "plane": "app",
+    "resource": "aiAssets.connectors.connection.delete",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appDisconnectConnector",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appListExpertKitSubmissions",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/ai-assets/expert-kit-submissions",
+    "plane": "app",
+    "resource": "aiAssets.expertKitSubmissions.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "cursor",
+      "items": "items",
+      "cursor": "cursor",
+      "next": "next_cursor",
+      "pageAlternative": {
+        "page": "page",
+        "size": "page_size",
+        "total": "total_rows"
+      }
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appListExpertKitSubmissions",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appCreateExpertKitSubmission",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/ai-assets/expert-kit-submissions",
+    "plane": "app",
+    "resource": "aiAssets.expertKitSubmissions.create",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appCreateExpertKitSubmission",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appCreateExpertKitSubmissionUpload",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/ai-assets/expert-kit-submissions/upload-credentials",
+    "plane": "app",
+    "resource": "aiAssets.expertKitSubmissions.uploadCredentials.create",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appCreateExpertKitSubmissionUpload",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appGetExpertKitSubmission",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/ai-assets/expert-kit-submissions/{id}",
+    "plane": "app",
+    "resource": "aiAssets.expertKitSubmissions.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appGetExpertKitSubmission",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appCancelExpertKitSubmission",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/ai-assets/expert-kit-submissions/{id}/cancel",
+    "plane": "app",
+    "resource": "aiAssets.expertKitSubmissions.cancel",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appCancelExpertKitSubmission",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appListAIAssetExpertKits",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/ai-assets/expert-kits",
+    "plane": "app",
+    "resource": "aiAssets.expertKits.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "responseSize": "page.page_size",
+      "total": "page.total_size"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appListAIAssetExpertKits",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appGetAIAssetExpertKits",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/ai-assets/expert-kits/{origin}/{id}",
+    "plane": "app",
+    "resource": "aiAssets.expertKits.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appGetAIAssetExpertKits",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appListAIAssetInstallations",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/ai-assets/installations",
+    "plane": "app",
+    "resource": "aiAssets.installations.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appListAIAssetInstallations",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appInstallAIAsset",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/ai-assets/installations",
+    "plane": "app",
+    "resource": "aiAssets.installations.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appInstallAIAsset",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appUninstallAIAsset",
+    "method": "DELETE",
+    "path": "/api/openapi/app/v1/ai-assets/installations/{resource_type}/{origin}/{id}",
+    "plane": "app",
+    "resource": "aiAssets.installations.delete",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appUninstallAIAsset",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appGetAIAssetPreference",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/ai-assets/preferences/{resource_type}/{origin}/{id}",
+    "plane": "app",
+    "resource": "aiAssets.preferences.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appGetAIAssetPreference",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appSetAIAssetPreference",
+    "method": "PATCH",
+    "path": "/api/openapi/app/v1/ai-assets/preferences/{resource_type}/{origin}/{id}",
+    "plane": "app",
+    "resource": "aiAssets.preferences.update",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appSetAIAssetPreference",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appListSkillSubmissions",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/ai-assets/skill-submissions",
+    "plane": "app",
+    "resource": "aiAssets.skillSubmissions.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "cursor",
+      "items": "items",
+      "cursor": "cursor",
+      "next": "next_cursor",
+      "pageAlternative": {
+        "page": "page",
+        "size": "page_size",
+        "total": "total_rows"
+      }
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appListSkillSubmissions",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appCreateSkillSubmission",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/ai-assets/skill-submissions",
+    "plane": "app",
+    "resource": "aiAssets.skillSubmissions.create",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appCreateSkillSubmission",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appCreateSkillSubmissionUpload",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/ai-assets/skill-submissions/upload-credentials",
+    "plane": "app",
+    "resource": "aiAssets.skillSubmissions.uploadCredentials.create",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appCreateSkillSubmissionUpload",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appGetSkillSubmission",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/ai-assets/skill-submissions/{id}",
+    "plane": "app",
+    "resource": "aiAssets.skillSubmissions.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appGetSkillSubmission",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appCancelSkillSubmission",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/ai-assets/skill-submissions/{id}/cancel",
+    "plane": "app",
+    "resource": "aiAssets.skillSubmissions.cancel",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appCancelSkillSubmission",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appListAIAssetSkills",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/ai-assets/skills",
+    "plane": "app",
+    "resource": "aiAssets.skills.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "responseSize": "page.page_size",
+      "total": "page.total_size"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appListAIAssetSkills",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appGetAIAssetSkills",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/ai-assets/skills/{origin}/{id}",
+    "plane": "app",
+    "resource": "aiAssets.skills.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appGetAIAssetSkills",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appListBillingHistory",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/billings",
+    "plane": "app",
+    "resource": "billings.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appListBillingHistory",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "consoleGetPersonalQuota",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/quota",
+    "plane": "app",
+    "resource": "quota.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#consoleGetPersonalQuota",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-get-artifacts",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/drive/artifacts",
+    "plane": "app",
+    "resource": "drive.artifacts.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "cursor",
+      "items": "items",
+      "cursor": "cursor",
+      "next": "next_cursor",
+      "hasMore": "has_more"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#app-get-artifacts",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-post-artifacts-accesses",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/drive/artifacts/accesses",
+    "plane": "app",
+    "resource": "drive.artifacts.accesses.create",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#app-post-artifacts-accesses",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-post-artifacts-accesses-batch-get",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/drive/artifacts/accesses/batch-get",
+    "plane": "app",
+    "resource": "drive.artifacts.accesses.batchGet",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#app-post-artifacts-accesses-batch-get",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-get-artifacts-capabilities",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/drive/artifacts/capabilities",
+    "plane": "app",
+    "resource": "drive.artifacts.capabilities.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#app-get-artifacts-capabilities",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-get-artifacts-categories",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/drive/artifacts/categories",
+    "plane": "app",
+    "resource": "drive.artifacts.categories.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#app-get-artifacts-categories",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-put-artifacts-favorites",
+    "method": "PUT",
+    "path": "/api/openapi/app/v1/drive/artifacts/favorites",
+    "plane": "app",
+    "resource": "drive.artifacts.favorites.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#app-put-artifacts-favorites",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-post-artifacts-favorites-batch-get",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/drive/artifacts/favorites/batch-get",
+    "plane": "app",
+    "resource": "drive.artifacts.favorites.batchGet",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#app-post-artifacts-favorites-batch-get",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-get-artifacts-thumbnail-operations-operation_id",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/drive/artifacts/thumbnail-operations/{operation_id}",
+    "plane": "app",
+    "resource": "drive.artifacts.thumbnailOperations.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#app-get-artifacts-thumbnail-operations-operation_id",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-post-artifacts-thumbnails-batch-create",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/drive/artifacts/thumbnails/batch-create",
+    "plane": "app",
+    "resource": "drive.artifacts.thumbnails.batchCreate",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#app-post-artifacts-thumbnails-batch-create",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-post-artifacts-thumbnails-batch-get",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/drive/artifacts/thumbnails/batch-get",
+    "plane": "app",
+    "resource": "drive.artifacts.thumbnails.batchGet",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#app-post-artifacts-thumbnails-batch-get",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-get-artifacts-resource_id",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/drive/artifacts/{resource_id}",
+    "plane": "app",
+    "resource": "drive.artifacts.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#app-get-artifacts-resource_id",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-patch-artifacts-resource_id",
+    "method": "PATCH",
+    "path": "/api/openapi/app/v1/drive/artifacts/{resource_id}",
+    "plane": "app",
+    "resource": "drive.artifacts.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#app-patch-artifacts-resource_id",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-delete-artifacts-resource_id",
+    "method": "DELETE",
+    "path": "/api/openapi/app/v1/drive/artifacts/{resource_id}",
+    "plane": "app",
+    "resource": "drive.artifacts.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#app-delete-artifacts-resource_id",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-get-artifacts-resource_id-download",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/drive/artifacts/{resource_id}/download",
+    "plane": "app",
+    "resource": "drive.artifacts.download.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#app-get-artifacts-resource_id-download",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-get-artifacts-resource_id-origin",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/drive/artifacts/{resource_id}/origin",
+    "plane": "app",
+    "resource": "drive.artifacts.origin.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#app-get-artifacts-resource_id-origin",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-get-artifacts-resource_id-preview",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/drive/artifacts/{resource_id}/preview",
+    "plane": "app",
+    "resource": "drive.artifacts.preview.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#app-get-artifacts-resource_id-preview",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-get-artifacts-resource_id-share",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/drive/artifacts/{resource_id}/share",
+    "plane": "app",
+    "resource": "drive.artifacts.share.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#app-get-artifacts-resource_id-share",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-put-artifacts-resource_id-share",
+    "method": "PUT",
+    "path": "/api/openapi/app/v1/drive/artifacts/{resource_id}/share",
+    "plane": "app",
+    "resource": "drive.artifacts.share.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#app-put-artifacts-resource_id-share",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-delete-artifacts-resource_id-share",
+    "method": "DELETE",
+    "path": "/api/openapi/app/v1/drive/artifacts/{resource_id}/share",
+    "plane": "app",
+    "resource": "drive.artifacts.share.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#app-delete-artifacts-resource_id-share",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-post-copy-path",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/drive/copy/{path}",
+    "plane": "app",
+    "resource": "drive.copy",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#app-post-copy-path",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "appCreateDriveDirectUpload",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/drive/direct-uploads",
+    "plane": "app",
+    "resource": "drive.directUploads.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appCreateDriveDirectUpload",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "appCancelDriveDirectUpload",
+    "method": "DELETE",
+    "path": "/api/openapi/app/v1/drive/direct-uploads/{session_id}",
+    "plane": "app",
+    "resource": "drive.directUploads.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#appCancelDriveDirectUpload",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "appCompleteDriveDirectUpload",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/drive/direct-uploads/{session_id}/complete",
+    "plane": "app",
+    "resource": "drive.directUploads.complete",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appCompleteDriveDirectUpload",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-get-directories",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/drive/directories",
+    "plane": "app",
+    "resource": "drive.directories.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "offset",
+      "items": "children",
+      "offset": "offset",
+      "size": "limit",
+      "total": "total"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#app-get-directories",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-get-directories-path",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/drive/directories/{path}",
+    "plane": "app",
+    "resource": "drive.directories.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "offset",
+      "items": "children",
+      "offset": "offset",
+      "size": "limit",
+      "total": "total"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#app-get-directories-path",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-head-directories-path",
+    "method": "HEAD",
+    "path": "/api/openapi/app/v1/drive/directories/{path}",
+    "plane": "app",
+    "resource": "drive.directories.head",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#app-head-directories-path",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-post-directories-path",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/drive/directories/{path}",
+    "plane": "app",
+    "resource": "drive.directories.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#app-post-directories-path",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "appGetDriveFile",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/drive/files",
+    "plane": "app",
+    "resource": "drive.files.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appGetDriveFile",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-head-files",
+    "method": "HEAD",
+    "path": "/api/openapi/app/v1/drive/files",
+    "plane": "app",
+    "resource": "drive.files.head",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#app-head-files",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-patch-files",
+    "method": "PATCH",
+    "path": "/api/openapi/app/v1/drive/files",
+    "plane": "app",
+    "resource": "drive.files.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#app-patch-files",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-delete-files",
+    "method": "DELETE",
+    "path": "/api/openapi/app/v1/drive/files",
+    "plane": "app",
+    "resource": "drive.files.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#app-delete-files",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-get-quota",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/drive/quota",
+    "plane": "app",
+    "resource": "drive.quota.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#app-get-quota",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-get-search",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/drive/search",
+    "plane": "app",
+    "resource": "drive.search.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "offset",
+      "items": "results",
+      "offset": "offset",
+      "size": "limit",
+      "total": "total"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#app-get-search",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-head-search",
+    "method": "HEAD",
+    "path": "/api/openapi/app/v1/drive/search",
+    "plane": "app",
+    "resource": "drive.search.head",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#app-head-search",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-get-shares-share_id-content",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/drive/shares/{share_id}/content",
+    "plane": "app",
+    "resource": "drive.shares.content.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [],
+    "mockTest": "test/contract.test.mjs#app-get-shares-share_id-content",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": "Manual redirect returns opaqueredirect; Location is hidden"
+  },
+  {
+    "source": "drive",
+    "operationId": "app-get-shares-share_id-download",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/drive/shares/{share_id}/download",
+    "plane": "app",
+    "resource": "drive.shares.download.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#app-get-shares-share_id-download",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-get-shares-share_id-meta",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/drive/shares/{share_id}/meta",
+    "plane": "app",
+    "resource": "drive.shares.meta.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#app-get-shares-share_id-meta",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "drive",
+    "operationId": "app-get-shares-share_id-preview",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/drive/shares/{share_id}/preview",
+    "plane": "app",
+    "resource": "drive.shares.preview.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#app-get-shares-share_id-preview",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "feedback",
+    "operationId": "appCreateFeedback",
+    "method": "PUT",
+    "path": "/api/openapi/app/v1/feedback",
+    "plane": "app",
+    "resource": "feedback.create",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appCreateFeedback",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "feedback",
+    "operationId": "appListFeedbackHistory",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/feedback/history",
+    "plane": "app",
+    "resource": "feedback.history.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "data.list",
+      "page": "page",
+      "size": "page_size",
+      "responseSize": "data.pageSize",
+      "total": "data.total"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appListFeedbackHistory",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "feedback",
+    "operationId": "appUploadFeedbackImages",
+    "method": "PUT",
+    "path": "/api/openapi/app/v1/feedback/images",
+    "plane": "app",
+    "resource": "feedback.images.upload",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appUploadFeedbackImages",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListManagedAgentReleaseRequests",
+    "method": "GET",
+    "path": "/api/openapi/v1/managed-agent-release-requests",
+    "plane": "admin",
+    "resource": "managedAgentReleaseRequests.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "page",
+      "items": "items",
+      "page": "page",
+      "size": "page_size",
+      "total": "total"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIListManagedAgentReleaseRequests",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIRequestManagedAgentOffline",
+    "method": "POST",
+    "path": "/api/openapi/v1/managed-agents/{id}/offline-requests",
+    "plane": "admin",
+    "resource": "managedAgents.offlineRequests.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIRequestManagedAgentOffline",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIReviewManagedAgentRelease",
+    "method": "POST",
+    "path": "/api/openapi/v1/managed-agents/{id}/release-requests/{request_id}/decisions",
+    "plane": "admin",
+    "resource": "managedAgents.releaseRequests.decisions.create",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIReviewManagedAgentRelease",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIRequestManagedAgentRollback",
+    "method": "POST",
+    "path": "/api/openapi/v1/managed-agents/{id}/rollback-requests",
+    "plane": "admin",
+    "resource": "managedAgents.rollbackRequests.create",
+    "idempotency": "required",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#openAPIRequestManagedAgentRollback",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appClaudeListAgents",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/managed-agent/v1/agents",
+    "plane": "app",
+    "resource": "managedAgents.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "cursor",
+      "items": "data",
+      "cursor": "page",
+      "next": "next_page"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appClaudeListAgents",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "assets",
+    "operationId": "appClaudeGetAgent",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/managed-agent/v1/agents/{agent_id}",
+    "plane": "app",
+    "resource": "managedAgents.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appClaudeGetAgent",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "managedSessions",
+    "operationId": "appClaudeListSessions",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/managed-agent/v1/sessions",
+    "plane": "app",
+    "resource": "managedSessions.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "cursor",
+      "items": "data",
+      "cursor": "page",
+      "next": "next_page",
+      "hasMore": "has_more"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appClaudeListSessions",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "managedSessions",
+    "operationId": "appClaudeCreateSession",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/managed-agent/v1/sessions",
+    "plane": "app",
+    "resource": "managedSessions.create",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appClaudeCreateSession",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "managedSessions",
+    "operationId": "appClaudeDeleteSession",
+    "method": "DELETE",
+    "path": "/api/openapi/app/v1/managed-agent/v1/sessions/{session_id}",
+    "plane": "app",
+    "resource": "managedSessions.delete",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appClaudeDeleteSession",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "managedSessions",
+    "operationId": "appClaudeGetSession",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/managed-agent/v1/sessions/{session_id}",
+    "plane": "app",
+    "resource": "managedSessions.retrieve",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appClaudeGetSession",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "managedSessions",
+    "operationId": "appClaudeUpdateSession",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/managed-agent/v1/sessions/{session_id}",
+    "plane": "app",
+    "resource": "managedSessions.update",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appClaudeUpdateSession",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "managedSessions",
+    "operationId": "appClaudeListEvents",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/managed-agent/v1/sessions/{session_id}/events",
+    "plane": "app",
+    "resource": "managedSessions.events.list",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": {
+      "kind": "cursor",
+      "items": "data",
+      "cursor": "page",
+      "next": "next_page",
+      "hasMore": "has_more"
+    },
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appClaudeListEvents",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "managedSessions",
+    "operationId": "appClaudeSendEvents",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/managed-agent/v1/sessions/{session_id}/events",
+    "plane": "app",
+    "resource": "managedSessions.events.send",
+    "idempotency": "none",
+    "retry": false,
+    "pagination": null,
+    "media": [
+      "application/json"
+    ],
+    "mockTest": "test/contract.test.mjs#appClaudeSendEvents",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  },
+  {
+    "source": "managedSessions",
+    "operationId": "appClaudeStreamEvents",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/managed-agent/v1/sessions/{session_id}/events/stream",
+    "plane": "app",
+    "resource": "managedSessions.events.stream",
+    "idempotency": "none",
+    "retry": true,
+    "pagination": null,
+    "media": [
+      "text/event-stream"
+    ],
+    "mockTest": "test/contract.test.mjs#appClaudeStreamEvents",
+    "ownerRouteValidation": "NOT_RUN",
+    "environmentValidation": "NOT_RUN",
+    "browserLimitation": null
+  }
+]

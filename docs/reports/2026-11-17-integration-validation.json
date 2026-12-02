@@ -1,0 +1,777 @@
+{
+  "runId": "integration-2026-11-17T06-13-38-349Z-ef5e06b1",
+  "startedAt": "2026-11-17T06:13:38.356Z",
+  "baseURL": "https://stable.dev-vpc.qwenwork.cn",
+  "sdkCommit": "779aaf46621cd9c85622a662a94ab7a9c454ef09",
+  "sdkWorkingTreeModified": true,
+  "runnerSha256": "e9ed3bab1bda934b68a68c225860a9c79ca84c1d22aedb912747878115072824",
+  "contractSource": {
+    "repository": "https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise",
+    "commit": "2bdd142e963cf4a5ef2491c71c808de2e423ce55"
+  },
+  "deployedVersion": "unknown",
+  "node": "v22.22.0",
+  "mode": "manual; single worker; maxRetries=0",
+  "cases": [
+    {
+      "name": "admin.organization.retrieve",
+      "status": "PASS",
+      "httpStatus": 200,
+      "requestId": "77e92de0-9ba5-40c2-9ae6-0f214547a89a",
+      "durationMs": 338,
+      "requests": [
+        {
+          "operation": "openAPIGetOrganization",
+          "method": "GET",
+          "route": "/api/openapi/v1/organization",
+          "status": 200,
+          "requestId": "77e92de0-9ba5-40c2-9ae6-0f214547a89a",
+          "attempt": 1,
+          "durationMs": 317
+        }
+      ]
+    },
+    {
+      "name": "admin.users.list",
+      "status": "PASS",
+      "httpStatus": 200,
+      "requestId": "4f05da81-9df9-4892-943e-ddc542d4fbe8",
+      "itemCount": 1,
+      "durationMs": 107,
+      "requests": [
+        {
+          "operation": "openAPIListUsers",
+          "method": "GET",
+          "route": "/api/openapi/v1/users",
+          "status": 200,
+          "requestId": "4f05da81-9df9-4892-943e-ddc542d4fbe8",
+          "attempt": 1,
+          "durationMs": 106
+        }
+      ]
+    },
+    {
+      "name": "admin.departments.list",
+      "status": "PASS",
+      "httpStatus": 200,
+      "requestId": "c0c8969a-bc40-4124-bf3f-efc880008892",
+      "itemCount": 100,
+      "durationMs": 106,
+      "requests": [
+        {
+          "operation": "openAPIListDepartments",
+          "method": "GET",
+          "route": "/api/openapi/v1/departments",
+          "status": 200,
+          "requestId": "c0c8969a-bc40-4124-bf3f-efc880008892",
+          "attempt": 1,
+          "durationMs": 105
+        }
+      ]
+    },
+    {
+      "name": "admin.seats.list",
+      "status": "PASS",
+      "httpStatus": 200,
+      "requestId": "d1db355b-feb4-4831-aa5d-aae5428be9eb",
+      "durationMs": 263,
+      "requests": [
+        {
+          "operation": "openAPIListSeats",
+          "method": "GET",
+          "route": "/api/openapi/v1/seats",
+          "status": 200,
+          "requestId": "d1db355b-feb4-4831-aa5d-aae5428be9eb",
+          "attempt": 1,
+          "durationMs": 263
+        }
+      ]
+    },
+    {
+      "name": "admin.quotaBalance.retrieve",
+      "status": "PASS",
+      "httpStatus": 200,
+      "requestId": "ff549fdf-1cc7-47ba-bf74-41966f3b54bc",
+      "durationMs": 676,
+      "requests": [
+        {
+          "operation": "openAPIGetQuotaBalance",
+          "method": "GET",
+          "route": "/api/openapi/v1/quota-balance",
+          "status": 200,
+          "requestId": "ff549fdf-1cc7-47ba-bf74-41966f3b54bc",
+          "attempt": 1,
+          "durationMs": 673
+        }
+      ]
+    },
+    {
+      "name": "admin.managedAgents.list",
+      "status": "FAIL",
+      "error": {
+        "type": "NotFoundError",
+        "status": 404,
+        "code": "authn_openapi_not_enabled",
+        "requestId": "0414dab3-67ff-4105-86e7-c6bc9ca9a65e",
+        "causes": []
+      },
+      "durationMs": 42,
+      "requests": [
+        {
+          "operation": "openAPIListManagedAgents",
+          "method": "GET",
+          "route": "/api/openapi/v1/managed-agents",
+          "status": 404,
+          "requestId": "0414dab3-67ff-4105-86e7-c6bc9ca9a65e",
+          "attempt": 1,
+          "durationMs": 42
+        }
+      ]
+    },
+    {
+      "name": "admin.managedEnvironments.list",
+      "status": "FAIL",
+      "error": {
+        "type": "NotFoundError",
+        "status": 404,
+        "code": "authn_openapi_not_enabled",
+        "requestId": "bdedd0d0-79d5-430d-bce3-dfdc3423ad9b",
+        "causes": []
+      },
+      "durationMs": 33,
+      "requests": [
+        {
+          "operation": "openAPIListManagedEnvironments",
+          "method": "GET",
+          "route": "/api/openapi/v1/managed-environments",
+          "status": 404,
+          "requestId": "bdedd0d0-79d5-430d-bce3-dfdc3423ad9b",
+          "attempt": 1,
+          "durationMs": 33
+        }
+      ]
+    },
+    {
+      "name": "admin.models.system.list",
+      "status": "PASS",
+      "httpStatus": 200,
+      "requestId": "9fcc1fe2-e81d-415b-9a13-d59b750fd6be",
+      "itemCount": 6,
+      "durationMs": 51,
+      "requests": [
+        {
+          "operation": "openAPIListSystemModels",
+          "method": "GET",
+          "route": "/api/openapi/v1/models/system",
+          "status": 200,
+          "requestId": "9fcc1fe2-e81d-415b-9a13-d59b750fd6be",
+          "attempt": 1,
+          "durationMs": 51
+        }
+      ]
+    },
+    {
+      "name": "admin.models.custom.list",
+      "status": "PASS",
+      "httpStatus": 200,
+      "requestId": "afbd0b96-60d9-47b0-aa89-f52c740a0cde",
+      "itemCount": 2,
+      "durationMs": 104,
+      "requests": [
+        {
+          "operation": "openAPIListCustomModels",
+          "method": "GET",
+          "route": "/api/openapi/v1/models/custom",
+          "status": 200,
+          "requestId": "afbd0b96-60d9-47b0-aa89-f52c740a0cde",
+          "attempt": 1,
+          "durationMs": 103
+        }
+      ]
+    },
+    {
+      "name": "admin.skills.list",
+      "status": "PASS",
+      "httpStatus": 200,
+      "requestId": "91bb15f6-dd66-461b-a4d9-efa7740345de",
+      "itemCount": 2,
+      "durationMs": 79,
+      "requests": [
+        {
+          "operation": "openAPIListSkills",
+          "method": "GET",
+          "route": "/api/openapi/v1/skills",
+          "status": 200,
+          "requestId": "91bb15f6-dd66-461b-a4d9-efa7740345de",
+          "attempt": 1,
+          "durationMs": 79
+        }
+      ]
+    },
+    {
+      "name": "admin.connectors.list",
+      "status": "PASS",
+      "httpStatus": 200,
+      "requestId": "39fc2382-f8ae-432a-a64b-35cef83810ec",
+      "itemCount": 2,
+      "durationMs": 77,
+      "requests": [
+        {
+          "operation": "openAPIListConnectors",
+          "method": "GET",
+          "route": "/api/openapi/v1/connectors",
+          "status": 200,
+          "requestId": "39fc2382-f8ae-432a-a64b-35cef83810ec",
+          "attempt": 1,
+          "durationMs": 77
+        }
+      ]
+    },
+    {
+      "name": "admin.expertSuites.list",
+      "status": "PASS",
+      "httpStatus": 200,
+      "requestId": "9990a31f-b86e-4269-bd12-e9ccf6179898",
+      "itemCount": 2,
+      "durationMs": 72,
+      "requests": [
+        {
+          "operation": "openAPIListExpertSuites",
+          "method": "GET",
+          "route": "/api/openapi/v1/expert-suites",
+          "status": 200,
+          "requestId": "9990a31f-b86e-4269-bd12-e9ccf6179898",
+          "attempt": 1,
+          "durationMs": 72
+        }
+      ]
+    },
+    {
+      "name": "admin.users.iterate",
+      "status": "PASS",
+      "itemCount": 2,
+      "durationMs": 305,
+      "requests": [
+        {
+          "operation": "openAPIListUsers",
+          "method": "GET",
+          "route": "/api/openapi/v1/users",
+          "status": 200,
+          "requestId": "d28d8006-9e77-495d-b14a-6cc6834dde3e",
+          "attempt": 1,
+          "durationMs": 95
+        },
+        {
+          "operation": "openAPIListUsers",
+          "method": "GET",
+          "route": "/api/openapi/v1/users",
+          "status": 200,
+          "requestId": "5f66bfb5-367b-4e99-b4be-b1b75e19bdc9",
+          "attempt": 1,
+          "durationMs": 206
+        }
+      ]
+    },
+    {
+      "name": "admin.users.list",
+      "status": "PASS",
+      "httpStatus": 200,
+      "requestId": "ef51be71-59e8-4490-ab6e-c4cb0141e21a",
+      "itemCount": 0,
+      "durationMs": 141,
+      "requests": [
+        {
+          "operation": "openAPIListUsers",
+          "method": "GET",
+          "route": "/api/openapi/v1/users",
+          "status": 200,
+          "requestId": "ef51be71-59e8-4490-ab6e-c4cb0141e21a",
+          "attempt": 1,
+          "durationMs": 140
+        }
+      ]
+    },
+    {
+      "name": "invalid-key-is-401",
+      "status": "PASS",
+      "durationMs": 50,
+      "requests": [
+        {
+          "operation": "openAPIGetOrganization",
+          "method": "GET",
+          "route": "/api/openapi/v1/organization",
+          "status": 401,
+          "requestId": "4e84ae6f-6711-4e03-b9cb-675540a762ae",
+          "attempt": 1,
+          "durationMs": 47
+        }
+      ]
+    },
+    {
+      "name": "department-create",
+      "status": "PASS",
+      "httpStatus": 201,
+      "requestId": "5e82f060-dcbd-45f2-a18c-b8e93bdfe9ae",
+      "durationMs": 146,
+      "requests": [
+        {
+          "operation": "openAPICreateDepartment",
+          "method": "POST",
+          "route": "/api/openapi/v1/departments",
+          "status": 201,
+          "requestId": "5e82f060-dcbd-45f2-a18c-b8e93bdfe9ae",
+          "attempt": 1,
+          "durationMs": 143
+        }
+      ]
+    },
+    {
+      "name": "department-idempotent-replay",
+      "status": "PASS",
+      "durationMs": 73,
+      "requests": [
+        {
+          "operation": "openAPICreateDepartment",
+          "method": "POST",
+          "route": "/api/openapi/v1/departments",
+          "status": 201,
+          "requestId": "0fd028e9-bb75-459a-86e2-741fe2d89f9a",
+          "attempt": 1,
+          "durationMs": 73
+        }
+      ]
+    },
+    {
+      "name": "department-idempotency-conflict",
+      "status": "PASS",
+      "durationMs": 76,
+      "requests": [
+        {
+          "operation": "openAPICreateDepartment",
+          "method": "POST",
+          "route": "/api/openapi/v1/departments",
+          "status": 409,
+          "requestId": "607e53fb-eadc-47e6-a735-d4549c0fd39f",
+          "attempt": 1,
+          "durationMs": 75
+        }
+      ]
+    },
+    {
+      "name": "department-update-readback",
+      "status": "PASS",
+      "durationMs": 357,
+      "requests": [
+        {
+          "operation": "openAPIUpdateDepartment",
+          "method": "PATCH",
+          "route": "/api/openapi/v1/departments/{departmentId}",
+          "status": 200,
+          "requestId": "6d2cac58-083a-42ec-bbd8-2760f1329a66",
+          "attempt": 1,
+          "durationMs": 297
+        },
+        {
+          "operation": "openAPIListDepartments",
+          "method": "GET",
+          "route": "/api/openapi/v1/departments",
+          "status": 200,
+          "requestId": "eb6f80a8-3653-43f8-b2bf-408ffbb756b4",
+          "attempt": 1,
+          "durationMs": 59
+        }
+      ]
+    },
+    {
+      "name": "department-delete-readback",
+      "status": "PASS",
+      "durationMs": 474,
+      "requests": [
+        {
+          "operation": "openAPIListDepartments",
+          "method": "GET",
+          "route": "/api/openapi/v1/departments",
+          "status": 200,
+          "requestId": "97b58e4a-9fcf-4003-a1bf-b74b5b7afee3",
+          "attempt": 1,
+          "durationMs": 58
+        },
+        {
+          "operation": "openAPIDeleteDepartment",
+          "method": "DELETE",
+          "route": "/api/openapi/v1/departments/{departmentId}",
+          "status": 204,
+          "requestId": "f2e3229c-1ef6-4818-835e-97fe65bfc32d",
+          "attempt": 1,
+          "durationMs": 362
+        },
+        {
+          "operation": "openAPIListDepartments",
+          "method": "GET",
+          "route": "/api/openapi/v1/departments",
+          "status": 200,
+          "requestId": "28ed0577-ad23-45ee-8ae3-7a94d1d50113",
+          "attempt": 1,
+          "durationMs": 53
+        }
+      ]
+    },
+    {
+      "name": "admin.appUserTokens.create",
+      "status": "PASS",
+      "httpStatus": 200,
+      "requestId": "cd490a4f-aba8-4415-8895-f0fe85b67ad0",
+      "durationMs": 187,
+      "requests": [
+        {
+          "operation": "openAPIIssueAppUserToken",
+          "method": "POST",
+          "route": "/api/openapi/v1/app-user-tokens",
+          "status": 200,
+          "requestId": "cd490a4f-aba8-4415-8895-f0fe85b67ad0",
+          "attempt": 1,
+          "durationMs": 186
+        }
+      ]
+    },
+    {
+      "name": "sessions.sessions.list",
+      "status": "PASS",
+      "httpStatus": 200,
+      "requestId": "952ae124-4ad7-41ac-a77a-d0bbbff70f24",
+      "itemCount": 0,
+      "durationMs": 126,
+      "requests": [
+        {
+          "operation": "list-sessions",
+          "method": "GET",
+          "route": "/api/openapi/app/v1/sessions",
+          "status": 200,
+          "requestId": "952ae124-4ad7-41ac-a77a-d0bbbff70f24",
+          "attempt": 1,
+          "durationMs": 121
+        }
+      ]
+    },
+    {
+      "name": "assets.aiAssets.agents.list",
+      "status": "FAIL",
+      "error": {
+        "type": "NotFoundError",
+        "status": 404,
+        "requestId": "3e1159c2-72f6-4b3c-8946-b330c401c26f",
+        "causes": []
+      },
+      "durationMs": 1204,
+      "requests": [
+        {
+          "operation": "appListManagedAgents",
+          "method": "GET",
+          "route": "/api/openapi/app/v1/ai-assets/agents",
+          "status": 404,
+          "requestId": "3e1159c2-72f6-4b3c-8946-b330c401c26f",
+          "attempt": 1,
+          "durationMs": 1204
+        }
+      ]
+    },
+    {
+      "name": "assets.aiAssets.environments.list",
+      "status": "FAIL",
+      "error": {
+        "type": "NotFoundError",
+        "status": 404,
+        "requestId": "9b2d9b2d-c229-41e7-9f64-e5a9ba84e9b6",
+        "causes": []
+      },
+      "durationMs": 106,
+      "requests": [
+        {
+          "operation": "appListManagedEnvironments",
+          "method": "GET",
+          "route": "/api/openapi/app/v1/ai-assets/environments",
+          "status": 404,
+          "requestId": "9b2d9b2d-c229-41e7-9f64-e5a9ba84e9b6",
+          "attempt": 1,
+          "durationMs": 105
+        }
+      ]
+    },
+    {
+      "name": "drive.drive.quota.retrieve",
+      "status": "PASS",
+      "httpStatus": 200,
+      "requestId": "156dc202-439c-46d1-96a6-13d4b74d713a",
+      "durationMs": 145,
+      "requests": [
+        {
+          "operation": "app-get-quota",
+          "method": "GET",
+          "route": "/api/openapi/app/v1/drive/quota",
+          "status": 200,
+          "requestId": "156dc202-439c-46d1-96a6-13d4b74d713a",
+          "attempt": 1,
+          "durationMs": 138
+        }
+      ]
+    },
+    {
+      "name": "app-upload-single-file",
+      "status": "PASS",
+      "bytes": 40,
+      "durationMs": 1335,
+      "requests": [
+        {
+          "operation": "appCreateDriveDirectUpload",
+          "method": "POST",
+          "route": "/api/openapi/app/v1/drive/direct-uploads",
+          "status": 201,
+          "requestId": "260c6ac0-bc08-4979-910f-855eca8af623",
+          "attempt": 1,
+          "durationMs": 458
+        },
+        {
+          "operation": "appCompleteDriveDirectUpload",
+          "method": "POST",
+          "route": "/api/openapi/app/v1/drive/direct-uploads/{session_id}/complete",
+          "status": 200,
+          "requestId": "163c02a1-b64b-42b1-b72b-8fabca8d7805",
+          "attempt": 1,
+          "durationMs": 538
+        }
+      ]
+    },
+    {
+      "name": "drive.drive.files.head",
+      "status": "PASS",
+      "httpStatus": 200,
+      "requestId": "4f9d92cf-59a3-4c22-b7f7-f560bd96dab8",
+      "durationMs": 145,
+      "requests": [
+        {
+          "operation": "app-head-files",
+          "method": "HEAD",
+          "route": "/api/openapi/app/v1/drive/files",
+          "status": 200,
+          "requestId": "4f9d92cf-59a3-4c22-b7f7-f560bd96dab8",
+          "attempt": 1,
+          "durationMs": 144
+        }
+      ]
+    },
+    {
+      "name": "app-file-readback-bytes",
+      "status": "PASS",
+      "httpStatus": 200,
+      "requestId": "9178fc28-a7a1-483d-b8d9-0d05739c6f73",
+      "bytes": 40,
+      "durationMs": 375,
+      "requests": [
+        {
+          "operation": "appGetDriveFile",
+          "method": "GET",
+          "route": "/api/openapi/app/v1/drive/files",
+          "status": 200,
+          "requestId": "9178fc28-a7a1-483d-b8d9-0d05739c6f73",
+          "attempt": 1,
+          "durationMs": 331
+        }
+      ]
+    },
+    {
+      "name": "app-create-session",
+      "status": "PASS",
+      "httpStatus": 202,
+      "requestId": "659921a1-a3e3-4bf7-8a62-fc8f2ef7d824",
+      "durationMs": 438,
+      "requests": [
+        {
+          "operation": "create-session",
+          "method": "POST",
+          "route": "/api/openapi/app/v1/sessions",
+          "status": 202,
+          "requestId": "659921a1-a3e3-4bf7-8a62-fc8f2ef7d824",
+          "attempt": 1,
+          "durationMs": 436
+        }
+      ]
+    },
+    {
+      "name": "app-session-sse-roundtrip",
+      "status": "PASS",
+      "completionMatchesInitialTurn": true,
+      "frameCount": 22,
+      "eventTypes": [
+        "session_status",
+        "session_event"
+      ],
+      "hasResumeBoundary": true,
+      "durationMs": 22394,
+      "requests": [
+        {
+          "operation": "stream-events",
+          "method": "GET",
+          "route": "/api/openapi/app/v1/sessions/{session_id}/events/stream",
+          "status": 200,
+          "requestId": "279411f9-8c24-4d47-8f5b-c73592845a21",
+          "attempt": 1,
+          "durationMs": 185
+        }
+      ]
+    },
+    {
+      "name": "app-turn-readback",
+      "status": "PASS",
+      "statusValue": "completed",
+      "ended": true,
+      "hasFinalMessage": true,
+      "httpStatus": 200,
+      "requestId": "d1aac571-bac2-4673-9eb2-6ea2db837a93",
+      "itemCount": 0,
+      "durationMs": 796,
+      "requests": [
+        {
+          "operation": "get-turn",
+          "method": "GET",
+          "route": "/api/openapi/app/v1/sessions/{session_id}/turns/{turn_id}",
+          "status": 200,
+          "requestId": "126ec286-ce3c-48de-997e-c11899d4c44d",
+          "attempt": 1,
+          "durationMs": 181
+        },
+        {
+          "operation": "get-turn",
+          "method": "GET",
+          "route": "/api/openapi/app/v1/sessions/{session_id}/turns/{turn_id}",
+          "status": 200,
+          "requestId": "d1aac571-bac2-4673-9eb2-6ea2db837a93",
+          "attempt": 1,
+          "durationMs": 112
+        }
+      ]
+    },
+    {
+      "name": "app-sse-explicit-resume",
+      "status": "PASS",
+      "firstEvent": "session_status",
+      "durationMs": 204,
+      "requests": [
+        {
+          "operation": "stream-events",
+          "method": "GET",
+          "route": "/api/openapi/app/v1/sessions/{session_id}/events/stream",
+          "status": 200,
+          "requestId": "518fbbdf-ff1c-4624-b2b8-8765a10adc87",
+          "attempt": 1,
+          "durationMs": 188
+        }
+      ]
+    },
+    {
+      "name": "sessions.sessions.turns.list",
+      "status": "PASS",
+      "httpStatus": 200,
+      "requestId": "11105c83-b449-4297-ba1f-f21bc022854f",
+      "itemCount": 1,
+      "durationMs": 119,
+      "requests": [
+        {
+          "operation": "list-turns",
+          "method": "GET",
+          "route": "/api/openapi/app/v1/sessions/{session_id}/turns",
+          "status": 200,
+          "requestId": "11105c83-b449-4297-ba1f-f21bc022854f",
+          "attempt": 1,
+          "durationMs": 119
+        }
+      ]
+    },
+    {
+      "name": "app-cleanup-session-and-file",
+      "status": "PASS",
+      "durationMs": 1377,
+      "requests": [
+        {
+          "operation": "list-sessions",
+          "method": "GET",
+          "route": "/api/openapi/app/v1/sessions",
+          "status": 200,
+          "requestId": "c5de03c8-6d01-43f7-a157-fe8f7a4c3079",
+          "attempt": 1,
+          "durationMs": 117
+        },
+        {
+          "operation": "delete-session",
+          "method": "DELETE",
+          "route": "/api/openapi/app/v1/sessions/{session_id}",
+          "status": 200,
+          "requestId": "989dcccb-375e-4e45-a0ac-71cb4cb86233",
+          "attempt": 1,
+          "durationMs": 827
+        },
+        {
+          "operation": "list-sessions",
+          "method": "GET",
+          "route": "/api/openapi/app/v1/sessions",
+          "status": 200,
+          "requestId": "b31d24f0-7136-4102-9d0b-a6af62882aea",
+          "attempt": 1,
+          "durationMs": 109
+        },
+        {
+          "operation": "app-delete-files",
+          "method": "DELETE",
+          "route": "/api/openapi/app/v1/drive/files",
+          "status": 204,
+          "requestId": "7d992e12-4958-47b6-9318-d697511399c3",
+          "attempt": 1,
+          "durationMs": 203
+        },
+        {
+          "operation": "app-head-files",
+          "method": "HEAD",
+          "route": "/api/openapi/app/v1/drive/files",
+          "status": 404,
+          "requestId": "d276041f-1439-4929-96c9-4cac27e72e9c",
+          "attempt": 1,
+          "durationMs": 119
+        }
+      ]
+    }
+  ],
+  "cleanup": {
+    "status": "PASS",
+    "fixtureName": "sdk-test-de2539ff-f604-489e-91a2-4e22d4e80a93",
+    "externalId": "integration-2026-11-17T06-13-38-349Z-ef5e06b1",
+    "departmentId": "7735a623-d588-59c1-9642-2b5fd1af5e66",
+    "deleted": 1
+  },
+  "objectRequests": [
+    {
+      "method": "PUT",
+      "status": 200,
+      "businessCredentials": false
+    },
+    {
+      "method": "GET",
+      "status": 200,
+      "businessCredentials": false
+    }
+  ],
+  "appCleanup": {
+    "status": "PASS",
+    "path": "/sdk-integration-fa9d59d8-1d7b-42b0-bdd5-6e1faf652736.txt",
+    "sessionName": "sdk-integration-172540d8-6a26-45ab-8a8b-4d924b8384b0",
+    "uploadIdempotencyKey": "6fde31c9-4b8e-4edc-a804-fcd211b8ba7b",
+    "fileId": "bf17f401-a0ab-4f1d-9ceb-d1d70941164b",
+    "sessionId": "0ba25928-f04f-4e4b-9fe1-4fd8bed823af",
+    "sessionsDeleted": 1,
+    "fileRemoved": true
+  },
+  "finishedAt": "2026-11-17T06:14:11.098Z",
+  "summary": {
+    "PASS": 30,
+    "FAIL": 4,
+    "NOT_RUN": 0
+  }
+}

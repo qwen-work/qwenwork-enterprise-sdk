@@ -1,0 +1,81 @@
+{
+  "name": "qwenwork-enterprise-sdk",
+  "version": "0.1.0-dev.0",
+  "description": "TypeScript clients for QwenWork Enterprise Admin and App APIs",
+  "type": "module",
+  "license": "UNLICENSED",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./admin": {
+      "import": {
+        "types": "./dist/esm/admin/index.d.ts",
+        "default": "./dist/esm/admin/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/admin/index.d.ts",
+        "default": "./dist/cjs/admin/index.js"
+      }
+    },
+    "./app": {
+      "import": {
+        "types": "./dist/esm/app/index.d.ts",
+        "default": "./dist/esm/app/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/app/index.d.ts",
+        "default": "./dist/cjs/app/index.js"
+      }
+    }
+  },
+  "scripts": {
+    "format": "prettier --write 'src/{core,helpers,admin,app}/**/*.ts' src/index.ts 'scripts/*.mjs' 'test/*.{mjs,ts,json}' 'examples/*.ts' package.json tsconfig.json .prettierrc.json .gitlab-ci.yml",
+    "format:check": "prettier --check 'src/{core,helpers,admin,app}/**/*.ts' src/index.ts 'scripts/*.mjs' 'test/*.{mjs,ts,json}' 'examples/*.ts' package.json tsconfig.json .prettierrc.json .gitlab-ci.yml",
+    "sync-openapi": "node scripts/sync-openapi.mjs",
+    "generate": "node scripts/generate.mjs",
+    "check-generated": "node scripts/check-generated.mjs",
+    "typecheck": "tsc --noEmit && tsc -p test/tsconfig.json",
+    "build": "node scripts/build.mjs",
+    "test": "npm run test:mock && npm run test:integration --",
+    "test:mock": "node --test test/*.test.mjs",
+    "check": "npm run check-generated && npm run typecheck && npm run build && npm run test:mock",
+    "test:package": "node scripts/test-package.mjs",
+    "test:browser": "node scripts/test-browser.mjs",
+    "test:integration": "node scripts/test-integration.mjs",
+    "test:standalone": "node scripts/test-standalone.mjs",
+    "publish:ci": "node scripts/publish-ci.mjs",
+    "typecheck:current": "node node_modules/typescript-current/bin/tsc --noEmit && node node_modules/typescript-current/bin/tsc -p test/tsconfig.json",
+    "prepublishOnly": "node scripts/release-gate.mjs"
+  },
+  "devDependencies": {
+    "@hey-api/openapi-ts": "0.99.0",
+    "esbuild": "0.28.2",
+    "playwright": "1.65.1",
+    "prettier": "3.10.1",
+    "typescript": "5.5.4",
+    "typescript-current": "npm:typescript@5.9.3"
+  }
+}
