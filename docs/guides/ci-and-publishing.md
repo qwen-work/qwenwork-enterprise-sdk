@@ -1,6 +1,6 @@
 # GitHub Actions CI/CD 与 npm 发布
 
-仓库：[qwen-work/qwenwork-enterprise-sdk](https://github.com/qwen-work/qwenwork-enterprise-sdk)。发布包为 `qwenwork-enterprise-sdk`，registry 固定为 `https://registry.npmjs.org/`，访问级别 public。
+仓库：[qwen-work/qwenwork-enterprise-sdk](https://github.com/qwen-work/qwenwork-enterprise-sdk)。发布包为 `qwenwork-enterprise-managed-agent-sdk`，registry 固定为 `https://registry.npmjs.org/`，访问级别 public。
 
 流程编排位于 [ci.yml](../../.github/workflows/ci.yml)、[publish.yml](../../.github/workflows/publish.yml)。测试命令、版本解析、发布校验与 npm 操作位于 [scripts/ci.mjs](../../scripts/ci.mjs)、[release-policy.mjs](../../scripts/release-policy.mjs)、[publish-ci.mjs](../../scripts/publish-ci.mjs)。原 GitLab 流水线已移除。
 
@@ -20,6 +20,8 @@
 - Node 24：Chromium、Firefox、WebKit 浏览器测试。
 - Node 24：真实集成环境的完整测试套件，创建独立资源并在 finally 清理；缺少配置、启用用例失败或清理失败都阻断合并及发布。
 - 最终 `SDK CI` job 在所有依赖结束后检查结果；失败、取消、跳过或缺失均不算通过。
+
+浏览器 job 使用 Playwright 官方 `v1.65.1-noble` 镜像，复用镜像预装的 Chromium、Firefox、WebKit 和系统库，不在每次 CI 中执行 apt 安装。脚本核对 `SDK_CI_BROWSER_IMAGE_VERSION` 与安装的 Playwright npm 版本一致，再构建、安装 tarball 并运行全部浏览器用例；浏览器缺失或测试失败仍会阻断门禁。升级 Playwright 时，同步更新 workflow 的镜像 tag 和版本环境变量。没有配置镜像版本的本地 `node scripts/ci.mjs browser` 仍会安装所需依赖。[Playwright 容器 CI 指南](https://playwright.dev/docs/ci#via-containers)
 
 公共 PR 使用 `pull_request`，不使用 `pull_request_target` 执行贡献者代码。外部 fork 和 Dependabot PR 默认没有测试密钥，因此真实集成检查会失败；维护者审核代码后，将其导入本仓受信任分支重新提交 PR。不得把“缺少密钥”改成成功或跳过。真实集成在各次运行间串行排队，不自动取消正在执行的清理。手工取消、超时或 runner 故障仍可能需要按报告恢复清理。
 

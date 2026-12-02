@@ -2,6 +2,8 @@
 
 For installing and using the SDK, start with [README.md](README.md) or [README.zh-CN.md](README.zh-CN.md).
 
+The npm package is `qwenwork-enterprise-managed-agent-sdk`; the GitHub repository remains `qwen-work/qwenwork-enterprise-sdk`.
+
 ## Local development
 
 Use Node.js 22.18+ (CI tests Node 22 and 24) and install the locked dependencies:

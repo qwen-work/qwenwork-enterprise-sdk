@@ -8,7 +8,7 @@ export async function uploadAndCreate(
   idempotencyKey: string,
 ) {
   const uploaded = await app.drive.uploadFile({ file, path }, { idempotencyKey, timeout: 120_000 });
-  return app.sessions.create({
+  return app.native.sessions.create({
     initial_prompt: { text: 'Summarize this file', files: [{ path: uploaded.path }] },
   });
 }
@@ -21,7 +21,7 @@ export async function subscribe(
   lastEventId?: string,
   signal?: AbortSignal,
 ) {
-  const stream = await app.sessions.events.stream(sessionId, {}, { lastEventId, signal });
+  const stream = await app.native.sessions.events.stream(sessionId, {}, { lastEventId, signal });
   for await (const frame of stream) {
     // The application owns increment/whole-message merging and content retraction.
     await processFrame(frame);

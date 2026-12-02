@@ -35,13 +35,13 @@ export async function managedAgentChecks(ctx, admin, app, fixtures = {}) {
   let catalog, modes;
   if (app) {
     await read('assets', 'aiAssets.agents.list', () => app.aiAssets.agents.list({ limit: 2 }));
-    modes = await read('sessions', 'sessions.modes.list', () => app.sessions.modes.list());
+    modes = await read('sessions', 'native.sessions.modes.list', () =>
+      app.native.sessions.modes.list(),
+    );
     catalog = await read('assets', 'managedAgents.list', () =>
       app.managedAgents.list({ limit: 2 }),
     );
-    await read('managedSessions', 'managedSessions.list', () =>
-      app.managedSessions.list({ limit: 2 }),
-    );
+    await read('managedSessions', 'sessions.list', () => app.sessions.list({ limit: 2 }));
   }
 
   const memberModes = new Set((modes?.items ?? []).map((mode) => mode.mode));
@@ -77,7 +77,7 @@ export async function managedAgentChecks(ctx, admin, app, fixtures = {}) {
   const released = new Set();
   const sessionBounds = { 'created_at[gte]': new Date(Date.now() - 60_000).toISOString() };
   const agentBounds = { 'created_at[gte]': sessionBounds['created_at[gte]'] };
-  const createSession = async (body, label = 'managedSessions.create') =>
+  const createSession = async (body, label = 'sessions.create') =>
     run(`managedSessions.${label}`, async (record) => {
       if (!sessionFixture) {
         sessionFixture = {
@@ -92,7 +92,7 @@ export async function managedAgentChecks(ctx, admin, app, fixtures = {}) {
       }
       const result = await retryRefusal(
         () =>
-          app.managedSessions
+          app.sessions
             .create({
               ...body,
               metadata: { sdk_integration_run: runId, remove_me: 'yes' },
@@ -107,13 +107,13 @@ export async function managedAgentChecks(ctx, admin, app, fixtures = {}) {
       sessions.add(result.data.id);
       sessionFixture.sessionIds = [...sessions];
       await persist();
-      return checkResponse('managedSessions', 'managedSessions.create', result, record);
+      return checkResponse('managedSessions', 'sessions.create', result, record);
     });
   const deleteOwned = async (id) => {
     if (released.has(id)) return;
     let current;
     try {
-      current = await app.managedSessions.retrieve(id);
+      current = await app.sessions.retrieve(id);
     } catch (error) {
       if (error.status !== 404) throw error;
     }
@@ -122,9 +122,9 @@ export async function managedAgentChecks(ctx, admin, app, fixtures = {}) {
         owned(current, runId) && current.agent.id === sessionAgent.id,
         'Only owned sessions may be deleted',
       );
-      await releaseSession(() => app.managedSessions.delete(id));
+      await releaseSession(() => app.sessions.delete(id));
       await assert.rejects(
-        app.managedSessions.retrieve(id),
+        app.sessions.retrieve(id),
         rejectStatus(404),
         'Deleted session must be unavailable',
       );
@@ -256,8 +256,8 @@ export async function managedAgentChecks(ctx, admin, app, fixtures = {}) {
       if (initial) {
         await step(
           'managedSessions',
-          'managedSessions.retrieve',
-          () => app.managedSessions.retrieve(initial.id),
+          'sessions.retrieve',
+          () => app.sessions.retrieve(initial.id),
           (data) =>
             assert.equal(
               data.agent.version,
@@ -265,14 +265,14 @@ export async function managedAgentChecks(ctx, admin, app, fixtures = {}) {
               'Existing session must retain its pinned Agent version',
             ),
         );
-        await step('managedSessions', 'managedSessions.update', () =>
-          app.managedSessions.update(initial.id, {
+        await step('managedSessions', 'sessions.update', () =>
+          app.sessions.update(initial.id, {
             title: `${fixture.name}-updated`,
             metadata: { remove_me: null, added: 'yes' },
           }),
         );
         await run('managed-session-metadata-readback', async () => {
-          const data = await app.managedSessions.retrieve(initial.id);
+          const data = await app.sessions.retrieve(initial.id);
           assert.equal(data.title, `${fixture.name}-updated`, 'Session title must roundtrip');
           assert.ok(owned(data, runId), 'Metadata patch must retain untouched keys');
           assert.equal(data.metadata.added, 'yes', 'Metadata patch must add keys');
@@ -280,7 +280,7 @@ export async function managedAgentChecks(ctx, admin, app, fixtures = {}) {
         });
         await run('managed-session-pagination', async () => {
           const ids = [];
-          for await (const item of app.managedSessions.iterate({
+          for await (const item of app.sessions.iterate({
             agent_id: sessionAgent.id,
             agent_version: sessionAgent.version,
             ...sessionBounds,
@@ -293,10 +293,10 @@ export async function managedAgentChecks(ctx, admin, app, fixtures = {}) {
           );
           assert.equal(new Set(ids).size, ids.length, 'Session pagination must not repeat');
         });
-        const sent = await run('managedSessions.managedSessions.events.send', async (record) => {
+        const sent = await run('managedSessions.sessions.events.send', async (record) => {
           const result = await retryRefusal(
             () =>
-              app.managedSessions.events
+              app.sessions.events
                 .send(initial.id, {
                   events: [textEvent('Reply exactly SDK_MANAGED_OK.')],
                 })
@@ -304,10 +304,10 @@ export async function managedAgentChecks(ctx, admin, app, fixtures = {}) {
             'runtime recovery is not confirmed; this prompt was not dispatched',
             [2000, 4000, 8000, 15000, 30000, 30000],
           );
-          return checkResponse('managedSessions', 'managedSessions.events.send', result, record);
+          return checkResponse('managedSessions', 'sessions.events.send', result, record);
         });
-        await run('managedSessions.managedSessions.events.stream', async (record) => {
-          const result = await app.managedSessions.events
+        await run('managedSessions.sessions.events.stream', async (record) => {
+          const result = await app.sessions.events
             .stream(initial.id, {}, { signal: AbortSignal.timeout(120_000), idleTimeout: 30_000 })
             .withResponse();
           record.httpStatus = result.response.status;
@@ -342,14 +342,14 @@ export async function managedAgentChecks(ctx, admin, app, fixtures = {}) {
             await stream.close();
           }
         });
-        await step('managedSessions', 'managedSessions.events.list', () =>
-          app.managedSessions.events.list(initial.id, { limit: 1, order: 'asc' }),
+        await step('managedSessions', 'sessions.events.list', () =>
+          app.sessions.events.list(initial.id, { limit: 1, order: 'asc' }),
         );
         await run(
           'managed-event-pagination-and-reconnect',
           async (record) => {
             const events = [];
-            for await (const event of app.managedSessions.events.iterate(initial.id, {
+            for await (const event of app.sessions.events.iterate(initial.id, {
               limit: 1,
               order: 'asc',
             }))
@@ -409,9 +409,9 @@ export async function managedAgentChecks(ctx, admin, app, fixtures = {}) {
           );
           const answers = questions.map((q) => q.options?.[0]?.label ?? 'Beijing');
           const before = new Set();
-          for await (const e of app.managedSessions.events.iterate(active.id, { limit: 100 }))
+          for await (const e of app.sessions.events.iterate(active.id, { limit: 100 }))
             before.add(e.id);
-          await app.managedSessions.events.send(active.id, {
+          await app.sessions.events.send(active.id, {
             events: [
               {
                 type: 'user.custom_tool_result',
@@ -438,12 +438,12 @@ export async function managedAgentChecks(ctx, admin, app, fixtures = {}) {
       );
       if (interruptible) {
         await run('managed-interrupt', async () => {
-          await app.managedSessions.events.send(interruptible.id, {
+          await app.sessions.events.send(interruptible.id, {
             events: [{ type: 'user.interrupt' }],
           });
           const until = Date.now() + 30_000;
           do {
-            const state = await app.managedSessions.retrieve(interruptible.id);
+            const state = await app.sessions.retrieve(interruptible.id);
             if (state.status === 'idle' || state.status === 'terminated') return;
             await delay(500);
           } while (Date.now() < until);
@@ -459,7 +459,7 @@ export async function managedAgentChecks(ctx, admin, app, fixtures = {}) {
         // restricts recovery to our sessions, including when the Agent is shared.
         let failure;
         try {
-          for await (const item of app.managedSessions.iterate({
+          for await (const item of app.sessions.iterate({
             agent_id: sessionAgent.id,
             ...sessionBounds,
             limit: 100,
@@ -724,7 +724,7 @@ function ownedPolicy(ctx, admin, agent) {
 }
 
 async function replayWindow(app, id, options = {}) {
-  const stream = await app.managedSessions.events.stream(
+  const stream = await app.sessions.events.stream(
     id,
     {},
     { ...options, timeout: 15_000, idleTimeout: 10_000 },
@@ -752,7 +752,7 @@ async function replayWindow(app, id, options = {}) {
 async function waitForEvent(app, id, matches) {
   const until = Date.now() + 120_000;
   do {
-    for await (const event of app.managedSessions.events.iterate(id, {
+    for await (const event of app.sessions.events.iterate(id, {
       limit: 100,
       order: 'asc',
     })) {
@@ -809,7 +809,7 @@ async function nativeSessionCheck(ctx, app, agentId) {
     const created = await ctx.run('managed-native-agent-id', async (record) => {
       const result = await retryRefusal(
         () =>
-          app.sessions
+          app.native.sessions
             .create({
               agent_id: agentId,
               name,
@@ -824,7 +824,7 @@ async function nativeSessionCheck(ctx, app, agentId) {
       );
       fixture.id = result.data.session_id;
       await ctx.persist();
-      await ctx.checkResponse('sessions', 'sessions.create', result, record);
+      await ctx.checkResponse('sessions', 'native.sessions.create', result, record);
       assert.ok(fixture.id, 'Native managed creation must return a session ID');
       assert.ok(result.data.first_turn_id, 'Native managed creation must return the first turn ID');
       return result.data;
@@ -835,7 +835,7 @@ async function nativeSessionCheck(ctx, app, agentId) {
         do {
           let response;
           try {
-            response = await app.sessions.turns
+            response = await app.native.sessions.turns
               .retrieve(created.session_id, created.first_turn_id)
               .withResponse();
           } catch (error) {
@@ -847,7 +847,7 @@ async function nativeSessionCheck(ctx, app, agentId) {
           const turn = response.data;
           assert.ok(!turn.error, 'Native managed turn must not contain an execution error');
           if (turn.ended_at && turn.final_message) {
-            await ctx.checkResponse('sessions', 'sessions.turns.retrieve', response, record);
+            await ctx.checkResponse('sessions', 'native.sessions.turns.retrieve', response, record);
             assert.equal(turn.status, 'completed', 'Native managed turn must complete');
             assert.ok(
               turn.final_message.includes('SDK_NATIVE_OK'),
@@ -862,15 +862,15 @@ async function nativeSessionCheck(ctx, app, agentId) {
   } finally {
     await ctx.run('managed-native-cleanup', async () => {
       const matches = [];
-      for await (const s of app.sessions.iterate({ name, limit: 100 }))
+      for await (const s of app.native.sessions.iterate({ name, limit: 100 }))
         if (s.name === name) matches.push(s.session_id);
       if (fixture.id)
         assert.ok(
           matches.includes(fixture.id),
           'Known native session must be identified before cleanup',
         );
-      for (const id of matches) await releaseSession(() => app.sessions.delete(id));
-      const remaining = await app.sessions.list({ name, limit: 100 });
+      for (const id of matches) await releaseSession(() => app.native.sessions.delete(id));
+      const remaining = await app.native.sessions.list({ name, limit: 100 });
       assert.ok(
         !remaining.items.some((s) => s.name === name),
         'Owned native sessions must be removed',

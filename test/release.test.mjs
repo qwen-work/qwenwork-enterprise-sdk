@@ -130,7 +130,7 @@ test('release versions must match their dist-tag exactly', () => {
 
 test('registry metadata is read without credentials or redirect following', async () => {
   const versions = await publishedVersions(async (url, init) => {
-    assert.equal(url, `${registry}qwenwork-enterprise-sdk`);
+    assert.equal(url, `${registry}qwenwork-enterprise-managed-agent-sdk`);
     assert.equal(init.redirect, 'error');
     assert.deepEqual(init.headers, { 'cache-control': 'no-cache' });
     assert.ok(init.signal instanceof AbortSignal);
@@ -174,7 +174,7 @@ async function fixture(t, scenario = 'success', channel = 'dev') {
   await writeFile(
     join(cwd, 'package.json'),
     JSON.stringify({
-      name: 'qwenwork-enterprise-sdk',
+      name: 'qwenwork-enterprise-managed-agent-sdk',
       version: '0.1.0-dev.0',
       publishConfig: { registry, access: 'public' },
       repository: { type: 'git', url: `git+https://github.com/${repository}.git` },

@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 
 export const registry = 'https://registry.npmjs.org/';
-export const packageName = 'qwenwork-enterprise-sdk';
+export const packageName = 'qwenwork-enterprise-managed-agent-sdk';
 export const repository = 'qwen-work/qwenwork-enterprise-sdk';
 
 function stableVersion(version) {

@@ -29,6 +29,34 @@ const sse = (text) =>
     headers: { 'content-type': 'text/event-stream', 'request-id': 'stream-request' },
   });
 
+test('session protocol entrypoints preserve shared IDs and their distinct HTTP contracts', async () => {
+  const requests = [];
+  const client = app(async (url, init) => {
+    const path = new URL(url).pathname;
+    const managed = path.startsWith(base + '/sessions');
+    requests.push({ path, method: init.method, body: init.body && JSON.parse(init.body) });
+    assert.equal(init.headers.get('authorization'), 'Bearer member');
+    assert.equal(init.headers.get('anthropic-version'), managed ? '2026-10-21' : null);
+    assert.equal(init.headers.get('anthropic-beta'), managed ? 'managed-agents-2026-04-01' : null);
+    return json(managed ? { id: 'shared-session' } : { session_id: 'shared-session' });
+  });
+  const managed = await client.sessions.create({ agent: 'agent_a' });
+  const native = await client.native.sessions.retrieve(managed.id);
+  await client.sessions.retrieve(native.session_id);
+  await client.native.sessions.create({ agent_id: 'agent_a', initial_prompt: { text: 'hello' } });
+  assert.deepEqual(requests, [
+    { path: `${base}/sessions`, method: 'POST', body: { agent: 'agent_a' } },
+    { path: '/api/openapi/app/v1/sessions/shared-session', method: 'GET', body: undefined },
+    { path: `${base}/sessions/shared-session`, method: 'GET', body: undefined },
+    {
+      path: '/api/openapi/app/v1/sessions',
+      method: 'POST',
+      body: { agent_id: 'agent_a', initial_prompt: { text: 'hello' } },
+    },
+  ]);
+  assert.equal('managedSessions' in client, false);
+});
+
 test('managed session lifecycle uses public IDs, automatic protocol headers and exact wire bodies', async () => {
   const requests = [];
   const client = app(async (url, init) => {
@@ -50,10 +78,10 @@ test('managed session lifecycle uses public IDs, automatic protocol headers and 
     agent: { type: 'agent', id: 'agent_a/b', version: 3 },
     initial_events: [{ type: 'user.message', content: [{ type: 'text', text: '开始' }] }],
   };
-  const result = await client.managedSessions.create(body).withResponse();
+  const result = await client.sessions.create(body).withResponse();
   assert.equal(result.requestId, 'managed-request');
-  await client.managedSessions.retrieve(result.data.id);
-  await client.managedSessions.update(result.data.id, {
+  await client.sessions.retrieve(result.data.id);
+  await client.sessions.update(result.data.id, {
     title: 'title',
     metadata: { added: 'v', removed: null },
   });
@@ -67,11 +95,11 @@ test('managed session lifecycle uses public IDs, automatic protocol headers and 
       },
     ],
   };
-  await client.managedSessions.events.send(result.data.id, answer);
-  await client.managedSessions.events.send(result.data.id, {
+  await client.sessions.events.send(result.data.id, answer);
+  await client.sessions.events.send(result.data.id, {
     events: [{ type: 'user.interrupt' }],
   });
-  await client.managedSessions.delete(result.data.id);
+  await client.sessions.delete(result.data.id);
   assert.deepEqual(
     requests.map(({ method, path }) => [method, path]),
     [
@@ -92,10 +120,10 @@ test('managed session lifecycle uses public IDs, automatic protocol headers and 
 test('managed writes do not replay transient HTTP failures or lost responses', async () => {
   for (const failure of ['response', 'network']) {
     for (const invoke of [
-      (c) => c.managedSessions.create({ agent: 'agent_a' }),
-      (c) => c.managedSessions.events.send('s', { events: [{ type: 'user.interrupt' }] }),
-      (c) => c.managedSessions.update('s', { title: 't' }),
-      (c) => c.managedSessions.delete('s'),
+      (c) => c.sessions.create({ agent: 'agent_a' }),
+      (c) => c.sessions.events.send('s', { events: [{ type: 'user.interrupt' }] }),
+      (c) => c.sessions.update('s', { title: 't' }),
+      (c) => c.sessions.delete('s'),
     ]) {
       let attempts = 0;
       const client = app(
@@ -127,7 +155,7 @@ test('managed error envelopes preserve error.type and request-id diagnostics', a
       ),
     { onRequest: (d) => diagnostics.push(d) },
   );
-  await assert.rejects(client.managedSessions.create({ agent: 'agent_a' }), (error) => {
+  await assert.rejects(client.sessions.create({ agent: 'agent_a' }), (error) => {
     assert.equal(error.code, 'invalid_request_error');
     assert.equal(error.requestId, 'header-id');
     assert.equal(error.body.request_id, 'body-id');
@@ -137,10 +165,7 @@ test('managed error envelopes preserve error.type and request-id diagnostics', a
   const noHeader = app(async () =>
     json({ type: 'error', error: { type: 'invalid_request_error' }, request_id: 'body-id' }, 400),
   );
-  await assert.rejects(
-    noHeader.managedSessions.create({ agent: 'a' }),
-    (e) => e.requestId === 'body-id',
-  );
+  await assert.rejects(noHeader.sessions.create({ agent: 'a' }), (e) => e.requestId === 'body-id');
 });
 
 test('all three managed list iterators preserve opaque cursors and caller filters', async () => {
@@ -169,8 +194,8 @@ test('all three managed list iterators preserve opaque cursors and caller filter
       resource === 'agents'
         ? client.managedAgents.iterate(params)
         : resource === 'sessions'
-          ? client.managedSessions.iterate(params)
-          : client.managedSessions.events.iterate('s', params);
+          ? client.sessions.iterate(params)
+          : client.sessions.events.iterate('s', params);
     assert.deepEqual(
       (await Array.fromAsync(iter)).map((x) => x.id),
       ['1', '2'],
@@ -183,7 +208,7 @@ test('all three managed list iterators preserve opaque cursors and caller filter
 
 test('managed has_more=true without a continuation fails instead of truncating results', async () => {
   const client = app(async () => json({ data: [], next_page: null, has_more: true }));
-  await assert.rejects(Array.fromAsync(client.managedSessions.iterate()), APIProtocolError);
+  await assert.rejects(Array.fromAsync(client.sessions.iterate()), APIProtocolError);
 });
 
 test('managed SSE preserves id-only batch checkpoints, UTF-8 and unknown future events', async () => {
@@ -205,7 +230,7 @@ test('managed SSE preserves id-only batch checkpoints, UTF-8 and unknown future 
         { headers: { 'content-type': 'text/event-stream' } },
       ),
   );
-  const stream = await client.managedSessions.events.stream('s');
+  const stream = await client.sessions.events.stream('s');
   assert.ok(stream instanceof ManagedAgentEventStream);
   const frames = await Array.fromAsync(stream);
   assert.equal(frames.length, 2);
@@ -224,7 +249,7 @@ test('managed SSE reconnect sends opaque Last-Event-ID and respects page precede
     assert.equal(new URL(url).searchParams.get('page'), 'checkpoint_B-2');
     return sse('');
   });
-  const stream = await client.managedSessions.events.stream(
+  const stream = await client.sessions.events.stream(
     's',
     { page: 'checkpoint_B-2' },
     { lastEventId: 'checkpoint_A-1' },
@@ -233,7 +258,7 @@ test('managed SSE reconnect sends opaque Last-Event-ID and respects page precede
   assert.equal(stream.lastEventId, 'checkpoint_B-2');
   assert.equal(requests, 1);
   await assert.rejects(
-    client.managedSessions.events.stream('s', {}, { lastEventId: 'bad\r\nheader' }),
+    client.sessions.events.stream('s', {}, { lastEventId: 'bad\r\nheader' }),
     TypeError,
   );
   assert.equal(requests, 1);
@@ -247,7 +272,7 @@ test('managed SSE distinguishes task errors from subscription errors and keeps t
         'event: error\ndata: {"type":"error","error":{"type":"api_error"}}\n\n',
     ),
   );
-  const stream = await client.managedSessions.events.stream('s');
+  const stream = await client.sessions.events.stream('s');
   const iterator = stream[Symbol.asyncIterator]();
   assert.equal((await iterator.next()).value.event, 'session.error');
   await assert.rejects(
@@ -261,7 +286,7 @@ test('managed SSE rejects malformed known JSON and incomplete EOF without advanc
   for (const ending of ['event: agent.message\ndata: invalid\n\n', 'id: unsafe_partial']) {
     const stream = await app(async () =>
       sse('id: safe_checkpoint\n\n' + ending),
-    ).managedSessions.events.stream('s');
+    ).sessions.events.stream('s');
     await assert.rejects(Array.fromAsync(stream), APIError);
     assert.equal(stream.lastEventId, 'safe_checkpoint');
   }
@@ -284,7 +309,7 @@ test('managed SSE early break releases the reader without cancelling a server tu
       { headers: { 'content-type': 'text/event-stream' } },
     );
   });
-  const stream = await client.managedSessions.events.stream('s');
+  const stream = await client.sessions.events.stream('s');
   for await (const value of stream) {
     assert.equal(value.data.id, event.id);
     break;

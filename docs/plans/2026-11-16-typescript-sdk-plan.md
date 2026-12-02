@@ -245,3 +245,17 @@
 已核对远程 demo 与 main 提交，区分创建响应和生命周期响应的状态，限定固定 Agent 版本连接器的来源，并保留模型列表原有的请求选项调用方式。已验证临时资源清理、按员工与 Agent 限定的调用策略、七条治理与连接器拒绝路径。
 
 SDK 本地 450 项 mock、两版 TypeScript、ESM/CJS 包和三种浏览器验证通过。网页端模型授权生效后，员工可用的 15 个 Web 模型均在 17 个 Admin 候选中。stable 最终 54 个场景通过、0 个失败、7 个跳过。25/32 个托管操作成功执行，普通与托管会话均返回真实回复。3 个治理操作与 4 个连接器操作已有预期拒绝证据，成功路径待专用夹具验收。[实测与复现](../reports/2026-12-02-managed-agent-integration-validation.md)
+
+## 16. npm 包名与会话协议入口调整（2026-12-02）
+
+本节记录当前命名，前文保留各阶段的历史基线。npm 包改为 `qwenwork-enterprise-managed-agent-sdk`；GitHub 仓库保持 `qwen-work/qwenwork-enterprise-sdk`。
+
+- [x] `app.sessions` 承载原 `app.managedSessions` 的 Managed Agents 兼容协议；原生操作迁入 `app.native.sessions`。
+- [x] 更新资源映射并重新生成门面、类型和覆盖清单；OpenAPI 快照、操作 ID、HTTP 路由及后台资源不变。
+- [x] 更新 package/lockfile、发布包名校验与包消费测试；仓库 URL、发布仓库限制和 workflow 仓库条件保持不变。
+- [x] 更新中英文 README、迁移说明、示例、集成 runner 和类型/协议回归；两个协议入口操作相同底层资源，检查点保持各自语义。
+- [x] `npm run check` 通过：生成一致性、TypeScript 5.5、构建及 467 项 mock/单元/契约测试，0 失败/跳过；TypeScript 5.9 和 `format:check` 通过。
+- [x] 新包名下 ESM/CJS 安装与运行、两版 TypeScript 消费通过；两份 README 共 14 段 TypeScript 示例使用实际 tarball 中的类型编译通过。
+- [x] Chromium、Firefox、WebKit 的 CORS、身份隔离、两套会话协议/SSE、上传与重定向 mock 验证通过；日志位于 `.cache/agent-build/tasks/sdk-api-rename/`。
+
+版本基线仍为 `0.1.0-dev.0`。本节记录本地验证结果，真实集成由 PR 和发布的完整 GitHub Actions 流程验收。用户指定本次正式版本为 `0.1.2`，合入 main 后以 `release/0.1.2` 发布新包的 `latest`；已有 GitHub Release 与旧包版本保持历史事实。最终以远端 workflow 和 npm registry 结果确认发布。

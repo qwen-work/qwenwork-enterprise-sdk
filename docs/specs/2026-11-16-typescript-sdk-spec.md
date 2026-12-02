@@ -3,7 +3,7 @@
 - Status: Implemented (mock validated; partial manual integration; release gates pending)
 - Owner: qwenwork-enterprise-sdk
 
-本规范定义 `qwenwork-enterprise-sdk` 的 TypeScript 一期范围与公共行为，配套[实施 Plan](../plans/2026-11-16-typescript-sdk-plan.md)。工程、仓库和 npm 名称均为 `qwenwork-enterprise-sdk`。初始实现以 mock 验收；2026-11-17 用户提供测试凭据、指定 stable 集成环境和用户 QID 后，增加独立手动联调。实现、mock 与真实结果分别记录在 Plan 和[联调报告](../reports/2026-11-17-integration-validation.md)；真实 owner 路由、受控环境和正式发布分别验收，不互相替代。
+本规范定义 `qwenwork-enterprise-sdk` 的 TypeScript 一期范围与公共行为，配套[实施 Plan](../plans/2026-11-16-typescript-sdk-plan.md)。Git 仓库保持 `qwenwork-enterprise-sdk`，npm 包为 `qwenwork-enterprise-managed-agent-sdk`。初始实现以 mock 验收；2026-11-17 用户提供测试凭据、指定 stable 集成环境和用户 QID 后，增加独立手动联调。实现、mock 与真实结果分别记录在 Plan 和[联调报告](../reports/2026-11-17-integration-validation.md)；真实 owner 路由、受控环境和正式发布分别验收，不互相替代。
 
 ## 1. 目标与依据
 
@@ -22,11 +22,11 @@
 | 客户端 / 资源 | 基线操作数 | 范围 |
 | --- | ---: | --- |
 | Admin | 211 | 管理契约内的组织、用户、AI 资产、模型、安全、额度、统计、日志、个性化、客户端和开放平台操作，包含用户 Token 申请 |
-| App / sessions | 24 | 普通与托管 Agent 会话、Prompt、排队、回合、产物、事件历史、SSE、语音文本润色；不含三个 WebSocket 操作 |
+| App / native.sessions | 24 | 普通与托管 Agent 会话、Prompt、排队、回合、产物、事件历史、SSE、语音文本润色；不含三个 WebSocket 操作 |
 | App / scheduler | 15 | 计划任务、执行记录、立即执行、重跑和会话分组 |
 | App / ai-assets | 38 | 目录、安装、偏好、连接器授权、技能/套件提审，以及旧智能体查询、依赖预检与固定版本授权 |
 | App / managedAgents | 2 | 企业智能体列表与版本详情 |
-| App / managedSessions | 8 | 会话创建/列表/详情/更新/软删除，事件发送/历史/SSE |
+| App / sessions | 8 | 会话创建/列表/详情/更新/软删除，事件发送/历史/SSE |
 | App / drive | 38 | 文件、目录、资料中心、分享、容量及 OSS 直传 |
 | App / quota、billings | 2 | 个人额度与积分流水 |
 | App / feedback | 3 | 截图上传、反馈提交与本人历史 |
@@ -38,7 +38,7 @@ Admin 的集合由[管理生成契约](https://gitlab-qw-enterprise.aliyun-inc.c
 ### 2.2 一期辅助能力
 
 - 分页资源提供 `iterate()`，按需逐页获取，不默认拉取全部结果。
-- `sessions.events.stream()` 提供类型化 SSE 异步迭代、取消及调用方控制的断线恢复。
+- `native.sessions.events.stream()` 提供类型化 SSE 异步迭代、取消及调用方控制的断线恢复。
 - `drive.uploadFile()` 提供单文件 OSS single 模式的申请、PUT 和完成登记流程。
 - 原始 multipart/form-data、二进制导出、HEAD、204 等响应纳入基础操作支持。OSS multipart 的申请、完成、取消等公开操作仍覆盖；自动分片调度与断点续传辅助方法延后。
 
@@ -55,7 +55,7 @@ Admin 的集合由[管理生成契约](https://gitlab-qw-enterprise.aliyun-inc.c
 
 ### 2.4 托管 Agent 运行
 
-2026-11-26 按用户指定分支更新：APP 增加独立 `managedAgents` 查询与 `managedSessions` 会话/事件能力，使用用户 Access Token。普通 `sessions.create` 的托管选择改为 `agent_id`，旧 `managed_agent` DTO 已由上游移除；管理与员工端 Environment 操作同步移除。服务器解析默认运行配置，不由 SDK 代选资源或操作授权。
+2026-11-26 扩展的能力如下，资源名使用 2026-12-02 调整后的命名：APP 提供独立 `managedAgents` 查询与 `sessions` 会话/事件能力，使用用户 Access Token。原生 `native.sessions.create` 通过 `agent_id` 选择企业 Agent，旧 `managed_agent` DTO 已由上游移除；管理与员工端 Environment 操作同步移除。服务器解析默认运行配置，不由 SDK 代选资源或操作授权。
 
 本次范围新增 4 个管理操作（发布申请列表、审批决定、下线申请、回滚申请）、10 个 APP 操作，撤下 12 个环境操作；总数由 339 变为 341。管理端配置、历史版本、归档、使用权策略及原 APP 资产查询/预检/固定连接器授权继续保留。Console-only 发布提交/撤回、Internal 执行控制与 SDK 多步骤执行器不在公开范围。
 
@@ -63,7 +63,7 @@ Admin 的集合由[管理生成契约](https://gitlab-qw-enterprise.aliyun-inc.c
 
 ## 3. 包与依赖边界
 
-工程、独立 Git 仓库与无 scope 的 npm 包统一命名为 `qwenwork-enterprise-sdk`。本机目标目录为 `/Users/houfeng/Repositories/qwenwork-enterprise-sdk`；该位置只标识开发 checkout，不写入构建和生成配置。一期在 SDK 仓库根维护一个 TypeScript package，自持 `package.json`、锁文件、README、构建、测试、CI 和发布配置，不预建多语言 workspace。发布前核实目标 registry 中该包名的归属与发布权限，名称确定不等于包名已注册。
+工程与 Git 仓库保持 `qwenwork-enterprise-sdk`，无 scope 的 npm 包命名为 `qwenwork-enterprise-managed-agent-sdk`。本机目标目录为 `/Users/houfeng/Repositories/qwenwork-enterprise-sdk`；该位置只标识开发 checkout，不写入构建和生成配置。一期在 SDK 仓库根维护一个 TypeScript package，自持 `package.json`、锁文件、README、构建、测试、CI 和发布配置，不预建多语言 workspace。发布前核实目标 registry 中该包名的归属与发布权限，名称确定不等于包名已注册。
 
 `qwenwork-enterprise` 保持服务端 API 契约权威；SDK 仓库持有自身实现与版本，通过 §5 的公开契约快照衔接。SDK 的正常生成、构建和包测试不依赖相邻服务端 checkout、本机绝对路径、submodule 或服务端私有实现。SDK 的版本与 npm 发布独立于服务端发布节奏，兼容性记录关联实际验证的服务端版本。
 
@@ -71,9 +71,9 @@ Spec/Plan 已迁入本 SDK 工程的 `docs/`，服务端索引只保留工程入
 
 | 导出入口 | 职责 |
 | --- | --- |
-| `qwenwork-enterprise-sdk/admin` | `QwenWorkAdmin` 与管理域公开类型；仅供服务端使用 |
-| `qwenwork-enterprise-sdk/app` | `QwenWorkApp` 与用户域公开类型；支持 Node.js 和浏览器 |
-| `qwenwork-enterprise-sdk` | 公共错误与请求选项类型，不创建默认客户端或共享凭据 |
+| `qwenwork-enterprise-managed-agent-sdk/admin` | `QwenWorkAdmin` 与管理域公开类型；仅供服务端使用 |
+| `qwenwork-enterprise-managed-agent-sdk/app` | `QwenWorkApp` 与用户域公开类型；支持 Node.js 和浏览器 |
+| `qwenwork-enterprise-managed-agent-sdk` | 公共错误与请求选项类型，不创建默认客户端或共享凭据 |
 
 依赖方向为“资源门面 / 场景辅助 → 生成的操作与类型 / 通用 HTTP 核心”。HTTP 核心不导入具体业务资源或服务配置；运行时不读取源码仓库、不访问服务私网地址、不依赖后端 `internal/` 或控制台实现。两个客户端共享不可变实现，每个实例独立持有 baseURL、凭据提供方与配置，不使用全局可变 client。
 
@@ -136,7 +136,7 @@ type NoIdempotencyOptions = Omit<RequestOptions, "idempotencyKey"> & {
 
 Admin 顶层资源沿用公开资源名的 camelCase，例如 `users`、`departments`、`organization`、`adminRoles`、`managedAgents`、`managedAgentPolicies`、`managedAgentReleaseRequests`、`skills`、`connectors`、`expertSuites`、`models`、`quotaPolicies`、`trustedDevices`、`appUserTokens`。`directorySync`、`analytics`、`personalization` 等多层资源保持有意义的子资源分组。
 
-App 按 `managedAgents`、`managedSessions`、`sessions`、`scheduler`、`aiAssets`、`drive`、`quota`、`billings`、`feedback` 分组。子资源使用 `sessions.events`、`sessions.turns`、`scheduler.tasks`、`drive.files`、`drive.directUploads` 等名称，管理配置与用户执行方法不放入同一个资源对象。
+App 按 `managedAgents`、`sessions`、`native.sessions`、`scheduler`、`aiAssets`、`drive`、`quota`、`billings`、`feedback` 分组。子资源使用 `native.sessions.events`、`native.sessions.turns`、`scheduler.tasks`、`drive.files`、`drive.directUploads` 等名称，管理配置与用户执行方法不放入同一个资源对象。
 
 | 公共方法 | 对应操作 / 语义 |
 | --- | --- |
@@ -150,9 +150,9 @@ App 按 `managedAgents`、`managedSessions`、`sessions`、`scheduler`、`aiAsse
 | `admin.managedAgents.archive(id, options?)` | `openAPIArchiveManagedAgent` |
 | `admin.appUserTokens.create({ qid }, options?)` | `openAPIIssueAppUserToken`，仅返回公开 Token 响应 |
 | `app.aiAssets.agents.preflight(params, options?)` | `appPreflightManagedAgent`，只读检查当前用户的 Agent 及连接器依赖 |
-| `app.sessions.create(params, options?)` | `create-session`，支持 agent_id；202 代表受理，不代表执行成功 |
-| `app.sessions.turns.retrieve(sessionId, turnId, options?)` | 读取单个回合，保持业务状态与错误 |
-| `app.sessions.events.stream(sessionId, params?, options?)` | `stream-events`，具体行为见 §8 |
+| `app.native.sessions.create(params, options?)` | `create-session`，支持 agent_id；202 代表受理，不代表执行成功 |
+| `app.native.sessions.turns.retrieve(sessionId, turnId, options?)` | 读取单个回合，保持业务状态与错误 |
+| `app.native.sessions.events.stream(sessionId, params?, options?)` | `stream-events`，具体行为见 §8 |
 | `app.scheduler.tasks.list(params?, options?)` | `list-single-scheduled-tasks`，不沿用内部 operationId 作为公开方法名 |
 | `app.drive.files.retrieve({ file_id }, options?)` | `appGetDriveFile`，ID 原本在 query，不伪造路径参数 |
 | `app.drive.directUploads.create(params, options)` | `appCreateDriveDirectUpload`，必须提供幂等键 |
@@ -172,17 +172,19 @@ App 按 `managedAgents`、`managedSessions`、`sessions`、`scheduler`、`aiAsse
 
 ### 4.4 托管 Agent 调用流程
 
-`app.managedAgents.list/iterate/retrieve` 返回当前身份可用的 Agent；公开 ID 按原值传递，不剥离 `agent_` 前缀。`app.managedSessions` 封装八个公开操作，路径统一为 `/api/openapi/app/v1/managed-agent/v1/sessions`。SDK 自动附加 `anthropic-version: 2026-10-21` 和 `anthropic-beta: managed-agents-2026-04-01`，调用方仍只提供企业用户 Token，不传第三方平台 Key。
+2026-12-02 公共入口调整：原 `app.managedSessions` 改为 `app.sessions`，原 `app.sessions` 改为 `app.native.sessions`。两者是同一套服务端会话与 Agent 的不同协议入口，保留各自 HTTP 路由、请求/响应结构和事件检查点语义。原生入口传入 `agent_id` 后同样进入 Managed 配置解析与运行链路；不传时创建普通平台会话。类型前缀分别为 `Sessions*` 与 `NativeSessions*`。旧名称不作为兼容别名保留。
+
+`app.managedAgents.list/iterate/retrieve` 返回当前身份可用的 Agent；公开 ID 按原值传递，不剥离 `agent_` 前缀。`app.sessions` 封装八个公开操作，路径统一为 `/api/openapi/app/v1/managed-agent/v1/sessions`。SDK 自动附加 `anthropic-version: 2026-10-21` 和 `anthropic-beta: managed-agents-2026-04-01`，调用方仍只提供企业用户 Token，不传第三方平台 Key。
 
 | 调用 | 语义与边界 |
 | --- | --- |
-| `managedSessions.create({ agent, initial_events?, title?, metadata? })` | agent 为 ID 或 `{ type: 'agent', id, version? }`；省略事件创建 idle 会话，单条文本事件启动任务。默认配置由服务端解析，不重复发送已受理首轮任务 |
-| `managedSessions.list/iterate/retrieve` | 保留 Agent/版本、状态、创建时间及不透明 page 过滤；列表在服务端按身份过滤 |
-| `managedSessions.update(id, { title?, metadata? })` | metadata 为补丁，字符串写入，null 删除键；不提供运行工具或凭据更新 |
-| `managedSessions.delete(id)` | 复用停止、资源释放和软删除，不声称物理擦除；不提供归档 |
-| `managedSessions.events.send(id, { events })` | 每次一条文本 user.message、user.interrupt 或问答 user.custom_tool_result。回答关联问题事件 ID，text 内为用户明确选择的 `{ answers: string[] }` JSON；不自动作答或吞掉不支持输入 |
-| `managedSessions.events.list/iterate/stream` | 历史与 SSE 保留同一事件对象；支持显式不透明检查点恢复，详见 §8.3 |
-| `sessions.create({ agent_id, initial_prompt })` | 原 APP 入口，使用当前 Agent 版本；初始任务必填，返回 202 仅表示受理 |
+| `sessions.create({ agent, initial_events?, title?, metadata? })` | agent 为 ID 或 `{ type: 'agent', id, version? }`；省略事件创建 idle 会话，单条文本事件启动任务。默认配置由服务端解析，不重复发送已受理首轮任务 |
+| `sessions.list/iterate/retrieve` | 保留 Agent/版本、状态、创建时间及不透明 page 过滤；列表在服务端按身份过滤 |
+| `sessions.update(id, { title?, metadata? })` | metadata 为补丁，字符串写入，null 删除键；不提供运行工具或凭据更新 |
+| `sessions.delete(id)` | 复用停止、资源释放和软删除，不声称物理擦除；不提供归档 |
+| `sessions.events.send(id, { events })` | 每次一条文本 user.message、user.interrupt 或问答 user.custom_tool_result。回答关联问题事件 ID，text 内为用户明确选择的 `{ answers: string[] }` JSON；不自动作答或吞掉不支持输入 |
+| `sessions.events.list/iterate/stream` | 历史与 SSE 保留同一事件对象；支持显式不透明检查点恢复，详见 §8.3 |
+| `native.sessions.create({ agent_id, initial_prompt })` | 原 APP 入口，使用当前 Agent 版本；初始任务必填，返回 202 仅表示受理 |
 
 输入从 owner Schema 生成，不写替代业务 DTO。契约保留 `environment_id`，但服务端仅接受默认值 `default`，通常省略；不展示可配置环境管理能力。`aiAssets.agents.preflight` 与固定 Agent 连接器授权为保留扩展，不是新创建请求的参数准备流程，SDK 不拼入旧 digest/环境字段。
 
@@ -320,7 +322,7 @@ SSE `id` 保留原始十进制字符串，与业务 `data.id`、`seq_id/seq_ids`
 
 ### 8.3 企业智能体 SSE
 
-`managedSessions.events.stream` 返回 `ManagedAgentEventStream`，解析生命周期与普通 SSE 共用。已知类型使用 owner 的 Event，未知类型保留 UnknownEvent。协议发送完整持久化事件，不是 token 增量；`session.error` 是业务数据，订阅 `error` 才抛 StreamError。
+`sessions.events.stream` 返回 `ManagedAgentEventStream`，解析生命周期与普通 SSE 共用。已知类型使用 owner 的 Event，未知类型保留 UnknownEvent。协议发送完整持久化事件，不是 token 增量；`session.error` 是业务数据，订阅 `error` 才抛 StreamError。
 
 服务端批次之后单独发送 `id: <opaque checkpoint>` 与注释帧。只在完整帧读完后更新 `stream.lastEventId`，不能把事件对象 id 作为恢复游标。调用方应处理事件后才继续迭代、保存检查点并按事件 ID 去重；提前 break 可能尚未读到本批检查点，再连允许重复，不宣称 exactly-once。通过 lastEventId 或 page 显式恢复，page 优先；不要求十进制。新流保留已传入的检查点，未读完整的尾帧不得推进恢复位置。
 
@@ -346,9 +348,9 @@ SSE `id` 保留原始十进制字符串，与业务 `data.id`、`seq_id/seq_ids`
 - SDK 版本遵循 SemVer；已公开方法签名、类型必填性、返回语义和默认重试策略的破坏性变化按 breaking change 处理，不能因为只影响编译就默认为 minor。
 - 每个版本记录生成输入及已验证的服务端提交/发布版本。未知环境默认正常发送请求并返回服务端错误，不使用隐藏能力探测、不查询 runtime-configs、不静默回退旧路径。
 - 服务端新增字段/枚举的兼容性按请求与响应方向评估；重生成不等同兼容验证。继续遵守 API 规范 §16.4 的人工处理边界。
-- 用户已指定公开 npm registry `https://registry.npmjs.org/`，并要求 `develop`/`main` 通过测试后自动发布。包名固定为 `qwenwork-enterprise-sdk`；现有 `UNLICENSED` 与第三方许可证声明保持不变。首次发布仍需配置有该包发布权限的身份；本地 tarball 验证不代表已经取得 registry 所有权或完成远程发布。
-- `develop` 发布 `dev` 标签，版本为仓库版本的 `x.y.z` 基数加 `-dev.<Unix 毫秒时间戳>`，与已有版本碰撞则递增时间戳；`main` 发布 `latest` 标签，若仓库基数高于 registry 全部稳定版则使用基数，否则递增最高稳定版的 patch。破坏性或 minor 变更仍需人工调整仓库版本基数，自动 patch 不判断兼容性。
-- 发布在独立 job 中消费成功测试 job 的 dist 制品；两分支共用发布互斥组。只允许受保护 `develop`/`main` 的 push，核对 checkout 与流水线提交，并在打包前后检查远端分支 HEAD，旧流水线失败退出。版本和 lockfile 仅修改 CI 工作目录，不写回 Git、提交或创建 Tag。`prepublishOnly` 拒绝本地和错误通道/版本发布；registry、tag、public access 显式指定，发布结果与 tarball 保留为制品，详见[发布指南](../guides/ci-and-publishing.md)。
+- npm registry 为 `https://registry.npmjs.org/`，包名为 `qwenwork-enterprise-managed-agent-sdk`；许可证为 `Apache-2.0`，保留第三方许可证声明。GitHub 仓库仍为 `qwen-work/qwenwork-enterprise-sdk`。新包首次发布需要有权创建该包名的身份；本地 tarball 验证不代表已取得 registry 所有权或完成远程发布。
+- 受保护 `main` 的 push 在完整 CI 通过后发布 `dev`，版本为 `package.json.version` 的 `x.y.z` 基数加 `-dev.<Unix 毫秒时间戳>`；碰撞则递增时间戳。GitHub Release 的名称与 tag 必须一致，格式为 `release/x.y.z[-betaN|-rcN]`，版本取自 tag；后缀作为 npm tag，无后缀为 `latest`。
+- 发布由独立 job 执行，main 与 Release 共用互斥组。校验 checkout、流水线提交与远端 ref，旧流水线失败退出。版本和 lockfile 只修改 CI 工作目录，不写回 Git。`prepublishOnly` 拒绝本地和错误通道/版本发布；registry、tag、public access 显式指定，详见[发布指南](../guides/ci-and-publishing.md)。
 - 公共 README/示例随 SDK 交付；改动既有开发者接口文档时按[文档同步指南](https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise/-/blob/2bdd142e963cf4a5ef2491c71c808de2e423ce55/docs/guides/dingtalk-openapi-doc-sync.md)执行。实际向钉钉交付时接口与同级更新日志同批同步，本次内部 Spec/Plan 不触发远端同步。
 
 ## 11. 验收标准

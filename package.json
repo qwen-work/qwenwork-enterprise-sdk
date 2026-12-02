@@ -1,5 +1,5 @@
 {
-  "name": "qwenwork-enterprise-sdk",
+  "name": "qwenwork-enterprise-managed-agent-sdk",
   "version": "0.1.0-dev.0",
   "description": "TypeScript clients for QwenWork Enterprise Admin and App APIs",
   "type": "module",

@@ -60,9 +60,9 @@ export const adminReads = [
 ];
 
 export const appReads = [
-  ['sessions', 'sessions.pinned.list'],
-  ['sessions', 'sessions.recent.list'],
-  ['sessions', 'sessions.modes.list'],
+  ['sessions', 'native.sessions.pinned.list'],
+  ['sessions', 'native.sessions.recent.list'],
+  ['sessions', 'native.sessions.modes.list'],
   ['scheduler', 'scheduler.executions.list'],
   ['scheduler', 'scheduler.sessionGroups.list'],
   ['scheduler', 'scheduler.tasks.list'],
@@ -246,7 +246,9 @@ export async function expandedReads(context, client, plane) {
   // Negative-path assertions never stand in for successful operation coverage.
   await run(`${plane}-invalid-pagination`, async () => {
     const request =
-      plane === 'admin' ? client.users.list({ page: 0 }) : client.sessions.list({ limit: 101 });
+      plane === 'admin'
+        ? client.users.list({ page: 0 })
+        : client.native.sessions.list({ limit: 101 });
     await assert.rejects(request, (error) => [400, 422].includes(error.status));
   });
 }
@@ -431,41 +433,43 @@ export async function schedulerFixture(context, app) {
 
 export async function sessionChecks(context, app, sessionId, originalName) {
   const { read, run, checkResponse } = context;
-  await read('sessions', 'sessions.retrieve', () => app.sessions.retrieve(sessionId));
+  await read('sessions', 'native.sessions.retrieve', () => app.native.sessions.retrieve(sessionId));
   for (const resource of [
-    'sessions.children.list',
-    'sessions.events.list',
-    'sessions.output.retrieve',
-    'sessions.promptQueue.list',
+    'native.sessions.children.list',
+    'native.sessions.events.list',
+    'native.sessions.output.retrieve',
+    'native.sessions.promptQueue.list',
   ])
     await read('sessions', resource, () => method(app, resource)(sessionId));
   await run('session-rename-pin-readback', async (record) => {
     try {
       await checkResponse(
         'sessions',
-        'sessions.update',
-        await app.sessions.update(sessionId, { name: `${originalName}-renamed` }).withResponse(),
+        'native.sessions.update',
+        await app.native.sessions
+          .update(sessionId, { name: `${originalName}-renamed` })
+          .withResponse(),
         record,
       );
       assert.equal(
-        (await app.sessions.retrieve(sessionId)).name,
+        (await app.native.sessions.retrieve(sessionId)).name,
         `${originalName}-renamed`,
         'Rename must persist',
       );
       await checkResponse(
         'sessions',
-        'sessions.pin',
-        await app.sessions.pin(sessionId, { pinned: true }).withResponse(),
+        'native.sessions.pin',
+        await app.native.sessions.pin(sessionId, { pinned: true }).withResponse(),
         record,
       );
-      const pinned = await app.sessions.pinned.list({ limit: 100 });
+      const pinned = await app.native.sessions.pinned.list({ limit: 100 });
       assert.ok(
         items(pinned).some((item) => item.session_id === sessionId),
         'Pinned fixture must appear',
       );
     } finally {
-      await app.sessions.pin(sessionId, { pinned: false });
-      await app.sessions.update(sessionId, { name: originalName });
+      await app.native.sessions.pin(sessionId, { pinned: false });
+      await app.native.sessions.update(sessionId, { name: originalName });
     }
   });
 }

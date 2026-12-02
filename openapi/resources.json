@@ -1661,7 +1661,7 @@
     "method": "GET",
     "path": "/api/openapi/app/v1/sessions",
     "plane": "app",
-    "resource": "sessions.list"
+    "resource": "native.sessions.list"
   },
   {
     "source": "sessions",
@@ -1669,7 +1669,7 @@
     "method": "POST",
     "path": "/api/openapi/app/v1/sessions",
     "plane": "app",
-    "resource": "sessions.create"
+    "resource": "native.sessions.create"
   },
   {
     "source": "sessions",
@@ -1677,7 +1677,7 @@
     "method": "GET",
     "path": "/api/openapi/app/v1/sessions/pinned",
     "plane": "app",
-    "resource": "sessions.pinned.list"
+    "resource": "native.sessions.pinned.list"
   },
   {
     "source": "sessions",
@@ -1685,7 +1685,7 @@
     "method": "GET",
     "path": "/api/openapi/app/v1/sessions/recent",
     "plane": "app",
-    "resource": "sessions.recent.list"
+    "resource": "native.sessions.recent.list"
   },
   {
     "source": "sessions",
@@ -1693,7 +1693,7 @@
     "method": "GET",
     "path": "/api/openapi/app/v1/sessions/sandboxes/{sandbox_id}/info",
     "plane": "app",
-    "resource": "sessions.sandboxes.retrieve"
+    "resource": "native.sessions.sandboxes.retrieve"
   },
   {
     "source": "sessions",
@@ -1701,7 +1701,7 @@
     "method": "GET",
     "path": "/api/openapi/app/v1/sessions/session-modes",
     "plane": "app",
-    "resource": "sessions.modes.list"
+    "resource": "native.sessions.modes.list"
   },
   {
     "source": "sessions",
@@ -1709,7 +1709,7 @@
     "method": "POST",
     "path": "/api/openapi/app/v1/sessions/voice-input/polish",
     "plane": "app",
-    "resource": "sessions.voiceInput.polish"
+    "resource": "native.sessions.voiceInput.polish"
   },
   {
     "source": "sessions",
@@ -1717,7 +1717,7 @@
     "method": "GET",
     "path": "/api/openapi/app/v1/sessions/{session_id}",
     "plane": "app",
-    "resource": "sessions.retrieve"
+    "resource": "native.sessions.retrieve"
   },
   {
     "source": "sessions",
@@ -1725,7 +1725,7 @@
     "method": "PATCH",
     "path": "/api/openapi/app/v1/sessions/{session_id}",
     "plane": "app",
-    "resource": "sessions.update"
+    "resource": "native.sessions.update"
   },
   {
     "source": "sessions",
@@ -1733,7 +1733,7 @@
     "method": "DELETE",
     "path": "/api/openapi/app/v1/sessions/{session_id}",
     "plane": "app",
-    "resource": "sessions.delete"
+    "resource": "native.sessions.delete"
   },
   {
     "source": "sessions",
@@ -1741,7 +1741,7 @@
     "method": "POST",
     "path": "/api/openapi/app/v1/sessions/{session_id}/cancel",
     "plane": "app",
-    "resource": "sessions.cancel"
+    "resource": "native.sessions.cancel"
   },
   {
     "source": "sessions",
@@ -1749,7 +1749,7 @@
     "method": "GET",
     "path": "/api/openapi/app/v1/sessions/{session_id}/children",
     "plane": "app",
-    "resource": "sessions.children.list"
+    "resource": "native.sessions.children.list"
   },
   {
     "source": "sessions",
@@ -1757,7 +1757,7 @@
     "method": "GET",
     "path": "/api/openapi/app/v1/sessions/{session_id}/events",
     "plane": "app",
-    "resource": "sessions.events.list"
+    "resource": "native.sessions.events.list"
   },
   {
     "source": "sessions",
@@ -1765,7 +1765,7 @@
     "method": "GET",
     "path": "/api/openapi/app/v1/sessions/{session_id}/events/stream",
     "plane": "app",
-    "resource": "sessions.events.stream"
+    "resource": "native.sessions.events.stream"
   },
   {
     "source": "sessions",
@@ -1773,7 +1773,7 @@
     "method": "POST",
     "path": "/api/openapi/app/v1/sessions/{session_id}/feedback-logs",
     "plane": "app",
-    "resource": "sessions.feedbackLogs.create"
+    "resource": "native.sessions.feedbackLogs.create"
   },
   {
     "source": "sessions",
@@ -1781,7 +1781,7 @@
     "method": "GET",
     "path": "/api/openapi/app/v1/sessions/{session_id}/output",
     "plane": "app",
-    "resource": "sessions.output.retrieve"
+    "resource": "native.sessions.output.retrieve"
   },
   {
     "source": "sessions",
@@ -1789,7 +1789,7 @@
     "method": "PATCH",
     "path": "/api/openapi/app/v1/sessions/{session_id}/pin",
     "plane": "app",
-    "resource": "sessions.pin"
+    "resource": "native.sessions.pin"
   },
   {
     "source": "sessions",
@@ -1797,7 +1797,7 @@
     "method": "POST",
     "path": "/api/openapi/app/v1/sessions/{session_id}/prompt",
     "plane": "app",
-    "resource": "sessions.prompts.create"
+    "resource": "native.sessions.prompts.create"
   },
   {
     "source": "sessions",
@@ -1805,7 +1805,7 @@
     "method": "GET",
     "path": "/api/openapi/app/v1/sessions/{session_id}/prompt-queue",
     "plane": "app",
-    "resource": "sessions.promptQueue.list"
+    "resource": "native.sessions.promptQueue.list"
   },
   {
     "source": "sessions",
@@ -1813,7 +1813,7 @@
     "method": "PATCH",
     "path": "/api/openapi/app/v1/sessions/{session_id}/prompt-queue/{prompt_id}",
     "plane": "app",
-    "resource": "sessions.promptQueue.update"
+    "resource": "native.sessions.promptQueue.update"
   },
   {
     "source": "sessions",
@@ -1821,7 +1821,7 @@
     "method": "DELETE",
     "path": "/api/openapi/app/v1/sessions/{session_id}/prompt-queue/{prompt_id}",
     "plane": "app",
-    "resource": "sessions.promptQueue.delete"
+    "resource": "native.sessions.promptQueue.delete"
   },
   {
     "source": "sessions",
@@ -1829,7 +1829,7 @@
     "method": "POST",
     "path": "/api/openapi/app/v1/sessions/{session_id}/question-response",
     "plane": "app",
-    "resource": "sessions.questions.respond"
+    "resource": "native.sessions.questions.respond"
   },
   {
     "source": "sessions",
@@ -1837,7 +1837,7 @@
     "method": "GET",
     "path": "/api/openapi/app/v1/sessions/{session_id}/turns",
     "plane": "app",
-    "resource": "sessions.turns.list"
+    "resource": "native.sessions.turns.list"
   },
   {
     "source": "sessions",
@@ -1845,7 +1845,7 @@
     "method": "GET",
     "path": "/api/openapi/app/v1/sessions/{session_id}/turns/{turn_id}",
     "plane": "app",
-    "resource": "sessions.turns.retrieve"
+    "resource": "native.sessions.turns.retrieve"
   },
   {
     "source": "scheduler",
@@ -2669,7 +2669,7 @@
     "method": "GET",
     "path": "/api/openapi/app/v1/managed-agent/v1/sessions",
     "plane": "app",
-    "resource": "managedSessions.list"
+    "resource": "sessions.list"
   },
   {
     "source": "managedSessions",
@@ -2677,7 +2677,7 @@
     "method": "POST",
     "path": "/api/openapi/app/v1/managed-agent/v1/sessions",
     "plane": "app",
-    "resource": "managedSessions.create"
+    "resource": "sessions.create"
   },
   {
     "source": "managedSessions",
@@ -2685,7 +2685,7 @@
     "method": "DELETE",
     "path": "/api/openapi/app/v1/managed-agent/v1/sessions/{session_id}",
     "plane": "app",
-    "resource": "managedSessions.delete"
+    "resource": "sessions.delete"
   },
   {
     "source": "managedSessions",
@@ -2693,7 +2693,7 @@
     "method": "GET",
     "path": "/api/openapi/app/v1/managed-agent/v1/sessions/{session_id}",
     "plane": "app",
-    "resource": "managedSessions.retrieve"
+    "resource": "sessions.retrieve"
   },
   {
     "source": "managedSessions",
@@ -2701,7 +2701,7 @@
     "method": "POST",
     "path": "/api/openapi/app/v1/managed-agent/v1/sessions/{session_id}",
     "plane": "app",
-    "resource": "managedSessions.update"
+    "resource": "sessions.update"
   },
   {
     "source": "managedSessions",
@@ -2709,7 +2709,7 @@
     "method": "GET",
     "path": "/api/openapi/app/v1/managed-agent/v1/sessions/{session_id}/events",
     "plane": "app",
-    "resource": "managedSessions.events.list"
+    "resource": "sessions.events.list"
   },
   {
     "source": "managedSessions",
@@ -2717,7 +2717,7 @@
     "method": "POST",
     "path": "/api/openapi/app/v1/managed-agent/v1/sessions/{session_id}/events",
     "plane": "app",
-    "resource": "managedSessions.events.send"
+    "resource": "sessions.events.send"
   },
   {
     "source": "managedSessions",
@@ -2725,6 +2725,6 @@
     "method": "GET",
     "path": "/api/openapi/app/v1/managed-agent/v1/sessions/{session_id}/events/stream",
     "plane": "app",
-    "resource": "managedSessions.events.stream"
+    "resource": "sessions.events.stream"
   }
 ]

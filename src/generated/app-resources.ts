@@ -16,46 +16,46 @@ import * as feedbackOps from './feedback/sdk.gen.js';
 import type * as feedbackTypes from './feedback/types.gen.js';
 import * as managedSessionsOps from './managedSessions/sdk.gen.js';
 import type * as managedSessionsTypes from './managedSessions/types.gen.js';
-export type SessionsListParams = NonNullable<sessionsTypes.ListSessionsData['query']>;
-export type SessionsListResponse = OpenResponse<sessionsTypes.ListSessionsResponse>;
-export type SessionsCreateParams = NonNullable<sessionsTypes.CreateSessionData['body']>;
-export type SessionsCreateResponse = OpenResponse<sessionsTypes.CreateSessionResponse>;
-export type SessionsPinnedListParams = NonNullable<sessionsTypes.ListPinnedSessionsData['query']>;
-export type SessionsPinnedListResponse = OpenResponse<sessionsTypes.ListPinnedSessionsResponse>;
-export type SessionsRecentListParams = NonNullable<sessionsTypes.ListRecentSessionsData['query']>;
-export type SessionsRecentListResponse = OpenResponse<sessionsTypes.ListRecentSessionsResponse>;
-export type SessionsSandboxesRetrieveResponse = OpenResponse<sessionsTypes.GetSandboxInfoResponse>;
-export type SessionsModesListParams = Pick<NonNullable<sessionsTypes.ListModesData['headers']>, "Accept-Language">;
-export type SessionsModesListResponse = OpenResponse<sessionsTypes.ListModesResponse>;
-export type SessionsVoiceInputPolishParams = NonNullable<sessionsTypes.PolishVoiceInputData['body']>;
-export type SessionsVoiceInputPolishResponse = OpenResponse<sessionsTypes.PolishVoiceInputResponse>;
-export type SessionsRetrieveResponse = OpenResponse<sessionsTypes.GetSessionResponse>;
-export type SessionsUpdateParams = NonNullable<sessionsTypes.RenameSessionData['body']>;
-export type SessionsUpdateResponse = OpenResponse<sessionsTypes.RenameSessionResponse>;
-export type SessionsDeleteResponse = OpenResponse<sessionsTypes.DeleteSessionResponse>;
-export type SessionsCancelResponse = OpenResponse<sessionsTypes.CancelTurnResponse>;
-export type SessionsChildrenListParams = NonNullable<sessionsTypes.ListChildSessionsData['query']>;
-export type SessionsChildrenListResponse = OpenResponse<sessionsTypes.ListChildSessionsResponse>;
-export type SessionsEventsListParams = NonNullable<sessionsTypes.ListEventsData['query']>;
-export type SessionsEventsListResponse = OpenResponse<sessionsTypes.ListEventsResponse>;
-export type SessionsEventsStreamParams = NonNullable<sessionsTypes.StreamEventsData['query']>;
-export type SessionsEventsStreamResponse = SessionEventStream;
-export type SessionsFeedbackLogsCreateResponse = OpenResponse<sessionsTypes.CollectFeedbackLogsResponse>;
-export type SessionsOutputRetrieveParams = NonNullable<sessionsTypes.GetSessionOutputData['query']>;
-export type SessionsOutputRetrieveResponse = OpenResponse<sessionsTypes.GetSessionOutputResponse>;
-export type SessionsPinParams = NonNullable<sessionsTypes.PinSessionData['body']>;
-export type SessionsPinResponse = OpenResponse<sessionsTypes.PinSessionResponse>;
-export type SessionsPromptsCreateParams = NonNullable<sessionsTypes.SendPromptData['body']>;
-export type SessionsPromptsCreateResponse = OpenResponse<sessionsTypes.SendPromptResponse>;
-export type SessionsPromptQueueListResponse = OpenResponse<sessionsTypes.ListPromptQueueResponse>;
-export type SessionsPromptQueueUpdateParams = NonNullable<sessionsTypes.EditQueuedPromptData['body']>;
-export type SessionsPromptQueueUpdateResponse = OpenResponse<sessionsTypes.EditQueuedPromptResponse>;
-export type SessionsPromptQueueDeleteResponse = OpenResponse<sessionsTypes.RemoveQueuedPromptResponse>;
-export type SessionsQuestionsRespondParams = NonNullable<sessionsTypes.AnswerQuestionData['body']>;
-export type SessionsQuestionsRespondResponse = OpenResponse<sessionsTypes.AnswerQuestionResponse>;
-export type SessionsTurnsListParams = NonNullable<sessionsTypes.ListTurnsData['query']>;
-export type SessionsTurnsListResponse = OpenResponse<sessionsTypes.ListTurnsResponse>;
-export type SessionsTurnsRetrieveResponse = OpenResponse<sessionsTypes.GetTurnResponse>;
+export type NativeSessionsListParams = NonNullable<sessionsTypes.ListSessionsData['query']>;
+export type NativeSessionsListResponse = OpenResponse<sessionsTypes.ListSessionsResponse>;
+export type NativeSessionsCreateParams = NonNullable<sessionsTypes.CreateSessionData['body']>;
+export type NativeSessionsCreateResponse = OpenResponse<sessionsTypes.CreateSessionResponse>;
+export type NativeSessionsPinnedListParams = NonNullable<sessionsTypes.ListPinnedSessionsData['query']>;
+export type NativeSessionsPinnedListResponse = OpenResponse<sessionsTypes.ListPinnedSessionsResponse>;
+export type NativeSessionsRecentListParams = NonNullable<sessionsTypes.ListRecentSessionsData['query']>;
+export type NativeSessionsRecentListResponse = OpenResponse<sessionsTypes.ListRecentSessionsResponse>;
+export type NativeSessionsSandboxesRetrieveResponse = OpenResponse<sessionsTypes.GetSandboxInfoResponse>;
+export type NativeSessionsModesListParams = Pick<NonNullable<sessionsTypes.ListModesData['headers']>, "Accept-Language">;
+export type NativeSessionsModesListResponse = OpenResponse<sessionsTypes.ListModesResponse>;
+export type NativeSessionsVoiceInputPolishParams = NonNullable<sessionsTypes.PolishVoiceInputData['body']>;
+export type NativeSessionsVoiceInputPolishResponse = OpenResponse<sessionsTypes.PolishVoiceInputResponse>;
+export type NativeSessionsRetrieveResponse = OpenResponse<sessionsTypes.GetSessionResponse>;
+export type NativeSessionsUpdateParams = NonNullable<sessionsTypes.RenameSessionData['body']>;
+export type NativeSessionsUpdateResponse = OpenResponse<sessionsTypes.RenameSessionResponse>;
+export type NativeSessionsDeleteResponse = OpenResponse<sessionsTypes.DeleteSessionResponse>;
+export type NativeSessionsCancelResponse = OpenResponse<sessionsTypes.CancelTurnResponse>;
+export type NativeSessionsChildrenListParams = NonNullable<sessionsTypes.ListChildSessionsData['query']>;
+export type NativeSessionsChildrenListResponse = OpenResponse<sessionsTypes.ListChildSessionsResponse>;
+export type NativeSessionsEventsListParams = NonNullable<sessionsTypes.ListEventsData['query']>;
+export type NativeSessionsEventsListResponse = OpenResponse<sessionsTypes.ListEventsResponse>;
+export type NativeSessionsEventsStreamParams = NonNullable<sessionsTypes.StreamEventsData['query']>;
+export type NativeSessionsEventsStreamResponse = SessionEventStream;
+export type NativeSessionsFeedbackLogsCreateResponse = OpenResponse<sessionsTypes.CollectFeedbackLogsResponse>;
+export type NativeSessionsOutputRetrieveParams = NonNullable<sessionsTypes.GetSessionOutputData['query']>;
+export type NativeSessionsOutputRetrieveResponse = OpenResponse<sessionsTypes.GetSessionOutputResponse>;
+export type NativeSessionsPinParams = NonNullable<sessionsTypes.PinSessionData['body']>;
+export type NativeSessionsPinResponse = OpenResponse<sessionsTypes.PinSessionResponse>;
+export type NativeSessionsPromptsCreateParams = NonNullable<sessionsTypes.SendPromptData['body']>;
+export type NativeSessionsPromptsCreateResponse = OpenResponse<sessionsTypes.SendPromptResponse>;
+export type NativeSessionsPromptQueueListResponse = OpenResponse<sessionsTypes.ListPromptQueueResponse>;
+export type NativeSessionsPromptQueueUpdateParams = NonNullable<sessionsTypes.EditQueuedPromptData['body']>;
+export type NativeSessionsPromptQueueUpdateResponse = OpenResponse<sessionsTypes.EditQueuedPromptResponse>;
+export type NativeSessionsPromptQueueDeleteResponse = OpenResponse<sessionsTypes.RemoveQueuedPromptResponse>;
+export type NativeSessionsQuestionsRespondParams = NonNullable<sessionsTypes.AnswerQuestionData['body']>;
+export type NativeSessionsQuestionsRespondResponse = OpenResponse<sessionsTypes.AnswerQuestionResponse>;
+export type NativeSessionsTurnsListParams = NonNullable<sessionsTypes.ListTurnsData['query']>;
+export type NativeSessionsTurnsListResponse = OpenResponse<sessionsTypes.ListTurnsResponse>;
+export type NativeSessionsTurnsRetrieveResponse = OpenResponse<sessionsTypes.GetTurnResponse>;
 export type SchedulerExecutionsListParams = NonNullable<schedulerTypes.ListScheduledExecutionsData['query']>;
 export type SchedulerExecutionsListResponse = OpenResponse<schedulerTypes.ListScheduledExecutionsResponse>;
 export type SchedulerExecutionsRerunParams = NonNullable<schedulerTypes.RerunScheduledExecutionData['body']>;
@@ -219,77 +219,79 @@ export type ManagedAgentsListParams = NonNullable<assetsTypes.AppClaudeListAgent
 export type ManagedAgentsListResponse = OpenResponse<assetsTypes.AppClaudeListAgentsResponse>;
 export type ManagedAgentsRetrieveParams = NonNullable<assetsTypes.AppClaudeGetAgentData['query']>;
 export type ManagedAgentsRetrieveResponse = OpenResponse<assetsTypes.AppClaudeGetAgentResponse>;
-export type ManagedSessionsListParams = NonNullable<managedSessionsTypes.AppClaudeListSessionsData['query']>;
-export type ManagedSessionsListResponse = OpenResponse<managedSessionsTypes.AppClaudeListSessionsResponse>;
-export type ManagedSessionsCreateParams = NonNullable<managedSessionsTypes.AppClaudeCreateSessionData['body']>;
-export type ManagedSessionsCreateResponse = OpenResponse<managedSessionsTypes.AppClaudeCreateSessionResponse>;
-export type ManagedSessionsDeleteResponse = OpenResponse<managedSessionsTypes.AppClaudeDeleteSessionResponse>;
-export type ManagedSessionsRetrieveResponse = OpenResponse<managedSessionsTypes.AppClaudeGetSessionResponse>;
-export type ManagedSessionsUpdateParams = NonNullable<managedSessionsTypes.AppClaudeUpdateSessionData['body']>;
-export type ManagedSessionsUpdateResponse = OpenResponse<managedSessionsTypes.AppClaudeUpdateSessionResponse>;
-export type ManagedSessionsEventsListParams = NonNullable<managedSessionsTypes.AppClaudeListEventsData['query']>;
-export type ManagedSessionsEventsListResponse = OpenResponse<managedSessionsTypes.AppClaudeListEventsResponse>;
-export type ManagedSessionsEventsSendParams = NonNullable<managedSessionsTypes.AppClaudeSendEventsData['body']>;
-export type ManagedSessionsEventsSendResponse = OpenResponse<managedSessionsTypes.AppClaudeSendEventsResponse>;
-export type ManagedSessionsEventsStreamParams = NonNullable<managedSessionsTypes.AppClaudeStreamEventsData['query']>;
-export type ManagedSessionsEventsStreamResponse = ManagedAgentEventStream;
+export type SessionsListParams = NonNullable<managedSessionsTypes.AppClaudeListSessionsData['query']>;
+export type SessionsListResponse = OpenResponse<managedSessionsTypes.AppClaudeListSessionsResponse>;
+export type SessionsCreateParams = NonNullable<managedSessionsTypes.AppClaudeCreateSessionData['body']>;
+export type SessionsCreateResponse = OpenResponse<managedSessionsTypes.AppClaudeCreateSessionResponse>;
+export type SessionsDeleteResponse = OpenResponse<managedSessionsTypes.AppClaudeDeleteSessionResponse>;
+export type SessionsRetrieveResponse = OpenResponse<managedSessionsTypes.AppClaudeGetSessionResponse>;
+export type SessionsUpdateParams = NonNullable<managedSessionsTypes.AppClaudeUpdateSessionData['body']>;
+export type SessionsUpdateResponse = OpenResponse<managedSessionsTypes.AppClaudeUpdateSessionResponse>;
+export type SessionsEventsListParams = NonNullable<managedSessionsTypes.AppClaudeListEventsData['query']>;
+export type SessionsEventsListResponse = OpenResponse<managedSessionsTypes.AppClaudeListEventsResponse>;
+export type SessionsEventsSendParams = NonNullable<managedSessionsTypes.AppClaudeSendEventsData['body']>;
+export type SessionsEventsSendResponse = OpenResponse<managedSessionsTypes.AppClaudeSendEventsResponse>;
+export type SessionsEventsStreamParams = NonNullable<managedSessionsTypes.AppClaudeStreamEventsData['query']>;
+export type SessionsEventsStreamResponse = ManagedAgentEventStream;
 export interface AppResources {
-  "sessions": {
-    "list": (params?: SessionsListParams, options?: NoIdempotencyOptions) => SDKPromise<SessionsListResponse>;
-    "iterate": (params?: SessionsListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<SessionsListResponse, "items">>;
-    "create": (params: SessionsCreateParams, options?: NoIdempotencyOptions) => SDKPromise<SessionsCreateResponse>;
-    "pinned": {
-      "list": (params?: SessionsPinnedListParams, options?: NoIdempotencyOptions) => SDKPromise<SessionsPinnedListResponse>;
-      "iterate": (params?: SessionsPinnedListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<SessionsPinnedListResponse, "items">>;
-    };
-    "recent": {
-      "list": (params?: SessionsRecentListParams, options?: NoIdempotencyOptions) => SDKPromise<SessionsRecentListResponse>;
-      "iterate": (params?: SessionsRecentListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<SessionsRecentListResponse, "items">>;
-    };
-    "sandboxes": {
-      "retrieve": (p0: NonNullable<sessionsTypes.GetSandboxInfoData['path']>["sandbox_id"], options?: NoIdempotencyOptions) => SDKPromise<SessionsSandboxesRetrieveResponse>;
-    };
-    "modes": {
-      "list": { (options?: NoIdempotencyOptions): SDKPromise<SessionsModesListResponse>; (params?: SessionsModesListParams, options?: NoIdempotencyOptions): SDKPromise<SessionsModesListResponse> };
-    };
-    "voiceInput": {
-      "polish": (params: SessionsVoiceInputPolishParams, options?: NoIdempotencyOptions) => SDKPromise<SessionsVoiceInputPolishResponse>;
-    };
-    "retrieve": (p0: NonNullable<sessionsTypes.GetSessionData['path']>["session_id"], options?: NoIdempotencyOptions) => SDKPromise<SessionsRetrieveResponse>;
-    "update": (p0: NonNullable<sessionsTypes.RenameSessionData['path']>["session_id"], params: SessionsUpdateParams, options?: NoIdempotencyOptions) => SDKPromise<SessionsUpdateResponse>;
-    "delete": (p0: NonNullable<sessionsTypes.DeleteSessionData['path']>["session_id"], options?: NoIdempotencyOptions) => SDKPromise<SessionsDeleteResponse>;
-    "cancel": (p0: NonNullable<sessionsTypes.CancelTurnData['path']>["session_id"], options?: NoIdempotencyOptions) => SDKPromise<SessionsCancelResponse>;
-    "children": {
-      "list": (p0: NonNullable<sessionsTypes.ListChildSessionsData['path']>["session_id"], params?: SessionsChildrenListParams, options?: NoIdempotencyOptions) => SDKPromise<SessionsChildrenListResponse>;
-      "iterate": (p0: NonNullable<sessionsTypes.ListChildSessionsData['path']>["session_id"], params?: SessionsChildrenListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<SessionsChildrenListResponse, "items">>;
-    };
-    "events": {
-      "list": (p0: NonNullable<sessionsTypes.ListEventsData['path']>["session_id"], params?: SessionsEventsListParams, options?: NoIdempotencyOptions) => SDKPromise<SessionsEventsListResponse>;
-      "iterate": (p0: NonNullable<sessionsTypes.ListEventsData['path']>["session_id"], params?: SessionsEventsListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<SessionsEventsListResponse, "items">>;
-      "stream": (p0: NonNullable<sessionsTypes.StreamEventsData['path']>["session_id"], params?: SessionsEventsStreamParams, options?: StreamOptions) => SDKPromise<SessionsEventsStreamResponse>;
-    };
-    "feedbackLogs": {
-      "create": (p0: NonNullable<sessionsTypes.CollectFeedbackLogsData['path']>["session_id"], options?: NoIdempotencyOptions) => SDKPromise<SessionsFeedbackLogsCreateResponse>;
-    };
-    "output": {
-      "retrieve": (p0: NonNullable<sessionsTypes.GetSessionOutputData['path']>["session_id"], params?: SessionsOutputRetrieveParams, options?: NoIdempotencyOptions) => SDKPromise<SessionsOutputRetrieveResponse>;
-    };
-    "pin": (p0: NonNullable<sessionsTypes.PinSessionData['path']>["session_id"], params: SessionsPinParams, options?: NoIdempotencyOptions) => SDKPromise<SessionsPinResponse>;
-    "prompts": {
-      "create": (p0: NonNullable<sessionsTypes.SendPromptData['path']>["session_id"], params: SessionsPromptsCreateParams, options?: NoIdempotencyOptions) => SDKPromise<SessionsPromptsCreateResponse>;
-    };
-    "promptQueue": {
-      "list": (p0: NonNullable<sessionsTypes.ListPromptQueueData['path']>["session_id"], options?: NoIdempotencyOptions) => SDKPromise<SessionsPromptQueueListResponse>;
-      "update": (p0: NonNullable<sessionsTypes.EditQueuedPromptData['path']>["session_id"], p1: NonNullable<sessionsTypes.EditQueuedPromptData['path']>["prompt_id"], params: SessionsPromptQueueUpdateParams, options?: NoIdempotencyOptions) => SDKPromise<SessionsPromptQueueUpdateResponse>;
-      "delete": (p0: NonNullable<sessionsTypes.RemoveQueuedPromptData['path']>["session_id"], p1: NonNullable<sessionsTypes.RemoveQueuedPromptData['path']>["prompt_id"], options?: NoIdempotencyOptions) => SDKPromise<SessionsPromptQueueDeleteResponse>;
-    };
-    "questions": {
-      "respond": (p0: NonNullable<sessionsTypes.AnswerQuestionData['path']>["session_id"], params: SessionsQuestionsRespondParams, options?: NoIdempotencyOptions) => SDKPromise<SessionsQuestionsRespondResponse>;
-    };
-    "turns": {
-      "list": (p0: NonNullable<sessionsTypes.ListTurnsData['path']>["session_id"], params?: SessionsTurnsListParams, options?: NoIdempotencyOptions) => SDKPromise<SessionsTurnsListResponse>;
-      "iterate": (p0: NonNullable<sessionsTypes.ListTurnsData['path']>["session_id"], params?: SessionsTurnsListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<SessionsTurnsListResponse, "items">>;
-      "retrieve": (p0: NonNullable<sessionsTypes.GetTurnData['path']>["session_id"], p1: NonNullable<sessionsTypes.GetTurnData['path']>["turn_id"], options?: NoIdempotencyOptions) => SDKPromise<SessionsTurnsRetrieveResponse>;
+  "native": {
+    "sessions": {
+      "list": (params?: NativeSessionsListParams, options?: NoIdempotencyOptions) => SDKPromise<NativeSessionsListResponse>;
+      "iterate": (params?: NativeSessionsListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<NativeSessionsListResponse, "items">>;
+      "create": (params: NativeSessionsCreateParams, options?: NoIdempotencyOptions) => SDKPromise<NativeSessionsCreateResponse>;
+      "pinned": {
+        "list": (params?: NativeSessionsPinnedListParams, options?: NoIdempotencyOptions) => SDKPromise<NativeSessionsPinnedListResponse>;
+        "iterate": (params?: NativeSessionsPinnedListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<NativeSessionsPinnedListResponse, "items">>;
+      };
+      "recent": {
+        "list": (params?: NativeSessionsRecentListParams, options?: NoIdempotencyOptions) => SDKPromise<NativeSessionsRecentListResponse>;
+        "iterate": (params?: NativeSessionsRecentListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<NativeSessionsRecentListResponse, "items">>;
+      };
+      "sandboxes": {
+        "retrieve": (p0: NonNullable<sessionsTypes.GetSandboxInfoData['path']>["sandbox_id"], options?: NoIdempotencyOptions) => SDKPromise<NativeSessionsSandboxesRetrieveResponse>;
+      };
+      "modes": {
+        "list": { (options?: NoIdempotencyOptions): SDKPromise<NativeSessionsModesListResponse>; (params?: NativeSessionsModesListParams, options?: NoIdempotencyOptions): SDKPromise<NativeSessionsModesListResponse> };
+      };
+      "voiceInput": {
+        "polish": (params: NativeSessionsVoiceInputPolishParams, options?: NoIdempotencyOptions) => SDKPromise<NativeSessionsVoiceInputPolishResponse>;
+      };
+      "retrieve": (p0: NonNullable<sessionsTypes.GetSessionData['path']>["session_id"], options?: NoIdempotencyOptions) => SDKPromise<NativeSessionsRetrieveResponse>;
+      "update": (p0: NonNullable<sessionsTypes.RenameSessionData['path']>["session_id"], params: NativeSessionsUpdateParams, options?: NoIdempotencyOptions) => SDKPromise<NativeSessionsUpdateResponse>;
+      "delete": (p0: NonNullable<sessionsTypes.DeleteSessionData['path']>["session_id"], options?: NoIdempotencyOptions) => SDKPromise<NativeSessionsDeleteResponse>;
+      "cancel": (p0: NonNullable<sessionsTypes.CancelTurnData['path']>["session_id"], options?: NoIdempotencyOptions) => SDKPromise<NativeSessionsCancelResponse>;
+      "children": {
+        "list": (p0: NonNullable<sessionsTypes.ListChildSessionsData['path']>["session_id"], params?: NativeSessionsChildrenListParams, options?: NoIdempotencyOptions) => SDKPromise<NativeSessionsChildrenListResponse>;
+        "iterate": (p0: NonNullable<sessionsTypes.ListChildSessionsData['path']>["session_id"], params?: NativeSessionsChildrenListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<NativeSessionsChildrenListResponse, "items">>;
+      };
+      "events": {
+        "list": (p0: NonNullable<sessionsTypes.ListEventsData['path']>["session_id"], params?: NativeSessionsEventsListParams, options?: NoIdempotencyOptions) => SDKPromise<NativeSessionsEventsListResponse>;
+        "iterate": (p0: NonNullable<sessionsTypes.ListEventsData['path']>["session_id"], params?: NativeSessionsEventsListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<NativeSessionsEventsListResponse, "items">>;
+        "stream": (p0: NonNullable<sessionsTypes.StreamEventsData['path']>["session_id"], params?: NativeSessionsEventsStreamParams, options?: StreamOptions) => SDKPromise<NativeSessionsEventsStreamResponse>;
+      };
+      "feedbackLogs": {
+        "create": (p0: NonNullable<sessionsTypes.CollectFeedbackLogsData['path']>["session_id"], options?: NoIdempotencyOptions) => SDKPromise<NativeSessionsFeedbackLogsCreateResponse>;
+      };
+      "output": {
+        "retrieve": (p0: NonNullable<sessionsTypes.GetSessionOutputData['path']>["session_id"], params?: NativeSessionsOutputRetrieveParams, options?: NoIdempotencyOptions) => SDKPromise<NativeSessionsOutputRetrieveResponse>;
+      };
+      "pin": (p0: NonNullable<sessionsTypes.PinSessionData['path']>["session_id"], params: NativeSessionsPinParams, options?: NoIdempotencyOptions) => SDKPromise<NativeSessionsPinResponse>;
+      "prompts": {
+        "create": (p0: NonNullable<sessionsTypes.SendPromptData['path']>["session_id"], params: NativeSessionsPromptsCreateParams, options?: NoIdempotencyOptions) => SDKPromise<NativeSessionsPromptsCreateResponse>;
+      };
+      "promptQueue": {
+        "list": (p0: NonNullable<sessionsTypes.ListPromptQueueData['path']>["session_id"], options?: NoIdempotencyOptions) => SDKPromise<NativeSessionsPromptQueueListResponse>;
+        "update": (p0: NonNullable<sessionsTypes.EditQueuedPromptData['path']>["session_id"], p1: NonNullable<sessionsTypes.EditQueuedPromptData['path']>["prompt_id"], params: NativeSessionsPromptQueueUpdateParams, options?: NoIdempotencyOptions) => SDKPromise<NativeSessionsPromptQueueUpdateResponse>;
+        "delete": (p0: NonNullable<sessionsTypes.RemoveQueuedPromptData['path']>["session_id"], p1: NonNullable<sessionsTypes.RemoveQueuedPromptData['path']>["prompt_id"], options?: NoIdempotencyOptions) => SDKPromise<NativeSessionsPromptQueueDeleteResponse>;
+      };
+      "questions": {
+        "respond": (p0: NonNullable<sessionsTypes.AnswerQuestionData['path']>["session_id"], params: NativeSessionsQuestionsRespondParams, options?: NoIdempotencyOptions) => SDKPromise<NativeSessionsQuestionsRespondResponse>;
+      };
+      "turns": {
+        "list": (p0: NonNullable<sessionsTypes.ListTurnsData['path']>["session_id"], params?: NativeSessionsTurnsListParams, options?: NoIdempotencyOptions) => SDKPromise<NativeSessionsTurnsListResponse>;
+        "iterate": (p0: NonNullable<sessionsTypes.ListTurnsData['path']>["session_id"], params?: NativeSessionsTurnsListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<NativeSessionsTurnsListResponse, "items">>;
+        "retrieve": (p0: NonNullable<sessionsTypes.GetTurnData['path']>["session_id"], p1: NonNullable<sessionsTypes.GetTurnData['path']>["turn_id"], options?: NoIdempotencyOptions) => SDKPromise<NativeSessionsTurnsRetrieveResponse>;
+      };
     };
   };
   "scheduler": {
@@ -524,79 +526,81 @@ export interface AppResources {
     "iterate": (params?: ManagedAgentsListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<ManagedAgentsListResponse, "data">>;
     "retrieve": (p0: NonNullable<assetsTypes.AppClaudeGetAgentData['path']>["agent_id"], params?: ManagedAgentsRetrieveParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedAgentsRetrieveResponse>;
   };
-  "managedSessions": {
-    "list": (params?: ManagedSessionsListParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedSessionsListResponse>;
-    "iterate": (params?: ManagedSessionsListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<ManagedSessionsListResponse, "data">>;
-    "create": (params: ManagedSessionsCreateParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedSessionsCreateResponse>;
-    "delete": (p0: NonNullable<managedSessionsTypes.AppClaudeDeleteSessionData['path']>["session_id"], options?: NoIdempotencyOptions) => SDKPromise<ManagedSessionsDeleteResponse>;
-    "retrieve": (p0: NonNullable<managedSessionsTypes.AppClaudeGetSessionData['path']>["session_id"], options?: NoIdempotencyOptions) => SDKPromise<ManagedSessionsRetrieveResponse>;
-    "update": (p0: NonNullable<managedSessionsTypes.AppClaudeUpdateSessionData['path']>["session_id"], params: ManagedSessionsUpdateParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedSessionsUpdateResponse>;
+  "sessions": {
+    "list": (params?: SessionsListParams, options?: NoIdempotencyOptions) => SDKPromise<SessionsListResponse>;
+    "iterate": (params?: SessionsListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<SessionsListResponse, "data">>;
+    "create": (params: SessionsCreateParams, options?: NoIdempotencyOptions) => SDKPromise<SessionsCreateResponse>;
+    "delete": (p0: NonNullable<managedSessionsTypes.AppClaudeDeleteSessionData['path']>["session_id"], options?: NoIdempotencyOptions) => SDKPromise<SessionsDeleteResponse>;
+    "retrieve": (p0: NonNullable<managedSessionsTypes.AppClaudeGetSessionData['path']>["session_id"], options?: NoIdempotencyOptions) => SDKPromise<SessionsRetrieveResponse>;
+    "update": (p0: NonNullable<managedSessionsTypes.AppClaudeUpdateSessionData['path']>["session_id"], params: SessionsUpdateParams, options?: NoIdempotencyOptions) => SDKPromise<SessionsUpdateResponse>;
     "events": {
-      "list": (p0: NonNullable<managedSessionsTypes.AppClaudeListEventsData['path']>["session_id"], params?: ManagedSessionsEventsListParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedSessionsEventsListResponse>;
-      "iterate": (p0: NonNullable<managedSessionsTypes.AppClaudeListEventsData['path']>["session_id"], params?: ManagedSessionsEventsListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<ManagedSessionsEventsListResponse, "data">>;
-      "send": (p0: NonNullable<managedSessionsTypes.AppClaudeSendEventsData['path']>["session_id"], params: ManagedSessionsEventsSendParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedSessionsEventsSendResponse>;
-      "stream": (p0: NonNullable<managedSessionsTypes.AppClaudeStreamEventsData['path']>["session_id"], params?: ManagedSessionsEventsStreamParams, options?: StreamOptions) => SDKPromise<ManagedSessionsEventsStreamResponse>;
+      "list": (p0: NonNullable<managedSessionsTypes.AppClaudeListEventsData['path']>["session_id"], params?: SessionsEventsListParams, options?: NoIdempotencyOptions) => SDKPromise<SessionsEventsListResponse>;
+      "iterate": (p0: NonNullable<managedSessionsTypes.AppClaudeListEventsData['path']>["session_id"], params?: SessionsEventsListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<SessionsEventsListResponse, "data">>;
+      "send": (p0: NonNullable<managedSessionsTypes.AppClaudeSendEventsData['path']>["session_id"], params: SessionsEventsSendParams, options?: NoIdempotencyOptions) => SDKPromise<SessionsEventsSendResponse>;
+      "stream": (p0: NonNullable<managedSessionsTypes.AppClaudeStreamEventsData['path']>["session_id"], params?: SessionsEventsStreamParams, options?: StreamOptions) => SDKPromise<SessionsEventsStreamResponse>;
     };
   };
 }
 export function createAppResources(core: Transport): AppResources {
   return {
-  "sessions": {
-    "list": bindOperation(core, {"operationId":"list-sessions","method":"GET","path":"/api/openapi/app/v1/sessions","pathParams":[],"query":[{"name":"name","required":false,"style":"form","explode":false},{"name":"status","required":false,"style":"form","explode":false},{"name":"updated_since","required":false,"style":"form","explode":false},{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"items","cursor":"cursor","next":"next_cursor","hasMore":"has_more"}}, sessionsOps.listSessions),
-    "iterate": bindIterator(core, {"operationId":"list-sessions","method":"GET","path":"/api/openapi/app/v1/sessions","pathParams":[],"query":[{"name":"name","required":false,"style":"form","explode":false},{"name":"status","required":false,"style":"form","explode":false},{"name":"updated_since","required":false,"style":"form","explode":false},{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"items","cursor":"cursor","next":"next_cursor","hasMore":"has_more"}}, sessionsOps.listSessions),
-    "create": bindOperation(core, {"operationId":"create-session","method":"POST","path":"/api/openapi/app/v1/sessions","pathParams":[],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, sessionsOps.createSession),
-    "pinned": {
-      "list": bindOperation(core, {"operationId":"list-pinned-sessions","method":"GET","path":"/api/openapi/app/v1/sessions/pinned","pathParams":[],"query":[{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"items","cursor":"cursor","next":"next_cursor","hasMore":"has_more"}}, sessionsOps.listPinnedSessions),
-      "iterate": bindIterator(core, {"operationId":"list-pinned-sessions","method":"GET","path":"/api/openapi/app/v1/sessions/pinned","pathParams":[],"query":[{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"items","cursor":"cursor","next":"next_cursor","hasMore":"has_more"}}, sessionsOps.listPinnedSessions),
-    },
-    "recent": {
-      "list": bindOperation(core, {"operationId":"list-recent-sessions","method":"GET","path":"/api/openapi/app/v1/sessions/recent","pathParams":[],"query":[{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"items","cursor":"cursor","next":"next_cursor","hasMore":"has_more"}}, sessionsOps.listRecentSessions),
-      "iterate": bindIterator(core, {"operationId":"list-recent-sessions","method":"GET","path":"/api/openapi/app/v1/sessions/recent","pathParams":[],"query":[{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"items","cursor":"cursor","next":"next_cursor","hasMore":"has_more"}}, sessionsOps.listRecentSessions),
-    },
-    "sandboxes": {
-      "retrieve": bindOperation(core, {"operationId":"get-sandbox-info","method":"GET","path":"/api/openapi/app/v1/sessions/sandboxes/{sandbox_id}/info","pathParams":["sandbox_id"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, sessionsOps.getSandboxInfo),
-    },
-    "modes": {
-      "list": bindOperation(core, {"operationId":"list-modes","method":"GET","path":"/api/openapi/app/v1/sessions/session-modes","pathParams":[],"query":[],"headers":[{"name":"Accept-Language","required":false}],"mode":"headers","parts":["headers"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, sessionsOps.listModes),
-    },
-    "voiceInput": {
-      "polish": bindOperation(core, {"operationId":"polish-voice-input","method":"POST","path":"/api/openapi/app/v1/sessions/voice-input/polish","pathParams":[],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, sessionsOps.polishVoiceInput),
-    },
-    "retrieve": bindOperation(core, {"operationId":"get-session","method":"GET","path":"/api/openapi/app/v1/sessions/{session_id}","pathParams":["session_id"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, sessionsOps.getSession),
-    "update": bindOperation(core, {"operationId":"rename-session","method":"PATCH","path":"/api/openapi/app/v1/sessions/{session_id}","pathParams":["session_id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, sessionsOps.renameSession),
-    "delete": bindOperation(core, {"operationId":"delete-session","method":"DELETE","path":"/api/openapi/app/v1/sessions/{session_id}","pathParams":["session_id"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":false,"media":["application/json"],"stream":false,"redirect":false}, sessionsOps.deleteSession),
-    "cancel": bindOperation(core, {"operationId":"cancel-turn","method":"POST","path":"/api/openapi/app/v1/sessions/{session_id}/cancel","pathParams":["session_id"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":false,"media":["application/json"],"stream":false,"redirect":false}, sessionsOps.cancelTurn),
-    "children": {
-      "list": bindOperation(core, {"operationId":"list-child-sessions","method":"GET","path":"/api/openapi/app/v1/sessions/{session_id}/children","pathParams":["session_id"],"query":[{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"items","cursor":"cursor","next":"next_cursor","hasMore":"has_more"}}, sessionsOps.listChildSessions),
-      "iterate": bindIterator(core, {"operationId":"list-child-sessions","method":"GET","path":"/api/openapi/app/v1/sessions/{session_id}/children","pathParams":["session_id"],"query":[{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"items","cursor":"cursor","next":"next_cursor","hasMore":"has_more"}}, sessionsOps.listChildSessions),
-    },
-    "events": {
-      "list": bindOperation(core, {"operationId":"list-events","method":"GET","path":"/api/openapi/app/v1/sessions/{session_id}/events","pathParams":["session_id"],"query":[{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"items","cursor":"cursor","next":"next_cursor","hasMore":"has_more"}}, sessionsOps.listEvents),
-      "iterate": bindIterator(core, {"operationId":"list-events","method":"GET","path":"/api/openapi/app/v1/sessions/{session_id}/events","pathParams":["session_id"],"query":[{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"items","cursor":"cursor","next":"next_cursor","hasMore":"has_more"}}, sessionsOps.listEvents),
-      "stream": bindOperation(core, {"operationId":"stream-events","method":"GET","path":"/api/openapi/app/v1/sessions/{session_id}/events/stream","pathParams":["session_id"],"query":[{"name":"cursor","required":false,"style":"form","explode":false},{"name":"include_status","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["text/event-stream"],"stream":true,"redirect":false}, sessionsOps.streamEvents),
-    },
-    "feedbackLogs": {
-      "create": bindOperation(core, {"operationId":"collect-feedback-logs","method":"POST","path":"/api/openapi/app/v1/sessions/{session_id}/feedback-logs","pathParams":["session_id"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":false,"media":["application/json"],"stream":false,"redirect":false}, sessionsOps.collectFeedbackLogs),
-    },
-    "output": {
-      "retrieve": bindOperation(core, {"operationId":"get-session-output","method":"GET","path":"/api/openapi/app/v1/sessions/{session_id}/output","pathParams":["session_id"],"query":[{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, sessionsOps.getSessionOutput),
-    },
-    "pin": bindOperation(core, {"operationId":"pin-session","method":"PATCH","path":"/api/openapi/app/v1/sessions/{session_id}/pin","pathParams":["session_id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, sessionsOps.pinSession),
-    "prompts": {
-      "create": bindOperation(core, {"operationId":"send-prompt","method":"POST","path":"/api/openapi/app/v1/sessions/{session_id}/prompt","pathParams":["session_id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, sessionsOps.sendPrompt),
-    },
-    "promptQueue": {
-      "list": bindOperation(core, {"operationId":"list-prompt-queue","method":"GET","path":"/api/openapi/app/v1/sessions/{session_id}/prompt-queue","pathParams":["session_id"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, sessionsOps.listPromptQueue),
-      "update": bindOperation(core, {"operationId":"edit-queued-prompt","method":"PATCH","path":"/api/openapi/app/v1/sessions/{session_id}/prompt-queue/{prompt_id}","pathParams":["session_id","prompt_id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, sessionsOps.editQueuedPrompt),
-      "delete": bindOperation(core, {"operationId":"remove-queued-prompt","method":"DELETE","path":"/api/openapi/app/v1/sessions/{session_id}/prompt-queue/{prompt_id}","pathParams":["session_id","prompt_id"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":false,"media":["application/json"],"stream":false,"redirect":false}, sessionsOps.removeQueuedPrompt),
-    },
-    "questions": {
-      "respond": bindOperation(core, {"operationId":"answer-question","method":"POST","path":"/api/openapi/app/v1/sessions/{session_id}/question-response","pathParams":["session_id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, sessionsOps.answerQuestion),
-    },
-    "turns": {
-      "list": bindOperation(core, {"operationId":"list-turns","method":"GET","path":"/api/openapi/app/v1/sessions/{session_id}/turns","pathParams":["session_id"],"query":[{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"items","cursor":"cursor","next":"next_cursor","hasMore":"has_more"}}, sessionsOps.listTurns),
-      "iterate": bindIterator(core, {"operationId":"list-turns","method":"GET","path":"/api/openapi/app/v1/sessions/{session_id}/turns","pathParams":["session_id"],"query":[{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"items","cursor":"cursor","next":"next_cursor","hasMore":"has_more"}}, sessionsOps.listTurns),
-      "retrieve": bindOperation(core, {"operationId":"get-turn","method":"GET","path":"/api/openapi/app/v1/sessions/{session_id}/turns/{turn_id}","pathParams":["session_id","turn_id"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, sessionsOps.getTurn),
+  "native": {
+    "sessions": {
+      "list": bindOperation(core, {"operationId":"list-sessions","method":"GET","path":"/api/openapi/app/v1/sessions","pathParams":[],"query":[{"name":"name","required":false,"style":"form","explode":false},{"name":"status","required":false,"style":"form","explode":false},{"name":"updated_since","required":false,"style":"form","explode":false},{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"items","cursor":"cursor","next":"next_cursor","hasMore":"has_more"}}, sessionsOps.listSessions),
+      "iterate": bindIterator(core, {"operationId":"list-sessions","method":"GET","path":"/api/openapi/app/v1/sessions","pathParams":[],"query":[{"name":"name","required":false,"style":"form","explode":false},{"name":"status","required":false,"style":"form","explode":false},{"name":"updated_since","required":false,"style":"form","explode":false},{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"items","cursor":"cursor","next":"next_cursor","hasMore":"has_more"}}, sessionsOps.listSessions),
+      "create": bindOperation(core, {"operationId":"create-session","method":"POST","path":"/api/openapi/app/v1/sessions","pathParams":[],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, sessionsOps.createSession),
+      "pinned": {
+        "list": bindOperation(core, {"operationId":"list-pinned-sessions","method":"GET","path":"/api/openapi/app/v1/sessions/pinned","pathParams":[],"query":[{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"items","cursor":"cursor","next":"next_cursor","hasMore":"has_more"}}, sessionsOps.listPinnedSessions),
+        "iterate": bindIterator(core, {"operationId":"list-pinned-sessions","method":"GET","path":"/api/openapi/app/v1/sessions/pinned","pathParams":[],"query":[{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"items","cursor":"cursor","next":"next_cursor","hasMore":"has_more"}}, sessionsOps.listPinnedSessions),
+      },
+      "recent": {
+        "list": bindOperation(core, {"operationId":"list-recent-sessions","method":"GET","path":"/api/openapi/app/v1/sessions/recent","pathParams":[],"query":[{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"items","cursor":"cursor","next":"next_cursor","hasMore":"has_more"}}, sessionsOps.listRecentSessions),
+        "iterate": bindIterator(core, {"operationId":"list-recent-sessions","method":"GET","path":"/api/openapi/app/v1/sessions/recent","pathParams":[],"query":[{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"items","cursor":"cursor","next":"next_cursor","hasMore":"has_more"}}, sessionsOps.listRecentSessions),
+      },
+      "sandboxes": {
+        "retrieve": bindOperation(core, {"operationId":"get-sandbox-info","method":"GET","path":"/api/openapi/app/v1/sessions/sandboxes/{sandbox_id}/info","pathParams":["sandbox_id"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, sessionsOps.getSandboxInfo),
+      },
+      "modes": {
+        "list": bindOperation(core, {"operationId":"list-modes","method":"GET","path":"/api/openapi/app/v1/sessions/session-modes","pathParams":[],"query":[],"headers":[{"name":"Accept-Language","required":false}],"mode":"headers","parts":["headers"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, sessionsOps.listModes),
+      },
+      "voiceInput": {
+        "polish": bindOperation(core, {"operationId":"polish-voice-input","method":"POST","path":"/api/openapi/app/v1/sessions/voice-input/polish","pathParams":[],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, sessionsOps.polishVoiceInput),
+      },
+      "retrieve": bindOperation(core, {"operationId":"get-session","method":"GET","path":"/api/openapi/app/v1/sessions/{session_id}","pathParams":["session_id"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, sessionsOps.getSession),
+      "update": bindOperation(core, {"operationId":"rename-session","method":"PATCH","path":"/api/openapi/app/v1/sessions/{session_id}","pathParams":["session_id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, sessionsOps.renameSession),
+      "delete": bindOperation(core, {"operationId":"delete-session","method":"DELETE","path":"/api/openapi/app/v1/sessions/{session_id}","pathParams":["session_id"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":false,"media":["application/json"],"stream":false,"redirect":false}, sessionsOps.deleteSession),
+      "cancel": bindOperation(core, {"operationId":"cancel-turn","method":"POST","path":"/api/openapi/app/v1/sessions/{session_id}/cancel","pathParams":["session_id"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":false,"media":["application/json"],"stream":false,"redirect":false}, sessionsOps.cancelTurn),
+      "children": {
+        "list": bindOperation(core, {"operationId":"list-child-sessions","method":"GET","path":"/api/openapi/app/v1/sessions/{session_id}/children","pathParams":["session_id"],"query":[{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"items","cursor":"cursor","next":"next_cursor","hasMore":"has_more"}}, sessionsOps.listChildSessions),
+        "iterate": bindIterator(core, {"operationId":"list-child-sessions","method":"GET","path":"/api/openapi/app/v1/sessions/{session_id}/children","pathParams":["session_id"],"query":[{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"items","cursor":"cursor","next":"next_cursor","hasMore":"has_more"}}, sessionsOps.listChildSessions),
+      },
+      "events": {
+        "list": bindOperation(core, {"operationId":"list-events","method":"GET","path":"/api/openapi/app/v1/sessions/{session_id}/events","pathParams":["session_id"],"query":[{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"items","cursor":"cursor","next":"next_cursor","hasMore":"has_more"}}, sessionsOps.listEvents),
+        "iterate": bindIterator(core, {"operationId":"list-events","method":"GET","path":"/api/openapi/app/v1/sessions/{session_id}/events","pathParams":["session_id"],"query":[{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"items","cursor":"cursor","next":"next_cursor","hasMore":"has_more"}}, sessionsOps.listEvents),
+        "stream": bindOperation(core, {"operationId":"stream-events","method":"GET","path":"/api/openapi/app/v1/sessions/{session_id}/events/stream","pathParams":["session_id"],"query":[{"name":"cursor","required":false,"style":"form","explode":false},{"name":"include_status","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["text/event-stream"],"stream":true,"redirect":false}, sessionsOps.streamEvents),
+      },
+      "feedbackLogs": {
+        "create": bindOperation(core, {"operationId":"collect-feedback-logs","method":"POST","path":"/api/openapi/app/v1/sessions/{session_id}/feedback-logs","pathParams":["session_id"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":false,"media":["application/json"],"stream":false,"redirect":false}, sessionsOps.collectFeedbackLogs),
+      },
+      "output": {
+        "retrieve": bindOperation(core, {"operationId":"get-session-output","method":"GET","path":"/api/openapi/app/v1/sessions/{session_id}/output","pathParams":["session_id"],"query":[{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, sessionsOps.getSessionOutput),
+      },
+      "pin": bindOperation(core, {"operationId":"pin-session","method":"PATCH","path":"/api/openapi/app/v1/sessions/{session_id}/pin","pathParams":["session_id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, sessionsOps.pinSession),
+      "prompts": {
+        "create": bindOperation(core, {"operationId":"send-prompt","method":"POST","path":"/api/openapi/app/v1/sessions/{session_id}/prompt","pathParams":["session_id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, sessionsOps.sendPrompt),
+      },
+      "promptQueue": {
+        "list": bindOperation(core, {"operationId":"list-prompt-queue","method":"GET","path":"/api/openapi/app/v1/sessions/{session_id}/prompt-queue","pathParams":["session_id"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, sessionsOps.listPromptQueue),
+        "update": bindOperation(core, {"operationId":"edit-queued-prompt","method":"PATCH","path":"/api/openapi/app/v1/sessions/{session_id}/prompt-queue/{prompt_id}","pathParams":["session_id","prompt_id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, sessionsOps.editQueuedPrompt),
+        "delete": bindOperation(core, {"operationId":"remove-queued-prompt","method":"DELETE","path":"/api/openapi/app/v1/sessions/{session_id}/prompt-queue/{prompt_id}","pathParams":["session_id","prompt_id"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":false,"media":["application/json"],"stream":false,"redirect":false}, sessionsOps.removeQueuedPrompt),
+      },
+      "questions": {
+        "respond": bindOperation(core, {"operationId":"answer-question","method":"POST","path":"/api/openapi/app/v1/sessions/{session_id}/question-response","pathParams":["session_id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, sessionsOps.answerQuestion),
+      },
+      "turns": {
+        "list": bindOperation(core, {"operationId":"list-turns","method":"GET","path":"/api/openapi/app/v1/sessions/{session_id}/turns","pathParams":["session_id"],"query":[{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"items","cursor":"cursor","next":"next_cursor","hasMore":"has_more"}}, sessionsOps.listTurns),
+        "iterate": bindIterator(core, {"operationId":"list-turns","method":"GET","path":"/api/openapi/app/v1/sessions/{session_id}/turns","pathParams":["session_id"],"query":[{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"items","cursor":"cursor","next":"next_cursor","hasMore":"has_more"}}, sessionsOps.listTurns),
+        "retrieve": bindOperation(core, {"operationId":"get-turn","method":"GET","path":"/api/openapi/app/v1/sessions/{session_id}/turns/{turn_id}","pathParams":["session_id","turn_id"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, sessionsOps.getTurn),
+      },
     },
   },
   "scheduler": {
@@ -831,7 +835,7 @@ export function createAppResources(core: Transport): AppResources {
     "iterate": bindIterator(core, {"operationId":"appClaudeListAgents","method":"GET","path":"/api/openapi/app/v1/managed-agent/v1/agents","pathParams":[],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false},{"name":"created_at_gte","required":false,"style":"form","explode":false},{"name":"created_at_lte","required":false,"style":"form","explode":false},{"name":"include_archived","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"defaultHeaders":{"anthropic-version":"2026-10-21","anthropic-beta":"managed-agents-2026-04-01"},"redirect":false,"pagination":{"kind":"cursor","items":"data","cursor":"page","next":"next_page"}}, assetsOps.appClaudeListAgents),
     "retrieve": bindOperation(core, {"operationId":"appClaudeGetAgent","method":"GET","path":"/api/openapi/app/v1/managed-agent/v1/agents/{agent_id}","pathParams":["agent_id"],"query":[{"name":"version","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"defaultHeaders":{"anthropic-version":"2026-10-21","anthropic-beta":"managed-agents-2026-04-01"},"redirect":false}, assetsOps.appClaudeGetAgent),
   },
-  "managedSessions": {
+  "sessions": {
     "list": bindOperation(core, {"operationId":"appClaudeListSessions","method":"GET","path":"/api/openapi/app/v1/managed-agent/v1/sessions","pathParams":[],"query":[{"name":"limit","required":false,"style":"form","explode":false},{"name":"page","required":false,"style":"form","explode":false},{"name":"agent_id","required":false,"style":"form","explode":false},{"name":"agent_version","required":false,"style":"form","explode":false},{"name":"order","required":false,"style":"form","explode":false},{"name":"include_archived","required":false,"style":"form","explode":false},{"name":"statuses","required":false,"style":"form","explode":false},{"name":"created_at[gt]","required":false,"style":"form","explode":false},{"name":"created_at[gte]","required":false,"style":"form","explode":false},{"name":"created_at[lt]","required":false,"style":"form","explode":false},{"name":"created_at[lte]","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"defaultHeaders":{"anthropic-version":"2026-10-21","anthropic-beta":"managed-agents-2026-04-01"},"redirect":false,"pagination":{"kind":"cursor","items":"data","cursor":"page","next":"next_page","hasMore":"has_more"}}, managedSessionsOps.appClaudeListSessions),
     "iterate": bindIterator(core, {"operationId":"appClaudeListSessions","method":"GET","path":"/api/openapi/app/v1/managed-agent/v1/sessions","pathParams":[],"query":[{"name":"limit","required":false,"style":"form","explode":false},{"name":"page","required":false,"style":"form","explode":false},{"name":"agent_id","required":false,"style":"form","explode":false},{"name":"agent_version","required":false,"style":"form","explode":false},{"name":"order","required":false,"style":"form","explode":false},{"name":"include_archived","required":false,"style":"form","explode":false},{"name":"statuses","required":false,"style":"form","explode":false},{"name":"created_at[gt]","required":false,"style":"form","explode":false},{"name":"created_at[gte]","required":false,"style":"form","explode":false},{"name":"created_at[lt]","required":false,"style":"form","explode":false},{"name":"created_at[lte]","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"defaultHeaders":{"anthropic-version":"2026-10-21","anthropic-beta":"managed-agents-2026-04-01"},"redirect":false,"pagination":{"kind":"cursor","items":"data","cursor":"page","next":"next_page","hasMore":"has_more"}}, managedSessionsOps.appClaudeListSessions),
     "create": bindOperation(core, {"operationId":"appClaudeCreateSession","method":"POST","path":"/api/openapi/app/v1/managed-agent/v1/sessions","pathParams":[],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"defaultHeaders":{"anthropic-version":"2026-10-21","anthropic-beta":"managed-agents-2026-04-01"},"redirect":false}, managedSessionsOps.appClaudeCreateSession),

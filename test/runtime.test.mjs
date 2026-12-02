@@ -32,9 +32,15 @@ test('session model discovery preserves one-argument request options and accepts
     seen.push([init.headers.get('x-request-id'), init.headers.get('accept-language')]);
     return json({ items: [] });
   });
-  await client.sessions.modes.list({ requestId: 'legacy-options' });
-  await client.sessions.modes.list({ 'Accept-Language': 'zh-CN' }, { requestId: 'with-locale' });
-  await assert.rejects(client.sessions.modes.list({ signal: AbortSignal.abort() }), APIAbortError);
+  await client.native.sessions.modes.list({ requestId: 'legacy-options' });
+  await client.native.sessions.modes.list(
+    { 'Accept-Language': 'zh-CN' },
+    { requestId: 'with-locale' },
+  );
+  await assert.rejects(
+    client.native.sessions.modes.list({ signal: AbortSignal.abort() }),
+    APIAbortError,
+  );
   assert.deepEqual(seen, [
     ['legacy-options', null],
     ['with-locale', 'zh-CN'],
@@ -68,7 +74,7 @@ test('one logical write is shared by await, then and withResponse', async () => 
     calls++;
     return json({ id: 'session' });
   });
-  const req = client.sessions.create({ name: 'test' });
+  const req = client.native.sessions.create({ name: 'test' });
   assert.equal(calls, 0);
   const [a, b, c] = await Promise.all([req, req, req.withResponse()]);
   assert.equal(calls, 1);
@@ -84,8 +90,8 @@ test('clients keep credentials separate and suppress cookies and redirects', asy
     return json({});
   };
   await Promise.all([
-    app(fetch).sessions.list(),
-    app(fetch, { accessToken: 'other' }).sessions.list(),
+    app(fetch).native.sessions.list(),
+    app(fetch, { accessToken: 'other' }).native.sessions.list(),
     admin(fetch).users.list(),
   ]);
   assert.deepEqual(seen.map((x) => x.headers.get('authorization')).sort(), [
@@ -112,7 +118,10 @@ test('native managed agent ID and enterprise preflight are passed unchanged', as
     accepted_optional_digest: 'accepted',
   };
   await client.aiAssets.agents.preflight(selection);
-  await client.sessions.create({ initial_prompt: { text: 'task' }, agent_id: selection.agent_id });
+  await client.native.sessions.create({
+    initial_prompt: { text: 'task' },
+    agent_id: selection.agent_id,
+  });
   assert.equal(
     seen[0][0],
     'https://api.example.test/api/openapi/app/v1/ai-assets/agents/preflight',
@@ -134,10 +143,10 @@ test('path and query encoding preserve false, arrays, text and null bodies', asy
   await app(async (url, init) => {
     assert.equal(new URL(url).pathname, '/api/openapi/app/v1/sessions/a%2Fb%20%E4%B8%AD');
     return json({});
-  }).sessions.retrieve('a/b 中');
+  }).native.sessions.retrieve('a/b 中');
   await assert.rejects(client.users.list({ page: Number.MAX_SAFE_INTEGER + 1 }), /safe JSON range/);
   await assert.rejects(client.users.list({ unknown_filter: 'x' }), /Unknown query/);
-  await assert.rejects(app(fetch).sessions.retrieve('..'), /invalid path/);
+  await assert.rejects(app(fetch).native.sessions.retrieve('..'), /invalid path/);
 });
 test('required/unsupported idempotency validation happens before fetch', async () => {
   let calls = 0;
@@ -147,7 +156,7 @@ test('required/unsupported idempotency validation happens before fetch', async (
   });
   await assert.rejects(client.drive.directUploads.create({ path: 'x', size: 1 }), /idempotencyKey/);
   await assert.rejects(
-    client.sessions.list({}, { idempotencyKey: 'not-supported' }),
+    client.native.sessions.list({}, { idempotencyKey: 'not-supported' }),
     /does not support/,
   );
   assert.equal(calls, 0);
@@ -161,7 +170,7 @@ test('accepted non-idempotent writes are never replayed after response loss', as
     },
     { maxRetries: 8 },
   );
-  await assert.rejects(client.sessions.create({ name: 'task' }), /connection failed/);
+  await assert.rejects(client.native.sessions.create({ name: 'task' }), /connection failed/);
   assert.equal(accepted, 1);
 });
 test('keyed writes retry with exactly the same key and serialized body', async () => {
@@ -197,7 +206,7 @@ test('authentication and conflicts preserve error detail and never refresh or re
         return json(body, status);
       },
     });
-    await assert.rejects(client.sessions.list(), (e) => {
+    await assert.rejects(client.native.sessions.list(), (e) => {
       assert.ok(e instanceof Ctor);
       assert.equal(e.status, status);
       assert.equal(e.code, 'owner_code');
@@ -220,9 +229,9 @@ test('token provider timeout and abort release callers even if provider ignores 
       return json({});
     },
   });
-  await assert.rejects(client.sessions.list({}, { timeout: 15 }), APITimeoutError);
+  await assert.rejects(client.native.sessions.list({}, { timeout: 15 }), APITimeoutError);
   const c = new AbortController();
-  const result = client.sessions.list({}, { signal: c.signal }).withResponse();
+  const result = client.native.sessions.list({}, { signal: c.signal }).withResponse();
   c.abort();
   await assert.rejects(result, APIAbortError);
   assert.equal(calls, 0);
@@ -240,7 +249,7 @@ test('provider failures are not retried or transformed into HTTP authentication'
       throw new Error('must not fetch');
     },
   });
-  await assert.rejects(client.sessions.list(), (e) => e === failure);
+  await assert.rejects(client.native.sessions.list(), (e) => e === failure);
   assert.equal(providers, 1);
 });
 test('Retry-After never exceeds total budget and abort interrupts backoff', async () => {
@@ -249,11 +258,11 @@ test('Retry-After never exceeds total budget and abort interrupts backoff', asyn
     calls++;
     return json({}, 429, { 'retry-after': '20' });
   });
-  await assert.rejects(client.sessions.list({}, { timeout: 40 }), (e) => e.status === 429);
+  await assert.rejects(client.native.sessions.list({}, { timeout: 40 }), (e) => e.status === 429);
   assert.equal(calls, 1);
   const c = new AbortController();
   const req = app(async () => json({}, 503, { 'retry-after': '2' }))
-    .sessions.list({}, { signal: c.signal })
+    .native.sessions.list({}, { signal: c.signal })
     .withResponse();
   setTimeout(() => c.abort(), 20);
   await assert.rejects(req, APIAbortError);
@@ -271,7 +280,7 @@ test('JSON body consumption shares the total deadline', async () => {
         { headers: { 'content-type': 'application/json' } },
       ),
   );
-  await assert.rejects(client.sessions.list({}, { timeout: 15 }), APITimeoutError);
+  await assert.rejects(client.native.sessions.list({}, { timeout: 15 }), APITimeoutError);
   assert.equal(cancelled, true);
 });
 test('malformed successful bodies fail without a second request', async () => {
@@ -284,7 +293,7 @@ test('malformed successful bodies fail without a second request', async () => {
       app(async () => {
         calls++;
         return response();
-      }).sessions.list(),
+      }).native.sessions.list(),
       APIProtocolError,
     );
     assert.equal(calls, 1);
@@ -297,7 +306,7 @@ test('diagnostics contain metadata only and callback exceptions are isolated', a
       events.push(e);
       throw Error('callback');
     },
-  }).sessions.retrieve('sensitive-id', { requestId: 'trace' });
+  }).native.sessions.retrieve('sensitive-id', { requestId: 'trace' });
   const text = JSON.stringify(events);
   assert.ok(!text.includes('sensitive-id'));
   assert.ok(!text.includes('member'));
@@ -314,7 +323,9 @@ test('cursor iteration is lazy, preserves filters and honors has_more', async ()
         : { items: [{ id: 2 }], next_cursor: 0, has_more: false },
     );
   });
-  const iterator = client.sessions.iterate({ name: 'filter', limit: 1 })[Symbol.asyncIterator]();
+  const iterator = client.native.sessions
+    .iterate({ name: 'filter', limit: 1 })
+    [Symbol.asyncIterator]();
   assert.equal(seen.length, 0);
   assert.equal((await iterator.next()).value.id, 1);
   assert.equal(seen.length, 1);
@@ -331,14 +342,14 @@ test('repeated/unsafe cursors stop instead of looping or rounding', async () => 
     return json({ items: [], next_cursor: 'same', has_more: true });
   });
   await assert.rejects(async () => {
-    for await (const _ of client.sessions.iterate()) {
+    for await (const _ of client.native.sessions.iterate()) {
     }
   }, /did not advance/);
   assert.equal(calls, 2);
   await assert.rejects(async () => {
     for await (const _ of app(async () =>
       json({ items: [], next_cursor: 9007199254740992, has_more: true }),
-    ).sessions.events.iterate('s')) {
+    ).native.sessions.events.iterate('s')) {
     }
   }, /safe JSON range/);
 });
@@ -367,7 +378,7 @@ test('abort before the first request never calls fetch', async () => {
     app(async () => {
       calls++;
       return json({});
-    }).sessions.list({}, { signal: c.signal }),
+    }).native.sessions.list({}, { signal: c.signal }),
     APIAbortError,
   );
   assert.equal(calls, 0);
@@ -379,7 +390,7 @@ test('nullable/omitted wire fields and partial failure envelopes are preserved',
     request = JSON.parse(init.body);
     return json({ success: false, result: { failed: ['image'] }, unknown_added_field: 'kept' });
   });
-  const result = await client.sessions.update('s', body);
+  const result = await client.native.sessions.update('s', body);
   assert.deepEqual(request, { name: null });
   assert.equal(result.success, false);
   assert.equal(result.unknown_added_field, 'kept');
@@ -388,7 +399,7 @@ test('non-JSON gateway errors retain body, status and trace', async () => {
   await assert.rejects(
     app(
       async () => new Response('gateway down', { status: 502, headers: { 'x-request-id': 'gw' } }),
-    ).sessions.list({}, { maxRetries: 0 }),
+    ).native.sessions.list({}, { maxRetries: 0 }),
     (e) => e.status === 502 && e.body === 'gateway down' && e.requestId === 'gw',
   );
 });

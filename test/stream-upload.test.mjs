@@ -38,7 +38,7 @@ test('SSE parses split UTF-8, CRLF, comments, multiline data, unknown events and
   const source =
     ': heart beat\r\nevent: future_event\r\nid: 900719925474099312345\r\nretry: 2000\r\ndata: {"text":\r\ndata: "中文"}\r\n\r\n' +
     done;
-  const stream = await app(async () => sse(source)).sessions.events.stream('s');
+  const stream = await app(async () => sse(source)).native.sessions.events.stream('s');
   const frames = [];
   for await (const e of stream) frames.push(e);
   assert.equal(frames.length, 2);
@@ -52,7 +52,7 @@ test('prompt_response and business execution errors do not end a subscription', 
   const text =
     'event: session_event\ndata: {"type":"result","sub_type":"prompt_response","raw":{"error":"business"}}\n\nevent: session_status\ndata: {"status":"action_required"}\n\n' +
     done;
-  const stream = await app(async () => sse(text)).sessions.events.stream('s');
+  const stream = await app(async () => sse(text)).native.sessions.events.stream('s');
   const events = [];
   for await (const e of stream) events.push(e.event);
   assert.deepEqual(events, ['session_event', 'session_status', 'done']);
@@ -66,20 +66,24 @@ test('SSE EOF is a failure; explicit recovery uses the caller processed id witho
     return sse(calls === 1 ? 'event: session_event\nid: 71\ndata: {"seq_ids":[70,71]}\n\n' : done);
   });
   let processed;
-  const first = await client.sessions.events.stream('s');
+  const first = await client.native.sessions.events.stream('s');
   await assert.rejects(async () => {
     for await (const e of first) processed = e.id;
   }, StreamError);
   assert.equal(calls, 1);
   assert.equal(processed, '71');
-  for await (const _ of await client.sessions.events.stream('s', {}, { lastEventId: processed })) {
+  for await (const _ of await client.native.sessions.events.stream(
+    's',
+    {},
+    { lastEventId: processed },
+  )) {
   }
   assert.deepEqual(ids, [null, '71']);
 });
 test('SSE subscription errors preserve raw error details', async () => {
   const stream = await app(async () =>
     sse('event: error\ndata: {"code":"resync_required","resume_from":3}\n\n'),
-  ).sessions.events.stream('s');
+  ).native.sessions.events.stream('s');
   await assert.rejects(
     async () => {
       for await (const _ of stream) {
@@ -102,7 +106,7 @@ test('SSE break, close and AbortSignal release the reader without server cancell
     const stream = await app(async () => {
       calls++;
       return sse('event: future\ndata: {}\n\n', { open: true, onCancel: () => cancelled++ });
-    }).sessions.events.stream('s', {}, { signal: control.signal });
+    }).native.sessions.events.stream('s', {}, { signal: control.signal });
     if (mode === 'break') {
       for await (const _ of stream) break;
     }
@@ -123,7 +127,7 @@ test('SSE idle timeout releases an unresponsive reader', async () => {
   let cancelled = false;
   const stream = await app(async () =>
     sse('', { open: true, onCancel: () => (cancelled = true) }),
-  ).sessions.events.stream('s', {}, { idleTimeout: 10 });
+  ).native.sessions.events.stream('s', {}, { idleTimeout: 10 });
   await assert.rejects(async () => {
     for await (const _ of stream) {
     }
@@ -137,11 +141,11 @@ test('SSE rejects conflicting cursors before fetch and handles CR-only frames', 
     return sse(done.replaceAll('\n', '\r'));
   });
   await assert.rejects(
-    client.sessions.events.stream('s', { cursor: 1 }, { lastEventId: '2' }),
+    client.native.sessions.events.stream('s', { cursor: 1 }, { lastEventId: '2' }),
     /must agree/,
   );
   assert.equal(calls, 0);
-  for await (const _ of await client.sessions.events.stream(
+  for await (const _ of await client.native.sessions.events.stream(
     's',
     { cursor: 2 },
     { lastEventId: '02' },
@@ -152,17 +156,20 @@ test('SSE rejects conflicting cursors before fetch and handles CR-only frames', 
 test('invalid known event JSON and wrong content types fail explicitly', async () => {
   const stream = await app(async () =>
     sse('event: done\ndata: invalid\n\n'),
-  ).sessions.events.stream('s');
+  ).native.sessions.events.stream('s');
   await assert.rejects(async () => {
     for await (const _ of stream) {
     }
   }, APIProtocolError);
-  await assert.rejects(app(async () => json({})).sessions.events.stream('s'), APIProtocolError);
+  await assert.rejects(
+    app(async () => json({})).native.sessions.events.stream('s'),
+    APIProtocolError,
+  );
 });
 test('an unterminated done frame is not accepted as completion', async () => {
   const stream = await app(async () =>
     sse('event: done\ndata: {"reason":"session_terminated"}\n'),
-  ).sessions.events.stream('s');
+  ).native.sessions.events.stream('s');
   await assert.rejects(async () => {
     for await (const _ of stream) {
     }
@@ -188,7 +195,7 @@ test('heartbeat comments reset the SSE idle budget without producing frames', as
     }),
     { headers: { 'content-type': 'text/event-stream' } },
   );
-  const stream = await app(async () => response).sessions.events.stream(
+  const stream = await app(async () => response).native.sessions.events.stream(
     's',
     {},
     { idleTimeout: 30 },
