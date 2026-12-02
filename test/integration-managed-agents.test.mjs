@@ -178,7 +178,7 @@ function harness(fault = {}) {
   };
 
   const app = {
-    managedAgents: {},
+    agents: {},
     sessions: {},
     aiAssets: {
       agents: {},
@@ -187,10 +187,10 @@ function harness(fault = {}) {
     },
     native: { sessions: {} },
   };
-  app.managedAgents.list = call('assets', 'managedAgents.list', () => ({
+  app.agents.list = call('assets', 'agents.list', () => ({
     data: [...agents.values()],
   }));
-  app.managedAgents.retrieve = call('assets', 'managedAgents.retrieve', (id, params) =>
+  app.agents.retrieve = call('assets', 'agents.retrieve', (id, params) =>
     clone(versions.find((v) => v.id === id && v.version === params?.version) ?? get(agents, id)),
   );
   for (const resource of ['list', 'retrieve', 'preflight'])

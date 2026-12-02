@@ -73,7 +73,8 @@ test('managed session lifecycle uses public IDs, automatic protocol headers and 
       'request-id': 'managed-request',
     });
   });
-  await client.managedAgents.retrieve('agent_a/b', { version: 3 });
+  await client.agents.retrieve('agent_a/b', { version: 3 });
+  assert.equal('managedAgents' in client, false);
   const body = {
     agent: { type: 'agent', id: 'agent_a/b', version: 3 },
     initial_events: [{ type: 'user.message', content: [{ type: 'text', text: '开始' }] }],
@@ -192,7 +193,7 @@ test('all three managed list iterators preserve opaque cursors and caller filter
           : { limit: 1, order: 'asc' };
     const iter =
       resource === 'agents'
-        ? client.managedAgents.iterate(params)
+        ? client.agents.iterate(params)
         : resource === 'sessions'
           ? client.sessions.iterate(params)
           : client.sessions.events.iterate('s', params);

@@ -1,7 +1,7 @@
 import { QwenWorkApp } from '../src/app/index.js';
 
 export async function listManagedAgents(app: QwenWorkApp) {
-  for await (const agent of app.managedAgents.iterate({ limit: 20 })) {
+  for await (const agent of app.agents.iterate({ limit: 20 })) {
     // Use this opaque ID unchanged, including any agent_ prefix.
     console.log(agent.id, agent.version, agent.name);
   }

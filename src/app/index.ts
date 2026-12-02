@@ -6,7 +6,7 @@ import { ManagedAgentEventStream } from '../helpers/managed-agent-stream.js';
 import { bindUpload, type UploadFile } from '../helpers/upload.js';
 
 /**
- * `sessions` exposes the Managed Agents-compatible protocol. `native.sessions`
+ * `agents` and `sessions` expose the Managed Agents-compatible protocol. `native.sessions`
  * exposes QwenWork's native protocol over the same server-side session resources.
  */
 export interface QwenWorkApp extends Omit<AppResources, 'drive'> {}

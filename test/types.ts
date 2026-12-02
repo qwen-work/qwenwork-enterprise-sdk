@@ -1,6 +1,10 @@
 import { QwenWorkAdmin } from '../src/admin/index.js';
 import {
   QwenWorkApp,
+  type AgentsListParams,
+  type AgentsListResponse,
+  type AgentsRetrieveParams,
+  type AgentsRetrieveResponse,
   type NativeSessionsCreateParams,
   type NativeSessionsEventsStreamResponse,
   type SessionsCreateParams,
@@ -58,7 +62,13 @@ app.native.sessions.create({
   agent_id: 'agent_a',
 });
 app.aiAssets.agents.preflight({ agent_id: 'agent_a' });
-app.managedAgents.list({ limit: 20 });
+const agentListParams: AgentsListParams = { limit: 20 };
+const agentPage: PromiseLike<AgentsListResponse> = app.agents.list(agentListParams);
+void agentPage;
+// @ts-expect-error the former App Agent resource has moved to agents
+void app.managedAgents;
+// @ts-expect-error App Agent types now use the Agents prefix
+type PreviousAgentsListParams = import('../src/app/index.js').ManagedAgentsListParams;
 app.native.sessions.modes.list({ signal: new AbortController().signal });
 app.native.sessions.modes.list({ 'Accept-Language': 'zh-CN' }, { timeout: 5000 });
 app.aiAssets.connectors.connection.retrieve('public', 'connector');
@@ -66,7 +76,12 @@ const fixedConnector = app.aiAssets.agentAuthorizations.versions.connectors.conn
 fixedConnector.retrieve('agent_a', 1, 'org', 'connector');
 // @ts-expect-error managed Agent versions can pin only organization connectors
 fixedConnector.retrieve('agent_a', 1, 'public', 'connector');
-app.managedAgents.retrieve('agent_a', { version: 2 });
+const agentRetrieveParams: AgentsRetrieveParams = { version: 2 };
+const agentDetails: PromiseLike<AgentsRetrieveResponse> = app.agents.retrieve(
+  'agent_a',
+  agentRetrieveParams,
+);
+void agentDetails;
 app.sessions.create({ agent: 'agent_a' });
 app.sessions.create({
   agent: { type: 'agent', id: 'agent_a', version: 2 },
