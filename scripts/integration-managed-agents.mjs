@@ -38,9 +38,7 @@ export async function managedAgentChecks(ctx, admin, app, fixtures = {}) {
     modes = await read('sessions', 'native.sessions.modes.list', () =>
       app.native.sessions.modes.list(),
     );
-    catalog = await read('assets', 'managedAgents.list', () =>
-      app.managedAgents.list({ limit: 2 }),
-    );
+    catalog = await read('assets', 'agents.list', () => app.agents.list({ limit: 2 }));
     await read('managedSessions', 'sessions.list', () => app.sessions.list({ limit: 2 }));
   }
 
@@ -244,8 +242,8 @@ export async function managedAgentChecks(ctx, admin, app, fixtures = {}) {
       );
       await step(
         'assets',
-        'managedAgents.retrieve',
-        () => app.managedAgents.retrieve(sessionAgent.id, { version: sessionAgent.version }),
+        'agents.retrieve',
+        () => app.agents.retrieve(sessionAgent.id, { version: sessionAgent.version }),
         (data) =>
           assert.equal(
             data.version,
@@ -531,14 +529,13 @@ async function selectAppAgent(ctx, app, catalog, configured) {
   return ctx.run('managed-app-agent-selection', async (record) => {
     async function* candidates() {
       if (configured?.agent_id) {
-        yield await app.managedAgents.retrieve(configured.agent_id, {
+        yield await app.agents.retrieve(configured.agent_id, {
           version: configured.agent_version,
         });
         return;
       }
       yield* catalog.data ?? [];
-      if (catalog.next_page)
-        yield* app.managedAgents.iterate({ limit: 20, page: catalog.next_page });
+      if (catalog.next_page) yield* app.agents.iterate({ limit: 20, page: catalog.next_page });
     }
     for await (const item of candidates()) {
       const marked =

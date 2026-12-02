@@ -6272,7 +6272,7 @@
     "method": "GET",
     "path": "/api/openapi/app/v1/managed-agent/v1/agents",
     "plane": "app",
-    "resource": "managedAgents.list",
+    "resource": "agents.list",
     "idempotency": "none",
     "retry": true,
     "pagination": {
@@ -6295,7 +6295,7 @@
     "method": "GET",
     "path": "/api/openapi/app/v1/managed-agent/v1/agents/{agent_id}",
     "plane": "app",
-    "resource": "managedAgents.retrieve",
+    "resource": "agents.retrieve",
     "idempotency": "none",
     "retry": true,
     "pagination": null,

@@ -135,6 +135,8 @@ const api = createServer(async (req, res) => {
       return;
     }
     const body = JSON.parse(Buffer.concat(chunks).toString() || '{}');
+    if (new URL(req.url, 'http://mock.test').pathname.endsWith('/agents'))
+      return send({ data: [{ id: 'agent_a', type: 'agent', version: 1 }], next_page: null });
     if (body.agent?.version === 999)
       return send({ type: 'error', error: { type: 'invalid_request_error' } }, 409);
     return send({ id: 'mock-managed-session', type: 'session', status: 'running' });
@@ -276,8 +278,10 @@ try {
           const redirect = await client.drive.shares.content.retrieve('share', {
             disposition: 'attachment',
           });
+          const agents = await client.agents.list({ limit: 20 });
+          const agent = agents.data[0];
           const managed = await client.sessions.create({
-            agent: { type: 'agent', id: 'agent_a', version: 1 },
+            agent: { type: 'agent', id: agent.id, version: agent.version },
             initial_events: [{ type: 'user.message', content: [{ type: 'text', text: 'task' }] }],
           });
           const managedStream = await client.sessions.events.stream(
@@ -313,6 +317,7 @@ try {
             redirectStatus: redirect.status,
             location: redirect.headers.get('location'),
             managed,
+            agents,
             managedEvents,
             managedCheckpoint: managedStream.lastEventId,
             conflict,
@@ -332,6 +337,7 @@ try {
       assert.equal(result.redirectStatus, 0);
       assert.equal(result.location, null);
       assert.equal(result.managed.id, 'mock-managed-session');
+      assert.equal(result.agents.data[0].id, 'agent_a');
       assert.equal(result.managedEvents[0].kind, 'known');
       assert.equal(result.managedEvents[0].data.content[0].text, '中文');
       assert.equal(result.managedCheckpoint, 'opaque_checkpoint-1');

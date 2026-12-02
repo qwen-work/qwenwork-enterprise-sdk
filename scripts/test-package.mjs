@@ -51,6 +51,8 @@ let calls=0;
 const app=new QwenWorkApp({baseURL:'https://mock.test',accessToken:'member',fetch:async(url)=>{calls++;return Response.json(new URL(url).pathname.includes('/managed-agent/')?{data:[],has_more:false,next_page:null}:{items:[],has_more:false,next_cursor:0});}});
 assert.deepEqual((await app.native.sessions.list()).items,[]);assert.equal(calls,1);
 assert.deepEqual((await app.sessions.list()).data,[]);assert.equal(calls,2);
+assert.deepEqual((await app.agents.list()).data,[]);assert.equal(calls,3);
+assert.equal('managedAgents' in app,false);
 assert.equal('managedSessions' in app,false);
 assert.equal(typeof new QwenWorkAdmin({baseURL:'https://mock.test',apiKey:'key'}).users.list,'function');
 assert.throws(()=>require('qwenwork-enterprise-managed-agent-sdk/core/transport'),/not defined|not exported/);
@@ -63,10 +65,18 @@ await writeFile(
 );
 for (const file of ['esm.mjs', 'cjs.cjs'])
   execFileSync(process.execPath, [file], { cwd: consumer, stdio: 'inherit' });
-const source = `import { QwenWorkApp } from 'qwenwork-enterprise-managed-agent-sdk/app';
+const source = `import { QwenWorkApp, type AgentsListParams, type AgentsListResponse, type AgentsRetrieveParams, type AgentsRetrieveResponse } from 'qwenwork-enterprise-managed-agent-sdk/app';
 import { QwenWorkAdmin } from 'qwenwork-enterprise-managed-agent-sdk/admin';
 const app = new QwenWorkApp({baseURL:'https://mock.test',accessToken:'member'});
 const admin = new QwenWorkAdmin({baseURL:'https://mock.test',apiKey:'key'});
+const agentListParams: AgentsListParams = {limit:20};
+const agentPage: PromiseLike<AgentsListResponse> = app.agents.list(agentListParams);
+const agentRetrieveParams: AgentsRetrieveParams = {version:1};
+const agentDetails: PromiseLike<AgentsRetrieveResponse> = app.agents.retrieve('agent_a',agentRetrieveParams);
+// @ts-expect-error the former App Agent resource is no longer public
+app.managedAgents.list();
+// @ts-expect-error App Agent types now use the Agents prefix
+type PreviousAgentsListParams = import('qwenwork-enterprise-managed-agent-sdk/app').ManagedAgentsListParams;
 app.native.sessions.create({initial_prompt:{text:'hello'},agent_id:'agent_a'});
 app.sessions.create({agent:{type:'agent',id:'agent_a',version:1}});
 app.sessions.events.send('session',{events:[{type:'user.interrupt'}]});

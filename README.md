@@ -10,7 +10,7 @@ TypeScript and JavaScript SDK for QwenWork Enterprise. Build applications that r
 npm install qwenwork-enterprise-managed-agent-sdk
 ```
 
-The default installation uses the stable `latest` channel. To try development builds, use `npm install qwenwork-enterprise-managed-agent-sdk@dev`. For a specific release, append its version, for example `@0.1.2`.
+The default installation uses the stable `latest` channel. To try development builds, use `npm install qwenwork-enterprise-managed-agent-sdk@dev`. For a specific release, append its version, for example `@0.1.3`.
 
 Supports Node.js 22+ (tested on 22 and 24), TypeScript 5.5+, ESM, and CommonJS. The App client also supports modern browsers. There are no runtime npm dependencies.
 
@@ -35,7 +35,7 @@ const app = new QwenWorkApp({
   accessToken: 'your-user-access-token',
 });
 
-const agents = await app.managedAgents.list({ limit: 20 });
+const agents = await app.agents.list({ limit: 20 });
 const agent = agents.data?.[0];
 if (!agent) throw new Error('No available Agent');
 
@@ -48,7 +48,7 @@ const session = await app.sessions.create({
 console.log(session.id, session.status);
 ```
 
-`app.sessions` uses the supported Claude Managed Agents-compatible session and event API. It calls your QwenWork enterprise endpoint with your user token; the SDK supplies the protocol version headers. The Agent loop runs on the platform. Compatibility is limited to the operations and fields exposed by this SDK.
+`app.agents` and `app.sessions` use the supported Claude Managed Agents-compatible Agent, session, and event APIs. They call your QwenWork enterprise endpoint with your user token; the SDK supplies the protocol version headers. Use `app.agents.retrieve(agent.id, { version: agent.version })` to read a specific Agent version, or `app.agents.iterate({ limit: 20 })` to page through available Agents. The Agent loop runs on the platform. Compatibility is limited to the operations and fields exposed by this SDK.
 
 The initial message is already submitted. Creation confirms acceptance, not task completion; do not send the same message again. Omit `initial_events` to create an idle session. For later messages:
 
@@ -174,18 +174,20 @@ The default total request timeout is 30 seconds, with at most two retries for el
 
 `.withResponse()` also returns the raw `response`; its JSON body has already been consumed. Awaiting the same request object again reuses the same operation. For methods that return a file `Response`, consume or cancel its body. For browser downloads that need an explicit URL, use `app.drive.shares.download.retrieve`.
 
-## Migrate from qwenwork-enterprise-sdk
+## Migration
 
-Install `qwenwork-enterprise-managed-agent-sdk` and update imports, including `/app` and `/admin`. The GitHub repository remains `qwen-work/qwenwork-enterprise-sdk`.
+If you use `qwenwork-enterprise-sdk`, install `qwenwork-enterprise-managed-agent-sdk` and update imports, including `/app` and `/admin`. The GitHub repository remains `qwen-work/qwenwork-enterprise-sdk`. When upgrading from `0.1.2`, only the Agent entrypoint and App Agent types below change; the session migration already applies in `0.1.2`.
 
 | Previous API                                | Current API             |
 | ------------------------------------------- | ----------------------- |
+| `app.managedAgents.*`                       | `app.agents.*`          |
+| App `ManagedAgents*` parameter/response types | App `Agents*`          |
 | `app.managedSessions.*`                     | `app.sessions.*`        |
 | `app.sessions.*`                            | `app.native.sessions.*` |
 | `ManagedSessions*` parameter/response types | `Sessions*`             |
 | `Sessions*` parameter/response types        | `NativeSessions*`       |
 
-This is a breaking change to the JavaScript API. Move native calls under `app.native.sessions` before using the new `app.sessions`; do not pass native request bodies to the Managed Agents protocol. Existing server-side Agent and session IDs remain unchanged. `QwenWorkApp`, `QwenWorkAdmin`, and the other resource groups retain their names.
+This is a breaking change to the JavaScript API. Move native calls under `app.native.sessions` before using the new `app.sessions`; do not pass native request bodies to the Managed Agents protocol. Existing server-side Agent and session IDs remain unchanged. `QwenWorkApp`, `QwenWorkAdmin`, and the other resource groups retain their names. Admin Agent management continues to use `admin.managedAgents` and its types from the `/admin` entrypoint.
 
 ## Help and contributing
 

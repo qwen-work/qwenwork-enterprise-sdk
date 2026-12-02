@@ -25,7 +25,7 @@
 | App / native.sessions | 24 | 普通与托管 Agent 会话、Prompt、排队、回合、产物、事件历史、SSE、语音文本润色；不含三个 WebSocket 操作 |
 | App / scheduler | 15 | 计划任务、执行记录、立即执行、重跑和会话分组 |
 | App / ai-assets | 38 | 目录、安装、偏好、连接器授权、技能/套件提审，以及旧智能体查询、依赖预检与固定版本授权 |
-| App / managedAgents | 2 | 企业智能体列表与版本详情 |
+| App / agents | 2 | 企业智能体列表与版本详情 |
 | App / sessions | 8 | 会话创建/列表/详情/更新/软删除，事件发送/历史/SSE |
 | App / drive | 38 | 文件、目录、资料中心、分享、容量及 OSS 直传 |
 | App / quota、billings | 2 | 个人额度与积分流水 |
@@ -55,7 +55,7 @@ Admin 的集合由[管理生成契约](https://gitlab-qw-enterprise.aliyun-inc.c
 
 ### 2.4 托管 Agent 运行
 
-2026-11-26 扩展的能力如下，资源名使用 2026-12-02 调整后的命名：APP 提供独立 `managedAgents` 查询与 `sessions` 会话/事件能力，使用用户 Access Token。原生 `native.sessions.create` 通过 `agent_id` 选择企业 Agent，旧 `managed_agent` DTO 已由上游移除；管理与员工端 Environment 操作同步移除。服务器解析默认运行配置，不由 SDK 代选资源或操作授权。
+2026-11-26 扩展的能力如下，资源名使用 2026-12-02 调整后的命名：APP 提供独立 `agents` 查询与 `sessions` 会话/事件能力，使用用户 Access Token。原生 `native.sessions.create` 通过 `agent_id` 选择企业 Agent，旧 `managed_agent` DTO 已由上游移除；管理与员工端 Environment 操作同步移除。服务器解析默认运行配置，不由 SDK 代选资源或操作授权。
 
 本次范围新增 4 个管理操作（发布申请列表、审批决定、下线申请、回滚申请）、10 个 APP 操作，撤下 12 个环境操作；总数由 339 变为 341。管理端配置、历史版本、归档、使用权策略及原 APP 资产查询/预检/固定连接器授权继续保留。Console-only 发布提交/撤回、Internal 执行控制与 SDK 多步骤执行器不在公开范围。
 
@@ -136,7 +136,7 @@ type NoIdempotencyOptions = Omit<RequestOptions, "idempotencyKey"> & {
 
 Admin 顶层资源沿用公开资源名的 camelCase，例如 `users`、`departments`、`organization`、`adminRoles`、`managedAgents`、`managedAgentPolicies`、`managedAgentReleaseRequests`、`skills`、`connectors`、`expertSuites`、`models`、`quotaPolicies`、`trustedDevices`、`appUserTokens`。`directorySync`、`analytics`、`personalization` 等多层资源保持有意义的子资源分组。
 
-App 按 `managedAgents`、`sessions`、`native.sessions`、`scheduler`、`aiAssets`、`drive`、`quota`、`billings`、`feedback` 分组。子资源使用 `native.sessions.events`、`native.sessions.turns`、`scheduler.tasks`、`drive.files`、`drive.directUploads` 等名称，管理配置与用户执行方法不放入同一个资源对象。
+App 按 `agents`、`sessions`、`native.sessions`、`scheduler`、`aiAssets`、`drive`、`quota`、`billings`、`feedback` 分组。子资源使用 `native.sessions.events`、`native.sessions.turns`、`scheduler.tasks`、`drive.files`、`drive.directUploads` 等名称，管理配置与用户执行方法不放入同一个资源对象。
 
 | 公共方法 | 对应操作 / 语义 |
 | --- | --- |
@@ -174,7 +174,7 @@ App 按 `managedAgents`、`sessions`、`native.sessions`、`scheduler`、`aiAsse
 
 2026-12-02 公共入口调整：原 `app.managedSessions` 改为 `app.sessions`，原 `app.sessions` 改为 `app.native.sessions`。两者是同一套服务端会话与 Agent 的不同协议入口，保留各自 HTTP 路由、请求/响应结构和事件检查点语义。原生入口传入 `agent_id` 后同样进入 Managed 配置解析与运行链路；不传时创建普通平台会话。类型前缀分别为 `Sessions*` 与 `NativeSessions*`。旧名称不作为兼容别名保留。
 
-`app.managedAgents.list/iterate/retrieve` 返回当前身份可用的 Agent；公开 ID 按原值传递，不剥离 `agent_` 前缀。`app.sessions` 封装八个公开操作，路径统一为 `/api/openapi/app/v1/managed-agent/v1/sessions`。SDK 自动附加 `anthropic-version: 2026-10-21` 和 `anthropic-beta: managed-agents-2026-04-01`，调用方仍只提供企业用户 Token，不传第三方平台 Key。
+`app.agents.list/iterate/retrieve` 返回当前身份可用的 Agent；公开 ID 按原值传递，不剥离 `agent_` 前缀。`app.sessions` 封装八个公开操作，路径统一为 `/api/openapi/app/v1/managed-agent/v1/sessions`。SDK 自动附加 `anthropic-version: 2026-10-21` 和 `anthropic-beta: managed-agents-2026-04-01`，调用方仍只提供企业用户 Token，不传第三方平台 Key。
 
 | 调用 | 语义与边界 |
 | --- | --- |
@@ -201,7 +201,7 @@ App 按 `managedAgents`、`sessions`、`native.sessions`、`scheduler`、`aiAsse
 | [qwenwork-openapi-v1.json](https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise/-/blob/5a99a8752751f4bc42f71ceaf45bf2127bf236b8/contracts/openapi/qwenwork-openapi-v1.json) | 管理 211 个操作；复核公开权限与排除清单 |
 | [session-app-openapi.json](https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise/-/blob/5a99a8752751f4bc42f71ceaf45bf2127bf236b8/packages/qwenwork-session-mgmt/session-app-openapi.json) | 选择公开 Session HTTP/SSE 24 个操作，包含 §2.4 托管创建字段及可达类型，排除语音 WS |
 | [session-openapi.json](https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise/-/blob/5a99a8752751f4bc42f71ceaf45bf2127bf236b8/packages/qwenwork-session-mgmt/session-openapi.json) | 只选择公开 Scheduler 15 个操作，不导出其他路由 |
-| [qwenwork-biz-service.json](https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise/-/blob/5a99a8752751f4bc42f71ceaf45bf2127bf236b8/contracts/openapi/qwenwork-biz-service.json) | 选择 APP ai-assets、managedAgents、quota、billings 42 个操作 |
+| [qwenwork-biz-service.json](https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise/-/blob/5a99a8752751f4bc42f71ceaf45bf2127bf236b8/contracts/openapi/qwenwork-biz-service.json) | 选择 APP ai-assets、agents、quota、billings 42 个操作 |
 | [qwenwork-barn-app.json](https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise/-/blob/5a99a8752751f4bc42f71ceaf45bf2127bf236b8/contracts/openapi/qwenwork-barn-app.json) | 公开文件 38 个操作，继续执行 EX-007/EX-008 |
 | [qwenwork-client-platform-service.json](https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise/-/blob/5a99a8752751f4bc42f71ceaf45bf2127bf236b8/contracts/openapi/qwenwork-client-platform-service.json) | 仅选择 APP feedback 3 个操作 |
 | [session-claude-openapi.json](https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise/-/blob/5a99a8752751f4bc42f71ceaf45bf2127bf236b8/packages/qwenwork-session-mgmt/session-claude-openapi.json) | 选择 8 个已公开企业智能体会话及事件操作 |

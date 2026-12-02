@@ -215,10 +215,10 @@ export type FeedbackHistoryListParams = NonNullable<feedbackTypes.AppListFeedbac
 export type FeedbackHistoryListResponse = OpenResponse<feedbackTypes.AppListFeedbackHistoryResponse>;
 export type FeedbackImagesUploadParams = NonNullable<feedbackTypes.AppUploadFeedbackImagesData['body']>;
 export type FeedbackImagesUploadResponse = OpenResponse<feedbackTypes.AppUploadFeedbackImagesResponse>;
-export type ManagedAgentsListParams = NonNullable<assetsTypes.AppClaudeListAgentsData['query']>;
-export type ManagedAgentsListResponse = OpenResponse<assetsTypes.AppClaudeListAgentsResponse>;
-export type ManagedAgentsRetrieveParams = NonNullable<assetsTypes.AppClaudeGetAgentData['query']>;
-export type ManagedAgentsRetrieveResponse = OpenResponse<assetsTypes.AppClaudeGetAgentResponse>;
+export type AgentsListParams = NonNullable<assetsTypes.AppClaudeListAgentsData['query']>;
+export type AgentsListResponse = OpenResponse<assetsTypes.AppClaudeListAgentsResponse>;
+export type AgentsRetrieveParams = NonNullable<assetsTypes.AppClaudeGetAgentData['query']>;
+export type AgentsRetrieveResponse = OpenResponse<assetsTypes.AppClaudeGetAgentResponse>;
 export type SessionsListParams = NonNullable<managedSessionsTypes.AppClaudeListSessionsData['query']>;
 export type SessionsListResponse = OpenResponse<managedSessionsTypes.AppClaudeListSessionsResponse>;
 export type SessionsCreateParams = NonNullable<managedSessionsTypes.AppClaudeCreateSessionData['body']>;
@@ -521,10 +521,10 @@ export interface AppResources {
       "upload": (params?: FeedbackImagesUploadParams, options?: NoIdempotencyOptions) => SDKPromise<FeedbackImagesUploadResponse>;
     };
   };
-  "managedAgents": {
-    "list": (params?: ManagedAgentsListParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedAgentsListResponse>;
-    "iterate": (params?: ManagedAgentsListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<ManagedAgentsListResponse, "data">>;
-    "retrieve": (p0: NonNullable<assetsTypes.AppClaudeGetAgentData['path']>["agent_id"], params?: ManagedAgentsRetrieveParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedAgentsRetrieveResponse>;
+  "agents": {
+    "list": (params?: AgentsListParams, options?: NoIdempotencyOptions) => SDKPromise<AgentsListResponse>;
+    "iterate": (params?: AgentsListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<AgentsListResponse, "data">>;
+    "retrieve": (p0: NonNullable<assetsTypes.AppClaudeGetAgentData['path']>["agent_id"], params?: AgentsRetrieveParams, options?: NoIdempotencyOptions) => SDKPromise<AgentsRetrieveResponse>;
   };
   "sessions": {
     "list": (params?: SessionsListParams, options?: NoIdempotencyOptions) => SDKPromise<SessionsListResponse>;
@@ -830,7 +830,7 @@ export function createAppResources(core: Transport): AppResources {
       "upload": bindOperation(core, {"operationId":"appUploadFeedbackImages","method":"PUT","path":"/api/openapi/app/v1/feedback/images","pathParams":[],"query":[],"headers":[],"mode":"body","parts":["body"],"required":false,"bodyRequired":false,"idempotency":"none","retry":false,"bodyMedia":"multipart/form-data","media":["application/json"],"stream":false,"redirect":false}, feedbackOps.appUploadFeedbackImages),
     },
   },
-  "managedAgents": {
+  "agents": {
     "list": bindOperation(core, {"operationId":"appClaudeListAgents","method":"GET","path":"/api/openapi/app/v1/managed-agent/v1/agents","pathParams":[],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false},{"name":"created_at_gte","required":false,"style":"form","explode":false},{"name":"created_at_lte","required":false,"style":"form","explode":false},{"name":"include_archived","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"defaultHeaders":{"anthropic-version":"2026-10-21","anthropic-beta":"managed-agents-2026-04-01"},"redirect":false,"pagination":{"kind":"cursor","items":"data","cursor":"page","next":"next_page"}}, assetsOps.appClaudeListAgents),
     "iterate": bindIterator(core, {"operationId":"appClaudeListAgents","method":"GET","path":"/api/openapi/app/v1/managed-agent/v1/agents","pathParams":[],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false},{"name":"created_at_gte","required":false,"style":"form","explode":false},{"name":"created_at_lte","required":false,"style":"form","explode":false},{"name":"include_archived","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"defaultHeaders":{"anthropic-version":"2026-10-21","anthropic-beta":"managed-agents-2026-04-01"},"redirect":false,"pagination":{"kind":"cursor","items":"data","cursor":"page","next":"next_page"}}, assetsOps.appClaudeListAgents),
     "retrieve": bindOperation(core, {"operationId":"appClaudeGetAgent","method":"GET","path":"/api/openapi/app/v1/managed-agent/v1/agents/{agent_id}","pathParams":["agent_id"],"query":[{"name":"version","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"defaultHeaders":{"anthropic-version":"2026-10-21","anthropic-beta":"managed-agents-2026-04-01"},"redirect":false}, assetsOps.appClaudeGetAgent),

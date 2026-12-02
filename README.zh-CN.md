@@ -10,7 +10,7 @@ QwenWork Enterprise 的 TypeScript / JavaScript SDK。通过类型化 API、自�
 npm install qwenwork-enterprise-managed-agent-sdk
 ```
 
-默认安装 `latest` 稳定版。体验开发版可使用 `npm install qwenwork-enterprise-managed-agent-sdk@dev`；安装指定版本时，在包名后追加版本号，例如 `@0.1.2`。
+默认安装 `latest` 稳定版。体验开发版可使用 `npm install qwenwork-enterprise-managed-agent-sdk@dev`；安装指定版本时，在包名后追加版本号，例如 `@0.1.3`。
 
 支持 Node.js 22+（在 22 和 24 上测试）、TypeScript 5.5+、ESM 和 CommonJS。App 客户端也支持现代浏览器。SDK 没有运行时 npm 依赖。
 
@@ -35,7 +35,7 @@ const app = new QwenWorkApp({
   accessToken: 'your-user-access-token',
 });
 
-const agents = await app.managedAgents.list({ limit: 20 });
+const agents = await app.agents.list({ limit: 20 });
 const agent = agents.data?.[0];
 if (!agent) throw new Error('没有可用的智能体');
 
@@ -48,7 +48,7 @@ const session = await app.sessions.create({
 console.log(session.id, session.status);
 ```
 
-`app.sessions` 使用当前支持的 Claude Managed Agents 兼容会话与事件 API。请求发送到你的 QwenWork 企业地址，使用用户 Token，SDK 自动提供协议版本 Header。Agent loop 在平台执行。兼容范围以本 SDK 实际公开的操作与字段为准。
+`app.agents` 和 `app.sessions` 使用当前支持的 Claude Managed Agents 兼容 Agent、会话与事件 API。请求发送到你的 QwenWork 企业地址，使用用户 Token，SDK 自动提供协议版本 Header。使用 `app.agents.retrieve(agent.id, { version: agent.version })` 读取指定 Agent 版本，或使用 `app.agents.iterate({ limit: 20 })` 分页遍历可用 Agent。Agent loop 在平台执行。兼容范围以本 SDK 实际公开的操作与字段为准。
 
 首条消息已随创建请求提交。创建响应表示任务已受理，不代表执行完成，无需重复发送。省略 `initial_events` 可创建空闲会话。后续消息使用：
 
@@ -174,18 +174,20 @@ try {
 
 `.withResponse()` 还会返回原始 `response`，其中的 JSON 正文已经被消费。重复等待同一个请求对象会复用同一次操作。对于直接返回文件 `Response` 的方法，请消费或取消其正文。浏览器下载需要显式 URL 时，可使用 `app.drive.shares.download.retrieve`。
 
-## 从 qwenwork-enterprise-sdk 迁移
+## 迁移
 
-安装 `qwenwork-enterprise-managed-agent-sdk` 并更新导入路径，包括 `/app` 和 `/admin`。GitHub 仓库仍为 `qwen-work/qwenwork-enterprise-sdk`。
+如果使用的是 `qwenwork-enterprise-sdk`，请安装 `qwenwork-enterprise-managed-agent-sdk` 并更新导入路径，包括 `/app` 和 `/admin`。GitHub 仓库仍为 `qwen-work/qwenwork-enterprise-sdk`。从 `0.1.2` 升级时，只需调整下表中的 Agent 入口和 App Agent 类型；会话入口在 `0.1.2` 中已经完成迁移。
 
 | 原 API                            | 新 API                  |
 | --------------------------------- | ----------------------- |
+| `app.managedAgents.*`             | `app.agents.*`          |
+| App `ManagedAgents*` 参数与响应类型 | App `Agents*`         |
 | `app.managedSessions.*`           | `app.sessions.*`        |
 | `app.sessions.*`                  | `app.native.sessions.*` |
 | `ManagedSessions*` 参数与响应类型 | `Sessions*`             |
 | `Sessions*` 参数与响应类型        | `NativeSessions*`       |
 
-这是 JavaScript API 的不兼容变更。使用新 `app.sessions` 前，请先将原生调用迁移到 `app.native.sessions`，不要向 Managed Agents 协议传入原生请求体。服务端既有 Agent 和会话 ID 保持不变。`QwenWorkApp`、`QwenWorkAdmin` 和其他资源分组沿用现有名称。
+这是 JavaScript API 的不兼容变更。使用新 `app.sessions` 前，请先将原生调用迁移到 `app.native.sessions`，不要向 Managed Agents 协议传入原生请求体。服务端既有 Agent 和会话 ID 保持不变。`QwenWorkApp`、`QwenWorkAdmin` 和其他资源分组沿用现有名称。管理端 Agent 管理仍使用 `admin.managedAgents` 及 `/admin` 入口导出的类型。
 
 ## 帮助与贡献
 
