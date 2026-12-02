@@ -5,6 +5,10 @@ on:
   merge_group:
     types: [checks_requested]
   workflow_call:
+    secrets:
+      QWENWORK_OPENAPI_API_KEY:
+        description: Integration API key supplied by the sdk-integration environment
+        required: true
 
 permissions:
   contents: read

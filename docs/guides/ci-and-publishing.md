@@ -51,7 +51,9 @@
 
 ### 集成环境公网访问检查
 
-2026-12-02 检查到公共 DNS 将 `stable.dev-vpc.qwenwork.cn` 解析到阿里云网关公网 IPv4。直接访问 `/api/openapi/v1/users?page=1&page_size=1` 返回 HTTP 401 与 `openapi_invalid_api_key`，证实公网入口可达且要求 API Key。该检查不等同于 GitHub 托管 runner 实测成功；首次 Actions 仍需验证其出网区域、认证与完整测试结果。
+2026-12-02 检查到公共 DNS 将 `stable.dev-vpc.qwenwork.cn` 解析到阿里云网关公网 IPv4。直接访问 `/api/openapi/v1/users?page=1&page_size=1` 返回 HTTP 401 与 `openapi_invalid_api_key`。随后 [GitHub 托管 runner 实测](https://github.com/qwen-work/qwenwork-enterprise-sdk/actions/runs/46836813687)完成完整集成套件：210 通过、0 失败、12 个依赖专用夹具的跳过项，资源清理通过；确认该 runner 可从公网完成认证与调用。操作覆盖明细仍包含负向验证及未执行接口，不能将用例通过数视为全部接口已完整覆盖。
+
+发布 workflow 复用 CI 时，必须在 `workflow_call.secrets` 声明必需的 `QWENWORK_OPENAPI_API_KEY`，并由调用 job 按名称显式传递。即使密钥只存于 `sdk-integration` 环境，也不能省略传递；实际值由设置该环境的集成 job 获取。遗漏时会解析为空字符串。[GitHub 复用 workflow 的密钥规则](https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows)
 
 ## npm 认证
 
