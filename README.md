@@ -1,130 +1,176 @@
 # qwenwork-enterprise-sdk
 
-TypeScript clients for QwenWork Enterprise: 211 Admin operations and 130 App HTTP/SSE operations. Includes typed resources, per-instance authentication, pagination, SSE and single-file OSS upload orchestration.
+TypeScript and JavaScript SDK for QwenWork Enterprise. Build applications that run AI sessions, use enterprise Agents, upload files, and manage enterprise resources with typed APIs, pagination, and streaming events.
 
-Contracts are pinned to the December 2 server baseline at `main@5a99a8752751`. GitHub Actions publishes `@dev` from main and beta/rc/latest from GitHub Releases. [中文说明](README.zh-CN.md) · [Spec](docs/specs/2026-11-16-typescript-sdk-spec.md) · [Plan and validation](docs/plans/2026-11-16-typescript-sdk-plan.md).
+[中文](README.zh-CN.md) · [npm](https://www.npmjs.com/package/qwenwork-enterprise-sdk) · [Examples](https://github.com/qwen-work/qwenwork-enterprise-sdk/tree/main/examples)
 
-## Install and use
-
-After the corresponding CI release succeeds:
+## Install
 
 ```sh
-npm install qwenwork-enterprise-sdk@latest
-# Development channel:
-npm install qwenwork-enterprise-sdk@dev
+npm install qwenwork-enterprise-sdk
 ```
 
-To evaluate a local checkout before publication:
+The default installation uses the stable `latest` channel. To try development builds, use `npm install qwenwork-enterprise-sdk@dev`. For a specific release, append its version, for example `@0.1.0`.
 
-```sh
-npm ci
-npm run build
-npm pack
-# In a separate consumer project:
-npm install /path/to/qwenwork-enterprise-sdk-0.1.0-dev.0.tgz
-```
+Supports Node.js 22+ (tested on 22 and 24), TypeScript 5.5+, ESM, and CommonJS. The App client also supports modern browsers. There are no runtime npm dependencies.
 
-Node 22/24; TypeScript 5.5+; ESM and CommonJS. The generator requires Node 22.18+. App clients also support modern browsers. Admin clients reject browser/worker construction.
+## Choose a client and credentials
+
+| Client                                               | Use cases                                                       | Credentials        | Runtime                  |
+| ---------------------------------------------------- | --------------------------------------------------------------- | ------------------ | ------------------------ |
+| `QwenWorkApp` from `qwenwork-enterprise-sdk/app`     | User sessions, enterprise Agents, files, and scheduled tasks    | User Access Token  | Node.js or browser       |
+| `QwenWorkAdmin` from `qwenwork-enterprise-sdk/admin` | Users, departments, applications, and enterprise administration | Enterprise API Key | Server-side Node.js only |
+
+Before calling the SDK, obtain your enterprise API address and an authorized credential from your enterprise administrator or application authentication flow. The credential's permissions determine which resources you can access.
+
+Set `baseURL` to the HTTPS origin, such as `https://your-api.example`, without an API path or query string. HTTP is allowed for loopback addresses during local development. Keep API Keys on the server; the Admin client cannot run in browsers or Web Workers.
+
+## Create a session
 
 ```ts
-import { QwenWorkAdmin } from 'qwenwork-enterprise-sdk/admin';
 import { QwenWorkApp } from 'qwenwork-enterprise-sdk/app';
 
-const admin = new QwenWorkAdmin({ baseURL: 'https://your-api.example', apiKey: 'server-key' });
-const users = await admin.users.list({ page: 1, page_size: 20 });
-const app = new QwenWorkApp({ baseURL: 'https://your-api.example', accessToken: 'member-token' });
-const session = await app.sessions.create({ initial_prompt: { text: 'Summarize my files' } });
+const app = new QwenWorkApp({
+  baseURL: 'https://your-api.example',
+  accessToken: 'your-user-access-token',
+});
+
+const session = await app.sessions.create({
+  initial_prompt: { text: 'Help me prepare a project plan' },
+});
+console.log(session.session_id, session.status);
 ```
 
-Use an HTTPS origin as `baseURL`; loopback HTTP is allowed for local development. App accepts either `accessToken` or `tokenProvider: async ({ signal }) => token`. Tokens are never automatically issued/refreshed and 401/403 never trigger identity changes. API keys belong only in server-side Admin code.
+`initial_prompt` starts automatically once the session is ready. The creation response confirms acceptance, not task completion. Do not send the same prompt again; use `app.sessions.prompts.create(session.session_id, { text: '...' })` for a later message.
 
-Resource methods preserve wire field names. Path arguments come first, then parameters, then request options. Mixed body/query/business headers use `{ body, query, headers }`; header-only operations accept the header object directly. See the [complete mapping](openapi/resources.json) and editor types.
+For applications that manage changing credentials, replace `accessToken` with `tokenProvider: async ({ signal }) => token`, returning a token from your own authentication flow. Use exactly one of these options. The SDK does not obtain or refresh tokens, and a 401/403 response does not switch identities or trigger an automatic token refresh.
 
-```ts
-const request = app.sessions.list({ limit: 20 });
-const { data, response, requestId } = await request.withResponse();
-// Awaiting request again reuses the same network operation; JSON body is consumed.
-for await (const user of admin.users.iterate({ page_size: 50 })) { void user; }
-```
+CommonJS is also supported: `const { QwenWorkApp } = require('qwenwork-enterprise-sdk/app')`.
 
-The default total request timeout is 30 seconds, with at most two eligible retries. Override `timeout`, `maxRetries`, `signal`, `requestId` and supported `idempotencyKey` per request. Required keys are enforced in types and at runtime. Non-idempotent writes, authentication errors and business conflicts are never automatically replayed. Three builtin connector operations have contradictory upstream idempotency metadata: keys are required, but automatic retry is disabled.
+## Read streamed events
 
-Import common error classes from the root entry point. `APIError` retains status, code, details, requestId, headers, body and cause. Diagnostic callbacks receive metadata only. HTTP 200 partial-failure envelopes and unknown response values remain intact.
-
-## Streams and uploads
+Using the `app` and `session` created above:
 
 ```ts
-const stream = await app.sessions.events.stream('session-id', {}, { lastEventId: '71' });
+const stream = await app.sessions.events.stream(
+  session.session_id,
+  {},
+  {
+    idleTimeout: 120_000,
+  },
+);
+
 for await (const frame of stream) {
-  if (frame.kind === 'known' && frame.event === 'session_event') { void frame.data; }
-  // Persist frame.id only after processing the complete message boundary.
+  if (frame.kind === 'known' && frame.event === 'session_event') {
+    console.log(frame.data);
+  }
 }
-const file = await app.drive.uploadFile({
-  file: new Blob(['hello'], { type: 'text/plain' }), path: '/docs/hello.txt',
-}, { idempotencyKey: 'stable-upload-key', timeout: 120_000 });
 ```
 
-SSE ids remain strings. Unknown event names produce `UnknownEvent`; premature EOF and subscription errors throw. `prompt_response` does not terminate a session. No automatic reconnect/replay; `close()`, abort or breaking iteration releases the subscription without cancelling server work. Default idle timeout: 120 seconds.
+Streams are asynchronous iterators. Unknown event names are preserved; subscription errors and premature EOF throw. `prompt_response` completes a turn, not the session. The default idle timeout is 120 seconds.
 
-Uploads use create → credential-free HTTPS PUT → complete under one total deadline. PUT is not retried and never follows redirects or carries business credentials/cookies. Completed replays skip PUT. `UploadError` reports stage and known upload session id. Raw multipart operations remain available; automatic multipart/resume is outside this helper.
+For recovery, save processed event IDs as strings and explicitly reopen the stream with `{ lastEventId: savedId }`. The SDK does not reconnect or resend prompts automatically. Breaking iteration, calling `stream.close()`, or aborting its `signal` closes the subscription without cancelling server-side work. See the [streaming example](https://github.com/qwen-work/qwenwork-enterprise-sdk/blob/main/examples/app.ts) for processing and checkpoint handling.
 
-`path` is an absolute virtual drive file path such as `/docs/hello.txt`, not a local filesystem path. Relative paths are rejected by the server; the SDK does not rewrite them.
+## Use an enterprise Agent
 
-Managed execution uses the same user Access Token and origin. The SDK automatically sends the required protocol version headers.
+The App client uses the same user token to discover available Agents and start managed sessions:
 
 ```ts
 const agents = await app.managedAgents.list({ limit: 20 });
 const agent = agents.data?.[0];
 if (!agent) throw new Error('No available Agent');
-const session = await app.managedSessions.create({
+
+const managedSession = await app.managedSessions.create({
   agent: { type: 'agent', id: agent.id, version: agent.version },
-  initial_events: [{ type: 'user.message', content: [{ type: 'text', text: 'Summarize this week' }] }],
+  initial_events: [
+    { type: 'user.message', content: [{ type: 'text', text: 'Summarize this week' }] },
+  ],
 });
-// The initial task is already accepted. Send later messages only when needed.
-await app.managedSessions.events.send(session.id, {
-  events: [{ type: 'user.message', content: [{ type: 'text', text: 'List the risks too' }] }],
-});
+console.log(managedSession.id);
 ```
 
-| Capability | SDK methods |
-| --- | --- |
-| Admin configuration, versions, archive and access policies | `admin.managedAgents`, `admin.managedAgents.versions`, `admin.managedAgentPolicies` |
-| Release requests and decisions | `admin.managedAgentReleaseRequests.list/iterate`, `admin.managedAgents.releaseRequests.decisions.create` |
-| Offline and rollback requests | `admin.managedAgents.offlineRequests.create`, `admin.managedAgents.rollbackRequests.create` (idempotency key required) |
-| Available Agents | `app.managedAgents.list/iterate/retrieve` |
-| Managed sessions | `app.managedSessions.create/list/iterate/retrieve/update/delete` |
-| Messages, interrupts, question answers | `app.managedSessions.events.send` |
-| Event history and SSE | `app.managedSessions.events.list/iterate/stream` |
+The initial message is already submitted. For later messages, use `app.managedSessions.events.send`; read history with `.events.list` or subscribe with `.events.stream`. Protocol version headers are supplied by the SDK.
 
-Managed SSE uses separate id-only checkpoint frames: persist `stream.lastEventId`, not the event's `frame.data.id`. Process events before continuing iteration and deduplicate by event ID. Explicitly reconnect with `{ lastEventId }` or query `{ page }`; page takes precedence. Clean EOF closes the subscription without proving task success; no `done` event is required. `session.error` remains a task event; subscription `error` throws `StreamError`. See [compiled creation, messaging, question-answer and recovery examples](examples/managed-agent.ts).
+Managed streams use `stream.lastEventId` as the resume checkpoint, which is distinct from the event ID in `frame.data.id`. Process events before advancing the iterator and deduplicate by event ID. A clean EOF only means the subscription closed; inspect session state and events to determine the task outcome. The [managed Agent examples](https://github.com/qwen-work/qwenwork-enterprise-sdk/blob/main/examples/managed-agent.ts) cover follow-up messages, answering questions, and recovery.
 
-Migration: native creation now takes `sessions.create({ agent_id, initial_prompt })`. The old `managed_agent` field and Environment management/query endpoints were removed upstream; the server resolves its default runtime configuration. Use the new entrypoint's `agent.version` to pin a version. Existing `aiAssets.agents` queries, preflight and fixed-Agent connector authorization remain available as enterprise extensions. Managed session writes never automatically retry. Delete is soft deletion; archive, batched events, arbitrary tool results and token-delta streams are unsupported. Console-only publish/withdraw operations are not invented as OpenAPI methods.
+## Upload a file
 
-File responses are `Response` objects: consume or cancel the body. Declared redirects remain manual. Browser `opaqueredirect` hides Location; use `drive.shares.download.retrieve` for an explicit download address.
-
-## Development
-
-```sh
-npm run check                # generation, types, build and mock tests; no real environment
-npm run test:mock            # mock/unit tests only; requires npm run build first
-npm run test:integration     # real environment only; requires explicit URL and credentials
-npm test                    # mock first, then integration; stops if mock tests fail
-npm run format:check
-npm run typecheck:current
-npm run test:package
-PLAYWRIGHT_BROWSERS_PATH="$PWD/.cache/ms-playwright" npx playwright install chromium firefox webkit
-npm run test:browser
-npm run test:standalone
+```ts
+const file = await app.drive.uploadFile(
+  {
+    file: new Blob(['Project notes'], { type: 'text/plain' }),
+    path: '/docs/notes.txt',
+  },
+  {
+    idempotencyKey: 'unique-key-for-this-upload',
+    timeout: 120_000,
+  },
+);
+console.log(file.path);
 ```
 
-Generation uses pinned local snapshots and a locked `@hey-api/openapi-ts` 0.99.0. No backend checkout/network schema is used during ordinary builds. Update inputs explicitly with `npm run sync-openapi -- --source CHECKOUT --commit FULL_SHA`, then generate and validate. Review [provenance](openapi/manifest.json) and the explicit [input corrections](scripts/normalize-openapi.mjs) for four connector and seven managed session operations whose embedded parameters are missing upstream.
+In a browser, `file` can also be a `File` selected by the user. `path` is an absolute path in the user's virtual drive, not a local filesystem path. Use a distinct idempotency key for each logical upload and retain it when retrying that upload.
 
-`npm test` runs `test:mock` followed by `test:integration`; both use Node's built-in `node:test`. Arguments after `npm test --` are forwarded only to the integration stage. Locally, copy [`.env.example`](.env.example) to `.env.local`, fill in your authorized API key and QID, then run `npm test`. The integration stage automatically loads the SDK root file; mock tests do not. Existing environment variables take precedence, followed by CLI overrides. CI ignores the file and requires `QWENWORK_BASE_URL`, `QWENWORK_OPENAPI_API_KEY` and `QWENWORK_TEST_QID` as environment variables. The local file is Git-ignored and excluded from npm packages. Only an explicit local `--smoke` run may omit QID. `--qid` overrides the environment QID. Missing required configuration or enabled-test failures cause a nonzero exit; the integration stage is never silently skipped. Both stages can also be run independently.
+The helper creates an upload session, uploads the bytes, and completes the upload. `UploadError` identifies the failed stage and any known upload session ID. Automatic multipart upload and resume are not included. To attach the uploaded file to a new session, pass `files: [{ path: file.path }]` inside `initial_prompt`; see the [upload example](https://github.com/qwen-work/qwenwork-enterprise-sdk/blob/main/examples/app.ts).
 
-GitHub Actions checks every PR with Node 22/24, TypeScript 5.5/5.9, generation, mock tests, package consumers, three browsers and real integration tests. Configure the required `SDK CI` status check on main to enforce the merge gate. After the same checks pass, main pushes publish `x.y.z-dev.<timestamp>` to `@dev`; a published GitHub Release selects an exact version and npm tag. Release title and Git tag must match, e.g. `release/0.1.0-rc` → `@rc`, `release/0.1.0-beta1` → `@beta1`, or `release/0.1.0` → `@latest`. See [CI, versions and required variables](docs/guides/ci-and-publishing.md). `npm run ci` runs the offline CI suite locally; `npm run check` and the standalone rebuild remain mock-only checks.
+## Admin calls and pagination
 
-Integration covers Admin and App reads, isolated writes, uploads, native sessions and the Managed Agent lifecycle. Run `npm run test:integration -- --managed-only` for all 32 Managed Agent operations or `--smoke` for read-only discovery. After Web model access was granted, the December 2 stable run exercised 25 managed operations successfully and verified expected rejection responses on the other 7. The employee could select 15 Web models. Tests covered model replies, interactive questions, interruption and event-stream resumption. Governance and connector success paths need dedicated fixtures. The runner retains failures and pending cleanup in the 341-operation report. [Integration guide](docs/guides/manual-integration-testing.md) · [Stable results](docs/reports/2026-12-02-managed-agent-integration-validation.md).
+Run Admin code on your server:
 
-There are no runtime npm dependencies. Publication targets `https://registry.npmjs.org/` with public access; the existing `UNLICENSED` terms remain unchanged. Registry ownership, publishing credentials and remaining acceptance need separate evidence. `prepublishOnly` rejects local publishing and incorrect branch/version/tag combinations; CI uses `npm run publish:ci`. Local `npm pack` remains available. Generated client support retains the [Hey API MIT notice](THIRD_PARTY_NOTICES.md).
+```ts
+import { QwenWorkAdmin } from 'qwenwork-enterprise-sdk/admin';
 
-Historical validation (2026-11-17, previous baseline): on Node 22.22.0, plain `npm test` loaded `.env.local` and passed 419 mock tests → 158 real integration scenarios, with 9 skipped and all owned fixtures cleaned. [Configuration validation](docs/plans/2026-11-16-typescript-sdk-plan.md) and [the earlier 339-operation report](docs/reports/2026-11-17-expanded-integration-validation.md) retain that evidence; those results do not cover the new operations.
+const admin = new QwenWorkAdmin({
+  baseURL: 'https://your-api.example',
+  apiKey: 'your-server-api-key',
+});
+
+const page = await admin.users.list({ page: 1, page_size: 20 });
+console.log(page);
+
+for await (const user of admin.users.iterate({ page_size: 50 })) {
+  console.log(user);
+}
+```
+
+Use `.list()` to work with one page or `.iterate()` to fetch items across pages. Iteration fetches the next page as needed; `break` stops pagination. See [Admin examples](https://github.com/qwen-work/qwenwork-enterprise-sdk/blob/main/examples/admin.ts) for writes and request options.
+
+## Request options and errors
+
+Resource methods take path arguments first, then parameters, then request options. Field names follow the API, such as `page_size` and `initial_prompt`. Editor completion provides parameter and response types; the [resource map](https://github.com/qwen-work/qwenwork-enterprise-sdk/blob/main/openapi/resources.json) lists available methods.
+
+```ts
+import { APIError } from 'qwenwork-enterprise-sdk';
+
+try {
+  const { data, requestId } = await app.sessions
+    .list(
+      { limit: 20 },
+      {
+        timeout: 15_000,
+        maxRetries: 1,
+      },
+    )
+    .withResponse();
+  console.log(data, requestId);
+} catch (error) {
+  if (error instanceof APIError) {
+    console.error(error.status, error.code, error.requestId);
+  }
+  throw error;
+}
+```
+
+The default total request timeout is 30 seconds, with at most two retries for eligible operations. Set `timeout` and `maxRetries` on a client or per request; pass an `AbortSignal` as `signal` to cancel a call. Non-idempotent writes, authentication errors, and business conflicts are not retried automatically. Methods requiring an idempotency key enforce it in both types and runtime validation.
+
+`APIError` exposes `status`, `code`, `details`, `requestId`, `headers`, `body`, and `cause`. Specialized classes include `AuthenticationError`, `PermissionDeniedError`, `RateLimitError`, `APITimeoutError`, and `APIAbortError`. Include the request ID when investigating a failed call.
+
+`.withResponse()` also returns the raw `response`; its JSON body has already been consumed. Awaiting the same request object again reuses the same operation. For methods that return a file `Response`, consume or cancel its body. For browser downloads that need an explicit URL, use `app.drive.shares.download.retrieve`.
+
+## Help and contributing
+
+Report reproducible problems through [GitHub Issues](https://github.com/qwen-work/qwenwork-enterprise-sdk/issues), including the SDK version and request ID, with credentials and sensitive data removed. For building, testing, or publishing the SDK, see [CONTRIBUTING](https://github.com/qwen-work/qwenwork-enterprise-sdk/blob/main/CONTRIBUTING.md).
+
+## License
+
+Copyright (c) QwenWork. Licensed under the [Apache License, Version 2.0](LICENSE). Generated client support code retains the [Hey API MIT notice](THIRD_PARTY_NOTICES.md).

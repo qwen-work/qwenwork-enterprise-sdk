@@ -3,7 +3,7 @@
   "version": "0.1.0-dev.0",
   "description": "TypeScript clients for QwenWork Enterprise Admin and App APIs",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/qwen-work/qwenwork-enterprise-sdk.git"
