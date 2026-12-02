@@ -7,6 +7,12 @@ await mkdir(task, { recursive: true });
 const packed = JSON.parse(
   execFileSync('npm', ['pack', '--json', '--pack-destination', task], { encoding: 'utf8' }),
 )[0];
+assert.equal(packed.name, 'qwenwork-enterprise-managed-agent-sdk');
+const manifest = JSON.parse(await readFile('package.json', 'utf8'));
+assert.equal(
+  manifest.repository.url,
+  'git+https://github.com/qwen-work/qwenwork-enterprise-sdk.git',
+);
 for (const file of packed.files) {
   assert.ok(
     /^(dist\/|README(?:\.zh-CN)?\.md$|LICENSE$|THIRD_PARTY_NOTICES\.md$|package\.json$)/.test(
@@ -37,32 +43,38 @@ execFileSync(
 );
 const body = `
 const assert = await import('node:assert/strict');
-const { QwenWorkApp, APIError } = await import('qwenwork-enterprise-sdk/app');
-const { QwenWorkAdmin } = await import('qwenwork-enterprise-sdk/admin');
-const { APIError: RootError } = await import('qwenwork-enterprise-sdk');
+const { QwenWorkApp, APIError } = await import('qwenwork-enterprise-managed-agent-sdk/app');
+const { QwenWorkAdmin } = await import('qwenwork-enterprise-managed-agent-sdk/admin');
+const { APIError: RootError } = await import('qwenwork-enterprise-managed-agent-sdk');
 assert.equal(APIError,RootError);
 let calls=0;
-const app=new QwenWorkApp({baseURL:'https://mock.test',accessToken:'member',fetch:async()=>{calls++;return new Response(JSON.stringify({items:[],has_more:false,next_cursor:0}),{headers:{'content-type':'application/json'}});}});
-assert.deepEqual((await app.sessions.list()).items,[]);assert.equal(calls,1);
+const app=new QwenWorkApp({baseURL:'https://mock.test',accessToken:'member',fetch:async(url)=>{calls++;return Response.json(new URL(url).pathname.includes('/managed-agent/')?{data:[],has_more:false,next_page:null}:{items:[],has_more:false,next_cursor:0});}});
+assert.deepEqual((await app.native.sessions.list()).items,[]);assert.equal(calls,1);
+assert.deepEqual((await app.sessions.list()).data,[]);assert.equal(calls,2);
+assert.equal('managedSessions' in app,false);
 assert.equal(typeof new QwenWorkAdmin({baseURL:'https://mock.test',apiKey:'key'}).users.list,'function');
-assert.throws(()=>require('qwenwork-enterprise-sdk/core/transport'),/not defined|not exported/);
+assert.throws(()=>require('qwenwork-enterprise-managed-agent-sdk/core/transport'),/not defined|not exported/);
 `;
 // ESM and CJS run in separate processes, as normal consumer entry points do.
 await writeFile(join(consumer, 'esm.mjs'), body);
 await writeFile(
   join(consumer, 'cjs.cjs'),
-  `(async()=>{${body.replaceAll("await import('qwenwork-enterprise-sdk/app')", "require('qwenwork-enterprise-sdk/app')").replaceAll("await import('qwenwork-enterprise-sdk/admin')", "require('qwenwork-enterprise-sdk/admin')").replaceAll("await import('qwenwork-enterprise-sdk')", "require('qwenwork-enterprise-sdk')")}})().catch(e=>{console.error(e);process.exitCode=1;});`,
+  `(async()=>{${body.replaceAll("await import('qwenwork-enterprise-managed-agent-sdk/app')", "require('qwenwork-enterprise-managed-agent-sdk/app')").replaceAll("await import('qwenwork-enterprise-managed-agent-sdk/admin')", "require('qwenwork-enterprise-managed-agent-sdk/admin')").replaceAll("await import('qwenwork-enterprise-managed-agent-sdk')", "require('qwenwork-enterprise-managed-agent-sdk')")}})().catch(e=>{console.error(e);process.exitCode=1;});`,
 );
 for (const file of ['esm.mjs', 'cjs.cjs'])
   execFileSync(process.execPath, [file], { cwd: consumer, stdio: 'inherit' });
-const source = `import { QwenWorkApp } from 'qwenwork-enterprise-sdk/app';
-import { QwenWorkAdmin } from 'qwenwork-enterprise-sdk/admin';
+const source = `import { QwenWorkApp } from 'qwenwork-enterprise-managed-agent-sdk/app';
+import { QwenWorkAdmin } from 'qwenwork-enterprise-managed-agent-sdk/admin';
 const app = new QwenWorkApp({baseURL:'https://mock.test',accessToken:'member'});
 const admin = new QwenWorkAdmin({baseURL:'https://mock.test',apiKey:'key'});
-app.sessions.create({initial_prompt:{text:'hello'},agent_id:'agent_a'});
-app.managedSessions.create({agent:{type:'agent',id:'agent_a',version:1}});
-app.managedSessions.events.send('session',{events:[{type:'user.interrupt'}]});
-app.managedSessions.events.stream('session',{}, {lastEventId:'opaque_checkpoint'});
+app.native.sessions.create({initial_prompt:{text:'hello'},agent_id:'agent_a'});
+app.sessions.create({agent:{type:'agent',id:'agent_a',version:1}});
+app.sessions.events.send('session',{events:[{type:'user.interrupt'}]});
+app.sessions.events.stream('session',{}, {lastEventId:'opaque_checkpoint'});
+// @ts-expect-error native input is not accepted by the Managed Agents protocol
+app.sessions.create({initial_prompt:{text:'hello'}});
+// @ts-expect-error the former managedSessions resource is no longer public
+app.managedSessions.list();
 app.drive.uploadFile({file:new Blob(['a']),path:'a'},{idempotencyKey:'stable-key'});
 admin.users.list({page:1,page_size:10});
 // @ts-expect-error unsupported credentials

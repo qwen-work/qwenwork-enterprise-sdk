@@ -433,7 +433,7 @@ if (organization && managedOnly) {
     if (issued) {
       const app = new QwenWorkApp({ ...config, accessToken: issued.access_token });
       managedApp = app;
-      await read('sessions', 'sessions.list', app.sessions.list({ limit: 2 }));
+      await read('sessions', 'native.sessions.list', app.native.sessions.list({ limit: 2 }));
       if (!full)
         await read('assets', 'aiAssets.agents.list', () => app.aiAssets.agents.list({ limit: 2 }));
       await read('drive', 'drive.quota.retrieve', app.drive.quota.retrieve());
@@ -572,7 +572,7 @@ async function appFlow(app) {
         'Upload did not complete; a text-only session is tested independently',
       );
     const created = await run('app-create-session', async (record) => {
-      const result = await app.sessions
+      const result = await app.native.sessions
         .create({
           name,
           ttl_seconds: 180,
@@ -589,7 +589,7 @@ async function appFlow(app) {
       report.appCleanup.sessionId = sessionId;
       await persist();
       assert.ok(sessionId && turnId, 'Created session must include session and first-turn IDs');
-      return checkResponse('sessions', 'sessions.create', result, record);
+      return checkResponse('sessions', 'native.sessions.create', result, record);
     });
     if (created) {
       await run('app-session-sse-roundtrip', async (record) => {
@@ -601,7 +601,7 @@ async function appFlow(app) {
         let frames = 0;
         const events = new Set();
         try {
-          stream = await app.sessions.events.stream(
+          stream = await app.native.sessions.events.stream(
             sessionId,
             { cursor: 0, include_status: true },
             { signal: controller.signal, idleTimeout: 60_000 },
@@ -635,14 +635,19 @@ async function appFlow(app) {
         const until = Date.now() + 15_000;
         let result;
         do {
-          result = await app.sessions.turns.retrieve(sessionId, turnId).withResponse();
+          result = await app.native.sessions.turns.retrieve(sessionId, turnId).withResponse();
           record.statusValue = result.data.status;
           record.ended = !!result.data.ended_at;
           record.hasFinalMessage = !!result.data.final_message;
           if (result.data.ended_at && result.data.final_message) break;
           if (Date.now() < until) await new Promise((resolve) => setTimeout(resolve, 500));
         } while (Date.now() < until);
-        const turn = await checkResponse('sessions', 'sessions.turns.retrieve', result, record);
+        const turn = await checkResponse(
+          'sessions',
+          'native.sessions.turns.retrieve',
+          result,
+          record,
+        );
         assert.ok(!turn.error, 'The turn must not contain an execution error');
         assert.ok(turn.ended_at, 'The initial turn must have ended');
         assert.ok(turn.final_message?.includes(marker), 'The result must contain the test marker');
@@ -654,7 +659,7 @@ async function appFlow(app) {
           const timer = setTimeout(() => controller.abort(), 20_000);
           let stream;
           try {
-            stream = await app.sessions.events.stream(
+            stream = await app.native.sessions.events.stream(
               sessionId,
               { include_status: true },
               { lastEventId: resumeId, signal: controller.signal },
@@ -678,8 +683,8 @@ async function appFlow(app) {
         });
       await read(
         'sessions',
-        'sessions.turns.list',
-        app.sessions.turns.list(sessionId, { limit: 2 }),
+        'native.sessions.turns.list',
+        app.native.sessions.turns.list(sessionId, { limit: 2 }),
       );
       if (full) await sessionChecks(context, app, sessionId, name);
     }
@@ -688,12 +693,12 @@ async function appFlow(app) {
       const failures = [];
       // The name was journaled before create, so a lost response can be recovered.
       try {
-        const sessions = await app.sessions.list({ name, limit: 100 });
+        const sessions = await app.native.sessions.list({ name, limit: 100 });
         const owned = sessions.items.filter((entry) =>
           [name, `${name}-renamed`].includes(entry.name),
         );
-        for (const entry of owned) await app.sessions.delete(entry.session_id);
-        const remaining = await app.sessions.list({ name, limit: 100 });
+        for (const entry of owned) await app.native.sessions.delete(entry.session_id);
+        const remaining = await app.native.sessions.list({ name, limit: 100 });
         assert.ok(
           !remaining.items.some((entry) => [name, `${name}-renamed`].includes(entry.name)),
           'Test sessions must be removed',

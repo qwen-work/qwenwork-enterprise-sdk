@@ -1,6 +1,6 @@
 # GitHub Actions CI/CD 与 npm 发布
 
-仓库：[qwen-work/qwenwork-enterprise-sdk](https://github.com/qwen-work/qwenwork-enterprise-sdk)。发布包为 `qwenwork-enterprise-sdk`，registry 固定为 `https://registry.npmjs.org/`，访问级别 public。
+仓库：[qwen-work/qwenwork-enterprise-sdk](https://github.com/qwen-work/qwenwork-enterprise-sdk)。发布包为 `qwenwork-enterprise-managed-agent-sdk`，registry 固定为 `https://registry.npmjs.org/`，访问级别 public。
 
 流程编排位于 [ci.yml](../../.github/workflows/ci.yml)、[publish.yml](../../.github/workflows/publish.yml)。测试命令、版本解析、发布校验与 npm 操作位于 [scripts/ci.mjs](../../scripts/ci.mjs)、[release-policy.mjs](../../scripts/release-policy.mjs)、[publish-ci.mjs](../../scripts/publish-ci.mjs)。原 GitLab 流水线已移除。
 

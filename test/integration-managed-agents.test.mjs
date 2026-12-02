@@ -179,13 +179,13 @@ function harness(fault = {}) {
 
   const app = {
     managedAgents: {},
-    managedSessions: {},
+    sessions: {},
     aiAssets: {
       agents: {},
       connectors: { connection: {} },
       agentAuthorizations: { versions: { connectors: {} } },
     },
-    sessions: {},
+    native: { sessions: {} },
   };
   app.managedAgents.list = call('assets', 'managedAgents.list', () => ({
     data: [...agents.values()],
@@ -198,12 +198,12 @@ function harness(fault = {}) {
       data: [],
       ready: true,
     }));
-  const s = app.managedSessions;
-  s.list = call('managedSessions', 'managedSessions.list', () => ({
+  const s = app.sessions;
+  s.list = call('managedSessions', 'sessions.list', () => ({
     data: [...sessions.values()],
   }));
   s.iterate = iterator(async () => (await s.list()).data);
-  s.create = call('managedSessions', 'managedSessions.create', (body) => {
+  s.create = call('managedSessions', 'sessions.create', (body) => {
     const id = `session_${++nextId}`;
     const reference = typeof body.agent === 'string' ? { id: body.agent } : body.agent;
     const agent =
@@ -240,8 +240,8 @@ function harness(fault = {}) {
     );
     return clone(value);
   });
-  s.retrieve = call('managedSessions', 'managedSessions.retrieve', (id) => get(sessions, id));
-  s.update = call('managedSessions', 'managedSessions.update', (id, body) => {
+  s.retrieve = call('managedSessions', 'sessions.retrieve', (id) => get(sessions, id));
+  s.update = call('managedSessions', 'sessions.update', (id, body) => {
     const v = get(sessions, id);
     v.title = body.title;
     for (const [key, value] of Object.entries(body.metadata))
@@ -250,16 +250,16 @@ function harness(fault = {}) {
     sessions.set(id, v);
     return clone(v);
   });
-  s.delete = call('managedSessions', 'managedSessions.delete', (id) => {
+  s.delete = call('managedSessions', 'sessions.delete', (id) => {
     sessions.delete(id);
     return { id, type: 'session_deleted' };
   });
   s.events = {};
-  s.events.list = call('managedSessions', 'managedSessions.events.list', (id) => ({
+  s.events.list = call('managedSessions', 'sessions.events.list', (id) => ({
     data: clone(events.get(id)),
   }));
   s.events.iterate = iterator(async (id) => (await s.events.list(id)).data);
-  s.events.send = call('managedSessions', 'managedSessions.events.send', (id, body) => {
+  s.events.send = call('managedSessions', 'sessions.events.send', (id, body) => {
     const incoming = body.events[0];
     if (incoming.type === 'user.custom_tool_result') {
       assert.equal(incoming.custom_tool_use_id, events.get(id)[0].id);
@@ -271,31 +271,31 @@ function harness(fault = {}) {
     sessions.get(id).status = 'idle';
     return { data: clone(events.get(id)) };
   });
-  s.events.stream = call(
-    'managedSessions',
-    'managedSessions.events.stream',
-    (id, query, options) => ({
-      lastEventId: options.lastEventId,
-      close: async () => {},
-      async *[Symbol.asyncIterator]() {
-        if (!options.lastEventId)
-          for (const e of events.get(id)) yield { event: e.type, data: clone(e) };
-        this.lastEventId = 'opaque-checkpoint';
-      },
-    }),
-  );
-  app.sessions.modes = {
-    list: call('sessions', 'sessions.modes.list', () => ({ items: [{ mode: 'qwen-flash' }] })),
+  s.events.stream = call('managedSessions', 'sessions.events.stream', (id, query, options) => ({
+    lastEventId: options.lastEventId,
+    close: async () => {},
+    async *[Symbol.asyncIterator]() {
+      if (!options.lastEventId)
+        for (const e of events.get(id)) yield { event: e.type, data: clone(e) };
+      this.lastEventId = 'opaque-checkpoint';
+    },
+  }));
+  app.native.sessions.modes = {
+    list: call('sessions', 'native.sessions.modes.list', () => ({
+      items: [{ mode: 'qwen-flash' }],
+    })),
   };
-  app.sessions.create = call('sessions', 'sessions.create', (body) => {
+  app.native.sessions.create = call('sessions', 'native.sessions.create', (body) => {
     const value = { ...body, session_id: 'native_owned', first_turn_id: 'native_turn' };
     native.set(value.session_id, value);
     return clone(value);
   });
-  app.sessions.list = call('sessions', 'sessions.list', () => ({ items: [...native.values()] }));
-  app.sessions.iterate = iterator(async () => (await app.sessions.list()).items);
-  app.sessions.turns = {
-    retrieve: call('sessions', 'sessions.turns.retrieve', (id, turn_id) => {
+  app.native.sessions.list = call('sessions', 'native.sessions.list', () => ({
+    items: [...native.values()],
+  }));
+  app.native.sessions.iterate = iterator(async () => (await app.native.sessions.list()).items);
+  app.native.sessions.turns = {
+    retrieve: call('sessions', 'native.sessions.turns.retrieve', (id, turn_id) => {
       assert.equal(get(native, id).first_turn_id, turn_id);
       return {
         session_id: id,
@@ -306,7 +306,7 @@ function harness(fault = {}) {
       };
     }),
   };
-  app.sessions.delete = call('sessions', 'sessions.delete', (id) => {
+  app.native.sessions.delete = call('sessions', 'native.sessions.delete', (id) => {
     native.delete(id);
   });
   const c = app.aiAssets.agentAuthorizations.versions.connectors;
@@ -409,19 +409,17 @@ test('managed integration flow covers core operations, pins versions, answers qu
   assert.deepEqual(
     h.calls
       .filter((c) =>
-        ['managedSessions.create', 'managedSessions.delete', 'sessions.create'].includes(
-          c.resource,
-        ),
+        ['sessions.create', 'sessions.delete', 'native.sessions.create'].includes(c.resource),
       )
       .map((c) => c.resource),
     [
+      'native.sessions.create',
       'sessions.create',
-      'managedSessions.create',
-      'managedSessions.delete',
-      'managedSessions.create',
-      'managedSessions.delete',
-      'managedSessions.create',
-      'managedSessions.delete',
+      'sessions.delete',
+      'sessions.create',
+      'sessions.delete',
+      'sessions.create',
+      'sessions.delete',
     ],
   );
   const coverage = operationCoverage(operations.filter(isManagedOperation), h.report.cases);
@@ -430,7 +428,7 @@ test('managed integration flow covers core operations, pins versions, answers qu
   assert.equal(coverage.filter((c) => c.status === 'NEGATIVE_ONLY').length, 7);
   assert.ok(
     h.calls
-      .filter((c) => c.resource === 'managedSessions.create')
+      .filter((c) => c.resource === 'sessions.create')
       .every((c) => !c.args[1]?.idempotencyKey),
   );
 });
@@ -479,8 +477,8 @@ test('lost Agent, policy and session create acknowledgements recover only exact 
   for (const resource of [
     'managedAgents.create',
     'managedAgentPolicies.create',
-    'managedSessions.create',
     'sessions.create',
+    'native.sessions.create',
   ]) {
     const h = harness({ lost: resource });
     await managedAgentChecks(h.ctx, h.admin, h.app);
@@ -498,7 +496,7 @@ test('lost Agent, policy and session create acknowledgements recover only exact 
 });
 
 test('failed session cleanup remains pending and still archives the owned Agent', async () => {
-  const h = harness({ route: 'managedSessions.delete' });
+  const h = harness({ route: 'sessions.delete' });
   await managedAgentChecks(h.ctx, h.admin, h.app);
   assert.equal(h.report.fixtures.find((f) => f.kind === 'managed-sessions').status, 'PENDING');
   assert.equal(
@@ -512,7 +510,7 @@ test('a confirmed prompt refusal can be retried, a lost acknowledgement cannot',
   for (const [fault, expectedSends] of [
     [
       {
-        route: 'managedSessions.events.send',
+        route: 'sessions.events.send',
         once: true,
         body: {
           error: { message: 'runtime recovery is not confirmed; this prompt was not dispatched' },
@@ -520,18 +518,15 @@ test('a confirmed prompt refusal can be retried, a lost acknowledgement cannot',
       },
       2,
     ],
-    [{ lost: 'managedSessions.events.send', once: true }, 1],
+    [{ lost: 'sessions.events.send', once: true }, 1],
   ]) {
     const h = harness(fault);
     await managedAgentChecks(h.ctx, h.admin, h.app, { model: 'qwen-flash' });
     const sends = h.calls.filter(
-      (c) =>
-        c.resource === 'managedSessions.events.send' && c.args[1].events[0].type === 'user.message',
+      (c) => c.resource === 'sessions.events.send' && c.args[1].events[0].type === 'user.message',
     );
     assert.equal(sends.length, expectedSends);
-    const sent = h.report.cases.find(
-      (c) => c.name === 'managedSessions.managedSessions.events.send',
-    );
+    const sent = h.report.cases.find((c) => c.name === 'managedSessions.sessions.events.send');
     assert.equal(sent.status, fault.lost ? 'FAIL' : 'PASS');
     assert.equal(
       h.report.cases.find((c) => c.name === 'managed-event-pagination-and-reconnect').status,
@@ -546,14 +541,14 @@ test('native Agent creation retries the confirmed user start lock and preserves 
     ['Another operation conflicts', 1],
   ]) {
     const h = harness({
-      route: 'sessions.create',
+      route: 'native.sessions.create',
       once: true,
       status: 409,
       code: 'CONCURRENT_OPERATION',
       body: { message },
     });
     await managedAgentChecks(h.ctx, h.admin, h.app);
-    assert.equal(h.calls.filter((c) => c.resource === 'sessions.create').length, attempts);
+    assert.equal(h.calls.filter((c) => c.resource === 'native.sessions.create').length, attempts);
     assert.equal(
       h.report.cases.find((c) => c.name === 'managed-native-agent-id').status,
       attempts === 2 ? 'PASS' : 'FAIL',
@@ -564,13 +559,13 @@ test('native Agent creation retries the confirmed user start lock and preserves 
 
 test('a pending sandbox release is retried and the fixture records verified deletion', async () => {
   const h = harness({
-    route: 'managedSessions.delete',
+    route: 'sessions.delete',
     once: true,
     status: 503,
     body: { error: { message: 'Sandbox release is not confirmed; retry deletion later' } },
   });
   await managedAgentChecks(h.ctx, h.admin, h.app);
-  assert.equal(h.calls.filter((c) => c.resource === 'managedSessions.delete').length, 4);
+  assert.equal(h.calls.filter((c) => c.resource === 'sessions.delete').length, 4);
   assert.deepEqual(
     h.report.cases.filter((c) => c.status === 'FAIL'),
     [],
@@ -580,26 +575,26 @@ test('a pending sandbox release is retried and the fixture records verified dele
 
 test('an accepted first turn can appear after creation and compatibility start locks can be retried', async () => {
   const turn = harness({
-    route: 'sessions.turns.retrieve',
+    route: 'native.sessions.turns.retrieve',
     once: true,
     status: 404,
     code: 'NOT_FOUND',
   });
   await managedAgentChecks(turn.ctx, turn.admin, turn.app);
-  assert.equal(turn.calls.filter((c) => c.resource === 'sessions.turns.retrieve').length, 2);
+  assert.equal(turn.calls.filter((c) => c.resource === 'native.sessions.turns.retrieve').length, 2);
   assert.equal(
     turn.report.cases.find((c) => c.name === 'managed-native-turn-completed').status,
     'PASS',
   );
   const locked = harness({
-    route: 'managedSessions.create',
+    route: 'sessions.create',
     once: true,
     status: 400,
     code: 'invalid_request_error',
     body: { error: { message: 'Already handling session start request for this user' } },
   });
   await managedAgentChecks(locked.ctx, locked.admin, locked.app);
-  assert.equal(locked.calls.filter((c) => c.resource === 'managedSessions.create').length, 4);
+  assert.equal(locked.calls.filter((c) => c.resource === 'sessions.create').length, 4);
   assert.deepEqual(
     locked.report.cases.filter((c) => c.status === 'FAIL'),
     [],

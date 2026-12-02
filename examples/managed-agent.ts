@@ -15,14 +15,14 @@ export async function startManagedTask(
   text: string,
   version?: number,
 ) {
-  return app.managedSessions.create({
+  return app.sessions.create({
     agent: version === undefined ? agentId : { type: 'agent', id: agentId, version },
     initial_events: [{ type: 'user.message', content: [{ type: 'text', text }] }],
   });
 }
 
 export async function sendManagedMessage(app: QwenWorkApp, sessionId: string, text: string) {
-  return app.managedSessions.events.send(sessionId, {
+  return app.sessions.events.send(sessionId, {
     events: [{ type: 'user.message', content: [{ type: 'text', text }] }],
   });
 }
@@ -35,7 +35,7 @@ export async function answerManagedQuestion(
   customToolUseId: string,
   answers: string[],
 ) {
-  return app.managedSessions.events.send(sessionId, {
+  return app.sessions.events.send(sessionId, {
     events: [
       {
         type: 'user.custom_tool_result',
@@ -53,7 +53,7 @@ export async function watchManagedTask(
   signal: AbortSignal,
   checkpoint?: string,
 ) {
-  const stream = await app.managedSessions.events.stream(
+  const stream = await app.sessions.events.stream(
     sessionId,
     {},
     { signal, lastEventId: checkpoint },
@@ -70,9 +70,9 @@ export async function watchManagedTask(
     console.log('Resume checkpoint:', stream.lastEventId);
   }
   // EOF is subscription closure, not proof of task success. Inspect history/state.
-  return app.managedSessions.retrieve(sessionId);
+  return app.sessions.retrieve(sessionId);
 }
 
 export async function startNativeManagedTask(app: QwenWorkApp, agentId: string, text: string) {
-  return app.sessions.create({ agent_id: agentId, initial_prompt: { text } });
+  return app.native.sessions.create({ agent_id: agentId, initial_prompt: { text } });
 }

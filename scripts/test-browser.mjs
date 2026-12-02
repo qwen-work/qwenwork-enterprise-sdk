@@ -31,7 +31,10 @@ const { consumer } = JSON.parse(
   await readFile('.cache/agent-build/tasks/sdk/package-result.json', 'utf8'),
 );
 const bundle = await build({
-  stdin: { contents: "export * from 'qwenwork-enterprise-sdk/app';", resolveDir: consumer },
+  stdin: {
+    contents: "export * from 'qwenwork-enterprise-managed-agent-sdk/app';",
+    resolveDir: consumer,
+  },
   bundle: true,
   platform: 'browser',
   format: 'esm',
@@ -46,7 +49,7 @@ for (const name of Object.keys(bundle.metafile.inputs))
   );
 const adminBundle = await build({
   stdin: {
-    contents: "export { QwenWorkAdmin } from 'qwenwork-enterprise-sdk/admin';",
+    contents: "export { QwenWorkAdmin } from 'qwenwork-enterprise-managed-agent-sdk/admin';",
     resolveDir: consumer,
   },
   bundle: true,
@@ -244,22 +247,22 @@ try {
           const client = new QwenWorkApp({ baseURL, accessToken: 'user-A' }),
             other = new QwenWorkApp({ baseURL, accessToken: 'user-B' });
           const [a, b] = await Promise.all([
-            client.sessions.list().withResponse(),
-            other.sessions.list(),
+            client.native.sessions.list().withResponse(),
+            other.native.sessions.list(),
           ]).catch((error) => {
             throw new Error(
               `List request failed: ${error.name}; ${error.cause?.name}: ${error.cause?.message}`,
             );
           });
           const events = [];
-          for await (const frame of await client.sessions.events.stream(
+          for await (const frame of await client.native.sessions.events.stream(
             's',
             {},
             { lastEventId: '9007199254740993122' },
           ))
             events.push({ event: frame.event, id: frame.id });
           const ctl = new AbortController(),
-            stream = await client.sessions.events.stream('wait', {}, { signal: ctl.signal });
+            stream = await client.native.sessions.events.stream('wait', {}, { signal: ctl.signal });
           let aborted = false;
           try {
             for await (const frame of stream) ctl.abort();
@@ -273,11 +276,11 @@ try {
           const redirect = await client.drive.shares.content.retrieve('share', {
             disposition: 'attachment',
           });
-          const managed = await client.managedSessions.create({
+          const managed = await client.sessions.create({
             agent: { type: 'agent', id: 'agent_a', version: 1 },
             initial_events: [{ type: 'user.message', content: [{ type: 'text', text: 'task' }] }],
           });
-          const managedStream = await client.managedSessions.events.stream(
+          const managedStream = await client.sessions.events.stream(
             managed.id,
             {},
             { lastEventId: 'previous_checkpoint' },
@@ -286,7 +289,7 @@ try {
           for await (const frame of managedStream) managedEvents.push(frame);
           let conflict = false;
           try {
-            await client.managedSessions.create({
+            await client.sessions.create({
               agent: { type: 'agent', id: 'agent_a', version: 999 },
             });
           } catch (e) {
