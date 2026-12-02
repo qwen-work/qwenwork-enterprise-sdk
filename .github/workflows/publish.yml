@@ -18,6 +18,8 @@ concurrency:
 jobs:
   checks:
     uses: ./.github/workflows/ci.yml
+    secrets:
+      QWENWORK_OPENAPI_API_KEY: ${{ secrets.QWENWORK_OPENAPI_API_KEY }}
 
   publish:
     name: Publish npm package
