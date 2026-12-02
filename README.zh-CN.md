@@ -2,7 +2,7 @@
 
 QwenWork Enterprise 的 TypeScript SDK：管理客户端 211 个操作、APP 客户端 130 个 HTTP/SSE 操作。提供实例隔离的认证、类型化资源方法、分页、SSE 和单文件 OSS 直传辅助。
 
-当前契约固定在 2026-12-02 核验的服务端 `main@5a99a8752751`。npm 发布通道为 `@dev` 和 `@latest`，版本由 CI 生成。[实施与验收记录](docs/plans/2026-11-16-typescript-sdk-plan.md)
+当前契约固定在 2026-12-02 核验的服务端 `main@5a99a8752751`。GitHub Actions 在 main 发布 `@dev`，通过 GitHub Release 发布 beta、rc 或 latest。[实施与验收记录](docs/plans/2026-11-16-typescript-sdk-plan.md)
 
 ## 安装与入口
 
@@ -144,7 +144,7 @@ npm run check
 
 `npm test` 顺序调用 `test:mock` 和 `test:integration`，二者都使用 Node.js 内置 `node:test`；`npm test --` 后的参数仅传给集成阶段。本地复制 [`.env.example`](.env.example) 为 `.env.local` 并填入授权 Key、QID 和 baseURL，之后直接运行 `npm test`，集成阶段自动读取仓库根的文件，mock 不读取。CLI 优先于环境变量，环境变量优先于本地文件；CI 完全忽略文件，继续注入 `QWENWORK_BASE_URL`、`QWENWORK_OPENAPI_API_KEY`、`QWENWORK_TEST_QID`。本地文件受 Git ignore 且不进入 npm 包；仅本地显式 `--smoke` 可省略 QID。`--qid` 优先于环境变量。缺少必需配置或已启用用例失败会返回非零退出码，不静默跳过整个阶段。两个阶段也可通过各自命令独立执行。
 
-GitLab CI 在 `develop`、`main` 的 push 上执行 `npm test`，成功后分别发布到 npmjs.org 的 `@dev`（`x.y.z-dev.<时间戳>`）和 `@latest`（`x.y.z`）；其他分支 push 与 CR/MR 安装、构建后只跑 `test:integration`。版本规则与必需变量见 [CI 与发布指南](docs/guides/ci-and-publishing.md)。`npm run check` 和独立离线重建仍只依赖本地 mock。
+GitHub Actions 为每个 PR 执行 Node 22/24、TS 5.5/5.9、生成漂移、mock、包消费、三种浏览器和真实集成测试；main 需配置 `SDK CI` 必需检查才能强制阻止未通过测试的合并。同样的检查通过后，main push 自动发布 `@dev`（`x.y.z-dev.<时间戳>`）；发布 GitHub Release 时，名称与 Git Tag 必须一致，例如 `release/0.1.0-rc` → `@rc`、`release/0.1.0-beta1` → `@beta1`、`release/0.1.0` → `@latest`，版本取 tag 原值。版本规则与必需变量见 [CI 与发布指南](docs/guides/ci-and-publishing.md)。`npm run ci` 可在本地执行 CI 离线检查；`npm run check` 和独立离线重建仍只依赖 mock。
 
 集成默认覆盖管理与 App 查询、独立资源写入、文件上传、普通会话及 Managed Agent 生命周期。运行 `npm run test:integration -- --managed-only` 检查 32 个托管操作，`--smoke` 运行轻量读取。12 月 2 日补充网页端模型授权后，测试成员可见 15 个 Web 模型。stable 实测 25 个托管操作成功调用，另外 7 个验证了预期的拒绝响应。已收到真实模型回复并验证交互问答、中断和 SSE 断点续读。审批和外部连接器的成功路径需要专用夹具。报告记录全部 341 个操作，失败及清理 PENDING 会阻断发布。[集成指南](docs/guides/manual-integration-testing.md) · [实测记录](docs/reports/2026-12-02-managed-agent-integration-validation.md)
 
