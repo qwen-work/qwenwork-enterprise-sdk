@@ -68,7 +68,7 @@ test('public facade exports every selected operation and only documented helpers
     const instance = new Ctor({ baseURL: 'https://mock.example.test', ...auth });
     const exported = functions(instance),
       expected = mapping.filter((x) => x.plane === plane).map((x) => x.resource);
-    assert.equal(new Set(expected).size, plane === 'admin' ? 211 : 130);
+    assert.equal(new Set(expected).size, plane === 'admin' ? 307 : 173);
     for (const method of expected) assert.ok(exported.includes(method), method);
     for (const method of exported)
       assert.ok(
@@ -79,7 +79,7 @@ test('public facade exports every selected operation and only documented helpers
       );
   }
 });
-test('341-operation mock contract: method, path, placement, headers and media', async (t) => {
+test('480-operation mock contract: method, path, placement, headers and media', async (t) => {
   for (const m of mapping)
     await t.test(`${m.operationId} → ${m.plane}.${m.resource}`, async () => {
       const model = models.get(m.source),

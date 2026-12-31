@@ -25,6 +25,10 @@ export type SessionListResponse = {
 
 export type SessionSummary = {
     /**
+     * Public managed agent ID for sessions bound to a digital employee in the current organization. Omitted for ordinary sessions.
+     */
+    agent_id?: string;
+    /**
      * When the session was created. ISO 8601 with microseconds and timezone.
      */
     created_at: string;
@@ -48,6 +52,10 @@ export type SessionSummary = {
      * Current status. Filtering the list with ?status=action_required returns the sessions in this state.
      */
     status: string;
+    /**
+     * Scheduler task represented by this row; absent for ordinary sessions.
+     */
+    task_id?: string;
     /**
      * When the session record last changed. ISO 8601.
      */
@@ -87,9 +95,13 @@ export type CreateSessionRequest = {
      */
     client_hint?: string;
     /**
+     * Start an isolated managed agent debug session for an authorized editor. Requires agent_id and a human session.
+     */
+    debug?: boolean;
+    /**
      * The task to run. Required. It begins executing automatically once provisioning finishes; no separate prompt call is needed.
      */
-    initial_prompt: InitialPrompt;
+    initial_prompt: InitialPromptOpenApiInput;
     /**
      * BCP 47 language tag. Sets the language the agent replies in.
      */
@@ -101,7 +113,7 @@ export type CreateSessionRequest = {
     /**
      * Whether this session may spawn sub-sessions, and on which mode. Each sub-session runs in its own runtime, so enabling this increases the compute a session consumes.
      */
-    multi_agent?: MultiAgentConfig;
+    multi_agent?: MultiAgentConfigOpenApiInput;
     /**
      * Display name. Generated from the prompt when omitted. Supplying it is final — the server will not replace it — and the notification stream then emits no session_name frame for this session, because there is no generated name to report.
      */
@@ -114,17 +126,14 @@ export type CreateSessionRequest = {
      * IANA timezone name. Used when the agent reasons about dates and times.
      */
     timezone?: string;
-    /**
-     * How long the session may live, in seconds. 60 to 86400, defaulting to 3600. On expiry the session terminates with end_reason "timeout".
-     */
-    ttl_seconds?: number;
+    [key: string]: unknown;
 };
 
-export type InitialPrompt = {
+export type InitialPromptOpenApiInput = {
     /**
      * Files to attach, at most 50. They must already be in storage — this API does not upload.
      */
-    files?: Array<PromptFile>;
+    files?: Array<PromptFileOpenApiInput>;
     /**
      * Selected reasoning effort for this turn. Use an effort from the mode's reasoning_config.
      */
@@ -133,16 +142,18 @@ export type InitialPrompt = {
      * The instruction for the agent. 1 to 100000 characters.
      */
     text: string;
+    [key: string]: unknown;
 };
 
-export type PromptFile = {
+export type PromptFileOpenApiInput = {
     /**
      * Storage path of an existing file, such as an upload or an earlier session's output. May not contain "..". Access is restricted to files owned by the authenticated account.
      */
     path: string;
+    [key: string]: unknown;
 };
 
-export type MultiAgentConfig = {
+export type MultiAgentConfigOpenApiInput = {
     /**
      * Pin sub-sessions to a specific mode. Omit to let them inherit this session's mode — useful to run children on a cheaper tier.
      */
@@ -151,6 +162,7 @@ export type MultiAgentConfig = {
      * Whether the agent may spawn sub-sessions. Each sub-session runs in its own runtime, so enabling this increases the compute a session consumes. Sub-sessions appear in the children array on GET /sessions/{id}.
      */
     enabled: boolean | null;
+    [key: string]: unknown;
 };
 
 export type CreateSessionResponse = {
@@ -165,7 +177,7 @@ export type CreateSessionResponse = {
     /**
      * The turn the supplied initial_prompt will run as, available before it starts. Absent when the request carried no initial_prompt.
      *
-     * Use it to filter the event stream by turn_id, or to read GET /sessions/{session_id}/turns/{turn_id} once the turn has run. It identifies the turn but does not promise the turn starts: dispatch happens after this response is sent, so if it fails no turn runs under this id and the turn endpoint keeps answering 404. Treat a turn id that never appears in the event stream as that case, and poll GET /sessions/{session_id} for the session's status rather than waiting on this id.
+     * Use it to filter the event stream by turn_id, or to read GET /sessions/{session_id}/turns/{turn_id} once the turn has run. It identifies the turn but does not promise the turn starts: dispatch happens after this response is sent, so if it fails no turn runs under this id. The turn endpoint then answers with status failed once the failure is confirmed, or keeps answering 404 when no failure was recorded. Poll GET /sessions/{session_id} for the session's status and submission_failure rather than waiting on this id.
      */
     first_turn_id?: string;
     /**
@@ -193,6 +205,10 @@ export type SessionFeedResponse = {
 };
 
 export type SessionFeedItem = {
+    /**
+     * Public managed agent ID for sessions bound to a digital employee in the current organization. Omitted for ordinary sessions.
+     */
+    agent_id?: string;
     /**
      * When the session was created. ISO 8601 with microseconds and timezone.
      */
@@ -286,6 +302,10 @@ export type ModeInfo = {
         [key: string]: string;
     };
     /**
+     * True only on the default model when policy overrides the previous selection for a new task. Omitted otherwise.
+     */
+    force_default?: boolean;
+    /**
      * Whether this mode belongs to the frontier-model group. Omitted when false.
      */
     frontier?: boolean;
@@ -315,6 +335,10 @@ export type ModeInfo = {
     names?: {
         [key: string]: string;
     };
+    /**
+     * Personal quota domain of the selected main model. Omitted if unknown.
+     */
+    quota_domain?: 'official' | 'byok-spi';
     /**
      * Selectable reasoning efforts for this mode, when supported by its execution binding.
      */
@@ -362,6 +386,7 @@ export type VoicePolishRequest = {
     text_after_cursor: string;
     text_before_cursor: string;
     transcript: string;
+    [key: string]: unknown;
 };
 
 export type VoicePolishResponse = {
@@ -379,6 +404,14 @@ export type SessionDetail = {
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
+    /**
+     * Public digital employee ID in the current organization, null for ordinary sessions.
+     */
+    agent_id?: string | null;
+    /**
+     * Whether this session supports per-turn model selection. If false or absent, omit mode on follow-up prompts. Model access is checked at submission.
+     */
+    can_switch_model?: boolean;
     /**
      * Sub-sessions spawned by this one, at most 15. Empty array when there are none. Each child is itself a session — call GET /sessions/{child_id} for its full detail.
      */
@@ -410,7 +443,7 @@ export type SessionDetail = {
      */
     error: SessionError | null;
     /**
-     * The capability tier this session runs on. Open enum; GET /session-modes returns the available values.
+     * Original session model. Omitting mode on a prompt uses this model.
      */
     mode: string;
     /**
@@ -437,6 +470,10 @@ export type SessionDetail = {
      * Current state of the session. See the Status schema for the meaning of each value. This one field is the whole answer — there is no second status to reconcile it against.
      */
     status: string;
+    /**
+     * Latest unexecuted submission failure, for restoring the composer, not conversation history. Omitted when absent, superseded by a newer submission, or unsupported. Read on page load, reconnect and refresh_prompt_queue. Never automatically resend or overwrite a newer local draft.
+     */
+    submission_failure?: SubmissionFailure;
     /**
      * When the session record last changed. ISO 8601, same format as created_at.
      */
@@ -479,6 +516,10 @@ export type SessionError = {
      */
     code: string;
     /**
+     * Specific admission failure when the message was refused before execution. Omitted for every other failure.
+     */
+    detail?: AdmissionDetail;
+    /**
      * Human-readable explanation, suitable for logs and operator display. The wording is not part of the contract and may change.
      */
     message: string;
@@ -490,6 +531,28 @@ export type SessionError = {
      * Server-side trace id, same value as the X-Request-Id response header. Quote it when reporting a problem to us — it is what lets us find the request.
      */
     trace_id?: string;
+};
+
+export type AdmissionDetail = {
+    /**
+     * Specific admission failure reason, e.g. SKILL_DUPLICATE_NAME. Open set. Fall back to code when unknown.
+     */
+    reason: string;
+    /**
+     * Name of the affected resource, when it can be identified. Currently a skill name.
+     */
+    resource_name?: string;
+};
+
+export type MultiAgentConfig = {
+    /**
+     * Pin sub-sessions to a specific mode. Omit to let them inherit this session's mode — useful to run children on a cheaper tier.
+     */
+    child_mode?: string;
+    /**
+     * Whether the agent may spawn sub-sessions. Each sub-session runs in its own runtime, so enabling this increases the compute a session consumes. Sub-sessions appear in the children array on GET /sessions/{id}.
+     */
+    enabled: boolean | null;
 };
 
 export type PendingAction = {
@@ -537,15 +600,66 @@ export type QuestionOption = {
     label: string;
 };
 
+export type SubmissionFailure = {
+    /**
+     * Stable reason code: PROMPT_HANDOFF_EXHAUSTED. The message never entered execution.
+     */
+    code: string;
+    /**
+     * Specific admission failure, when known. Omitted otherwise.
+     */
+    detail?: AdmissionDetail;
+    /**
+     * Original failure time in RFC3339 format. Stable across notification retries and full reloads.
+     */
+    failed_at: string;
+    /**
+     * Original Barn attachment references in submission order; empty array for text only. Not access grants. Revalidate availability and ownership on resend; never silently discard missing files.
+     */
+    files: Array<SubmissionRecoveryFile>;
+    /**
+     * Server-owned safe failure explanation. Do not treat this as assistant content.
+     */
+    message: string;
+    /**
+     * Original failed submission identity. Deduplicate draft recovery by account, session, prompt_id and failed_at.
+     */
+    prompt_id: string;
+    /**
+     * Original text to restore to an empty, unchanged composer. Preserve a newer draft and offer explicit recovery instead.
+     */
+    text: string;
+    /**
+     * Original failed turn, never an active/running turn. Remove only this submission's optimistic UI.
+     */
+    turn_id: string;
+};
+
+export type SubmissionRecoveryFile = {
+    /**
+     * Optional original display MIME type, not a content validation result.
+     */
+    mime_type?: string;
+    /**
+     * Original display filename; may be empty.
+     */
+    name: string;
+    /**
+     * Original product Barn path; may be reused with the existing files[].path submission contract. Not a signed URL or local browser File.
+     */
+    path: string;
+};
+
 export type RenameSessionRequest = {
     /**
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
     /**
-     * Display name; letters, digits, combining marks, spaces, hyphens, underscores and dots only.
+     * Display name. Allows letters, digits, combining marks (U+0300–U+036F), spaces, hyphens, underscores, dots, and brackets () （） [] ［］ 【】.
      */
     name: string;
+    [key: string]: unknown;
 };
 
 export type RenameSessionResponse = {
@@ -638,7 +752,7 @@ export type Event = {
      */
     raw: unknown;
     /**
-     * Monotonic sequence number within the session, and the pagination cursor. Persist the highest value processed and pass it as ?cursor= to resume without gaps or repeats.
+     * First sequence number covered by this event. For SSE reconnection, use the last processed SSE id.
      */
     seq_id: number;
     /**
@@ -646,14 +760,14 @@ export type Event = {
      *
      * Group incoming events by id. Then, within a group:
      *
-     * - len(seq_ids) == 1 — a streaming increment. APPEND its text to what you have for that id.
+     * - len(seq_ids) == 1 — a streaming increment. Insert it in sequence order, ignoring duplicates and positions already covered by a whole message.
      * - len(seq_ids) > 1 — the assembled whole message, covering exactly those increments. REPLACE everything you have for that id with it; do not append.
      *
      * The reason both exist: while a message streams you receive one envelope per fragment, all sharing one id. When it completes it is stored as a single event whose text is the entire message. So a caller reading history, or reconnecting mid-message, receives the whole thing in one envelope — appending it to fragments already held would duplicate the text.
      *
      * Measured example. Five live envelopes, id=e57bee1f, seq_ids [26],[27],[28],[29],[30], text "I'll ","make ","an ink-","wash ","five" — append. Later one envelope, same id, seq_ids [26..38], text "I'll make an ink-wash five-in-a-row game." — replace.
      *
-     * For cursors: within one envelope advance to the HIGHEST value here, not to seq_id (seq_id is the LOWEST id the envelope covers, so resuming from it re-delivers the message's tail). Across envelopes, resume from the end of your first unbroken run of sequence numbers, not the highest seen. Numbers you never receive are normal and never arrive — some events occupy a sequence number without being published here — so a gap is not loss, but resuming past one would skip everything after it.
+     * When polling, advance over the first unbroken run of covered positions. For live SSE, checkpoints may advance across earlier gaps.
      */
     seq_ids: Array<number>;
     /**
@@ -691,7 +805,7 @@ export type StreamContentBlockedFrame = {
 
 export type StreamDoneFrame = {
     /**
-     * Highest seq_id delivered on this connection. Equal to the last id you received, and the point to resume from.
+     * Final resume position. Includes the highest position sent during live delivery, even for unfinished fragments.
      */
     final_seq_id: number;
     /**
@@ -718,7 +832,7 @@ export type StreamErrorFrame = {
      */
     poll_url?: string;
     /**
-     * Highest seq_id delivered before the failure. Resume from here — do not add one. 0 means nothing was delivered on this connection, in which case keep the cursor you already held.
+     * Suggested recovery position. For live delivery, this is the last checkpoint, including any higher position sent with a live fragment.
      */
     resume_from: number;
 };
@@ -790,6 +904,10 @@ export type OutputFile = {
      */
     created_at: string;
     /**
+     * Stable drive UUID of this file or directory. Use it to identify the entry across path changes. Older storage services may omit it; path remains available.
+     */
+    file_id?: string;
+    /**
      * Content type, when storage reported one. Absent for a directory.
      */
     mime_type?: string;
@@ -858,6 +976,7 @@ export type PinSessionRequest = {
      * Required boolean; false explicitly removes the pin.
      */
     pinned: boolean | null;
+    [key: string]: unknown;
 };
 
 export type PinSessionResponse = {
@@ -877,15 +996,20 @@ export type PromptRequest = {
     /**
      * Files to attach, at most 50. They must already be in storage — this API does not upload.
      */
-    files?: Array<PromptFile>;
+    files?: Array<PromptFileOpenApiInput>;
     /**
-     * Selected reasoning effort for this turn. Use an effort from the session mode's reasoning_config.
+     * Model key for this Web turn. Omit to use the original session model. An unavailable selection is rejected without fallback.
+     */
+    mode?: string;
+    /**
+     * Selected reasoning effort for this turn. Use an effort from the selected mode's reasoning_config.
      */
     reasoning_effort?: string;
     /**
      * The instruction for the agent. 1 to 100000 characters.
      */
     text: string;
+    [key: string]: unknown;
 };
 
 export type PromptResponse = {
@@ -992,16 +1116,18 @@ export type QuestionResponseRequest = {
     /**
      * The answers themselves. This is the field to use for AskUserQuestion: put one entry in answers per question asked, in the same order pending_action.questions listed them.
      */
-    updated_input?: AnswerPayload;
+    updated_input?: AnswerPayloadOpenApiInput;
+    [key: string]: unknown;
 };
 
-export type AnswerPayload = {
+export type AnswerPayloadOpenApiInput = {
     /**
      * One answer per question, in the order given by pending_action.questions. For a question with options, send the option's label exactly as provided; for a free-form question, send arbitrary text.
      *
      * Each entry is a single string, so a multi_select question cannot be answered structurally. List the chosen labels in one entry (for example "Spring, Summer") — the text reaches the agent verbatim and it interprets them, which means the outcome depends on the agent rather than on this API. Prefer single-select questions where the choice has to be acted on reliably.
      */
     answers?: Array<string>;
+    [key: string]: unknown;
 };
 
 export type QuestionResponseAck = {
@@ -1017,6 +1143,17 @@ export type QuestionResponseAck = {
      * The tool_call_id the answer was recorded against, echoed back for confirmation.
      */
     tool_call_id: string;
+};
+
+export type ReadPositionResponse = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    /**
+     * Unread state cleared.
+     */
+    status: 'ok';
 };
 
 export type TurnListResponse = {
@@ -1173,7 +1310,7 @@ export type TurnItemFile = {
      */
     alt?: string;
     /**
-     * Storage id, exchanged for a download URL.
+     * Legacy storage path of the presented file. Use this as the drive path when rendered_file_id is absent.
      */
     barn_id?: string;
     /**
@@ -1181,9 +1318,17 @@ export type TurnItemFile = {
      */
     mime_type?: string;
     /**
-     * Storage path, not a URL. Exchange it for a download link when the bytes are required; pre-signed URLs expire, so they are issued on request rather than listed here.
+     * Drive UUID of the corresponding session output if confirmed at presentation time. The output may change in later turns.
+     */
+    output_file_id?: string;
+    /**
+     * Workspace path shown by the agent. Use rendered_file_id or the legacy barn_id for drive access.
      */
     path: string;
+    /**
+     * Drive UUID of the file presented in this turn. Use it to retrieve the presented copy.
+     */
+    rendered_file_id?: string;
     /**
      * Size in bytes.
      */
@@ -1311,9 +1456,13 @@ export type CreateSessionRequestWritable = {
      */
     client_hint?: string;
     /**
+     * Start an isolated managed agent debug session for an authorized editor. Requires agent_id and a human session.
+     */
+    debug?: boolean;
+    /**
      * The task to run. Required. It begins executing automatically once provisioning finishes; no separate prompt call is needed.
      */
-    initial_prompt: InitialPrompt;
+    initial_prompt: InitialPromptOpenApiInput;
     /**
      * BCP 47 language tag. Sets the language the agent replies in.
      */
@@ -1325,7 +1474,7 @@ export type CreateSessionRequestWritable = {
     /**
      * Whether this session may spawn sub-sessions, and on which mode. Each sub-session runs in its own runtime, so enabling this increases the compute a session consumes.
      */
-    multi_agent?: MultiAgentConfig;
+    multi_agent?: MultiAgentConfigOpenApiInput;
     /**
      * Display name. Generated from the prompt when omitted. Supplying it is final — the server will not replace it — and the notification stream then emits no session_name frame for this session, because there is no generated name to report.
      */
@@ -1338,10 +1487,7 @@ export type CreateSessionRequestWritable = {
      * IANA timezone name. Used when the agent reasons about dates and times.
      */
     timezone?: string;
-    /**
-     * How long the session may live, in seconds. 60 to 86400, defaulting to 3600. On expiry the session terminates with end_reason "timeout".
-     */
-    ttl_seconds?: number;
+    [key: string]: unknown;
 };
 
 export type CreateSessionResponseWritable = {
@@ -1352,7 +1498,7 @@ export type CreateSessionResponseWritable = {
     /**
      * The turn the supplied initial_prompt will run as, available before it starts. Absent when the request carried no initial_prompt.
      *
-     * Use it to filter the event stream by turn_id, or to read GET /sessions/{session_id}/turns/{turn_id} once the turn has run. It identifies the turn but does not promise the turn starts: dispatch happens after this response is sent, so if it fails no turn runs under this id and the turn endpoint keeps answering 404. Treat a turn id that never appears in the event stream as that case, and poll GET /sessions/{session_id} for the session's status rather than waiting on this id.
+     * Use it to filter the event stream by turn_id, or to read GET /sessions/{session_id}/turns/{turn_id} once the turn has run. It identifies the turn but does not promise the turn starts: dispatch happens after this response is sent, so if it fails no turn runs under this id. The turn endpoint then answers with status failed once the failure is confirmed, or keeps answering 404 when no failure was recorded. Poll GET /sessions/{session_id} for the session's status and submission_failure rather than waiting on this id.
      */
     first_turn_id?: string;
     /**
@@ -1402,6 +1548,7 @@ export type VoicePolishRequestWritable = {
     text_after_cursor: string;
     text_before_cursor: string;
     transcript: string;
+    [key: string]: unknown;
 };
 
 export type VoicePolishResponseWritable = {
@@ -1411,6 +1558,14 @@ export type VoicePolishResponseWritable = {
 };
 
 export type SessionDetailWritable = {
+    /**
+     * Public digital employee ID in the current organization, null for ordinary sessions.
+     */
+    agent_id?: string | null;
+    /**
+     * Whether this session supports per-turn model selection. If false or absent, omit mode on follow-up prompts. Model access is checked at submission.
+     */
+    can_switch_model?: boolean;
     /**
      * Sub-sessions spawned by this one, at most 15. Empty array when there are none. Each child is itself a session — call GET /sessions/{child_id} for its full detail.
      */
@@ -1442,7 +1597,7 @@ export type SessionDetailWritable = {
      */
     error: SessionError | null;
     /**
-     * The capability tier this session runs on. Open enum; GET /session-modes returns the available values.
+     * Original session model. Omitting mode on a prompt uses this model.
      */
     mode: string;
     /**
@@ -1470,6 +1625,10 @@ export type SessionDetailWritable = {
      */
     status: string;
     /**
+     * Latest unexecuted submission failure, for restoring the composer, not conversation history. Omitted when absent, superseded by a newer submission, or unsupported. Read on page load, reconnect and refresh_prompt_queue. Never automatically resend or overwrite a newer local draft.
+     */
+    submission_failure?: SubmissionFailure;
+    /**
      * When the session record last changed. ISO 8601, same format as created_at.
      */
     updated_at: string;
@@ -1477,9 +1636,10 @@ export type SessionDetailWritable = {
 
 export type RenameSessionRequestWritable = {
     /**
-     * Display name; letters, digits, combining marks, spaces, hyphens, underscores and dots only.
+     * Display name. Allows letters, digits, combining marks (U+0300–U+036F), spaces, hyphens, underscores, dots, and brackets () （） [] ［］ 【】.
      */
     name: string;
+    [key: string]: unknown;
 };
 
 export type RenameSessionResponseWritable = {
@@ -1579,6 +1739,7 @@ export type PinSessionRequestWritable = {
      * Required boolean; false explicitly removes the pin.
      */
     pinned: boolean | null;
+    [key: string]: unknown;
 };
 
 export type PinSessionResponseWritable = {
@@ -1590,15 +1751,20 @@ export type PromptRequestWritable = {
     /**
      * Files to attach, at most 50. They must already be in storage — this API does not upload.
      */
-    files?: Array<PromptFile>;
+    files?: Array<PromptFileOpenApiInput>;
     /**
-     * Selected reasoning effort for this turn. Use an effort from the session mode's reasoning_config.
+     * Model key for this Web turn. Omit to use the original session model. An unavailable selection is rejected without fallback.
+     */
+    mode?: string;
+    /**
+     * Selected reasoning effort for this turn. Use an effort from the selected mode's reasoning_config.
      */
     reasoning_effort?: string;
     /**
      * The instruction for the agent. 1 to 100000 characters.
      */
     text: string;
+    [key: string]: unknown;
 };
 
 export type PromptResponseWritable = {
@@ -1655,7 +1821,8 @@ export type QuestionResponseRequestWritable = {
     /**
      * The answers themselves. This is the field to use for AskUserQuestion: put one entry in answers per question asked, in the same order pending_action.questions listed them.
      */
-    updated_input?: AnswerPayload;
+    updated_input?: AnswerPayloadOpenApiInput;
+    [key: string]: unknown;
 };
 
 export type QuestionResponseAckWritable = {
@@ -1667,6 +1834,13 @@ export type QuestionResponseAckWritable = {
      * The tool_call_id the answer was recorded against, echoed back for confirmation.
      */
     tool_call_id: string;
+};
+
+export type ReadPositionResponseWritable = {
+    /**
+     * Unread state cleared.
+     */
+    status: 'ok';
 };
 
 export type TurnListResponseWritable = {
@@ -1736,6 +1910,22 @@ export type ListSessionsData = {
     path?: never;
     query?: {
         /**
+         * Only digital employee sessions currently available on this terminal, before grouping and pagination. Defaults to false to preserve history.
+         */
+        available_only?: boolean;
+        /**
+         * Return only digital employee sessions in the current organization. An agent_id always restricts the result to that employee.
+         */
+        managed_only?: boolean;
+        /**
+         * Only my debug sessions for the specified agent_id. Omitted or false excludes debug sessions.
+         */
+        debug?: boolean;
+        /**
+         * Exact public managed agent ID (up to 128 bytes). Filters your current organization's sessions before pagination. Omit to keep the full list.
+         */
+        agent_id?: string;
+        /**
          * Case-insensitive literal substring of the session name; whitespace is trimmed. Percent and underscore are literal characters.
          */
         name?: string;
@@ -1787,12 +1977,22 @@ export type ListSessionsResponse = ListSessionsResponses[keyof ListSessionsRespo
 
 export type CreateSessionData = {
     body: CreateSessionRequestWritable;
+    headers?: {
+        /**
+         * Optional canonical nonzero UUID. Reuse for retries of the same operation and body. All receipt states, including pending and unknown, are retained for at least 7 days from the last state change. Retries do not extend retention. After collection the same key starts a new request. Check business state before retrying outside this window. Pending/unknown outcomes and conflicting reuse return 409; never retry with a new key when outcome is unknown.
+         */
+        'Idempotency-Key'?: string;
+    };
     path?: never;
     query?: never;
     url: '/api/openapi/app/v1/sessions';
 };
 
 export type CreateSessionErrors = {
+    /**
+     * Idempotency key conflict, pending/unconfirmed submission, or a business state conflict.
+     */
+    409: ErrorBody;
     /**
      * API_RATE_LIMITED: organization, operation or user request budget exhausted. Wait at least Retry-After seconds before retrying.
      */
@@ -1822,6 +2022,18 @@ export type ListPinnedSessionsData = {
     body?: never;
     path?: never;
     query?: {
+        /**
+         * Only digital employee sessions currently available on this terminal, before grouping and pagination. Defaults to false to preserve history.
+         */
+        available_only?: boolean;
+        /**
+         * Return only digital employee sessions in the current organization. An agent_id always restricts the result to that employee.
+         */
+        managed_only?: boolean;
+        /**
+         * Filter by public employee ID before scheduler grouping and pagination.
+         */
+        agent_id?: string;
         cursor?: number;
         limit?: number;
     };
@@ -1858,6 +2070,18 @@ export type ListRecentSessionsData = {
     body?: never;
     path?: never;
     query?: {
+        /**
+         * Only digital employee sessions currently available on this terminal, before grouping and pagination. Defaults to false to preserve history.
+         */
+        available_only?: boolean;
+        /**
+         * Return only digital employee sessions in the current organization. An agent_id always restricts the result to that employee.
+         */
+        managed_only?: boolean;
+        /**
+         * Filter by public employee ID before scheduler grouping and pagination.
+         */
+        agent_id?: string;
         cursor?: number;
         limit?: number;
     };
@@ -1898,7 +2122,12 @@ export type GetSandboxInfoData = {
          */
         sandbox_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Session UUID selecting a desktop in a shared runtime. Must belong to the authenticated user and organization and be bound to this runtime. Invalid or inaccessible selectors return 404. Omit for legacy state lookup; an ambiguous shared runtime returns state without a VNC URL.
+         */
+        session_id?: string;
+    };
     url: '/api/openapi/app/v1/sessions/sandboxes/{sandbox_id}/info';
 };
 
@@ -2288,7 +2517,7 @@ export type StreamEventsData = {
         /**
          * Standard SSE resume header, sent automatically by browser EventSource. Equivalent to ?cursor= and takes precedence over it.
          *
-         * It is a resume point, not a count — do not add one to it. The same rule as ?cursor= applies to what it should hold: the end of your first unbroken run of sequence numbers, not the highest you have seen. A browser sends back whatever id: this endpoint last wrote, and id: is only written at message boundaries, which is what makes the automatic behaviour correct.
+         * Use the last processed SSE id. To recover earlier gaps manually, use the end of your first unbroken run, not the highest number seen. A live SSE id can advance past a gap.
          */
         'Last-Event-ID'?: number;
     };
@@ -2300,11 +2529,7 @@ export type StreamEventsData = {
     };
     query?: {
         /**
-         * Resume after this seq_id.
-         *
-         * What to pass: the END OF THE FIRST UNBROKEN RUN of sequence numbers you hold — NOT the highest number you have seen. If you hold 1,2,3,7,8 then pass 3, not 8. Sequence numbers you never receive are normal (some events exist that this endpoint does not publish, and they still consume numbers), so a gap is not loss and will never be filled — but resuming past one would skip everything between.
-         *
-         * Within a single frame, advance to the highest value in seq_ids rather than to seq_id: seq_id is the FIRST number a frame covers, so an assembled message reports a lower number than it actually delivered, and resuming from it re-delivers that message's tail.
+         * Resume from the last processed SSE id. Live checkpoints track the highest sequence number sent, including unfinished fragments. Missing or delayed events may be skipped. For manual recovery without skipping earlier gaps, pass the end of your first unbroken run, not the highest sequence number seen.
          *
          * OMITTING this is not the same as passing 0: omitted means 'start from now' and replays nothing, while 0 means 'start from the beginning of the session'. A present-but-empty value (?cursor=) counts as omitted.
          *
@@ -2558,6 +2783,12 @@ export type PinSessionResponse2 = PinSessionResponses[keyof PinSessionResponses]
 
 export type SendPromptData = {
     body: PromptRequestWritable;
+    headers?: {
+        /**
+         * Optional canonical nonzero UUID. Reuse for retries of the same operation and body. All receipt states, including pending and unknown, are retained for at least 7 days from the last state change. Retries do not extend retention. After collection the same key starts a new request. Check business state before retrying outside this window. Pending/unknown outcomes and conflicting reuse return 409; never retry with a new key when outcome is unknown.
+         */
+        'Idempotency-Key'?: string;
+    };
     path: {
         /**
          * Session id returned by POST /sessions.
@@ -2569,6 +2800,10 @@ export type SendPromptData = {
 };
 
 export type SendPromptErrors = {
+    /**
+     * Idempotency key conflict, pending/unconfirmed submission, or a business state conflict.
+     */
+    409: ErrorBody;
     /**
      * API_RATE_LIMITED: organization, operation or user request budget exhausted. Wait at least Retry-After seconds before retrying.
      */
@@ -2753,6 +2988,56 @@ export type AnswerQuestionResponses = {
 };
 
 export type AnswerQuestionResponse = AnswerQuestionResponses[keyof AnswerQuestionResponses];
+
+export type UpdateReadPositionData = {
+    body?: never;
+    path: {
+        /**
+         * Session id returned by POST /sessions.
+         */
+        session_id: string;
+    };
+    query?: never;
+    url: '/api/openapi/app/v1/sessions/{session_id}/read-position';
+};
+
+export type UpdateReadPositionErrors = {
+    /**
+     * Unauthorized
+     */
+    401: ErrorBody;
+    /**
+     * Not Found
+     */
+    404: ErrorBody;
+    /**
+     * Unprocessable Entity
+     */
+    422: ErrorBody;
+    /**
+     * API_RATE_LIMITED: organization, operation or user request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: ErrorBody;
+    /**
+     * Internal Server Error
+     */
+    500: ErrorBody;
+    /**
+     * Dependency unavailable, including RATE_LIMIT_UNAVAILABLE when admission cannot be determined.
+     */
+    503: ErrorBody;
+};
+
+export type UpdateReadPositionError = UpdateReadPositionErrors[keyof UpdateReadPositionErrors];
+
+export type UpdateReadPositionResponses = {
+    /**
+     * OK
+     */
+    200: ReadPositionResponse;
+};
+
+export type UpdateReadPositionResponse = UpdateReadPositionResponses[keyof UpdateReadPositionResponses];
 
 export type ListTurnsData = {
     body?: never;

@@ -4,6 +4,196 @@ export type ClientOptions = {
     baseUrl: `${string}://${string}` | (string & {});
 };
 
+export type DeploymentRunList = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    data: Array<DeploymentRun> | null;
+    next_page: string | null;
+};
+
+export type DeploymentRun = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    agent: AgentReference;
+    created_at: string;
+    deployment_id: string;
+    error: ClaudeErrorDetail | null;
+    id: string;
+    session_id: string | null;
+    trigger_context: TriggerContext;
+    type: 'deployment_run';
+};
+
+export type AgentReference = {
+    id: string;
+    type: 'agent';
+    version?: number;
+};
+
+export type ClaudeErrorDetail = {
+    message: string;
+    type: string;
+};
+
+export type TriggerContext = {
+    scheduled_at?: string;
+    type: 'schedule' | 'manual';
+};
+
+export type ErrorResponse = {
+    error: ClaudeErrorDetail;
+    request_id: string;
+    type: 'error';
+};
+
+export type DeploymentList = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    data: Array<Deployment> | null;
+    next_page: string | null;
+};
+
+export type Deployment = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    agent: AgentReference;
+    archived_at: string | null;
+    async_tools: DisabledTools;
+    budget: DeploymentBudgetStruct;
+    created_at: string;
+    description: string | null;
+    environment_id: string;
+    id: string;
+    initial_events: Array<InitialEvent> | null;
+    metadata: {
+        [key: string]: string;
+    };
+    name: string;
+    paused_reason: ManualPause | null;
+    resources: Array<Item> | null;
+    schedule: DeploymentSchedule | null;
+    status: 'active' | 'paused';
+    type: 'deployment';
+    updated_at: string;
+    vault_ids: Array<string> | null;
+};
+
+export type DisabledTools = {
+    type: 'disabled';
+};
+
+export type DeploymentBudgetStruct = {
+    [key: string]: never;
+};
+
+export type InitialEvent = {
+    content: Array<TextBlock> | null;
+    type: 'user.message';
+};
+
+export type TextBlock = {
+    text: string;
+    type: 'text';
+};
+
+export type ManualPause = {
+    type: 'manual';
+};
+
+export type Item = {
+    [key: string]: never;
+};
+
+export type DeploymentSchedule = {
+    expression: string;
+    last_run_at: string | null;
+    timezone: string;
+    type: 'cron';
+    upcoming_runs_at: Array<string> | null;
+};
+
+export type DeploymentCreate = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    agent: string | {
+        id: string;
+        type: 'agent';
+    };
+    async_tools?: DisabledToolsOpenApiInput;
+    description?: string | null;
+    environment_id: 'default';
+    initial_events: [
+        InitialEventOpenApiInput
+    ] | null;
+    metadata?: {
+        [key: string]: string;
+    };
+    name: string;
+    resources?: Array<Item> | null;
+    schedule?: ScheduleInputOpenApiInput | null;
+    vault_ids?: Array<string> | null;
+    [key: string]: unknown;
+};
+
+export type DisabledToolsOpenApiInput = {
+    type: 'disabled';
+    [key: string]: unknown;
+};
+
+export type InitialEventOpenApiInput = {
+    content: Array<TextBlockOpenApiInput> | null;
+    type: 'user.message';
+    [key: string]: unknown;
+};
+
+export type TextBlockOpenApiInput = {
+    text: string;
+    type: 'text';
+    [key: string]: unknown;
+};
+
+export type ScheduleInputOpenApiInput = {
+    expression: string;
+    timezone: string;
+    type: 'cron';
+    [key: string]: unknown;
+};
+
+export type DeploymentUpdate = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    agent?: string | {
+        id: string;
+        type: 'agent';
+    };
+    async_tools?: DisabledToolsOpenApiInput;
+    description?: string | null;
+    environment_id?: 'default';
+    initial_events?: [
+        InitialEventOpenApiInput
+    ] | null;
+    metadata?: {
+        [key: string]: string;
+    };
+    name?: string;
+    resources?: Array<Item> | null;
+    schedule?: ScheduleInputOpenApiInput | null;
+    vault_ids?: Array<string> | null;
+    [key: string]: unknown;
+};
+
 export type SessionList = {
     /**
      * A URL to the JSON Schema for this object.
@@ -21,6 +211,10 @@ export type LifecycleSession = {
      */
     readonly $schema?: string;
     agent: AgentSnapshot;
+    /**
+     * Public digital employee ID on list rows, also available as agent.id.
+     */
+    agent_id?: string;
     created_at: string;
     environment_id: string;
     id: string;
@@ -28,9 +222,17 @@ export type LifecycleSession = {
         [key: string]: string;
     };
     outcome_evaluations: Array<Item> | null;
+    /**
+     * Effective pin, included on the pinned and recent feeds.
+     */
+    pinned?: boolean;
     resources: Array<Item> | null;
     stats: LifecycleSessionStatsStruct;
     status: 'idle' | 'running' | 'rescheduling' | 'terminated';
+    /**
+     * Scheduler task ID on list rows with a valid scheduler binding.
+     */
+    task_id?: string;
     title: string | null;
     type: 'session';
     updated_at: string;
@@ -54,10 +256,6 @@ export type AgentSnapshot = {
 
 export type AgentSnapshotExecutionIdentityStruct = {
     type: 'service_account';
-};
-
-export type Item = {
-    [key: string]: never;
 };
 
 export type AgentSnapshotModelStruct = {
@@ -94,48 +292,29 @@ export type LifecycleSessionUsageStruct = {
     [key: string]: never;
 };
 
-export type ErrorResponse = {
-    error: ClaudeErrorDetail;
-    request_id: string;
-    type: 'error';
-};
-
-export type ClaudeErrorDetail = {
-    message: string;
-    type: string;
-};
-
 export type CreateRequest = {
     /**
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
-    agent: string | AgentReference;
+    agent: string | AgentReferenceOpenApiInput;
     /**
      * Only default is supported. Omission is an enterprise extension.
      */
     environment_id?: string;
-    initial_events?: Array<InitialEvent> | null;
+    initial_events?: Array<InitialEventOpenApiInput> | null;
     metadata?: {
         [key: string]: string;
     };
     title?: string;
+    [key: string]: unknown;
 };
 
-export type AgentReference = {
+export type AgentReferenceOpenApiInput = {
     id: string;
     type: 'agent';
     version?: number;
-};
-
-export type InitialEvent = {
-    content: Array<TextBlock> | null;
-    type: 'user.message';
-};
-
-export type TextBlock = {
-    text: string;
-    type: 'text';
+    [key: string]: unknown;
 };
 
 export type Session = {
@@ -178,6 +357,7 @@ export type UpdateBody = {
         [key: string]: string | null;
     } | null;
     title?: string | null;
+    [key: string]: unknown;
 };
 
 export type DeletedSession = {
@@ -206,12 +386,18 @@ export type Event = {
     error?: {
         [key: string]: unknown;
     };
+    /**
+     * Stable business-event identity. Accepted messages and interrupts correlate by session and business turn; question answers correlate to the original question. Never derived from an HTTP receipt key.
+     */
     id: string;
     input?: {
         [key: string]: unknown;
     };
     is_error?: boolean;
     name?: string;
+    /**
+     * POST acknowledgement time; in history/SSE, the business-event time from source metadata or storage (or the cancellation-request time). These times can differ while the event ID remains stable.
+     */
     processed_at: string;
     stop_reason?: {
         [key: string]: unknown;
@@ -226,15 +412,17 @@ export type SendRequest = {
      */
     readonly $schema?: string;
     events: [
-        InputEvent
+        InputEventOpenApiInput
     ] | null;
+    [key: string]: unknown;
 };
 
-export type InputEvent = {
-    content?: Array<TextBlock> | null;
+export type InputEventOpenApiInput = {
+    content?: Array<TextBlockOpenApiInput> | null;
     custom_tool_use_id?: string;
     is_error?: boolean;
     type: 'user.message' | 'user.interrupt' | 'user.custom_tool_result';
+    [key: string]: unknown;
 };
 
 export type SentEvents = {
@@ -242,7 +430,107 @@ export type SentEvents = {
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
+    /**
+     * Accepted input acknowledgements. Empty for a noop interrupt with no active turn. Acceptance does not imply event persistence or turn completion.
+     */
     data: Array<Event> | null;
+};
+
+export type ReadPositionResponse = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    /**
+     * Unread state cleared.
+     */
+    status: 'ok';
+};
+
+export type DeploymentRunListWritable = {
+    data: Array<DeploymentRunWritable> | null;
+    next_page: string | null;
+};
+
+export type DeploymentRunWritable = {
+    agent: AgentReference;
+    created_at: string;
+    deployment_id: string;
+    error: ClaudeErrorDetail | null;
+    id: string;
+    session_id: string | null;
+    trigger_context: TriggerContext;
+    type: 'deployment_run';
+};
+
+export type DeploymentListWritable = {
+    data: Array<DeploymentWritable> | null;
+    next_page: string | null;
+};
+
+export type DeploymentWritable = {
+    agent: AgentReference;
+    archived_at: string | null;
+    async_tools: DisabledTools;
+    budget: DeploymentBudgetStruct;
+    created_at: string;
+    description: string | null;
+    environment_id: string;
+    id: string;
+    initial_events: Array<InitialEvent> | null;
+    metadata: {
+        [key: string]: string;
+    };
+    name: string;
+    paused_reason: ManualPause | null;
+    resources: Array<Item> | null;
+    schedule: DeploymentSchedule | null;
+    status: 'active' | 'paused';
+    type: 'deployment';
+    updated_at: string;
+    vault_ids: Array<string> | null;
+};
+
+export type DeploymentCreateWritable = {
+    agent: string | {
+        id: string;
+        type: 'agent';
+    };
+    async_tools?: DisabledToolsOpenApiInput;
+    description?: string | null;
+    environment_id: 'default';
+    initial_events: [
+        InitialEventOpenApiInput
+    ] | null;
+    metadata?: {
+        [key: string]: string;
+    };
+    name: string;
+    resources?: Array<Item> | null;
+    schedule?: ScheduleInputOpenApiInput | null;
+    vault_ids?: Array<string> | null;
+    [key: string]: unknown;
+};
+
+export type DeploymentUpdateWritable = {
+    agent?: string | {
+        id: string;
+        type: 'agent';
+    };
+    async_tools?: DisabledToolsOpenApiInput;
+    description?: string | null;
+    environment_id?: 'default';
+    initial_events?: [
+        InitialEventOpenApiInput
+    ] | null;
+    metadata?: {
+        [key: string]: string;
+    };
+    name?: string;
+    resources?: Array<Item> | null;
+    schedule?: ScheduleInputOpenApiInput | null;
+    vault_ids?: Array<string> | null;
+    [key: string]: unknown;
 };
 
 export type SessionListWritable = {
@@ -254,6 +542,10 @@ export type SessionListWritable = {
 
 export type LifecycleSessionWritable = {
     agent: AgentSnapshot;
+    /**
+     * Public digital employee ID on list rows, also available as agent.id.
+     */
+    agent_id?: string;
     created_at: string;
     environment_id: string;
     id: string;
@@ -261,9 +553,17 @@ export type LifecycleSessionWritable = {
         [key: string]: string;
     };
     outcome_evaluations: Array<Item> | null;
+    /**
+     * Effective pin, included on the pinned and recent feeds.
+     */
+    pinned?: boolean;
     resources: Array<Item> | null;
     stats: LifecycleSessionStatsStruct;
     status: 'idle' | 'running' | 'rescheduling' | 'terminated';
+    /**
+     * Scheduler task ID on list rows with a valid scheduler binding.
+     */
+    task_id?: string;
     title: string | null;
     type: 'session';
     updated_at: string;
@@ -272,16 +572,17 @@ export type LifecycleSessionWritable = {
 };
 
 export type CreateRequestWritable = {
-    agent: string | AgentReference;
+    agent: string | AgentReferenceOpenApiInput;
     /**
      * Only default is supported. Omission is an enterprise extension.
      */
     environment_id?: string;
-    initial_events?: Array<InitialEvent> | null;
+    initial_events?: Array<InitialEventOpenApiInput> | null;
     metadata?: {
         [key: string]: string;
     };
     title?: string;
+    [key: string]: unknown;
 };
 
 export type SessionWritable = {
@@ -308,6 +609,7 @@ export type UpdateBodyWritable = {
         [key: string]: string | null;
     } | null;
     title?: string | null;
+    [key: string]: unknown;
 };
 
 export type DeletedSessionWritable = {
@@ -324,13 +626,674 @@ export type EventListWritable = {
 
 export type SendRequestWritable = {
     events: [
-        InputEvent
+        InputEventOpenApiInput
     ] | null;
+    [key: string]: unknown;
 };
 
 export type SentEventsWritable = {
+    /**
+     * Accepted input acknowledgements. Empty for a noop interrupt with no active turn. Acceptance does not imply event persistence or turn completion.
+     */
     data: Array<Event> | null;
 };
+
+export type ReadPositionResponseWritable = {
+    /**
+     * Unread state cleared.
+     */
+    status: 'ok';
+};
+
+export type AppClaudeListDeploymentRunsData = {
+    body?: never;
+    headers: {
+        'anthropic-version': '2026-10-21';
+        'anthropic-beta': string;
+    };
+    path?: never;
+    query?: {
+        deployment_id?: string;
+        trigger_type?: 'manual' | 'schedule';
+        has_error?: boolean;
+        limit?: number;
+        page?: string;
+        'created_at[gt]'?: string;
+        'created_at[gte]'?: string;
+        'created_at[lt]'?: string;
+        'created_at[lte]'?: string;
+    };
+    url: '/api/openapi/app/v1/managed-agent/v1/deployment_runs';
+};
+
+export type AppClaudeListDeploymentRunsErrors = {
+    /**
+     * Claude error envelope
+     */
+    400: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    401: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    403: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    404: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    413: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    429: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    500: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    503: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    default: ErrorResponse;
+};
+
+export type AppClaudeListDeploymentRunsError = AppClaudeListDeploymentRunsErrors[keyof AppClaudeListDeploymentRunsErrors];
+
+export type AppClaudeListDeploymentRunsResponses = {
+    /**
+     * OK
+     */
+    200: DeploymentRunList;
+};
+
+export type AppClaudeListDeploymentRunsResponse = AppClaudeListDeploymentRunsResponses[keyof AppClaudeListDeploymentRunsResponses];
+
+export type AppClaudeGetDeploymentRunData = {
+    body?: never;
+    headers: {
+        'anthropic-version': '2026-10-21';
+        'anthropic-beta': string;
+    };
+    path: {
+        deployment_run_id: string;
+    };
+    query?: never;
+    url: '/api/openapi/app/v1/managed-agent/v1/deployment_runs/{deployment_run_id}';
+};
+
+export type AppClaudeGetDeploymentRunErrors = {
+    /**
+     * Claude error envelope
+     */
+    400: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    401: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    403: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    404: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    413: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    429: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    500: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    503: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    default: ErrorResponse;
+};
+
+export type AppClaudeGetDeploymentRunError = AppClaudeGetDeploymentRunErrors[keyof AppClaudeGetDeploymentRunErrors];
+
+export type AppClaudeGetDeploymentRunResponses = {
+    /**
+     * OK
+     */
+    200: DeploymentRun;
+};
+
+export type AppClaudeGetDeploymentRunResponse = AppClaudeGetDeploymentRunResponses[keyof AppClaudeGetDeploymentRunResponses];
+
+export type AppClaudeListDeploymentsData = {
+    body?: never;
+    headers: {
+        'anthropic-version': '2026-10-21';
+        'anthropic-beta': string;
+    };
+    path?: never;
+    query?: {
+        agent_id?: string;
+        status?: 'active' | 'paused';
+        include_archived?: boolean;
+        limit?: number;
+        page?: string;
+        'created_at[gte]'?: string;
+        'created_at[lte]'?: string;
+    };
+    url: '/api/openapi/app/v1/managed-agent/v1/deployments';
+};
+
+export type AppClaudeListDeploymentsErrors = {
+    /**
+     * Claude error envelope
+     */
+    400: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    401: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    403: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    404: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    413: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    429: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    500: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    503: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    default: ErrorResponse;
+};
+
+export type AppClaudeListDeploymentsError = AppClaudeListDeploymentsErrors[keyof AppClaudeListDeploymentsErrors];
+
+export type AppClaudeListDeploymentsResponses = {
+    /**
+     * OK
+     */
+    200: DeploymentList;
+};
+
+export type AppClaudeListDeploymentsResponse = AppClaudeListDeploymentsResponses[keyof AppClaudeListDeploymentsResponses];
+
+export type AppClaudeCreateDeploymentData = {
+    body: DeploymentCreateWritable;
+    headers: {
+        'anthropic-version': '2026-10-21';
+        'anthropic-beta': string;
+    };
+    path?: never;
+    query?: never;
+    url: '/api/openapi/app/v1/managed-agent/v1/deployments';
+};
+
+export type AppClaudeCreateDeploymentErrors = {
+    /**
+     * Claude error envelope
+     */
+    400: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    401: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    403: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    404: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    413: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    429: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    500: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    503: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    default: ErrorResponse;
+};
+
+export type AppClaudeCreateDeploymentError = AppClaudeCreateDeploymentErrors[keyof AppClaudeCreateDeploymentErrors];
+
+export type AppClaudeCreateDeploymentResponses = {
+    /**
+     * OK
+     */
+    200: Deployment;
+};
+
+export type AppClaudeCreateDeploymentResponse = AppClaudeCreateDeploymentResponses[keyof AppClaudeCreateDeploymentResponses];
+
+export type AppClaudeGetDeploymentData = {
+    body?: never;
+    headers: {
+        'anthropic-version': '2026-10-21';
+        'anthropic-beta': string;
+    };
+    path: {
+        deployment_id: string;
+    };
+    query?: never;
+    url: '/api/openapi/app/v1/managed-agent/v1/deployments/{deployment_id}';
+};
+
+export type AppClaudeGetDeploymentErrors = {
+    /**
+     * Claude error envelope
+     */
+    400: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    401: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    403: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    404: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    413: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    429: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    500: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    503: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    default: ErrorResponse;
+};
+
+export type AppClaudeGetDeploymentError = AppClaudeGetDeploymentErrors[keyof AppClaudeGetDeploymentErrors];
+
+export type AppClaudeGetDeploymentResponses = {
+    /**
+     * OK
+     */
+    200: Deployment;
+};
+
+export type AppClaudeGetDeploymentResponse = AppClaudeGetDeploymentResponses[keyof AppClaudeGetDeploymentResponses];
+
+export type AppClaudeUpdateDeploymentData = {
+    body: DeploymentUpdateWritable;
+    headers: {
+        'anthropic-version': '2026-10-21';
+        'anthropic-beta': string;
+    };
+    path: {
+        deployment_id: string;
+    };
+    query?: never;
+    url: '/api/openapi/app/v1/managed-agent/v1/deployments/{deployment_id}';
+};
+
+export type AppClaudeUpdateDeploymentErrors = {
+    /**
+     * Claude error envelope
+     */
+    400: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    401: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    403: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    404: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    413: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    429: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    500: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    503: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    default: ErrorResponse;
+};
+
+export type AppClaudeUpdateDeploymentError = AppClaudeUpdateDeploymentErrors[keyof AppClaudeUpdateDeploymentErrors];
+
+export type AppClaudeUpdateDeploymentResponses = {
+    /**
+     * OK
+     */
+    200: Deployment;
+};
+
+export type AppClaudeUpdateDeploymentResponse = AppClaudeUpdateDeploymentResponses[keyof AppClaudeUpdateDeploymentResponses];
+
+export type AppClaudeArchiveDeploymentData = {
+    body?: never;
+    headers: {
+        'anthropic-version': '2026-10-21';
+        'anthropic-beta': string;
+    };
+    path: {
+        deployment_id: string;
+    };
+    query?: never;
+    url: '/api/openapi/app/v1/managed-agent/v1/deployments/{deployment_id}/archive';
+};
+
+export type AppClaudeArchiveDeploymentErrors = {
+    /**
+     * Claude error envelope
+     */
+    400: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    401: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    403: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    404: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    413: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    429: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    500: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    503: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    default: ErrorResponse;
+};
+
+export type AppClaudeArchiveDeploymentError = AppClaudeArchiveDeploymentErrors[keyof AppClaudeArchiveDeploymentErrors];
+
+export type AppClaudeArchiveDeploymentResponses = {
+    /**
+     * OK
+     */
+    200: Deployment;
+};
+
+export type AppClaudeArchiveDeploymentResponse = AppClaudeArchiveDeploymentResponses[keyof AppClaudeArchiveDeploymentResponses];
+
+export type AppClaudePauseDeploymentData = {
+    body?: never;
+    headers: {
+        'anthropic-version': '2026-10-21';
+        'anthropic-beta': string;
+    };
+    path: {
+        deployment_id: string;
+    };
+    query?: never;
+    url: '/api/openapi/app/v1/managed-agent/v1/deployments/{deployment_id}/pause';
+};
+
+export type AppClaudePauseDeploymentErrors = {
+    /**
+     * Claude error envelope
+     */
+    400: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    401: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    403: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    404: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    413: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    429: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    500: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    503: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    default: ErrorResponse;
+};
+
+export type AppClaudePauseDeploymentError = AppClaudePauseDeploymentErrors[keyof AppClaudePauseDeploymentErrors];
+
+export type AppClaudePauseDeploymentResponses = {
+    /**
+     * OK
+     */
+    200: Deployment;
+};
+
+export type AppClaudePauseDeploymentResponse = AppClaudePauseDeploymentResponses[keyof AppClaudePauseDeploymentResponses];
+
+export type AppClaudeRunDeploymentData = {
+    body?: never;
+    headers: {
+        'anthropic-version': '2026-10-21';
+        'anthropic-beta': string;
+        /**
+         * Reuse this key for retries of the same manual run.
+         */
+        'Idempotency-Key'?: string;
+    };
+    path: {
+        deployment_id: string;
+    };
+    query?: never;
+    url: '/api/openapi/app/v1/managed-agent/v1/deployments/{deployment_id}/run';
+};
+
+export type AppClaudeRunDeploymentErrors = {
+    /**
+     * Claude error envelope
+     */
+    400: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    401: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    403: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    404: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    413: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    429: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    500: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    503: ErrorResponse;
+    /**
+     * Already accepted. Reuse the same idempotency key.
+     */
+    504: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    default: ErrorResponse;
+};
+
+export type AppClaudeRunDeploymentError = AppClaudeRunDeploymentErrors[keyof AppClaudeRunDeploymentErrors];
+
+export type AppClaudeRunDeploymentResponses = {
+    /**
+     * OK
+     */
+    200: DeploymentRun;
+};
+
+export type AppClaudeRunDeploymentResponse = AppClaudeRunDeploymentResponses[keyof AppClaudeRunDeploymentResponses];
+
+export type AppClaudeUnpauseDeploymentData = {
+    body?: never;
+    headers: {
+        'anthropic-version': '2026-10-21';
+        'anthropic-beta': string;
+    };
+    path: {
+        deployment_id: string;
+    };
+    query?: never;
+    url: '/api/openapi/app/v1/managed-agent/v1/deployments/{deployment_id}/unpause';
+};
+
+export type AppClaudeUnpauseDeploymentErrors = {
+    /**
+     * Claude error envelope
+     */
+    400: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    401: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    403: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    404: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    413: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    429: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    500: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    503: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    default: ErrorResponse;
+};
+
+export type AppClaudeUnpauseDeploymentError = AppClaudeUnpauseDeploymentErrors[keyof AppClaudeUnpauseDeploymentErrors];
+
+export type AppClaudeUnpauseDeploymentResponses = {
+    /**
+     * OK
+     */
+    200: Deployment;
+};
+
+export type AppClaudeUnpauseDeploymentResponse = AppClaudeUnpauseDeploymentResponses[keyof AppClaudeUnpauseDeploymentResponses];
 
 export type AppClaudeListSessionsData = {
     body?: never;
@@ -340,6 +1303,10 @@ export type AppClaudeListSessionsData = {
     };
     path?: never;
     query?: {
+        /**
+         * Only digital employee sessions currently available on this terminal, before grouping and pagination. Defaults to false to preserve history.
+         */
+        available_only?: boolean;
         limit?: number;
         page?: string;
         agent_id?: string;
@@ -408,6 +1375,10 @@ export type AppClaudeListSessionsResponse = AppClaudeListSessionsResponses[keyof
 export type AppClaudeCreateSessionData = {
     body: CreateRequestWritable;
     headers: {
+        /**
+         * Optional canonical nonzero UUID. Same request replays its durable acknowledgement; conflicting reuse or pending/unknown outcomes return 409. All receipt states, including pending and unknown, are retained for at least 7 days from the last state change. Retries do not extend retention. After collection the same key starts a new request. Check business state before retrying outside this window. Without this header HTTP idempotency is disabled; question-level deduplication remains independent. Never change the key to retry an unknown outcome.
+         */
+        'Idempotency-Key'?: string;
         'anthropic-version': '2026-10-21';
         'anthropic-beta': string;
     };
@@ -417,6 +1388,82 @@ export type AppClaudeCreateSessionData = {
 };
 
 export type AppClaudeCreateSessionErrors = {
+    /**
+     * Claude error envelope
+     */
+    400: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    401: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    403: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    404: ErrorResponse;
+    /**
+     * Idempotency key conflict or pending/unconfirmed submission
+     */
+    409: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    413: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    429: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    500: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    503: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    default: ErrorResponse;
+};
+
+export type AppClaudeCreateSessionError = AppClaudeCreateSessionErrors[keyof AppClaudeCreateSessionErrors];
+
+export type AppClaudeCreateSessionResponses = {
+    /**
+     * OK
+     */
+    200: Session;
+};
+
+export type AppClaudeCreateSessionResponse = AppClaudeCreateSessionResponses[keyof AppClaudeCreateSessionResponses];
+
+export type AppClaudeListPinnedSessionsData = {
+    body?: never;
+    headers: {
+        'anthropic-version': '2026-10-21';
+        'anthropic-beta': string;
+    };
+    path?: never;
+    query?: {
+        /**
+         * Only digital employee sessions currently available on this terminal, before grouping and pagination. Defaults to false to preserve history.
+         */
+        available_only?: boolean;
+        limit?: number;
+        page?: string;
+        /**
+         * Exact digital employee ID, applied before grouping and pagination.
+         */
+        agent_id?: string;
+    };
+    url: '/api/openapi/app/v1/managed-agent/v1/sessions/pinned';
+};
+
+export type AppClaudeListPinnedSessionsErrors = {
     /**
      * Claude error envelope
      */
@@ -455,16 +1502,88 @@ export type AppClaudeCreateSessionErrors = {
     default: ErrorResponse;
 };
 
-export type AppClaudeCreateSessionError = AppClaudeCreateSessionErrors[keyof AppClaudeCreateSessionErrors];
+export type AppClaudeListPinnedSessionsError = AppClaudeListPinnedSessionsErrors[keyof AppClaudeListPinnedSessionsErrors];
 
-export type AppClaudeCreateSessionResponses = {
+export type AppClaudeListPinnedSessionsResponses = {
     /**
      * OK
      */
-    200: Session;
+    200: SessionList;
 };
 
-export type AppClaudeCreateSessionResponse = AppClaudeCreateSessionResponses[keyof AppClaudeCreateSessionResponses];
+export type AppClaudeListPinnedSessionsResponse = AppClaudeListPinnedSessionsResponses[keyof AppClaudeListPinnedSessionsResponses];
+
+export type AppClaudeListRecentSessionsData = {
+    body?: never;
+    headers: {
+        'anthropic-version': '2026-10-21';
+        'anthropic-beta': string;
+    };
+    path?: never;
+    query?: {
+        /**
+         * Only digital employee sessions currently available on this terminal, before grouping and pagination. Defaults to false to preserve history.
+         */
+        available_only?: boolean;
+        limit?: number;
+        page?: string;
+        /**
+         * Exact digital employee ID, applied before grouping and pagination.
+         */
+        agent_id?: string;
+    };
+    url: '/api/openapi/app/v1/managed-agent/v1/sessions/recent';
+};
+
+export type AppClaudeListRecentSessionsErrors = {
+    /**
+     * Claude error envelope
+     */
+    400: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    401: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    403: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    404: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    413: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    429: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    500: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    503: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    default: ErrorResponse;
+};
+
+export type AppClaudeListRecentSessionsError = AppClaudeListRecentSessionsErrors[keyof AppClaudeListRecentSessionsErrors];
+
+export type AppClaudeListRecentSessionsResponses = {
+    /**
+     * OK
+     */
+    200: SessionList;
+};
+
+export type AppClaudeListRecentSessionsResponse = AppClaudeListRecentSessionsResponses[keyof AppClaudeListRecentSessionsResponses];
 
 export type AppClaudeDeleteSessionData = {
     body?: never;
@@ -725,6 +1844,10 @@ export type AppClaudeListEventsResponse = AppClaudeListEventsResponses[keyof App
 export type AppClaudeSendEventsData = {
     body: SendRequestWritable;
     headers: {
+        /**
+         * Optional canonical nonzero UUID. Same request replays its durable acknowledgement; conflicting reuse or pending/unknown outcomes return 409. All receipt states, including pending and unknown, are retained for at least 7 days from the last state change. Retries do not extend retention. After collection the same key starts a new request. Check business state before retrying outside this window. Without this header HTTP idempotency is disabled; question-level deduplication remains independent. Never change the key to retry an unknown outcome.
+         */
+        'Idempotency-Key'?: string;
         'anthropic-version': '2026-10-21';
         'anthropic-beta': string;
     };
@@ -752,6 +1875,10 @@ export type AppClaudeSendEventsErrors = {
      * Claude error envelope
      */
     404: ErrorResponse;
+    /**
+     * Idempotency key conflict or pending/unconfirmed submission
+     */
+    409: ErrorResponse;
     /**
      * Claude error envelope
      */
@@ -850,3 +1977,66 @@ export type AppClaudeStreamEventsResponses = {
 };
 
 export type AppClaudeStreamEventsResponse = AppClaudeStreamEventsResponses[keyof AppClaudeStreamEventsResponses];
+
+export type AppManagedReadPositionData = {
+    body?: never;
+    headers: {
+        'anthropic-version': '2026-10-21';
+        'anthropic-beta': string;
+    };
+    path: {
+        session_id: string;
+    };
+    query?: never;
+    url: '/api/openapi/app/v1/managed-agent/v1/sessions/{session_id}/read-position';
+};
+
+export type AppManagedReadPositionErrors = {
+    /**
+     * Claude error envelope
+     */
+    400: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    401: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    403: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    404: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    413: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    429: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    500: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    503: ErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    default: ErrorResponse;
+};
+
+export type AppManagedReadPositionError = AppManagedReadPositionErrors[keyof AppManagedReadPositionErrors];
+
+export type AppManagedReadPositionResponses = {
+    /**
+     * OK
+     */
+    200: ReadPositionResponse;
+};
+
+export type AppManagedReadPositionResponse = AppManagedReadPositionResponses[keyof AppManagedReadPositionResponses];

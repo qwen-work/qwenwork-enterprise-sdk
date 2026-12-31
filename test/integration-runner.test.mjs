@@ -170,10 +170,10 @@ test('full suite attempts additional reads and owned writes by default, and reta
       (row) => (row.status === 'PASS' && row.deleted === 0) || row.status === 'NOT_NEEDED',
     ),
   );
-  assert.equal(result.report.operationCoverage.length, 341);
+  assert.equal(result.report.operationCoverage.length, 480);
   assert.equal(
     Object.values(result.report.operationSummary).reduce((sum, value) => sum + value, 0),
-    341,
+    480,
   );
 });
 

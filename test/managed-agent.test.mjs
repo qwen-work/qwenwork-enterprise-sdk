@@ -118,13 +118,14 @@ test('managed session lifecycle uses public IDs, automatic protocol headers and 
   assert.deepEqual(requests[4].body, answer);
 });
 
-test('managed writes do not replay transient HTTP failures or lost responses', async () => {
+test('managed writes without a key do not replay transient failures or lost responses', async () => {
   for (const failure of ['response', 'network']) {
     for (const invoke of [
       (c) => c.sessions.create({ agent: 'agent_a' }),
       (c) => c.sessions.events.send('s', { events: [{ type: 'user.interrupt' }] }),
       (c) => c.sessions.update('s', { title: 't' }),
       (c) => c.sessions.delete('s'),
+      (c) => c.deployments.run('dep'),
     ]) {
       let attempts = 0;
       const client = app(
@@ -138,6 +139,23 @@ test('managed writes do not replay transient HTTP failures or lost responses', a
       await assert.rejects(invoke(client), APIError);
       assert.equal(attempts, 1);
     }
+  }
+});
+
+test('keyed managed writes reuse the caller UUID for transient retries only', async () => {
+  const options = { idempotencyKey: '5b30fd31-ea14-4ef6-abb0-b0af5a57900b' };
+  for (const invoke of [
+    (c) => c.sessions.create({ agent: 'agent_a' }, options),
+    (c) => c.sessions.events.send('s', { events: [{ type: 'user.interrupt' }] }, options),
+    (c) => c.deployments.run('dep', options),
+  ]) {
+    const keys = [];
+    const client = app(async (_, init) => {
+      keys.push(init.headers.get('idempotency-key'));
+      return keys.length === 1 ? json({}, 503, { 'retry-after': '0' }) : json({}, 409);
+    });
+    await assert.rejects(invoke(client), (error) => error.status === 409);
+    assert.deepEqual(keys, [options.idempotencyKey, options.idempotencyKey]);
   }
 });
 
@@ -169,7 +187,7 @@ test('managed error envelopes preserve error.type and request-id diagnostics', a
   await assert.rejects(noHeader.sessions.create({ agent: 'a' }), (e) => e.requestId === 'body-id');
 });
 
-test('all three managed list iterators preserve opaque cursors and caller filters', async () => {
+test('Agent, session and event iterators preserve opaque cursors and caller filters', async () => {
   for (const resource of ['agents', 'sessions', 'events']) {
     const urls = [];
     const client = app(async (url) => {
@@ -352,7 +370,7 @@ test('managed approval writes preserve revision/decision bodies and do not inven
   );
   assert.deepEqual(calls[2][2], { decision: 'approved' });
   assert.equal(admin.managedAgents.publish, undefined);
-  assert.equal(admin.managedEnvironments, undefined);
+  assert.equal(typeof admin.managedEnvironments.list, 'function');
 });
 
 test('managed normalization repairs only documented embeddings and detects an upstream repair', async () => {
@@ -362,6 +380,12 @@ test('managed normalization repairs only documented embeddings and detects an up
     for (const op of Object.values(item)) {
       assert.ok(op.parameters.some((p) => p.name === 'anthropic-version'));
       assert.ok(op.parameters.some((p) => p.name === 'anthropic-beta'));
+      assert.equal(
+        op.parameters.some((p) => p.name === 'Idempotency-Key'),
+        ['appClaudeCreateSession', 'appClaudeSendEvents', 'appClaudeRunDeployment'].includes(
+          op.operationId,
+        ),
+      );
       if (path.includes('{session_id}'))
         assert.ok(op.parameters.some((p) => p.in === 'path' && p.name === 'session_id'));
     }

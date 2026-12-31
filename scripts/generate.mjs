@@ -12,10 +12,10 @@ const mapping = JSON.parse(await readFile('openapi/resources.json', 'utf8'));
 const selection = JSON.parse(await readFile('openapi/selection.json', 'utf8'));
 const key = (o) => `${o.source}:${o.method}:${o.path}:${o.operationId}`;
 if (
-  selection.length !== 341 ||
-  mapping.length !== 341 ||
-  new Set(mapping.map(key)).size !== 341 ||
-  new Set(selection.map(key)).size !== 341 ||
+  selection.length !== 480 ||
+  mapping.length !== 480 ||
+  new Set(mapping.map(key)).size !== 480 ||
+  new Set(selection.map(key)).size !== 480 ||
   selection.some((o) => !mapping.some((m) => key(m) === key(o)))
 )
   throw new Error('Operation mapping coverage mismatch');
@@ -79,6 +79,17 @@ const readOnlyPosts = new Set([
   'app-post-artifacts-thumbnails-batch-get',
 ]);
 const intrinsicallyIdempotent = new Set(['appCompleteDriveDirectUpload']);
+// Preserve existing calls when the service adds optional query parameters or headers.
+const previousInput = new Map([
+  ['list-modes', 'options'],
+  ['get-sandbox-info', 'options'],
+  ['consoleGetPersonalQuota', 'options'],
+  ['openAPIGetIndividualQuota', 'options'],
+  ['openAPIDeleteIndividualQuota', 'options'],
+  ['openAPICreateConnector', 'body'],
+  ['openAPIUpdateConnector', 'body'],
+  ['openAPIBatchUserQuotas', 'body'],
+]);
 const records = [];
 for (const m of mapping) {
   const model = models.get(m.source),
@@ -216,8 +227,16 @@ for (const m of mapping) {
       total: 'data.total',
     };
   const bodyRequired = !!op.requestBody?.required;
+  const legacy = previousInput.get(m.operationId);
+  if (
+    (legacy === 'options' && (required || idempotency !== 'none')) ||
+    (legacy === 'body' &&
+      (mode !== 'grouped' || !bodyRequired || query.some((p) => p.required) || headers.length))
+  )
+    throw new Error('Review the previous call signature for ' + m.operationId);
   const desc = {
     operationId: m.operationId,
+    ...(legacy ? { previousInput: legacy } : {}),
     method: m.method,
     path: m.path,
     pathParams: path.map((p) => p.name),
@@ -291,12 +310,17 @@ for (const plane of ['admin', 'app']) {
           : r.mode === 'grouped'
             ? `{ ${r.parts.map((part) => (part === 'headers' ? `headers${r.headers.some((p) => p.required) ? '' : '?'}: Pick<NonNullable<${data}['headers']>,${r.headers.map((p) => JSON.stringify(p.name)).join('|')}>` : `${part}${part === 'body' ? (r.bodyRequired ? '' : '?') : r.query.some((p) => p.required) ? '' : '?'}: NonNullable<${data}['${part}']>`)).join('; ')} }`
             : `NonNullable<${data}['${r.mode}']>`;
-    if (paramType) text += `export type ${r.alias}Params = ${paramType};\n`;
+    const previousBody =
+      r.desc.previousInput === 'body'
+        ? ` | (NonNullable<${data}['body']> & { body?: never; query?: never })`
+        : '';
+    if (paramType) text += `export type ${r.alias}Params = ${paramType}${previousBody};\n`;
     text += `export type ${r.alias}Response = ${resp};\n`;
     const args = r.path.map(
       (p, i) => `p${i}: NonNullable<${data}['path']>[${JSON.stringify(p.name)}]`,
     );
     const requiredOptions = r.desc.idempotency === 'required';
+    const previousArgs = [...args, 'options?: NoIdempotencyOptions'];
     if (paramType)
       args.push(
         `params${r.required || requiredOptions ? '' : '?'}: ${r.alias}Params${!r.required && requiredOptions ? ' | undefined' : ''}`,
@@ -311,8 +335,8 @@ for (const plane of ['admin', 'app']) {
     if (node[leaf]) throw new Error('Resource collision: ' + r.resource);
     node[leaf] = {
       type:
-        r.operationId === 'list-modes'
-          ? `{ (options?: NoIdempotencyOptions): SDKPromise<${r.alias}Response>; (${args.join(', ')}): SDKPromise<${r.alias}Response> }`
+        r.desc.previousInput === 'options'
+          ? `{ (${previousArgs.join(', ')}): SDKPromise<${r.alias}Response>; (${args.join(', ')}): SDKPromise<${r.alias}Response> }`
           : `(${args.join(', ')}) => SDKPromise<${r.alias}Response>`,
       value: `bindOperation(core, ${JSON.stringify(r.desc)}, ${r.source}Ops.${r.fn})`,
     };
@@ -362,4 +386,4 @@ await writeFile(
     2,
   ) + '\n',
 );
-console.log('Generated 341 resource bindings and public types');
+console.log('Generated 480 resource bindings and public types');

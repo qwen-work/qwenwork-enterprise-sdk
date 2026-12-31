@@ -19,21 +19,21 @@ const sha = (s) => createHash('sha256').update(s).digest('hex');
 const show = (p) => git('show', `${commit}:${p}`);
 const methods = ['get', 'head', 'post', 'put', 'patch', 'delete', 'options'];
 const sources = [
-  ['admin', 'contracts/openapi/qwenwork-openapi-v1.json', 211],
-  ['sessions', 'packages/qwenwork-session-mgmt/session-app-openapi.json', 24],
+  ['admin', 'contracts/openapi/qwenwork-openapi-v1.json', 307],
+  ['sessions', 'packages/qwenwork-session-mgmt/session-app-openapi.json', 25],
   ['scheduler', 'packages/qwenwork-session-mgmt/session-openapi.json', 15],
-  ['assets', 'contracts/openapi/qwenwork-biz-service.json', 42],
-  ['drive', 'contracts/openapi/qwenwork-barn-app.json', 38],
+  ['assets', 'contracts/openapi/qwenwork-biz-service.json', 49],
+  ['drive', 'contracts/openapi/qwenwork-barn-app.json', 60],
   ['feedback', 'contracts/openapi/qwenwork-client-platform-service.json', 3],
-  ['managedSessions', 'packages/qwenwork-session-mgmt/session-claude-openapi.json', 8],
+  ['managedSessions', 'packages/qwenwork-session-mgmt/session-claude-openapi.json', 21],
 ];
 const omitted = ['api-chat-ws.md', 'api-notify-ws.md', 'api-stream-voice-input.md'];
 // Only the reviewed whitelist defines public scope, never the upstream route set.
 const selectionPath = 'openapi/selection.json';
 const selection = JSON.parse(await readFile(resolve(root, selectionPath), 'utf8'));
 const key = (o) => `${o.source}:${o.method}:${o.path}:${o.operationId}`;
-if (selection.length !== 341 || new Set(selection.map(key)).size !== 341)
-  throw new Error('Expected 341 unique reviewed operations');
+if (selection.length !== 480 || new Set(selection.map(key)).size !== 480)
+  throw new Error('Expected 480 unique reviewed operations');
 
 function project(input, id) {
   const paths = {};
@@ -134,7 +134,7 @@ for (const [id, path, expected] of sources) {
     operations: expected,
   });
 }
-if (new Set(selected.map((o) => o.method + ' ' + o.path)).size !== 341)
+if (new Set(selected.map((o) => o.method + ' ' + o.path)).size !== 480)
   throw new Error('Duplicate or missing public operations');
 if (selection.some((s) => !selected.some((o) => key(s) === key(o))))
   throw new Error('A reviewed operation is missing from the source contract');
@@ -145,4 +145,4 @@ for (const [path, text] of outputs) {
   await writeFile(file + '.tmp', text);
   await rename(file + '.tmp', file);
 }
-console.log('Synchronized 211 Admin and 130 APP operations from', commit);
+console.log('Synchronized 307 Admin and 173 APP operations from', commit);

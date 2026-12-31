@@ -423,7 +423,9 @@ test('managed integration flow covers core operations, pins versions, answers qu
     ],
   );
   const coverage = operationCoverage(operations.filter(isManagedOperation), h.report.cases);
-  assert.equal(coverage.length, 32);
+  assert.equal(coverage.length, 62);
+  assert.equal(coverage.filter((c) => c.status === 'NOT_RUN').length, 30);
+  assert.equal(coverage.find((c) => c.resource === 'deployments.run').status, 'NOT_RUN');
   assert.equal(coverage.filter((c) => c.status === 'PASS').length, 25);
   assert.equal(coverage.filter((c) => c.status === 'NEGATIVE_ONLY').length, 7);
   assert.ok(
@@ -639,11 +641,9 @@ test('explicit governance and connector fixtures exercise the remaining seven op
   assert.equal(h.auth.connected, false);
   assert.equal(h.auth.attempt_id, undefined);
   assert.ok(!JSON.stringify(h.report).includes('test-only-secret'));
-  assert.ok(
-    operationCoverage(operations.filter(isManagedOperation), h.report.cases).every(
-      (o) => o.status === 'PASS',
-    ),
-  );
+  const coverage = operationCoverage(operations.filter(isManagedOperation), h.report.cases);
+  assert.equal(coverage.filter((o) => o.status === 'PASS').length, 32);
+  assert.equal(coverage.filter((o) => o.status === 'NOT_RUN').length, 30);
 });
 
 test('governance fixture guard refuses unmarked existing Agents', async () => {

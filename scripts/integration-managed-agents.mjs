@@ -507,7 +507,7 @@ export async function managedAgentChecks(ctx, admin, app, fixtures = {}) {
   await connectorChecks(ctx, app, fixtures.connector);
   // Explicit dependency skips keep each missing positive path visible. A recorded
   // HTTP failure remains FAIL in operationCoverage even if dependent cases skip.
-  for (const op of ctx.operations.filter(isManagedOperation)) {
+  for (const op of ctx.operations.filter(hasManagedScenario)) {
     if (
       report.cases.some(
         (c) =>
@@ -562,6 +562,21 @@ async function selectAppAgent(ctx, app, catalog, configured) {
 export function isManagedOperation(op) {
   return (
     /managed-agent/.test(op.path) || /ai-assets\/(agents|agent-authorizations)(\/|$)/.test(op.path)
+  );
+}
+
+// Only operations exercised by this fixture can be blocked by its prerequisites.
+// Other managed routes stay NOT_RUN in the full operation coverage report.
+function hasManagedScenario({ resource }) {
+  return (
+    /^(managedAgentPolicies|managedAgentReleaseRequests|aiAssets\.(agents|agentAuthorizations))\./.test(
+      resource,
+    ) ||
+    /^managedAgents\.(list|create|retrieve|update|archive|options\.list|versions\.list|offlineRequests\.create|releaseRequests\.decisions\.create|rollbackRequests\.create)$/.test(
+      resource,
+    ) ||
+    /^agents\.(list|retrieve)$/.test(resource) ||
+    /^sessions\.(list|create|retrieve|update|delete|events\.(list|send|stream))$/.test(resource)
   );
 }
 

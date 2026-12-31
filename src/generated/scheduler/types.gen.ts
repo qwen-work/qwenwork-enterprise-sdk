@@ -9,12 +9,12 @@ export type ExecutionPage = {
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
-    items: Array<Execution> | null;
+    items: Array<ScheduledExecutionResponse> | null;
     limit: number;
     offset: number;
 };
 
-export type Execution = {
+export type ScheduledExecutionResponse = {
     /**
      * A URL to the JSON Schema for this object.
      */
@@ -30,7 +30,7 @@ export type Execution = {
     run_type: string;
     scheduled_at: string;
     status: string;
-    target: Target;
+    target: ScheduledTarget;
     task_id: string;
     task_name_snapshot: string;
     trigger: Trigger;
@@ -42,22 +42,25 @@ export type Owner = {
     user_id: string;
 };
 
-export type Target = {
+export type ScheduledTarget = {
     kind: 'cloud_session';
-    payload: SessionTarget;
+    payload: ScheduledSessionTarget;
 };
 
-export type SessionTarget = {
+export type ScheduledSessionTarget = {
+    /**
+     * Public managed-agent IDs cannot be combined with mode. Legacy workspace UUIDs are accepted with or without mode.
+     */
     agent_id?: string;
     /**
-     * New targets accept only isolated or omission. Stored legacy bound targets normalize to isolated; historical execution snapshots may retain bound.
+     * New targets accept only isolated or omission; historical snapshots may retain bound.
      */
     delivery_mode?: string;
     files?: Array<FileRef> | null;
     mode?: string;
     prompt: string;
     /**
-     * Historical binding only; must be omitted from new or updated targets.
+     * Historical binding only; omit from new or updated targets.
      */
     session_id?: string;
     session_name?: string;
@@ -176,6 +179,7 @@ export type RerunBody = {
      * Exact source partition timestamp returned by execution history
      */
     scheduled_at: string;
+    [key: string]: unknown;
 };
 
 export type GroupPage = {
@@ -229,12 +233,12 @@ export type TaskPage = {
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
-    items: Array<Task> | null;
+    items: Array<ScheduledTaskResponse> | null;
     limit: number;
     offset: number;
 };
 
-export type Task = {
+export type ScheduledTaskResponse = {
     /**
      * A URL to the JSON Schema for this object.
      */
@@ -243,12 +247,18 @@ export type Task = {
     delete_after_run: boolean;
     description: string;
     id: string;
+    /**
+     * Caller configuration only. Empty object when unset.
+     */
+    metadata?: {
+        [key: string]: unknown;
+    };
     name: string;
     next_fire_at: string | null;
     owner: Owner;
     schedule_by: string;
     status: string;
-    target: Target;
+    target: ScheduledTarget;
     trigger: Trigger;
     updated_at: string;
 };
@@ -260,6 +270,12 @@ export type ScheduledTaskCreateRequest = {
     readonly $schema?: string;
     delete_after_run?: boolean;
     description?: string;
+    /**
+     * Opaque caller configuration (up to 64 KiB serialized JSON), never passed to execution.
+     */
+    metadata?: {
+        [key: string]: unknown;
+    };
     name: string;
     /**
      * Ignored legacy field; owner is always derived from IAM trusted identity
@@ -267,21 +283,94 @@ export type ScheduledTaskCreateRequest = {
     owner?: unknown;
     schedule_by?: 'cloud';
     status?: 'active' | 'paused';
-    target: Target;
-    trigger: Trigger;
+    target: ScheduledTargetOpenApiInput;
+    trigger: TriggerOpenApiInput;
+    [key: string]: unknown;
 };
 
-export type TaskPatch = {
+export type ScheduledTargetOpenApiInput = {
+    kind: 'cloud_session';
+    payload: ScheduledSessionTargetOpenApiInput;
+    [key: string]: unknown;
+};
+
+export type ScheduledSessionTargetOpenApiInput = {
+    /**
+     * Public managed-agent IDs cannot be combined with mode. Legacy workspace UUIDs are accepted with or without mode.
+     */
+    agent_id?: string;
+    /**
+     * New targets accept only isolated or omission; historical snapshots may retain bound.
+     */
+    delivery_mode?: string;
+    files?: Array<FileRefOpenApiInput> | null;
+    mode?: string;
+    prompt: string;
+    /**
+     * Historical binding only; omit from new or updated targets.
+     */
+    session_id?: string;
+    session_name?: string;
+    [key: string]: unknown;
+};
+
+export type FileRefOpenApiInput = {
+    mime_type?: string;
+    name?: string;
+    oss_id: string;
+    [key: string]: unknown;
+};
+
+export type TriggerOpenApiInput = {
+    kind: 'at' | 'cron' | 'every';
+    spec: TriggerSpecOpenApiInput;
+    [key: string]: unknown;
+};
+
+export type TriggerSpecOpenApiInput = {
+    /**
+     * Required only for cron; standard five-field expression (minute hour day month weekday)
+     */
+    expr?: string;
+    /**
+     * Required only for at; a future RFC3339 instant
+     */
+    fire?: string;
+    interval_ns?: number;
+    rest_day?: RestDayPolicyOpenApiInput;
+    start_from?: string;
+    /**
+     * Cron IANA time zone; omitted means UTC
+     */
+    tz?: string;
+    [key: string]: unknown;
+};
+
+export type RestDayPolicyOpenApiInput = {
+    enabled: false;
+    region?: string;
+    skip_on?: string;
+    [key: string]: unknown;
+};
+
+export type ScheduledTaskPatch = {
     /**
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
     delete_after_run?: boolean;
     description?: string;
+    /**
+     * Replace the entire object (up to 64 KiB serialized JSON). Send {} to clear, omit to retain.
+     */
+    metadata?: {
+        [key: string]: unknown;
+    };
     name?: string;
     status?: 'active' | 'paused';
-    target?: Target;
-    trigger?: Trigger;
+    target?: ScheduledTargetOpenApiInput;
+    trigger?: TriggerOpenApiInput;
+    [key: string]: unknown;
 };
 
 export type ExecPage = {
@@ -289,18 +378,18 @@ export type ExecPage = {
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
-    items: Array<Execution> | null;
+    items: Array<ScheduledExecutionResponse> | null;
     limit: number;
     offset: number;
 };
 
 export type ExecutionPageWritable = {
-    items: Array<ExecutionWritable> | null;
+    items: Array<ScheduledExecutionResponseWritable> | null;
     limit: number;
     offset: number;
 };
 
-export type ExecutionWritable = {
+export type ScheduledExecutionResponseWritable = {
     dispatch_id: string;
     error_message: string;
     finished_at?: string;
@@ -312,7 +401,7 @@ export type ExecutionWritable = {
     run_type: string;
     scheduled_at: string;
     status: string;
-    target: Target;
+    target: ScheduledTarget;
     task_id: string;
     task_name_snapshot: string;
     trigger: Trigger;
@@ -369,6 +458,7 @@ export type RerunBodyWritable = {
      * Exact source partition timestamp returned by execution history
      */
     scheduled_at: string;
+    [key: string]: unknown;
 };
 
 export type GroupPageWritable = {
@@ -388,22 +478,28 @@ export type SessionPageWritable = {
 };
 
 export type TaskPageWritable = {
-    items: Array<TaskWritable> | null;
+    items: Array<ScheduledTaskResponseWritable> | null;
     limit: number;
     offset: number;
 };
 
-export type TaskWritable = {
+export type ScheduledTaskResponseWritable = {
     created_at: string;
     delete_after_run: boolean;
     description: string;
     id: string;
+    /**
+     * Caller configuration only. Empty object when unset.
+     */
+    metadata?: {
+        [key: string]: unknown;
+    };
     name: string;
     next_fire_at: string | null;
     owner: Owner;
     schedule_by: string;
     status: string;
-    target: Target;
+    target: ScheduledTarget;
     trigger: Trigger;
     updated_at: string;
 };
@@ -411,6 +507,12 @@ export type TaskWritable = {
 export type ScheduledTaskCreateRequestWritable = {
     delete_after_run?: boolean;
     description?: string;
+    /**
+     * Opaque caller configuration (up to 64 KiB serialized JSON), never passed to execution.
+     */
+    metadata?: {
+        [key: string]: unknown;
+    };
     name: string;
     /**
      * Ignored legacy field; owner is always derived from IAM trusted identity
@@ -418,21 +520,29 @@ export type ScheduledTaskCreateRequestWritable = {
     owner?: unknown;
     schedule_by?: 'cloud';
     status?: 'active' | 'paused';
-    target: Target;
-    trigger: Trigger;
+    target: ScheduledTargetOpenApiInput;
+    trigger: TriggerOpenApiInput;
+    [key: string]: unknown;
 };
 
-export type TaskPatchWritable = {
+export type ScheduledTaskPatchWritable = {
     delete_after_run?: boolean;
     description?: string;
+    /**
+     * Replace the entire object (up to 64 KiB serialized JSON). Send {} to clear, omit to retain.
+     */
+    metadata?: {
+        [key: string]: unknown;
+    };
     name?: string;
     status?: 'active' | 'paused';
-    target?: Target;
-    trigger?: Trigger;
+    target?: ScheduledTargetOpenApiInput;
+    trigger?: TriggerOpenApiInput;
+    [key: string]: unknown;
 };
 
 export type ExecPageWritable = {
-    items: Array<ExecutionWritable> | null;
+    items: Array<ScheduledExecutionResponseWritable> | null;
     limit: number;
     offset: number;
 };
@@ -441,6 +551,10 @@ export type ListScheduledExecutionsData = {
     body?: never;
     path?: never;
     query?: {
+        /**
+         * Exact public managed-agent ID in the execution snapshot; omitted or empty means all own executions.
+         */
+        agent_id?: string;
         limit?: number;
         offset?: number;
         task_id?: string;
@@ -557,7 +671,7 @@ export type RerunScheduledExecutionResponses = {
     /**
      * Accepted
      */
-    202: Execution;
+    202: ScheduledExecutionResponse;
 };
 
 export type RerunScheduledExecutionResponse = RerunScheduledExecutionResponses[keyof RerunScheduledExecutionResponses];
@@ -735,6 +849,10 @@ export type ListSingleScheduledTasksData = {
     body?: never;
     path?: never;
     query?: {
+        /**
+         * Exact public managed-agent ID; omitted or empty means all own plans.
+         */
+        agent_id?: string;
         status?: 'active' | 'paused';
         sort?: 'created_asc' | 'created_desc';
         limit?: number;
@@ -837,7 +955,7 @@ export type CreateSingleScheduledTaskResponses = {
     /**
      * Created
      */
-    201: Task;
+    201: ScheduledTaskResponse;
 };
 
 export type CreateSingleScheduledTaskResponse = CreateSingleScheduledTaskResponses[keyof CreateSingleScheduledTaskResponses];
@@ -947,13 +1065,13 @@ export type GetSingleScheduledTaskResponses = {
     /**
      * OK
      */
-    200: Task;
+    200: ScheduledTaskResponse;
 };
 
 export type GetSingleScheduledTaskResponse = GetSingleScheduledTaskResponses[keyof GetSingleScheduledTaskResponses];
 
 export type UpdateScheduledTaskData = {
-    body: TaskPatchWritable;
+    body: ScheduledTaskPatchWritable;
     path: {
         task_id: string;
     };
@@ -1002,7 +1120,7 @@ export type UpdateScheduledTaskResponses = {
     /**
      * OK
      */
-    200: Task;
+    200: ScheduledTaskResponse;
 };
 
 export type UpdateScheduledTaskResponse = UpdateScheduledTaskResponses[keyof UpdateScheduledTaskResponses];
@@ -1228,7 +1346,7 @@ export type RunScheduledTaskOnceResponses = {
     /**
      * Accepted
      */
-    202: Execution;
+    202: ScheduledExecutionResponse;
 };
 
 export type RunScheduledTaskOnceResponse = RunScheduledTaskOnceResponses[keyof RunScheduledTaskOnceResponses];

@@ -1,52 +1,52 @@
 {
   "sourceRepository": "https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise",
-  "sourceCommit": "5a99a8752751f4bc42f71ceaf45bf2127bf236b8",
+  "sourceCommit": "7adf3f22dce8d4f0cd587c2246bce91e47b79f8e",
   "projectionVersion": 2,
   "inputs": [
     {
       "id": "admin",
       "path": "contracts/openapi/qwenwork-openapi-v1.json",
-      "sourceSha256": "7a9a64e3c1ae765eace9831622b4061f2b81f8d28d6f7f4b72578c5d463843f8",
+      "sourceSha256": "8fea0b72eb74c5437c692f2da75b1bdc9fd9ef036c74a03671b24bcd85f4b199",
       "snapshot": "openapi/admin.json",
-      "snapshotSha256": "16992a5db1908794db448e306c1d58cbefe380cf5d892a7c6019a5dda3a6b893",
-      "operations": 211
+      "snapshotSha256": "a8e6cfa1be8bee7b186b98b02339f89c92ac6afe8e270153697685e37bfc66b0",
+      "operations": 307
     },
     {
       "id": "sessions",
       "path": "packages/qwenwork-session-mgmt/session-app-openapi.json",
-      "sourceSha256": "dce2330fe0df00a1a24d70d92a1efc155cf1aaf474e0d0c41c423de630df061a",
+      "sourceSha256": "d6b75e38b39da4288a25d580254191ee36a68a9e7d866bff2acfc941ee167af4",
       "snapshot": "openapi/sessions.json",
-      "snapshotSha256": "262c28607de945cbdfaacb3332dabb95af65c633540e167de7eadbabd4f32fea",
-      "operations": 24
+      "snapshotSha256": "c8ea932569e3bba43798cd6b5204005bcb5c20d93a10552256a10cd7b03a93b4",
+      "operations": 25
     },
     {
       "id": "scheduler",
       "path": "packages/qwenwork-session-mgmt/session-openapi.json",
-      "sourceSha256": "df14befa24b8bd257855ead30b45ff5d1e566e487199e9e41f760024b10c80b1",
+      "sourceSha256": "9b0d2cfede0676788e0a7b932a8d6b7cbefbc15bb1452bfd8be476052021c05f",
       "snapshot": "openapi/scheduler.json",
-      "snapshotSha256": "2129c66f80e7f73196e193acce2c533267635155a40be3c4e4ccbfce90c86a0d",
+      "snapshotSha256": "59cb461058928db1e45ca88f14b8cf373415fe135c692efab745c6bcab9690dd",
       "operations": 15
     },
     {
       "id": "assets",
       "path": "contracts/openapi/qwenwork-biz-service.json",
-      "sourceSha256": "9d588e390c0ccfbf5a4b941653af85e5422555139adf45430627cc0a1531408e",
+      "sourceSha256": "326d8aa666a6b4154d56cd2150837a476778e9b83c5b8315311640461fbc3a87",
       "snapshot": "openapi/assets.json",
-      "snapshotSha256": "e9000a2009d4a61051f121d27722ef9fc7105ad7f20a8175bf84c10ea824049c",
-      "operations": 42
+      "snapshotSha256": "7a81661ed6a1a759c51d9302c4ceed56c9da7813d94e2dc810fdef71ad803a1e",
+      "operations": 49
     },
     {
       "id": "drive",
       "path": "contracts/openapi/qwenwork-barn-app.json",
-      "sourceSha256": "4bd7a3853e3f0ea3560ad9d9028e7831aa6d15fc4aacb2613a7a25a4780d5c49",
+      "sourceSha256": "ce13a57e2760b06765d7c369de76f8b4ec0ee52456f8521631b7e853ba9e81dc",
       "snapshot": "openapi/drive.json",
-      "snapshotSha256": "60ed5ad4a12081748a0ab318f799d6496509dc20b5058befd0c61dce1faa8aef",
-      "operations": 38
+      "snapshotSha256": "09f92350ad1bc0aafac8b2515a5db4754120a508050f442a293049627015581d",
+      "operations": 60
     },
     {
       "id": "feedback",
       "path": "contracts/openapi/qwenwork-client-platform-service.json",
-      "sourceSha256": "6f2ba75d9d6e7d3e1f024ed6f0981349ceff34243dbd2f11f3d17d7ade7d305d",
+      "sourceSha256": "222d4fae795acb0c886965df96ab804d334ce85fce480f38cf4e18957fa1e383",
       "snapshot": "openapi/feedback.json",
       "snapshotSha256": "d6bc76ea2d7f11a70b36b59e2f36909314ea15efe087fc6627ee4491574f3c52",
       "operations": 3
@@ -54,10 +54,10 @@
     {
       "id": "managedSessions",
       "path": "packages/qwenwork-session-mgmt/session-claude-openapi.json",
-      "sourceSha256": "e57f55262e44b68ff05a94d51eed128c64ac4b9f45037ed6e4fa089661cf6740",
+      "sourceSha256": "3c3a666acf340699e0f4242722315244cf12400e51d1d1b6b47a0a1c9771b37c",
       "snapshot": "openapi/managedSessions.json",
-      "snapshotSha256": "ee42869a7c12d13e29246a3ffb2e0147b07d9096744e4d70f65bcfc14ade11c9",
-      "operations": 8
+      "snapshotSha256": "feb7b39d62410f132372c8e99b254d5c96d5a21fe9eae0b8f7a6e9af71d774e5",
+      "operations": 21
     }
   ],
   "excludedWebSockets": [

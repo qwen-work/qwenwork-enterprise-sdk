@@ -23,8 +23,11 @@ export type OpenapifacadeAdminMenuPermission = {
     action: string;
     code: string;
     description: string;
+    display_menu_code?: string;
     menu_code: string;
+    operation_code: string;
     resource: string;
+    surface_code?: string;
 };
 
 export type OpenapiadmissionErrorBody = {
@@ -87,30 +90,39 @@ export type OpenapifacadeAdminRoleList = {
 export type OpenapifacadeAdminRole = {
     created_at: string;
     description: string;
+    enabled: boolean;
     id: string;
     member_count: number;
     name: string;
+    parent_id: string | null;
+    parent_is_super_admin: boolean;
     permission_count: number;
     system: boolean;
     updated_at: string;
 };
 
-export type OpenapifacadeAdminRoleWrite = {
+export type OpenapifacadeAdminRoleCreate = {
     /**
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
     description?: string;
-    member_ids: Array<string> | null;
+    include_system_presets?: boolean;
+    inherit_parent_permissions?: boolean | null;
+    member_ids?: Array<string> | null;
     name: string;
-    permissions: Array<string> | null;
-    scopes: Array<OpenapifacadeAdminRoleScope> | null;
+    parent_id?: string | null;
+    permissions?: Array<string> | null;
+    scopes?: Array<OpenapifacadeAdminRoleScopeOpenApiInput> | null;
+    user_scope_mode?: 'all' | 'selected';
+    [key: string]: unknown;
 };
 
-export type OpenapifacadeAdminRoleScope = {
+export type OpenapifacadeAdminRoleScopeOpenApiInput = {
     include_descendants?: boolean;
     subject_id: string;
     subject_type: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeAdminRoleMutation = {
@@ -121,12 +133,97 @@ export type OpenapifacadeAdminRoleMutation = {
     created_at: string;
     description: string;
     id: string;
+    inherit_parent_permissions: boolean;
     member_ids: Array<string> | null;
     name: string;
     permissions: Array<string> | null;
     scopes: Array<OpenapifacadeAdminRoleScope> | null;
     system: boolean;
     updated_at: string;
+};
+
+export type OpenapifacadeAdminRoleScope = {
+    include_descendants?: boolean;
+    subject_id: string;
+    subject_type: string;
+};
+
+export type OpenapifacadeAdminRoleDetail = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    created_at: string;
+    created_by: string | null;
+    description: string;
+    enabled: boolean;
+    id: string;
+    name: string;
+    parent_id: string | null;
+    parent_is_super_admin: boolean;
+    system: boolean;
+    updated_at: string;
+    updated_by: string | null;
+};
+
+export type OpenapifacadeAdminRoleWrite = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    description?: string;
+    include_system_presets?: boolean;
+    inherit_parent_permissions?: boolean | null;
+    member_ids?: Array<string> | null;
+    name: string;
+    permissions?: Array<string> | null;
+    scopes?: Array<OpenapifacadeAdminRoleScopeOpenApiInput> | null;
+    user_scope_mode?: 'all' | 'selected';
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeAdminRolePeople = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    items: Array<OpenapifacadeAdminRolePerson>;
+    page: number;
+    page_size: number;
+    total_items: number;
+    total_pages: number;
+};
+
+export type OpenapifacadeAdminRolePerson = {
+    qid: string;
+};
+
+export type OpenapifacadeAdminRolePermissions = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    all_permissions: boolean;
+    catalog: OpenapifacadeAdminMenuPermissionList;
+    effective_permissions: Array<string>;
+    inherit_parent_permissions: boolean;
+    permissions: Array<string>;
+};
+
+export type OpenapifacadeAdminRoleUserScope = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    include_system_presets: boolean;
+    scopes: Array<OpenapifacadeAdminRoleUserScopeEntry>;
+    user_scope_mode: 'all' | 'selected';
+};
+
+export type OpenapifacadeAdminRoleUserScopeEntry = {
+    include_descendants: boolean;
+    subject_id: string;
+    subject_type: 'user' | 'org_unit' | 'user_group';
 };
 
 export type OpenapifacadeClientLogAiListResponse = {
@@ -167,6 +264,14 @@ export type OpenapifacadeClientLogAiData = {
     artifacts: Array<string>;
     calls: Array<OpenapifacadeClientLogCall>;
     conversation_title: string;
+    /**
+     * Per-turn credit breakdown; null when not collected.
+     */
+    credit_breakdown: OpenapifacadeClientLogAiCreditBreakdown | null;
+    /**
+     * Actual billed credits for this turn, preserved without rounding; null when unavailable.
+     */
+    credits: number | null;
     extensions: {
         [key: string]: unknown;
     };
@@ -181,6 +286,21 @@ export type OpenapifacadeClientLogCall = {
     name: string;
     result: 'success' | 'failure';
     type: 'skill' | 'connector' | 'plugin';
+};
+
+export type OpenapifacadeClientLogAiCreditBreakdown = {
+    /**
+     * Cache-read credits, preserved without rounding; null when unavailable.
+     */
+    cache_read: number | null;
+    /**
+     * Input token credits, preserved without rounding; null when unavailable.
+     */
+    input: number | null;
+    /**
+     * Output token credits, preserved without rounding; null when unavailable.
+     */
+    output: number | null;
 };
 
 export type OpenapifacadeClientLogDepartment = {
@@ -308,6 +428,7 @@ export type OpenapifacadeAnalyticsExportRequest = {
      */
     include_conversation_counts?: boolean | null;
     period: 'cycle' | '7d' | '30d' | 'month' | 'last_month';
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeAnalyticsMemberList = {
@@ -396,6 +517,7 @@ export type OpenapifacadeAppUserTokenIssue = {
      * Existing active user QID within the application's authorized user scope; must not be the zero UUID.
      */
     qid: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeAppUserToken = {
@@ -691,14 +813,16 @@ export type OpenapifacadeConnectorAccessPolicyUpdate = {
     /**
      * At most 50 non-deleted rules per organization, including disabled rules. Exceeding it returns 409 connector_execution_rule_limit_exceeded.
      */
-    rules: Array<OpenapifacadeConnectorAccessPolicyRuleWrite> | null;
+    rules: Array<OpenapifacadeConnectorAccessPolicyRuleWriteOpenApiInput> | null;
+    [key: string]: unknown;
 };
 
-export type OpenapifacadeConnectorAccessPolicyRuleWrite = {
+export type OpenapifacadeConnectorAccessPolicyRuleWriteOpenApiInput = {
     enabled: boolean;
     expression: string;
     match_object: 'endpoint-url' | 'command';
     rule_id?: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeCategoryList = {
@@ -742,6 +866,7 @@ export type OpenapifacadeCategoryCreate = {
     readonly $schema?: string;
     name: string;
     order?: number;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeCategoryUpdate = {
@@ -755,6 +880,7 @@ export type OpenapifacadeCategoryUpdate = {
     expected_revision: number;
     name?: string;
     order?: number;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadePolicyGroupList = {
@@ -794,7 +920,10 @@ export type OpenapifacadePolicyGroup = {
     subject_counts: OpenapifacadePolicySubjectCounts;
     subject_scope: string;
     subjects?: Array<OpenapifacadePolicySubject>;
-    surfaces: Array<string> | null;
+    /**
+     * Saved target surfaces: qwenwork_pc (desktop), qwenwork_web (Web and embedded DingTalk). For model_targets, this is the derived union; read model_targets for per-model selections.
+     */
+    surfaces: Array<'qwenwork_pc' | 'qwenwork_web'> | null;
     updated_at: string;
     valid_from?: string;
     valid_to?: string;
@@ -802,10 +931,10 @@ export type OpenapifacadePolicyGroup = {
 
 export type OpenapifacadeModelTargets = {
     by_model: {
-        [key: string]: Array<string> | null;
+        [key: string]: Array<'qwenwork_pc' | 'qwenwork_web'> | null;
     };
-    custom: Array<string>;
-    official: Array<string>;
+    custom: Array<'qwenwork_pc' | 'qwenwork_web'>;
+    official: Array<'qwenwork_pc' | 'qwenwork_web'>;
 };
 
 export type OpenapifacadePolicySubjectCounts = {
@@ -828,16 +957,160 @@ export type OpenapifacadePolicyWrite = {
     description?: string;
     display_order?: number;
     mode: 'allowlist' | 'denylist';
-    model_targets?: OpenapifacadeModelTargets;
+    /**
+     * Model policies only. On update, omission replaces any existing per-model configuration with legacy group-wide surfaces; send the full saved model_targets to preserve per-model restrictions. Explicit model_targets determines the saved surface union after owner validation and capability filtering.
+     */
+    model_targets?: OpenapifacadeModelTargetsOpenApiInput;
     name: string;
     resource_ids: Array<string> | null;
     resource_scope: 'all' | 'selected';
     status?: 'enabled' | 'disabled';
     subject_scope: 'all_users' | 'selected';
-    subjects: Array<OpenapifacadePolicySubject> | null;
-    surfaces: Array<string> | null;
+    subjects: Array<OpenapifacadePolicySubjectOpenApiInput> | null;
+    /**
+     * Target surfaces: qwenwork_pc (desktop) and qwenwork_web (Web and embedded DingTalk). Ordinary groups retain the legacy desktop default for omitted, null or empty values on create and update; PATCH replaces the selection. Updating a system-managed agent group requires an explicit nonempty selection. Model policies with model_targets derive surfaces from that configuration. Selecting Web does not activate organization Web access or change resource supported_surfaces.
+     */
+    surfaces?: Array<'qwenwork_pc' | 'qwenwork_web'> | null;
     valid_from?: string;
     valid_to?: string;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeModelTargetsOpenApiInput = {
+    by_model: {
+        [key: string]: Array<'qwenwork_pc' | 'qwenwork_web'> | null;
+    };
+    custom: Array<'qwenwork_pc' | 'qwenwork_web'>;
+    official: Array<'qwenwork_pc' | 'qwenwork_web'>;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadePolicySubjectOpenApiInput = {
+    include_descendants?: boolean;
+    subject_id: string;
+    subject_type: 'user' | 'org_unit' | 'user_group';
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeConnectorReviewList = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    items: Array<OpenapifacadeConnectorReviewSummary>;
+    page?: number;
+    page_size?: number;
+    total_pages?: number;
+    total_rows: number;
+};
+
+export type OpenapifacadeConnectorReviewSummary = {
+    created_at: string;
+    id: string;
+    name: string;
+    status: 'pending' | 'approved' | 'rejected' | 'cancelled';
+    submitted_by: string;
+    submitted_by_name?: string;
+    version?: string;
+};
+
+export type OpenapifacadeConnectorReviewResponse = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    change_type: 'create' | 'upgrade';
+    created_at: string;
+    id: string;
+    reject_reason?: string;
+    resource_id?: string;
+    resource_identity: string;
+    resource_type: string;
+    reviewed_at?: string;
+    reviewer_email?: string;
+    reviewer_id?: string;
+    reviewer_name?: string;
+    snapshot: OpenapifacadeConnectorReviewSnapshot;
+    status: 'pending' | 'approved' | 'rejected' | 'cancelled';
+    submitted_by: string;
+    submitted_by_email?: string;
+    submitted_by_name?: string;
+    updated_at: string;
+};
+
+export type OpenapifacadeConnectorReviewSnapshot = {
+    api_key_header?: string;
+    api_key_source?: string;
+    api_key_value_prefix?: string;
+    auth_type?: string;
+    authorization_endpoint?: string;
+    callback_url?: string;
+    category_id?: string;
+    client_auth_method?: string;
+    client_id?: string;
+    clients?: Array<string> | null;
+    command?: string;
+    description: string;
+    display_name?: string;
+    name: string;
+    oauth_registration?: string;
+    oauth_scopes?: string;
+    packages?: Array<OpenapifacadeConnectorReviewPackage> | null;
+    program_addresses?: Array<OpenapifacadeConnectorReviewAddress> | null;
+    program_source?: string;
+    refresh_endpoint?: string;
+    request_headers?: Array<OpenapifacadeConnectorHeaderView> | null;
+    secret_configured?: boolean;
+    supported_surfaces?: Array<string> | null;
+    token_endpoint?: string;
+    transport?: string;
+    /**
+     * HTTP endpoint without user info, query or fragment.
+     */
+    url?: string;
+    version?: string;
+};
+
+export type OpenapifacadeConnectorReviewPackage = {
+    arch?: string;
+    artifact_id: string;
+    file_name?: string;
+    platform?: string;
+    sha256: string;
+    size_bytes: number;
+};
+
+export type OpenapifacadeConnectorReviewAddress = {
+    arch?: string;
+    platform?: string;
+    url: string;
+};
+
+export type OpenapifacadeConnectorHeaderView = {
+    name: string;
+    source: 'fixed' | 'system';
+    value?: string;
+};
+
+export type OpenapifacadeConnectorReviewDecision = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    category_id?: string;
+    clear_category?: boolean;
+    decision: 'approve' | 'reject';
+    reason?: string;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeConnectorReviewResult = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    id: string;
+    status: 'approved' | 'rejected';
 };
 
 export type OpenapifacadeConnectorList = {
@@ -854,8 +1127,14 @@ export type OpenapifacadeConnectorList = {
 };
 
 export type OpenapifacadeConnector = {
-    api_key?: OpenapifacadeConnectorApiKeyConfig;
+    api_key?: OpenapifacadeConnectorApiKeyView;
     auth_type?: string;
+    /**
+     * Stable identifier for built-in connectors returned with include_builtin=true.
+     */
+    builtin_key?: string;
+    can_upgrade?: boolean;
+    capabilities?: OpenapifacadeConnectorCapabilities;
     clients: Array<string> | null;
     command?: string;
     created_at?: string;
@@ -864,17 +1143,54 @@ export type OpenapifacadeConnector = {
     created_by_name?: string;
     description?: string;
     description_cn?: string;
+    /**
+     * Default marketplace description. Omitted when unset.
+     */
+    description_override?: string;
+    /**
+     * English marketplace description. Omitted when unset.
+     */
+    description_override_en?: string;
     display_name?: string;
     display_name_cn?: string;
+    /**
+     * Custom marketplace name. Omitted when unset.
+     */
+    display_name_override?: string;
+    /**
+     * English marketplace name. Omitted when unset.
+     */
+    display_name_override_en?: string;
+    execution_mode?: 'direct' | 'acg';
     icon_url?: string;
     id: string;
+    install_count?: number;
+    /**
+     * Enterprise market item ID for display updates.
+     */
+    market_item_id?: string;
+    /**
+     * Current market item revision. Use as expected_revision for display updates.
+     */
+    market_item_revision?: number;
+    /**
+     * Alias of display_name_cn.
+     */
+    name_cn?: string;
+    /**
+     * Alias of display_name.
+     */
+    name_en?: string;
     oauth_client_registration?: string;
     oauth_scopes?: string;
     origin: string;
+    request_headers?: Array<OpenapifacadeConnectorHeaderView> | null;
     revision: number;
     server_key: string;
+    shared_credential?: OpenapifacadeConnectorCredentialState;
     source_type?: 'official';
     status: string;
+    supported_surfaces?: Array<string> | null;
     transport?: string;
     updated_at?: string;
     updated_by?: string;
@@ -884,9 +1200,22 @@ export type OpenapifacadeConnector = {
     version?: string;
 };
 
-export type OpenapifacadeConnectorApiKeyConfig = {
+export type OpenapifacadeConnectorApiKeyView = {
     header_name: string;
+    source?: 'user' | 'organization';
     value_prefix?: string;
+};
+
+export type OpenapifacadeConnectorCapabilities = {
+    can_delete: boolean;
+    can_edit: boolean;
+    can_toggle: boolean;
+};
+
+export type OpenapifacadeConnectorCredentialState = {
+    auth_revision: string;
+    cleanup_pending: boolean;
+    configured: boolean;
 };
 
 export type OpenapifacadeConnectorCreate = {
@@ -894,22 +1223,60 @@ export type OpenapifacadeConnectorCreate = {
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
-    api_key?: OpenapifacadeConnectorApiKeyConfig;
+    api_key?: OpenapifacadeConnectorApiKeyConfigOpenApiInput;
     auth_type: 'none' | 'oauth' | 'key';
     category_id?: string;
     clients?: Array<string> | null;
     command?: string;
+    connector_config?: OpenapifacadeConnectorCreateConfigOpenApiInput;
     description?: string;
     description_cn?: string;
     display_name?: string;
     display_name_cn?: string;
     icon_upload_id?: string;
     icon_url?: string;
+    /**
+     * Alias of display_name_cn.
+     */
+    name_cn?: string;
+    /**
+     * Alias of display_name.
+     */
+    name_en?: string;
     oauth_client_registration?: 'dcr';
     oauth_scopes?: string;
     server_key: string;
     transport: 'http' | 'stdio';
     url?: string;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeConnectorApiKeyConfigOpenApiInput = {
+    header_name: string;
+    value_prefix?: string;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeConnectorCreateConfigOpenApiInput = {
+    execution_mode?: 'direct' | 'acg';
+    request_headers?: Array<OpenapifacadeConnectorHeaderOpenApiInput> | null;
+    shared_credential?: OpenapifacadeConnectorCredentialSetupOpenApiInput;
+    supported_surfaces?: Array<string> | null;
+    version?: string;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeConnectorHeaderOpenApiInput = {
+    name: string;
+    source: 'fixed' | 'system';
+    value: string;
+    value_prefix?: string;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeConnectorCredentialSetupOpenApiInput = {
+    enabled: boolean;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeConnectorResponse = {
@@ -917,7 +1284,7 @@ export type OpenapifacadeConnectorResponse = {
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
-    api_key?: OpenapifacadeConnectorApiKeyConfig;
+    api_key?: OpenapifacadeConnectorApiKeyView;
     auth_type: string;
     clients: Array<string> | null;
     command?: string;
@@ -926,15 +1293,27 @@ export type OpenapifacadeConnectorResponse = {
     description_cn?: string;
     display_name?: string;
     display_name_cn?: string;
+    execution_mode?: 'direct' | 'acg';
     icon_url?: string;
     id: string;
+    /**
+     * Alias of display_name_cn.
+     */
+    name_cn?: string;
+    /**
+     * Alias of display_name.
+     */
+    name_en?: string;
     oauth_client_registration?: string;
     oauth_scopes?: string;
     origin: string;
+    request_headers?: Array<OpenapifacadeConnectorHeaderView> | null;
     revision: number;
     server_key: string;
+    shared_credential?: OpenapifacadeConnectorCredentialState;
     source_type?: 'official';
     status: string;
+    supported_surfaces?: Array<string> | null;
     transport: string;
     updated_at: string;
     url?: string;
@@ -949,6 +1328,7 @@ export type OpenapifacadeConnectorUpdate = {
     category_id?: string;
     clear_category?: boolean;
     clients?: Array<string> | null;
+    connector_config?: OpenapifacadeConnectorConfigOpenApiInput;
     description?: string;
     description_cn?: string;
     display_name?: string;
@@ -957,7 +1337,34 @@ export type OpenapifacadeConnectorUpdate = {
     expected_revision?: number;
     icon_upload_id?: string;
     icon_url?: string;
+    /**
+     * Alias of display_name_cn.
+     */
+    name_cn?: string;
+    /**
+     * Alias of display_name.
+     */
+    name_en?: string;
     status?: string;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeConnectorConfigOpenApiInput = {
+    api_key?: OpenapifacadeConnectorApiKeyConfigOpenApiInput;
+    auth_type?: 'none' | 'oauth' | 'key';
+    execution_mode?: 'direct' | 'acg';
+    oauth_client_registration?: 'dcr';
+    oauth_scopes?: string;
+    request_headers?: Array<OpenapifacadeConnectorHeaderOpenApiInput> | null;
+    shared_credential?: OpenapifacadeConnectorCredentialChangeOpenApiInput;
+    supported_surfaces?: Array<string> | null;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeConnectorCredentialChangeOpenApiInput = {
+    action: 'set' | 'delete';
+    expected_auth_revision: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeDepartmentList = {
@@ -991,6 +1398,7 @@ export type OpenapifacadeDepartmentCreate = {
     external_id?: string;
     name: string;
     parent_id?: string | null;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeDepartmentPatch = {
@@ -1001,6 +1409,7 @@ export type OpenapifacadeDepartmentPatch = {
     external_id?: string;
     name?: string;
     parent_id?: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeDirectorySyncRunCreate = {
@@ -1009,6 +1418,7 @@ export type OpenapifacadeDirectorySyncRunCreate = {
      */
     readonly $schema?: string;
     source_id: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeDirectorySyncRunResponse = {
@@ -1164,7 +1574,10 @@ export type OpenapifacadeDirectorySourceFieldMapping = {
 
 export type OpenapifacadeDirectorySourceScope = {
     base_dn?: string;
-    mode: 'all' | 'departments' | 'base_dn' | 'administrative_units';
+    /**
+     * Cloud sources use all within provider authorization; LDAP uses base_dn. Retired partial modes return 422.
+     */
+    mode: 'all' | 'base_dn';
     org_unit_external_ids?: Array<string> | null;
     org_unit_filter?: string;
     user_filter?: string;
@@ -1190,11 +1603,12 @@ export type OpenapifacadeDirectorySourceWrite = {
     name: string;
     schedule: 'manual' | 'daily' | 'every_6_hours';
     schedule_anchor_at?: string;
-    settings: OpenapifacadeDirectorySourceSettings;
+    settings: OpenapifacadeDirectorySourceSettingsOpenApiInput;
     source_type: 'dingtalk' | 'feishu' | 'wecom' | 'windows_ad' | 'openldap' | 'entra_id' | 'scim';
+    [key: string]: unknown;
 };
 
-export type OpenapifacadeDirectorySourceCredentials = {
+export type OpenapifacadeDirectorySourceCredentialsOpenApiInput = {
     agent_id?: string;
     app_id?: string;
     app_secret?: string;
@@ -1205,6 +1619,64 @@ export type OpenapifacadeDirectorySourceCredentials = {
     corp_id?: string;
     secret?: string;
     tenant_id?: string;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeDirectorySourceSettingsOpenApiInput = {
+    connection: OpenapifacadeDirectorySourceConnectionOpenApiInput;
+    department_mapping: OpenapifacadeDirectorySourceDepartmentMappingOpenApiInput;
+    mapping: OpenapifacadeDirectorySourceFieldMappingOpenApiInput;
+    scope: OpenapifacadeDirectorySourceScopeOpenApiInput;
+    wecom?: OpenapifacadeDirectoryWeComSettingsOpenApiInput;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeDirectorySourceConnectionOpenApiInput = {
+    client_name?: string;
+    tls_enabled?: boolean;
+    url?: string;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeDirectorySourceDepartmentMappingOpenApiInput = {
+    external_id: string;
+    name: string;
+    order?: string;
+    parent_external_id?: string;
+    status?: string;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeDirectorySourceFieldMappingOpenApiInput = {
+    account?: string;
+    department_external_id?: string;
+    email?: string;
+    employee_no?: string;
+    external_id: string;
+    name: string;
+    nick_name?: string;
+    phone?: string;
+    status?: string;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeDirectorySourceScopeOpenApiInput = {
+    base_dn?: string;
+    /**
+     * Cloud sources use all within provider authorization; LDAP uses base_dn. Retired partial modes return 422.
+     */
+    mode: 'all' | 'base_dn';
+    org_unit_external_ids?: Array<string> | null;
+    org_unit_filter?: string;
+    user_filter?: string;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeDirectoryWeComSettingsOpenApiInput = {
+    api_base_url?: string;
+    authorization_url?: string;
+    deployment: 'standard' | 'private';
+    [key: string]: unknown;
 };
 
 export type EnvironmentpackagesListResponse = {
@@ -1249,6 +1721,7 @@ export type EnvironmentpackagesUploadedPackageWrite = {
     platform: 'windows' | 'macos' | 'linux';
     upload_id: string;
     version: string;
+    [key: string]: unknown;
 };
 
 export type EnvironmentpackagesUploadResponse = {
@@ -1270,6 +1743,7 @@ export type EnvironmentpackagesEnabledWrite = {
     readonly $schema?: string;
     enabled: boolean;
     expected_revision: number;
+    [key: string]: unknown;
 };
 
 export type EnvironmentvariableResponse = {
@@ -1319,6 +1793,7 @@ export type EnvironmentvariableWriteRequest = {
     key: string;
     revision: number;
     value: string;
+    [key: string]: unknown;
 };
 
 export type EnvironmentvariableChangeResponse = {
@@ -1338,6 +1813,246 @@ export type EnvironmentvariableEnabledRequest = {
     enabled: boolean;
     revision: number;
     risk_confirmed?: boolean;
+    [key: string]: unknown;
+};
+
+export type ManagedresourceOpenEnvironmentPage = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    data: Array<ManagedresourceOpenEnvironment>;
+    next_page: string | null;
+};
+
+export type ManagedresourceOpenEnvironment = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    archived_at: string | null;
+    builtin: boolean;
+    config: ManagedresourceOpenCloudView;
+    created_at: string;
+    description: string | null;
+    extensions: ManagedresourceOpenEnvironmentExtensions;
+    forced_revision: number | null;
+    has_private_assets: boolean;
+    id: string;
+    metadata: {
+        [key: string]: string;
+    };
+    name: string;
+    revision: number;
+    scope: 'organization';
+    status: 'enabled' | 'disabled' | 'archived';
+    type: 'environment';
+    updated_at: string;
+};
+
+export type ManagedresourceOpenCloudView = {
+    packages: ManagedresourceOpenPackageSet;
+    type: 'cloud';
+};
+
+export type ManagedresourceOpenPackageSet = {
+    apt: Array<string>;
+    go: Array<string>;
+    npm: Array<string>;
+    pip: Array<string>;
+    type: 'packages';
+};
+
+export type ManagedresourceOpenEnvironmentExtensions = {
+    archive_count: number;
+    has_startup_script: boolean;
+};
+
+export type OpenapienvCreateInput = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    config?: OpenapienvCloudInputOpenApiInput;
+    description?: string | null;
+    metadata?: {
+        [key: string]: string;
+    };
+    name: string;
+    scope?: 'organization';
+    [key: string]: unknown;
+};
+
+export type OpenapienvCloudInputOpenApiInput = {
+    packages?: OpenapienvPackageInputOpenApiInput;
+    type: 'cloud';
+    [key: string]: unknown;
+};
+
+export type OpenapienvPackageInputOpenApiInput = {
+    apt?: Array<string>;
+    go?: Array<string>;
+    npm?: Array<string>;
+    pip?: Array<string>;
+    type?: 'packages';
+    [key: string]: unknown;
+};
+
+export type ManagedresourceOpenEnvironmentDraftReceipt = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    archive_count: number;
+    base_revision: number | null;
+    environment_id: string;
+    generation: number;
+    type: 'environment_draft';
+};
+
+export type ManagedresourceOpenChoicePage = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    data: Array<ManagedresourceOpenChoice>;
+    next_page: string | null;
+};
+
+export type ManagedresourceOpenChoice = {
+    builtin: boolean;
+    environment_id: string;
+    environment_revision: number;
+    forced_revision: number | null;
+    name: string;
+};
+
+export type OpenapienvUpdateInput = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    config?: OpenapienvCloudInputOpenApiInput;
+    description?: string | null;
+    metadata?: {
+        [key: string]: string | null;
+    };
+    name?: string;
+    scope?: 'organization';
+    [key: string]: unknown;
+};
+
+export type ManagedresourceOpenArchiveList = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    data: Array<ManagedresourceOpenArchiveEntry>;
+    environment_id: string;
+    generation: number;
+    revision: number | null;
+    view: 'draft' | 'published';
+};
+
+export type ManagedresourceOpenArchiveEntry = {
+    name: string;
+    position: number;
+    sha256: string;
+    uploaded_at: string | null;
+};
+
+export type ManagedresourceOpenPublishInput = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    generation: number;
+    note: string;
+    [key: string]: unknown;
+};
+
+export type ManagedresourceOpenVerification = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    base_revision: number | null;
+    environment_id: string;
+    generation: number;
+    /**
+     * Only set for failed verification. Known codes: installer_unavailable, authorization_unavailable, sandbox_create_failed, package_install_failed, archive_install_failed, timeout, status_unavailable, install_failed. Handle unknown codes as generic failures.
+     */
+    reason: string | null;
+    status: 'not_started' | 'creating' | 'installing' | 'succeeded' | 'failed';
+};
+
+export type ManagedresourceOpenVerifyInput = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    generation: number;
+    [key: string]: unknown;
+};
+
+export type ManagedresourceOpenVersionPage = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    data: Array<ManagedresourceOpenVersionSummary>;
+    next_page: string | null;
+};
+
+export type ManagedresourceOpenVersionSummary = {
+    created_at: string;
+    environment_id: string;
+    name: string;
+    note: string | null;
+    revision: number;
+};
+
+export type ManagedresourceOpenVersion = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    config: ManagedresourceOpenCloudView;
+    created_at: string;
+    description: string | null;
+    environment_id: string;
+    extensions: ManagedresourceOpenEnvironmentExtensions;
+    has_private_assets: boolean;
+    metadata: {
+        [key: string]: string;
+    };
+    name: string;
+    note: string | null;
+    revision: number;
+    scope: 'organization';
+};
+
+export type OpenapifacadeExpertSuitePackageDownload = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    /**
+     * Temporary signed URL for the expert suite ZIP.
+     */
+    download_url: string;
+    /**
+     * Expiration time of the signed URL.
+     */
+    expires_at: string;
+    /**
+     * SHA-256 checksum of the ZIP bytes in hexadecimal.
+     */
+    sha256: string;
+    /**
+     * Size of the ZIP in bytes.
+     */
+    size_bytes: number;
 };
 
 export type OpenapifacadeUploadReviewList = {
@@ -1404,6 +2119,28 @@ export type OpenapifacadeUploadReviewResponse = {
     updated_at: string;
 };
 
+export type OpenapifacadeReviewContent = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    commands?: Array<{
+        [key: string]: unknown;
+    }> | null;
+    connectors?: Array<{
+        [key: string]: unknown;
+    }> | null;
+    file_name: string;
+    markdown?: string;
+    readme_content?: string;
+    readme_content_cn?: string;
+    sha256: string;
+    size_bytes: number;
+    skills?: Array<{
+        [key: string]: unknown;
+    }> | null;
+};
+
 export type OpenapifacadeUploadReviewDecision = {
     /**
      * A URL to the JSON Schema for this object.
@@ -1415,6 +2152,7 @@ export type OpenapifacadeUploadReviewDecision = {
     decision: 'approve' | 'reject';
     force_upgrade?: boolean;
     reason?: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeExpertSuiteList = {
@@ -1443,17 +2181,53 @@ export type OpenapifacadeExpertSuite = {
     created_by_name?: string;
     description: string;
     description_cn?: string;
+    /**
+     * Default marketplace description. Omitted when unset.
+     */
+    description_override?: string;
+    /**
+     * English marketplace description. Omitted when unset.
+     */
+    description_override_en?: string;
     display_name?: string;
     display_name_cn?: string;
+    /**
+     * Custom marketplace name. Omitted when unset.
+     */
+    display_name_override?: string;
+    /**
+     * English marketplace name. Omitted when unset.
+     */
+    display_name_override_en?: string;
     has_package: boolean;
     icon_url?: string;
     id: string;
+    /**
+     * Enterprise market item ID for display updates.
+     */
+    market_item_id?: string;
+    /**
+     * Current market item revision. Use as expected_revision for display updates.
+     */
+    market_item_revision?: number;
     name: string;
+    /**
+     * Alias of display_name_cn.
+     */
+    name_cn?: string;
+    /**
+     * Alias of display_name.
+     */
+    name_en?: string;
     origin: string;
     revision: number;
     skill_count: number;
     source_type?: 'official';
     status: 'draft' | 'pending' | 'active' | 'inactive' | 'rejected' | 'deleting';
+    /**
+     * Configured surfaces: qwenwork_pc (desktop) and/or qwenwork_web (web).
+     */
+    supported_surfaces?: Array<string> | null;
     updated_at?: string;
     updated_by?: string;
     updated_by_email?: string;
@@ -1475,7 +2249,7 @@ export type OpenapifacadeExpertSuiteCreate = {
     category_id?: string;
     clients?: Array<string> | null;
     command_count?: number;
-    connector_refs?: Array<OpenapifacadeExpertSuiteConnectorRef> | null;
+    connector_refs?: Array<OpenapifacadeExpertSuiteConnectorRefOpenApiInput> | null;
     description?: string;
     description_cn?: string;
     display_name?: string;
@@ -1483,10 +2257,30 @@ export type OpenapifacadeExpertSuiteCreate = {
     icon_upload_id?: string;
     icon_url?: string;
     name: string;
+    /**
+     * Alias of display_name_cn.
+     */
+    name_cn?: string;
+    /**
+     * Alias of display_name.
+     */
+    name_en?: string;
     skill_count?: number;
     status?: 'draft' | 'pending' | 'active';
+    /**
+     * Desktop (qwenwork_pc) and/or web (qwenwork_web). Omit or pass null to use both.
+     */
+    supported_surfaces?: Array<'qwenwork_pc' | 'qwenwork_web'> | null;
     upload_id?: string;
     version?: string;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeExpertSuiteConnectorRefOpenApiInput = {
+    connector_id: string;
+    connector_origin: string;
+    required: boolean;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeExpertSuiteResponse = {
@@ -1523,12 +2317,44 @@ export type OpenapifacadeExpertSuiteResponse = {
     created_by?: string;
     description: string;
     description_cn?: string;
+    /**
+     * Default marketplace description. Omitted when unset.
+     */
+    description_override?: string;
+    /**
+     * English marketplace description. Omitted when unset.
+     */
+    description_override_en?: string;
     display_name?: string;
     display_name_cn?: string;
+    /**
+     * Custom marketplace name. Omitted when unset.
+     */
+    display_name_override?: string;
+    /**
+     * English marketplace name. Omitted when unset.
+     */
+    display_name_override_en?: string;
     has_package: boolean;
     icon_url?: string;
     id: string;
+    /**
+     * Enterprise market item ID for display updates.
+     */
+    market_item_id?: string;
+    /**
+     * Current market item revision. Use as expected_revision for display updates.
+     */
+    market_item_revision?: number;
     name: string;
+    /**
+     * Alias of display_name_cn.
+     */
+    name_cn?: string;
+    /**
+     * Alias of display_name.
+     */
+    name_en?: string;
     origin: string;
     readme_content?: string;
     readme_content_cn?: string;
@@ -1550,6 +2376,10 @@ export type OpenapifacadeExpertSuiteResponse = {
     }> | null;
     source_type?: 'official';
     status: 'draft' | 'pending' | 'active' | 'inactive' | 'rejected' | 'deleting';
+    /**
+     * Configured surfaces: qwenwork_pc (desktop) and/or qwenwork_web (web).
+     */
+    supported_surfaces?: Array<string> | null;
     updated_at: string;
     updated_by?: string;
     version?: string;
@@ -1564,7 +2394,7 @@ export type OpenapifacadeExpertSuiteUpdate = {
     clear_category?: boolean;
     clients?: Array<string> | null;
     command_count?: number;
-    connector_refs?: Array<OpenapifacadeExpertSuiteConnectorRef>;
+    connector_refs?: Array<OpenapifacadeExpertSuiteConnectorRefOpenApiInput>;
     description?: string;
     description_cn?: string;
     display_name?: string;
@@ -1574,11 +2404,24 @@ export type OpenapifacadeExpertSuiteUpdate = {
     force_upgrade?: boolean;
     icon_upload_id?: string;
     icon_url?: string;
+    /**
+     * Alias of display_name_cn.
+     */
+    name_cn?: string;
+    /**
+     * Alias of display_name.
+     */
+    name_en?: string;
     skill_count?: number;
     status?: 'draft' | 'pending' | 'active' | 'inactive' | 'rejected' | 'deleting';
+    /**
+     * Desktop (qwenwork_pc) and/or web (qwenwork_web). Omit or pass null to keep the current selection.
+     */
+    supported_surfaces?: Array<'qwenwork_pc' | 'qwenwork_web'> | null;
     upgrade_notes?: string;
     upload_id?: string;
     version?: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeForceLogoutTaskList = {
@@ -1635,8 +2478,16 @@ export type OpenapifacadeForceLogoutTaskCreate = {
     reason: string;
     scheduled_at?: string | null;
     scope_type: 'all' | 'specified';
-    subjects: Array<OpenapifacadeScopeSubject> | null;
+    subjects: Array<OpenapifacadeScopeSubjectOpenApiInput> | null;
     target_client: 'pc';
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeScopeSubjectOpenApiInput = {
+    id: string;
+    name: string;
+    type: 'department' | 'user_group' | 'user';
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeForceLogoutTaskUpdate = {
@@ -1649,9 +2500,10 @@ export type OpenapifacadeForceLogoutTaskUpdate = {
     reason: string;
     scheduled_at?: string | null;
     scope_type: 'all' | 'specified';
-    subjects: Array<OpenapifacadeScopeSubject> | null;
+    subjects: Array<OpenapifacadeScopeSubjectOpenApiInput> | null;
     target_client: 'pc';
     version: number;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeForceLogoutTaskCancel = {
@@ -1661,6 +2513,7 @@ export type OpenapifacadeForceLogoutTaskCancel = {
     readonly $schema?: string;
     reason?: string;
     version: number;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeTrustedDeviceForceLogoutExecutionUserListResponse = {
@@ -1721,6 +2574,7 @@ export type OpenapifacadeHookPolicyWrite = {
     enabled: boolean | null;
     event_name: 'SessionStart' | 'PreUserPromptSubmit' | 'UserPromptSubmit' | 'PreToolUse' | 'PostToolUse' | 'Stop' | 'PreCompact' | 'PostCompact' | 'ConnectorAdded' | 'ExpertSuiteAdded' | 'SkillAdded' | 'Notification';
     name: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeHookPolicyResponse = {
@@ -1761,7 +2615,8 @@ export type OpenapifacadeEnabledUpdate = {
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
-    enabled: boolean;
+    enabled?: boolean;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeImChannelResponse = {
@@ -1779,10 +2634,32 @@ export type OpenapifacadeIndividualQuotaListResponse = {
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
-    items: Array<OpenapifacadeIndividualQuota> | null;
+    items: Array<OpenapifacadeIndividualQuotaListItem> | null;
     page: number;
     page_size: number;
     total: number;
+};
+
+export type OpenapifacadeIndividualQuotaListItem = {
+    created_at: string;
+    created_by: string;
+    expires_at: string | null;
+    id: string;
+    limits?: OpenapifacadeIndividualLimits;
+    per_user_limit: number;
+    /**
+     * Read-only configuration revision; customer updates and deletes do not require this value.
+     */
+    revision: number;
+    updated_at: string;
+    updated_by: string;
+    user_id: string;
+    validity: 'permanent' | 'current_cycle';
+};
+
+export type OpenapifacadeIndividualLimits = {
+    byok: OpenapifacadeIndividualQuota | null;
+    official: OpenapifacadeIndividualQuota | null;
 };
 
 export type OpenapifacadeIndividualQuota = {
@@ -1801,14 +2678,28 @@ export type OpenapifacadeIndividualQuota = {
     validity: 'permanent' | 'current_cycle';
 };
 
-export type OpenapifacadeIndividualQuotaCreate = {
+export type OpenapifacadeIndividualQuotaCreate = unknown & {
     /**
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
-    per_user_limit: number;
+    /**
+     * Use domain limits without legacy amount or validity fields. Clear individual overrides using DELETE.
+     */
+    limits?: {
+        byok?: OpenapifacadeIndividualLimitInput;
+        official?: OpenapifacadeIndividualLimitInput;
+    };
+    per_user_limit?: number;
     user_id: string;
     validity?: 'permanent' | 'current_cycle';
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeIndividualLimitInput = {
+    per_user_limit: number;
+    validity?: 'permanent' | 'current_cycle';
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeIndividualQuotaMutationResponse = {
@@ -1817,6 +2708,7 @@ export type OpenapifacadeIndividualQuotaMutationResponse = {
      */
     readonly $schema?: string;
     item: OpenapifacadeIndividualQuota;
+    limits?: OpenapifacadeIndividualLimits;
 };
 
 export type OpenapifacadeIndividualQuotaDetail = {
@@ -1829,6 +2721,7 @@ export type OpenapifacadeIndividualQuotaDetail = {
      */
     cycle_used_credits?: number | null;
     individual_quota: OpenapifacadeConfiguredUserQuota | null;
+    limits?: OpenapifacadeDetailLimits;
     /**
      * Current resolved limit in whole credits; not confirmation of upstream enforcement.
      */
@@ -1854,13 +2747,43 @@ export type OpenapifacadeQuotaSource = {
     validity?: 'permanent' | 'current_cycle';
 };
 
+export type OpenapifacadeDetailLimits = {
+    byok: OpenapifacadeDomainDetail | null;
+    official: OpenapifacadeDomainDetail | null;
+};
+
+export type OpenapifacadeDomainDetail = {
+    /**
+     * Current periodic used credits with four decimal places; null when upstream usage is unavailable or no upstream quota exists; not lifetime consumption.
+     */
+    cycle_used_credits?: number | null;
+    individual_quota: OpenapifacadeConfiguredUserQuota | null;
+    /**
+     * Current resolved limit in whole credits; not confirmation of upstream enforcement.
+     */
+    per_user_limit: number;
+    /**
+     * Matching policy group or default group, also returned when overridden by an individual configuration.
+     */
+    policy_group_quota: OpenapifacadeConfiguredUserQuota;
+    source: OpenapifacadeQuotaSource;
+};
+
 export type OpenapifacadeIndividualQuotaPatch = {
     /**
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
+    /**
+     * Use domain limits without legacy amount or validity fields. Clear individual overrides using DELETE. Legacy MaaS PATCH also accepts an explicit null for a single domain key to clear its override. Only clearing the selected domain can yield a null item. Omitted keys are unchanged.
+     */
+    limits?: {
+        byok?: OpenapifacadeIndividualLimitInput;
+        official?: OpenapifacadeIndividualLimitInput;
+    };
     per_user_limit?: number;
     validity?: 'permanent' | 'current_cycle';
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeJoinRequestList = {
@@ -1899,6 +2822,7 @@ export type OpenapifacadeApprovalDecision = {
     readonly $schema?: string;
     decision: 'approve' | 'approve_with_seat' | 'reject';
     review_reason?: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeApprovalDecisionResponse = {
@@ -1990,6 +2914,7 @@ export type OpenapifacadeMailServerWrite = {
     tls_mode: 'tls' | 'starttls' | 'none';
     username?: string;
     version: number;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeMailServerActivation = {
@@ -1999,6 +2924,7 @@ export type OpenapifacadeMailServerActivation = {
     readonly $schema?: string;
     enabled: boolean;
     version: number;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeMailTemplateList = {
@@ -2060,6 +2986,18 @@ export type OpenapifacadeMailTemplateWrite = {
     subject: string;
     text: string;
     version: number;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeMailContentOpenApiInput = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    html: string;
+    subject: string;
+    text: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeMailTestCreate = {
@@ -2083,6 +3021,7 @@ export type OpenapifacadeMailTestCreate = {
      * One test recipient; accepted means SMTP acceptance, not inbox delivery.
      */
     to_email: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeMailTestFailure = {
@@ -2094,6 +3033,83 @@ export type OpenapifacadeMailTestFailure = {
     detail: string;
     details: OpenapifacadeMailTestResult;
     error: string;
+};
+
+export type ManagedresourceFeaturePage = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    items: Array<ManagedresourceFeaturePolicy> | null;
+};
+
+export type ManagedresourceFeaturePolicy = {
+    all_users: boolean;
+    created_by?: string;
+    desktop_enabled: boolean;
+    enabled: boolean;
+    id: string;
+    include: Array<ManagedresourceQuotaSubject> | null;
+    name: string;
+    priority: number;
+    revision: number;
+    web_enabled: boolean;
+};
+
+export type ManagedresourceQuotaSubject = {
+    include_descendants: boolean;
+    subject_id: string;
+    subject_type: 'user' | 'org_unit' | 'user_group';
+};
+
+export type OpenapiopenApiManagedAgentFeatureSaveBody = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    all_users: boolean;
+    desktop_enabled: boolean;
+    enabled: boolean;
+    id: string;
+    include: Array<ManagedresourceQuotaSubjectOpenApiInput> | null;
+    name: string;
+    priority: number;
+    revision: number;
+    web_enabled: boolean;
+    [key: string]: unknown;
+};
+
+export type ManagedresourceQuotaSubjectOpenApiInput = {
+    include_descendants: boolean;
+    subject_id: string;
+    subject_type: 'user' | 'org_unit' | 'user_group';
+    [key: string]: unknown;
+};
+
+export type ManagedresourceFeatureRule = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    all_users: boolean;
+    desktop_enabled: boolean;
+    enabled: boolean;
+    id: string;
+    include: Array<ManagedresourceQuotaSubject> | null;
+    name: string;
+    priority: number;
+    revision: number;
+    web_enabled: boolean;
+};
+
+export type ManagedresourceFeatureMatch = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    desktop_enabled: boolean;
+    policy_id: string;
+    web_enabled: boolean;
 };
 
 export type OpenapifacadeManagedAgentReleasePage = {
@@ -2136,6 +3152,322 @@ export type OpenapifacadeManagedAgentReleaseListItem = {
     withdrawn_by: string | null;
 };
 
+export type ManagedresourceOpenApiManagedAgentTemplateReviewPage = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    data: Array<ManagedresourceOpenApiManagedAgentTemplateReview> | null;
+    next_page: string | null;
+};
+
+export type ManagedresourceOpenApiManagedAgentTemplateReview = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    applicant: string;
+    created_at: string;
+    decided_at: string | null;
+    id: string;
+    note?: string;
+    pending_release_number?: number;
+    release_number?: number;
+    reviewer?: string;
+    snapshot: ManagedresourceOpenApiManagedAgentTemplateSnapshot;
+    status: 'pending' | 'approved' | 'rejected';
+    template_id: string;
+    type: 'managed_agent_template_review';
+    version: number;
+};
+
+export type ManagedresourceOpenApiManagedAgentTemplateSnapshot = {
+    avatar_preset?: string;
+    budget_credits?: number;
+    connectors: Array<ManagedresourceOpenApiTemplateConnector> | null;
+    credit_source?: 'agent' | 'invoker';
+    description: string;
+    environment?: ManagedresourceOpenApiTemplateEnvironment;
+    expert_kits: Array<ManagedresourceOpenApiTemplateExpertKit> | null;
+    industry?: string;
+    metadata: {
+        [key: string]: string;
+    };
+    model: ManagedresourceModel | null;
+    name: string;
+    owner_user_id?: string;
+    skills: Array<ManagedresourceOpenApiTemplateSkill> | null;
+    system: string | null;
+    tools: Array<ManagedresourceTool> | null;
+    usage_guide: ManagedresourceTemplateUsageGuide;
+};
+
+export type ManagedresourceOpenApiTemplateConnector = {
+    connector_id: string;
+    origin?: 'org' | 'official';
+};
+
+export type ManagedresourceOpenApiTemplateEnvironment = {
+    environment_id: string;
+    environment_revision?: number;
+    version_policy?: 'latest' | 'fixed';
+};
+
+export type ManagedresourceOpenApiTemplateExpertKit = {
+    expert_kit_id: string;
+    origin?: 'org' | 'official';
+};
+
+export type ManagedresourceModel = {
+    id: string;
+};
+
+export type ManagedresourceOpenApiTemplateSkill = {
+    skill_id: string;
+    type?: 'custom' | 'official';
+    version?: string;
+};
+
+export type ManagedresourceTool = {
+    configs?: Array<ManagedresourceToolOverride> | null;
+    default_config?: ManagedresourceToolRule;
+    type: string;
+};
+
+export type ManagedresourceToolOverride = {
+    enabled?: boolean;
+    name?: string;
+    permission_policy?: ManagedresourceToolPermission;
+    type: string;
+};
+
+export type ManagedresourceToolPermission = {
+    type: string;
+};
+
+export type ManagedresourceToolRule = {
+    enabled?: boolean;
+    permission_policy?: ManagedresourceToolPermission;
+};
+
+export type ManagedresourceTemplateUsageGuide = {
+    acceptance?: string;
+    data?: string;
+    dependencies?: string;
+    output_example?: string;
+    roles?: string;
+    task_example?: string;
+};
+
+export type ManagedresourceTemplateDecision = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    decision: 'approved' | 'rejected';
+    note?: string;
+    [key: string]: unknown;
+};
+
+export type ManagedresourceOpenApiManagedAgentTemplatePage = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    data: Array<ManagedresourceOpenApiManagedAgentTemplate> | null;
+    next_page: string | null;
+};
+
+export type ManagedresourceOpenApiManagedAgentTemplate = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    avatar_preset?: string;
+    budget_credits?: number;
+    connectors: Array<ManagedresourceOpenApiTemplateConnector> | null;
+    copied_from?: ManagedresourceTemplateSelection;
+    created_at: string;
+    created_by: string;
+    credit_source?: 'agent' | 'invoker';
+    description: string;
+    enabled: boolean;
+    environment?: ManagedresourceOpenApiTemplateEnvironment;
+    expert_kits: Array<ManagedresourceOpenApiTemplateExpertKit> | null;
+    head_version: number;
+    id: string;
+    industry?: string;
+    metadata: {
+        [key: string]: string;
+    };
+    model: ManagedresourceModel | null;
+    name: string;
+    origin: 'enterprise' | 'official';
+    owner_user_id?: string;
+    published_version: number | null;
+    release_number?: number;
+    review_status?: string;
+    skills: Array<ManagedresourceOpenApiTemplateSkill> | null;
+    system: string | null;
+    tools: Array<ManagedresourceTool> | null;
+    type: 'managed_agent_template';
+    updated_at: string;
+    usage_guide: ManagedresourceTemplateUsageGuide;
+    version: number;
+};
+
+export type ManagedresourceTemplateSelection = {
+    id: string;
+    release_number?: number;
+    version: number;
+};
+
+export type OpenapiopenApiManagedAgentTemplateCreateBody = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    avatar_preset?: string;
+    budget_credits?: number;
+    connectors?: Array<ManagedresourceOpenApiTemplateConnectorOpenApiInput> | null;
+    copy_from?: ManagedresourceTemplateSelectionOpenApiInput;
+    credit_source?: 'agent' | 'invoker';
+    description: string;
+    environment?: ManagedresourceOpenApiTemplateEnvironmentOpenApiInput;
+    expert_kits?: Array<ManagedresourceOpenApiTemplateExpertKitOpenApiInput> | null;
+    industry?: string;
+    metadata?: {
+        [key: string]: string;
+    };
+    model?: string | ManagedresourceModelOpenApiInput | null;
+    name: string;
+    owner_user_id?: string;
+    skills?: Array<ManagedresourceOpenApiTemplateSkillOpenApiInput> | null;
+    system?: string;
+    tools?: Array<ManagedresourceToolOpenApiInput> | null;
+    usage_guide?: ManagedresourceTemplateUsageGuideOpenApiInput;
+    [key: string]: unknown;
+};
+
+export type ManagedresourceOpenApiTemplateConnectorOpenApiInput = {
+    connector_id: string;
+    origin?: 'org' | 'official';
+    [key: string]: unknown;
+};
+
+export type ManagedresourceTemplateSelectionOpenApiInput = {
+    id: string;
+    release_number?: number;
+    version: number;
+    [key: string]: unknown;
+};
+
+export type ManagedresourceOpenApiTemplateEnvironmentOpenApiInput = {
+    environment_id: string;
+    environment_revision?: number;
+    version_policy?: 'latest' | 'fixed';
+    [key: string]: unknown;
+};
+
+export type ManagedresourceOpenApiTemplateExpertKitOpenApiInput = {
+    expert_kit_id: string;
+    origin?: 'org' | 'official';
+    [key: string]: unknown;
+};
+
+export type ManagedresourceModelOpenApiInput = {
+    id: string;
+    [key: string]: unknown;
+};
+
+export type ManagedresourceOpenApiTemplateSkillOpenApiInput = {
+    skill_id: string;
+    type?: 'custom' | 'official';
+    version?: string;
+    [key: string]: unknown;
+};
+
+export type ManagedresourceToolOpenApiInput = {
+    configs?: Array<ManagedresourceToolOverrideOpenApiInput> | null;
+    default_config?: ManagedresourceToolRuleOpenApiInput;
+    type: string;
+    [key: string]: unknown;
+};
+
+export type ManagedresourceToolOverrideOpenApiInput = {
+    enabled?: boolean;
+    name?: string;
+    permission_policy?: ManagedresourceToolPermissionOpenApiInput;
+    type: string;
+    [key: string]: unknown;
+};
+
+export type ManagedresourceToolPermissionOpenApiInput = {
+    type: string;
+    [key: string]: unknown;
+};
+
+export type ManagedresourceToolRuleOpenApiInput = {
+    enabled?: boolean;
+    permission_policy?: ManagedresourceToolPermissionOpenApiInput;
+    [key: string]: unknown;
+};
+
+export type ManagedresourceTemplateUsageGuideOpenApiInput = {
+    acceptance?: string;
+    data?: string;
+    dependencies?: string;
+    output_example?: string;
+    roles?: string;
+    task_example?: string;
+    [key: string]: unknown;
+};
+
+export type OpenapiopenApiManagedAgentTemplateUpdateBody = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    avatar_preset?: string;
+    budget_credits?: number;
+    connectors?: Array<ManagedresourceOpenApiTemplateConnectorOpenApiInput> | null;
+    credit_source?: 'agent' | 'invoker';
+    description?: string;
+    environment?: ManagedresourceOpenApiTemplateEnvironmentOpenApiInput | null;
+    expert_kits?: Array<ManagedresourceOpenApiTemplateExpertKitOpenApiInput> | null;
+    industry?: string;
+    metadata?: {
+        [key: string]: string | null;
+    };
+    model?: string | ManagedresourceModelOpenApiInput | null;
+    name?: string;
+    owner_user_id?: string;
+    skills?: Array<ManagedresourceOpenApiTemplateSkillOpenApiInput> | null;
+    system?: string;
+    tools?: Array<ManagedresourceToolOpenApiInput> | null;
+    usage_guide?: ManagedresourceTemplateUsageGuideOpenApiInput;
+    version: number;
+    [key: string]: unknown;
+};
+
+export type ManagedresourceTemplateToggle = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    enabled: boolean | null;
+    [key: string]: unknown;
+};
+
+export type OpenapiopenApiManagedAgentTemplateVersionBody = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    version: number;
+    [key: string]: unknown;
+};
+
 export type ManagedresourceAgentPage = {
     /**
      * A URL to the JSON Schema for this object.
@@ -2164,6 +3496,8 @@ export type ManagedresourceAgentRecord = {
     model: ManagedresourceModel;
     multiagent?: unknown;
     name: string;
+    official_connectors?: Array<ManagedresourceOfficialConnectorSelection> | null;
+    official_expert_kits?: Array<ManagedresourceOfficialKitSelection> | null;
     skills: Array<ManagedresourceSkill> | null;
     system: string | null;
     tools: Array<ManagedresourceTool> | null;
@@ -2173,16 +3507,27 @@ export type ManagedresourceAgentRecord = {
 };
 
 export type ManagedresourceConnectorBinding = {
+    authorization_policy?: ManagedresourceConnectorAuthorizationPolicy;
     connector_id: string;
+    enabled?: boolean;
     identity_mode?: 'current_user' | 'organization' | 'none';
     required_permissions?: Array<string> | null;
     requirement?: 'required' | 'optional';
+    resource_revision?: string;
+    version?: string;
+};
+
+export type ManagedresourceConnectorAuthorizationPolicy = {
+    allowed_modes: Array<string> | null;
+    selection_strategy: 'fixed' | 'explicit';
 };
 
 export type ManagedresourceDependencySummary = {
     id: string;
     kind: string;
     name: string;
+    release_seq?: number;
+    resource_revision?: string;
     version: string;
 };
 
@@ -2193,16 +3538,22 @@ export type ManagedresourceManifest = {
 
 export type ManagedresourceManifestDependency = {
     auth_type: string;
+    authorization_policy?: ManagedresourceConnectorAuthorizationPolicy;
     connector_id: string;
+    enabled?: boolean;
     identity_mode?: 'current_user' | 'organization' | 'none';
     kind: string;
     name: string;
+    native_definition_revision?: number;
     origin: string;
+    release_seq?: number;
     required_permissions?: Array<string> | null;
     requirement?: 'required' | 'optional';
     resource_ref: string;
+    resource_revision?: string;
     revision: number;
     sources: Array<ManagedresourceDependencySource> | null;
+    version?: string;
 };
 
 export type ManagedresourceDependencySource = {
@@ -2213,36 +3564,22 @@ export type ManagedresourceDependencySource = {
     version?: string;
 };
 
-export type ManagedresourceModel = {
+export type ManagedresourceOfficialConnectorSelection = {
+    authorization_policy?: ManagedresourceConnectorAuthorizationPolicy;
     id: string;
+    version: string;
+};
+
+export type ManagedresourceOfficialKitSelection = {
+    id: string;
+    version: string;
 };
 
 export type ManagedresourceSkill = {
+    resource_revision?: string;
     skill_id: string;
     type?: string;
     version?: string;
-};
-
-export type ManagedresourceTool = {
-    configs?: Array<ManagedresourceToolOverride> | null;
-    default_config?: ManagedresourceToolRule;
-    type: string;
-};
-
-export type ManagedresourceToolOverride = {
-    enabled?: boolean;
-    name?: string;
-    permission_policy?: ManagedresourceToolPermission;
-    type: string;
-};
-
-export type ManagedresourceToolPermission = {
-    type: string;
-};
-
-export type ManagedresourceToolRule = {
-    enabled?: boolean;
-    permission_policy?: ManagedresourceToolPermission;
 };
 
 export type OpenapimanagedAgentCreateBody = {
@@ -2250,29 +3587,49 @@ export type OpenapimanagedAgentCreateBody = {
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
-    connectors?: Array<ManagedresourceConnectorBinding> | null;
+    connectors?: Array<ManagedresourceConnectorRequirementsOpenApiInput> | null;
     description?: string;
     expert_kit_ids?: Array<string> | null;
     metadata?: {
         [key: string]: string | null;
     };
-    model: string | ManagedresourceModel;
-    multiagent?: OpenapimanagedMultiagent;
+    model: string | ManagedresourceModelOpenApiInput;
+    multiagent?: OpenapimanagedMultiagentOpenApiInput;
     name: string;
-    skills?: Array<ManagedresourceSkill> | null;
+    skills?: Array<ManagedresourceSkillOpenApiInput> | null;
     system?: string;
-    tools?: Array<ManagedresourceTool> | null;
+    tools?: Array<ManagedresourceToolOpenApiInput> | null;
+    [key: string]: unknown;
 };
 
-export type OpenapimanagedMultiagent = {
-    advisor: OpenapimanagedDisabled;
-    subagents: OpenapimanagedDisabled;
+export type ManagedresourceConnectorRequirementsOpenApiInput = {
+    connector_id: string;
+    enabled?: boolean;
+    identity_mode?: 'current_user' | 'organization' | 'none';
+    required_permissions?: Array<string> | null;
+    requirement?: 'required' | 'optional';
+    [key: string]: unknown;
+};
+
+export type OpenapimanagedMultiagentOpenApiInput = {
+    advisor: OpenapimanagedDisabledOpenApiInput;
+    subagents: OpenapimanagedDisabledOpenApiInput;
     type: 'multiagent_20261001';
-    workflows: OpenapimanagedDisabled;
+    workflows: OpenapimanagedDisabledOpenApiInput;
+    [key: string]: unknown;
 };
 
-export type OpenapimanagedDisabled = {
+export type OpenapimanagedDisabledOpenApiInput = {
     type: 'disabled';
+    [key: string]: unknown;
+};
+
+export type ManagedresourceSkillOpenApiInput = {
+    resource_revision?: string;
+    skill_id: string;
+    type?: string;
+    version?: string;
+    [key: string]: unknown;
 };
 
 export type ManagedresourceAgentOptions = {
@@ -2292,24 +3649,78 @@ export type ManagedresourceOption = {
     name: string;
 };
 
+export type OpenapifacadeManagedAgentDetail = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    archived_at: string | null;
+    budget_credits?: number;
+    category_id?: string;
+    category_revision?: number;
+    connectors?: Array<ManagedresourceConnectorBinding> | null;
+    created_at: string;
+    dependencies?: Array<ManagedresourceDependencySummary> | null;
+    description: string | null;
+    draft_config_revision?: number;
+    expert_kit_ids: Array<string> | null;
+    id: string;
+    ma_personal_skills?: Array<OpenapifacadeManagedAgentSkillRef> | null;
+    manifest?: ManagedresourceManifest;
+    metadata: {
+        [key: string]: string;
+    };
+    model: ManagedresourceModel;
+    multiagent?: unknown;
+    name: string;
+    official_connectors?: Array<ManagedresourceOfficialConnectorSelection> | null;
+    official_expert_kits?: Array<ManagedresourceOfficialKitSelection> | null;
+    owner_user_id?: string;
+    pending_request_id?: string;
+    publish_status?: string;
+    skills: Array<ManagedresourceSkill> | null;
+    system: string | null;
+    tools: Array<ManagedresourceTool> | null;
+    type: string;
+    updated_at: string;
+    version: number;
+};
+
+export type OpenapifacadeManagedAgentSkillRef = {
+    package_revision_id: string;
+    skill_id: string;
+};
+
 export type OpenapimanagedAgentUpdateBody = {
     /**
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
-    connectors?: Array<ManagedresourceConnectorBinding> | null;
+    budget_credits?: number | null;
+    category_id?: string | null;
+    connectors?: Array<ManagedresourceConnectorRequirementsOpenApiInput> | null;
     description?: string;
+    expected_category_revision?: number;
     expert_kit_ids?: Array<string> | null;
+    ma_personal_skills?: Array<OpenapifacadeManagedAgentSkillRefOpenApiInput>;
     metadata?: {
         [key: string]: string | null;
     };
-    model?: string | ManagedresourceModel;
-    multiagent?: OpenapimanagedMultiagent;
+    model?: string | ManagedresourceModelOpenApiInput;
+    multiagent?: OpenapimanagedMultiagentOpenApiInput;
     name?: string;
-    skills?: Array<ManagedresourceSkill> | null;
+    owner_user_id?: string;
+    skills?: Array<ManagedresourceSkillOpenApiInput> | null;
     system?: string;
-    tools?: Array<ManagedresourceTool> | null;
+    tools?: Array<ManagedresourceToolOpenApiInput> | null;
     version?: number;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeManagedAgentSkillRefOpenApiInput = {
+    package_revision_id: string;
+    skill_id: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeManagedAgentOfflineRequest = {
@@ -2319,6 +3730,7 @@ export type OpenapifacadeManagedAgentOfflineRequest = {
     readonly $schema?: string;
     expected_published_version: string;
     release_notes?: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeManagedAgentReleaseRequest = {
@@ -2343,6 +3755,17 @@ export type OpenapifacadeManagedAgentReleaseRequest = {
     withdrawn_by: string | null;
 };
 
+export type OpenapifacadeManagedAgentPublishRequest = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    expected_display_version?: string;
+    expected_draft_revision: number;
+    release_notes?: string;
+    [key: string]: unknown;
+};
+
 export type OpenapifacadeManagedAgentReleaseReview = {
     /**
      * A URL to the JSON Schema for this object.
@@ -2350,6 +3773,7 @@ export type OpenapifacadeManagedAgentReleaseReview = {
     readonly $schema?: string;
     decision: 'approved' | 'rejected';
     review_comment?: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeManagedAgentRollbackRequest = {
@@ -2361,6 +3785,60 @@ export type OpenapifacadeManagedAgentRollbackRequest = {
     expected_published_version: string;
     release_notes?: string;
     target_published_version: string;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeMarketRename = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    /**
+     * Default description. Empty restores source behavior.
+     */
+    description_override?: string;
+    /**
+     * English description. Empty restores fallback.
+     */
+    description_override_en?: string;
+    /**
+     * Default display name. Empty restores source behavior.
+     */
+    display_name_override?: string;
+    /**
+     * English display name. Empty restores fallback.
+     */
+    display_name_override_en?: string;
+    /**
+     * Current market_item_revision, not the resource revision.
+     */
+    expected_revision: number;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeMarketRenameResult = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    /**
+     * Default marketplace description. Omitted when unset.
+     */
+    description_override?: string;
+    /**
+     * English marketplace description. Omitted when unset.
+     */
+    description_override_en?: string;
+    /**
+     * Saved display name, or an empty string after reset.
+     */
+    display_name_override: string;
+    /**
+     * English marketplace name. Omitted when unset.
+     */
+    display_name_override_en?: string;
+    market_item_id: string;
+    market_item_revision: number;
 };
 
 export type OpenapifacadeMeteringPolicy = {
@@ -2378,6 +3856,291 @@ export type OpenapifacadeMeteringPolicy = {
     updated_at: string;
 };
 
+export type OpenapifacadeSourceDataset = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    ds: string | null;
+    metering_source: 'OFFICIAL' | 'CUSTOM';
+    state: string;
+    updated_at?: string;
+};
+
+export type OpenapifacadeSourceOverview = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    attribution?: string;
+    cycle_end?: string;
+    cycle_start?: string;
+    daily_trend: Array<OpenapifacadeSourcePoint>;
+    ds: string | null;
+    end_date?: string;
+    metering_source: 'OFFICIAL' | 'CUSTOM';
+    organization_credits?: string;
+    start_date?: string;
+    state: string;
+    timezone?: string;
+    unit?: string;
+    updated_at?: string;
+};
+
+export type OpenapifacadeSourcePoint = {
+    credits: string;
+    date: string;
+};
+
+export type OpenapifacadeSourceUsage = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    attribution?: string;
+    cycle_end?: string;
+    cycle_start?: string;
+    ds: string | null;
+    end_date?: string;
+    items: Array<OpenapifacadeSourceUsageRow>;
+    metering_source: 'OFFICIAL' | 'CUSTOM';
+    page: number;
+    page_size: number;
+    start_date?: string;
+    state: string;
+    timezone?: string;
+    total: number;
+    unit?: string;
+    updated_at?: string;
+    version: string;
+};
+
+export type OpenapifacadeSourceUsageRow = {
+    average_credits?: string;
+    cycle_quota_credits: string | null;
+    id: string;
+    last_used_at?: string;
+    members: number;
+    name?: string;
+    quota_usage_rate: string | null;
+    used_credits?: string;
+};
+
+export type OpenapifacadeSourceExport = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    ds: string;
+    period: 'cycle' | '7d' | '30d' | 'month' | 'last_month';
+    version?: string;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeSourceTrend = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    ds: string | null;
+    metering_source: 'OFFICIAL' | 'CUSTOM';
+    points: Array<OpenapifacadeSourcePoint>;
+    state: string;
+    timezone?: string;
+    trend_state?: string;
+    updated_at?: string;
+    user_id: string;
+};
+
+export type OpenapifacadeSourceOverrides = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    items: Array<OpenapifacadeSourceOverride>;
+    metering_source: 'OFFICIAL' | 'CUSTOM';
+    page: number;
+    page_size: number;
+    total: number;
+};
+
+export type OpenapifacadeSourceOverride = {
+    expires_at?: string;
+    per_user_limit: number;
+    revision: number;
+    user_id: string;
+    validity: 'permanent' | 'current_cycle';
+};
+
+export type OpenapifacadeSourceIndividualQuotaCreate = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    per_user_limit: number;
+    user_id: string;
+    validity?: 'permanent' | 'current_cycle';
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeSourceReceipt = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    metering_source: 'OFFICIAL' | 'CUSTOM';
+    operation_id: string;
+    revision: number;
+    sync_status: string;
+    user_id: string;
+};
+
+export type OpenapifacadeSourceResolution = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    configured_quota?: OpenapifacadeConfiguredUserQuota;
+    confirmed_at?: string;
+    confirmed_quota?: OpenapifacadeConfiguredUserQuota;
+    confirmed_revision: number;
+    cycle_end?: string;
+    effective_quota_minor?: string;
+    metering_source: 'OFFICIAL' | 'CUSTOM';
+    override_revision: number;
+    policy_group?: OpenapifacadeConfiguredUserQuota;
+    revision: number;
+    state: string;
+    sync_status: string;
+    used_minor?: string;
+    user_id: string;
+};
+
+export type OpenapifacadeSourceIndividualQuotaPatch = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    per_user_limit?: number;
+    validity?: 'permanent' | 'current_cycle';
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeSourceCycle = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    metering_source: 'OFFICIAL' | 'CUSTOM';
+    next_used_reset_at?: string;
+    observed_at?: string;
+    state: 'AVAILABLE' | 'DISABLED' | 'UNVERIFIED' | 'UNAVAILABLE' | 'NOT_APPLICABLE' | 'NOT_CONFIGURED';
+};
+
+export type OpenapifacadeSourceBalance = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    allowance_minor?: string;
+    metering_source: 'OFFICIAL' | 'CUSTOM';
+    next_used_reset_at?: string;
+    observed_at?: string;
+    remaining_minor?: string;
+    state: 'AVAILABLE' | 'DISABLED' | 'UNVERIFIED' | 'UNAVAILABLE' | 'NOT_APPLICABLE' | 'NOT_CONFIGURED';
+    used_minor?: string;
+};
+
+export type OpenapifacadeSourcePolicies = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    items: Array<OpenapifacadeSourcePolicy>;
+    metering_source: 'OFFICIAL' | 'CUSTOM';
+    page: number;
+    page_size: number;
+    total: number;
+};
+
+export type OpenapifacadeSourcePolicy = {
+    description: string;
+    id: number;
+    is_default: boolean;
+    name: string;
+    per_user_limit: number;
+    priority: number;
+    revision: string;
+    scopes: Array<OpenapifacadeQuotaPolicyScope>;
+    status: 'enabled' | 'disabled';
+};
+
+export type OpenapifacadeQuotaPolicyScope = {
+    id: string;
+    type: 'user' | 'dept' | 'user_group';
+};
+
+export type OpenapifacadeSourcePolicyCreate = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    description?: string;
+    name: string;
+    per_user_limit: number;
+    priority: number;
+    scopes: Array<OpenapifacadeQuotaPolicyScopeOpenApiInput>;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeQuotaPolicyScopeOpenApiInput = {
+    id: string;
+    type: 'user' | 'dept' | 'user_group';
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeSourcePolicyMutation = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    item: OpenapifacadeSourcePolicy;
+    metering_source: 'OFFICIAL' | 'CUSTOM';
+    sync_status: string;
+};
+
+export type OpenapifacadeSourcePolicyPatch = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    description?: string;
+    name?: string;
+    per_user_limit?: number;
+    priority?: number;
+    revision: string;
+    scopes?: Array<OpenapifacadeQuotaPolicyScopeOpenApiInput>;
+    status?: 'enabled' | 'disabled';
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeSourceBatchRequest = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    user_ids: Array<string>;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeSourceBatch = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    items: Array<OpenapifacadeSourceResolution>;
+};
+
 export type ModelcontrolPreflightTest = {
     /**
      * A URL to the JSON Schema for this object.
@@ -2388,6 +4151,7 @@ export type ModelcontrolPreflightTest = {
     pass_third_party_user_id?: boolean;
     protocol_profile: 'openai_chat_completions_v1';
     upstream_model: string;
+    [key: string]: unknown;
 };
 
 export type ModelcontrolPreflightTestResponse = {
@@ -2498,6 +4262,7 @@ export type ModelcontrolModelCreate = {
     protocol_profile: 'openai_chat_completions_v1';
     provider_adapter: 'openai_compatible';
     upstream_model: string;
+    [key: string]: unknown;
 };
 
 export type ModelcontrolModelPatch = {
@@ -2530,6 +4295,7 @@ export type ModelcontrolModelPatch = {
     protocol_profile?: 'openai_chat_completions_v1';
     require_test?: boolean;
     upstream_model?: string;
+    [key: string]: unknown;
 };
 
 export type OpenapiModelDeleteConflictError = {
@@ -2635,6 +4401,7 @@ export type OpenapifacadeTrustedNetworkReplace = {
      * IP addresses or CIDR ranges. CIDRs with host bits are normalized to their network address, preserving the prefix length (42.120.72.78/16 becomes 42.120.0.0/16). Duplicate normalized entries are rejected.
      */
     ip_whitelist: Array<string>;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeTrustedNetworkReplaceResponse = {
@@ -2684,6 +4451,7 @@ export type OpenapifacadeOrganizationUpdate = {
      */
     readonly $schema?: string;
     name: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeAccessDomain = {
@@ -2694,12 +4462,172 @@ export type OpenapifacadeAccessDomain = {
     login_url: string;
 };
 
+export type OpenapifacadePublicationDetail = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    applicant_id: string;
+    approval_id: string;
+    audience_department_ids?: Array<string> | null;
+    audience_user_ids?: Array<string> | null;
+    can_decide: boolean;
+    created_at: string;
+    current_version: string;
+    database: boolean | null;
+    deployment_state: string;
+    network: string;
+    page_id: string;
+    page_name: string;
+    reason?: string;
+    reviewed_at?: string;
+    reviewer_id?: string;
+    state: string;
+    superseded_by?: string;
+    version: string;
+    visibility: string;
+};
+
+export type OpenapipublicationBusinessError = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    /**
+     * Stable business error code
+     */
+    code?: string;
+    /**
+     * Human-readable error description
+     */
+    detail: string;
+    /**
+     * Structured validation context
+     */
+    details?: OpenapiErrorDetails;
+    /**
+     * Stable HTTP error type
+     */
+    error: string;
+    request_id?: string;
+};
+
+export type OpenapifacadePublicationApproval = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    audience_department_ids?: Array<string> | null;
+    reason?: string;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadePublicationDecision = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    approval_id: string;
+    request_id: string;
+    reviewed_at: string;
+    state: string;
+};
+
+export type OpenapipublicationDecisionConflict = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    code: 'publication_superseded' | 'publication_decided' | 'publication_conflict';
+    detail: string;
+    error: string;
+    request_id?: string;
+    state: 'pending' | 'approved' | 'rejected' | 'superseded';
+    superseded_by?: string;
+};
+
+export type OpenapifacadePublicationFiles = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    items: Array<OpenapifacadePublicationFile>;
+    next_offset: number | null;
+};
+
+export type OpenapifacadePublicationFile = {
+    is_directory: boolean;
+    path: string;
+    size: number;
+};
+
+export type OpenapifacadePublicationPreviewInput = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    path?: string;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadePublicationPreview = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    expires_at: string;
+    url: string;
+    version: string;
+};
+
+export type OpenapifacadePublicationRejection = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    reason: string;
+    [key: string]: unknown;
+};
+
 export type OpenapiopenApiHomepageRead = {
     /**
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
     config: {
+        defaultModel?: {
+            forceDefault: boolean;
+            /**
+             * Selection keys derived by the server. Never used for authorization.
+             */
+            readonly modelKeys?: Array<string>;
+            /**
+             * All current main model resource IDs in preference order, including disabled entries.
+             */
+            modelOrder: Array<string>;
+        };
+        defaultWorkbench?: {
+            enabled: boolean;
+            /**
+             * Required when enabled. When disabled, an explicit target replaces the saved choice and omission preserves it.
+             */
+            target?: {
+                contributionId?: string;
+                displayName?: string;
+                kind: 'builtin' | 'qwapp';
+                manifestAppId?: string;
+                /**
+                 * Required for builtin targets.
+                 */
+                modeId?: 'general' | 'design' | 'slides' | 'writing';
+                /**
+                 * Required for qwapp targets.
+                 */
+                resourceId?: string;
+                [key: string]: unknown;
+            };
+            [key: string]: unknown;
+        };
         recommendedPrompts?: Array<{
             category?: string;
             createdAt?: string;
@@ -2777,6 +4705,39 @@ export type OpenapiopenApiHomepageWrite = {
      */
     readonly $schema?: string;
     config: {
+        defaultModel?: {
+            forceDefault: boolean;
+            /**
+             * Selection keys derived by the server. Never used for authorization.
+             */
+            readonly modelKeys?: Array<string>;
+            /**
+             * All current main model resource IDs in preference order, including disabled entries.
+             */
+            modelOrder: Array<string>;
+        };
+        defaultWorkbench?: {
+            enabled: boolean;
+            /**
+             * Required when enabled. When disabled, an explicit target replaces the saved choice and omission preserves it.
+             */
+            target?: {
+                contributionId?: string;
+                displayName?: string;
+                kind: 'builtin' | 'qwapp';
+                manifestAppId?: string;
+                /**
+                 * Required for builtin targets.
+                 */
+                modeId?: 'general' | 'design' | 'slides' | 'writing';
+                /**
+                 * Required for qwapp targets.
+                 */
+                resourceId?: string;
+                [key: string]: unknown;
+            };
+            [key: string]: unknown;
+        };
         recommendedPrompts?: Array<{
             category?: string;
             createdAt?: string;
@@ -2842,6 +4803,7 @@ export type OpenapiopenApiHomepageWrite = {
         [key: string]: unknown;
     };
     expected_revision: number;
+    [key: string]: unknown;
 };
 
 export type OpenapiopenApiHomepagePublication = {
@@ -2850,6 +4812,39 @@ export type OpenapiopenApiHomepagePublication = {
      */
     readonly $schema?: string;
     config: {
+        defaultModel?: {
+            forceDefault: boolean;
+            /**
+             * Selection keys derived by the server. Never used for authorization.
+             */
+            readonly modelKeys?: Array<string>;
+            /**
+             * All current main model resource IDs in preference order, including disabled entries.
+             */
+            modelOrder: Array<string>;
+        };
+        defaultWorkbench?: {
+            enabled: boolean;
+            /**
+             * Required when enabled. When disabled, an explicit target replaces the saved choice and omission preserves it.
+             */
+            target?: {
+                contributionId?: string;
+                displayName?: string;
+                kind: 'builtin' | 'qwapp';
+                manifestAppId?: string;
+                /**
+                 * Required for builtin targets.
+                 */
+                modeId?: 'general' | 'design' | 'slides' | 'writing';
+                /**
+                 * Required for qwapp targets.
+                 */
+                resourceId?: string;
+                [key: string]: unknown;
+            };
+            [key: string]: unknown;
+        };
         recommendedPrompts?: Array<{
             category?: string;
             createdAt?: string;
@@ -2970,6 +4965,7 @@ export type OpenapiopenApiPlaceholderWrite = {
         [key: string]: unknown;
     };
     expected_revision: number;
+    [key: string]: unknown;
 };
 
 export type OpenapiopenApiPlaceholderPublication = {
@@ -3046,6 +5042,7 @@ export type OpenapiopenApiLoginWrite = {
         [key: string]: unknown;
     };
     expected_revision: number;
+    [key: string]: unknown;
 };
 
 export type OpenapiopenApiLoginPublication = {
@@ -3082,6 +5079,7 @@ export type PersonalizationLoginBackgroundUploadSessionRequest = {
     readonly $schema?: string;
     media_type: 'image/png' | 'image/jpeg';
     size_bytes: number;
+    [key: string]: unknown;
 };
 
 export type PersonalizationLoginBackgroundUploadSessionResponse = {
@@ -3148,7 +5146,7 @@ export type PersonalizationPolicyCreateRequest = {
     expected_revision: number | null;
     name: string;
     priority: number;
-    scope: PersonalizationPolicyScope;
+    scope: PersonalizationPolicyScopeOpenApiInput;
     /**
      * Only supplied sections are replaced. Preserve other fields within a submitted section.
      */
@@ -3184,6 +5182,39 @@ export type PersonalizationPolicyCreateRequest = {
             [key: string]: unknown;
         };
         homepage?: {
+            defaultModel?: {
+                forceDefault: boolean;
+                /**
+                 * Selection keys derived by the server. Never used for authorization.
+                 */
+                readonly modelKeys?: Array<string>;
+                /**
+                 * All current main model resource IDs in preference order, including disabled entries.
+                 */
+                modelOrder: Array<string>;
+            };
+            defaultWorkbench?: {
+                enabled: boolean;
+                /**
+                 * Required when enabled. When disabled, an explicit target replaces the saved choice and omission preserves it.
+                 */
+                target?: {
+                    contributionId?: string;
+                    displayName?: string;
+                    kind: 'builtin' | 'qwapp';
+                    manifestAppId?: string;
+                    /**
+                     * Required for builtin targets.
+                     */
+                    modeId?: 'general' | 'design' | 'slides' | 'writing';
+                    /**
+                     * Required for qwapp targets.
+                     */
+                    resourceId?: string;
+                    [key: string]: unknown;
+                };
+                [key: string]: unknown;
+            };
             recommendedPrompts?: Array<{
                 category?: string;
                 createdAt?: string;
@@ -3338,6 +5369,15 @@ export type PersonalizationPolicyCreateRequest = {
             [key: string]: unknown;
         };
     };
+    [key: string]: unknown;
+};
+
+export type PersonalizationPolicyScopeOpenApiInput = {
+    all_users: boolean;
+    department_ids: Array<string> | null;
+    user_group_ids: Array<string> | null;
+    user_ids: Array<string> | null;
+    [key: string]: unknown;
 };
 
 export type PersonalizationNavigationConsultation = {
@@ -3474,6 +5514,39 @@ export type PersonalizationPolicyGroup = {
         };
         homepage?: {
             config: {
+                defaultModel?: {
+                    forceDefault: boolean;
+                    /**
+                     * Selection keys derived by the server. Never used for authorization.
+                     */
+                    readonly modelKeys?: Array<string>;
+                    /**
+                     * All current main model resource IDs in preference order, including disabled entries.
+                     */
+                    modelOrder: Array<string>;
+                };
+                defaultWorkbench?: {
+                    enabled: boolean;
+                    /**
+                     * Required when enabled. When disabled, an explicit target replaces the saved choice and omission preserves it.
+                     */
+                    target?: {
+                        contributionId?: string;
+                        displayName?: string;
+                        kind: 'builtin' | 'qwapp';
+                        manifestAppId?: string;
+                        /**
+                         * Required for builtin targets.
+                         */
+                        modeId?: 'general' | 'design' | 'slides' | 'writing';
+                        /**
+                         * Required for qwapp targets.
+                         */
+                        resourceId?: string;
+                        [key: string]: unknown;
+                    };
+                    [key: string]: unknown;
+                };
                 recommendedPrompts?: Array<{
                     category?: string;
                     createdAt?: string;
@@ -3674,7 +5747,7 @@ export type PersonalizationPolicyUpdateRequest = {
     expected_revision: number | null;
     name?: string;
     priority?: number;
-    scope?: PersonalizationPolicyScope;
+    scope?: PersonalizationPolicyScopeOpenApiInput;
     /**
      * Only supplied sections are replaced. Preserve other fields within a submitted section.
      */
@@ -3710,6 +5783,39 @@ export type PersonalizationPolicyUpdateRequest = {
             [key: string]: unknown;
         };
         homepage?: {
+            defaultModel?: {
+                forceDefault: boolean;
+                /**
+                 * Selection keys derived by the server. Never used for authorization.
+                 */
+                readonly modelKeys?: Array<string>;
+                /**
+                 * All current main model resource IDs in preference order, including disabled entries.
+                 */
+                modelOrder: Array<string>;
+            };
+            defaultWorkbench?: {
+                enabled: boolean;
+                /**
+                 * Required when enabled. When disabled, an explicit target replaces the saved choice and omission preserves it.
+                 */
+                target?: {
+                    contributionId?: string;
+                    displayName?: string;
+                    kind: 'builtin' | 'qwapp';
+                    manifestAppId?: string;
+                    /**
+                     * Required for builtin targets.
+                     */
+                    modeId?: 'general' | 'design' | 'slides' | 'writing';
+                    /**
+                     * Required for qwapp targets.
+                     */
+                    resourceId?: string;
+                    [key: string]: unknown;
+                };
+                [key: string]: unknown;
+            };
             recommendedPrompts?: Array<{
                 category?: string;
                 createdAt?: string;
@@ -3864,6 +5970,7 @@ export type PersonalizationPolicyUpdateRequest = {
             [key: string]: unknown;
         };
     };
+    [key: string]: unknown;
 };
 
 export type PersonalizationPolicyDeleteRequest = {
@@ -3872,6 +5979,7 @@ export type PersonalizationPolicyDeleteRequest = {
      */
     readonly $schema?: string;
     expected_revision: number | null;
+    [key: string]: unknown;
 };
 
 export type PublicPolicyUploadInputBody = {
@@ -3881,6 +5989,7 @@ export type PublicPolicyUploadInputBody = {
     readonly $schema?: string;
     bundle_type: 'web';
     size_bytes: number;
+    [key: string]: unknown;
 };
 
 export type PersonalizationWebPluginBundleUploadSessionResponse = {
@@ -3911,6 +6020,7 @@ export type PolicydeliveryConfig = {
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
+    auto_enable?: boolean;
     auto_install: boolean;
     modified_at?: string;
     modified_by?: string;
@@ -3924,9 +6034,183 @@ export type OpenapifacadePolicyDeliveryWrite = {
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
-    auto_install: boolean;
-    expected_revision: number;
+    auto_install?: boolean;
+    expected_revision?: number;
     policy_type: 'skill_publish' | 'connector_publish' | 'expert_suite_publish';
+    [key: string]: unknown;
+};
+
+export type OpenapifacadePublicationPolicies = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    items: Array<OpenapifacadePublicationPolicy>;
+    next_cursor: string;
+    system_page_limit: number;
+};
+
+export type OpenapifacadePublicationPolicy = {
+    access_mode?: string;
+    allow_database: boolean;
+    allow_publish: boolean;
+    description?: string;
+    effective_page_limit: number;
+    enabled: boolean;
+    id: string;
+    is_default: boolean;
+    name: string;
+    page_limit?: number;
+    priority: number;
+    revision: number;
+    rules: OpenapifacadePublicationRules;
+    scope: OpenapifacadePublicationScope;
+};
+
+export type OpenapifacadePublicationRules = {
+    open: OpenapifacadePublicationVisibility;
+    org: OpenapifacadePublicationVisibility;
+    org_members: OpenapifacadePublicationVisibility;
+    owner: OpenapifacadePublicationVisibility;
+    private: boolean;
+    public: boolean;
+};
+
+export type OpenapifacadePublicationVisibility = {
+    allowed: boolean;
+    approval: boolean;
+};
+
+export type OpenapifacadePublicationScope = {
+    all: boolean;
+    group_ids: Array<string>;
+    org_unit_ids: Array<string>;
+    user_ids: Array<string>;
+};
+
+export type OpenapifacadePublicationPolicyInput = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    allow_database: boolean;
+    allow_publish: boolean;
+    description?: string;
+    enabled: boolean;
+    name: string;
+    page_limit?: number;
+    priority: number;
+    rules: OpenapifacadePublicationRulesOpenApiInput;
+    scope: OpenapifacadePublicationScopeOpenApiInput;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadePublicationRulesOpenApiInput = {
+    open: OpenapifacadePublicationVisibilityOpenApiInput;
+    org: OpenapifacadePublicationVisibilityOpenApiInput;
+    org_members: OpenapifacadePublicationVisibilityOpenApiInput;
+    owner: OpenapifacadePublicationVisibilityOpenApiInput;
+    private: boolean;
+    public: boolean;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadePublicationVisibilityOpenApiInput = {
+    allowed: boolean;
+    approval: boolean;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadePublicationScopeOpenApiInput = {
+    all: boolean;
+    group_ids: Array<string>;
+    org_unit_ids: Array<string>;
+    user_ids: Array<string>;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadePublicationReceipt = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    id: string;
+    revision: number;
+};
+
+export type OpenapifacadePublicationPolicyDetail = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    access_mode?: string;
+    allow_database: boolean;
+    allow_publish: boolean;
+    description?: string;
+    effective_page_limit: number;
+    enabled: boolean;
+    id: string;
+    is_default: boolean;
+    name: string;
+    page_limit?: number;
+    priority: number;
+    revision: number;
+    rules: OpenapifacadePublicationRules;
+    scope: OpenapifacadePublicationScope;
+    system_page_limit: number;
+};
+
+export type OpenapifacadePublicationPolicyUpdate = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    allow_database: boolean;
+    allow_publish: boolean;
+    description?: string;
+    enabled: boolean;
+    expected_revision: number;
+    name: string;
+    page_limit?: number;
+    priority: number;
+    rules: OpenapifacadePublicationRulesOpenApiInput;
+    scope: OpenapifacadePublicationScopeOpenApiInput;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadePublicationMatch = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    access_mode?: string;
+    allow_database: boolean;
+    allow_public: boolean;
+    allow_publish: boolean;
+    id: string;
+    is_default: boolean;
+    name: string;
+    page_limit: number;
+    revision: number;
+    rules: OpenapifacadePublicationRules;
+};
+
+export type OpenapifacadePublicationRequests = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    items: Array<OpenapifacadePublicationSummary>;
+    next_cursor: string;
+};
+
+export type OpenapifacadePublicationSummary = {
+    applicant_id: string;
+    approval_id: string;
+    created_at: string;
+    page_id: string;
+    state: string;
+    version: string;
 };
 
 export type OpenapifacadeQuotaBalance = {
@@ -3964,6 +6248,7 @@ export type OpenapifacadeQuotaPolicy = {
     description?: string;
     id: number;
     is_default: boolean;
+    limits?: OpenapifacadePolicyLimits;
     name: string;
     /**
      * Per-user allowance in whole credits
@@ -3975,21 +6260,29 @@ export type OpenapifacadeQuotaPolicy = {
     updated_at: string;
 };
 
-export type OpenapifacadeQuotaPolicyScope = {
-    id: string;
-    type: 'user' | 'dept' | 'user_group';
+export type OpenapifacadePolicyLimits = {
+    byok: number | null;
+    official: number | null;
 };
 
-export type OpenapifacadeQuotaPolicyCreate = {
+export type OpenapifacadeQuotaPolicyCreate = unknown & {
     /**
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
     description?: string;
+    /**
+     * Use domain limits without legacy amount or validity fields. Clear individual overrides using DELETE.
+     */
+    limits?: {
+        byok?: number;
+        official?: number;
+    };
     name: string;
-    per_user_limit: number;
+    per_user_limit?: number;
     priority: number;
-    scopes?: Array<OpenapifacadeQuotaPolicyScope> | null;
+    scopes?: Array<OpenapifacadeQuotaPolicyScopeOpenApiInput> | null;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeQuotaPolicyPatch = {
@@ -3998,10 +6291,45 @@ export type OpenapifacadeQuotaPolicyPatch = {
      */
     readonly $schema?: string;
     description?: string;
+    /**
+     * Use domain limits without legacy amount or validity fields. Clear individual overrides using DELETE.
+     */
+    limits?: {
+        byok?: number;
+        official?: number;
+    };
     name?: string;
     per_user_limit?: number;
     priority?: number;
-    scopes?: Array<OpenapifacadeQuotaPolicyScope>;
+    scopes?: Array<OpenapifacadeQuotaPolicyScopeOpenApiInput>;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeQuotaCalendar = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    can_change: boolean;
+    next_change_allowed_at: string | null;
+    next_credit_grant_at?: string;
+    next_reset_at: string | null;
+    period_start: string | null;
+    reset_blocked: boolean;
+    reset_day: number;
+    timezone: string;
+    transition_reset_at: string | null;
+    version: number;
+};
+
+export type OpenapifacadeCalendarChange = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    expected_version: number;
+    reset_day: number;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeUserQuotaBatchRequest = {
@@ -4010,6 +6338,7 @@ export type OpenapifacadeUserQuotaBatchRequest = {
      */
     readonly $schema?: string;
     user_ids: Array<string> | null;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeUserQuotaBatchResponse = {
@@ -4023,7 +6352,13 @@ export type OpenapifacadeUserQuotaBatchResponse = {
 export type OpenapifacadeUserQuotaBatchItem = {
     configured_quota: OpenapifacadeConfiguredUserQuota;
     error_code?: string;
+    limits?: OpenapifacadeConfiguredLimits;
     user_id: string;
+};
+
+export type OpenapifacadeConfiguredLimits = {
+    byok: OpenapifacadeConfiguredUserQuota | null;
+    official: OpenapifacadeConfiguredUserQuota | null;
 };
 
 export type OpenapifacadeResourceUploadCreate = {
@@ -4035,6 +6370,7 @@ export type OpenapifacadeResourceUploadCreate = {
     resource_type: 'skill' | 'connector' | 'expert_kit';
     size_bytes?: number;
     upload_kind?: 'package' | 'icon';
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeResourceUploadResponse = {
@@ -4070,6 +6406,7 @@ export type OpenapifacadeResourceUploadComplete = {
     readonly $schema?: string;
     sha256: string;
     size_bytes: number;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeSeatRequestList = {
@@ -4154,6 +6491,7 @@ export type OpenapifacadeSensitiveWordLibraryCreate = {
     enabled?: boolean;
     keywords: Array<string> | null;
     name: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeSensitiveWordLibraryResponse = {
@@ -4176,6 +6514,7 @@ export type SensitivewordTestRequest = {
      */
     readonly $schema?: string;
     text: string;
+    [key: string]: unknown;
 };
 
 export type SensitivewordTestResponse = {
@@ -4201,6 +6540,73 @@ export type OpenapifacadeSensitiveWordLibraryUpdate = {
     enabled: boolean | null;
     keywords: Array<string> | null;
     name: string;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeSessionTracePage = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    ai_log: OpenapifacadeSessionTraceLog;
+    next_cursor?: number;
+    nodes: Array<OpenapifacadeSessionTraceNode>;
+    otel_trace_id?: string;
+    session_ended_at?: string;
+    session_id: string;
+    session_started_at?: string;
+    turn_ended_at?: string;
+    turn_id: string;
+    turn_started_at?: string;
+    user_id: string;
+};
+
+export type OpenapifacadeSessionTraceLog = {
+    event_id: string;
+    event_time: string;
+    model?: string;
+    result: 'success' | 'failure';
+    source: 'web' | 'pc';
+    title?: string;
+};
+
+export type OpenapifacadeSessionTraceNode = {
+    call_id?: string;
+    category?: string;
+    duration_ms?: number;
+    ended_at?: string;
+    model_name?: string;
+    name?: string;
+    parent_span_id?: string;
+    result?: string;
+    sequence: number;
+    span_id?: string;
+    started_at?: string;
+    status?: string;
+    type: 'USER' | 'TOOL' | 'LLM' | 'SYSTEM';
+};
+
+export type OpenapifacadeSkillPackageDownload = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    /**
+     * Temporary signed URL for the skill ZIP.
+     */
+    download_url: string;
+    /**
+     * Expiration time of the signed URL.
+     */
+    expires_at: string;
+    /**
+     * SHA-256 checksum of the ZIP bytes in hexadecimal.
+     */
+    sha256: string;
+    /**
+     * Size of the ZIP in bytes.
+     */
+    size_bytes: number;
 };
 
 export type OpenapifacadeSkillList = {
@@ -4224,9 +6630,41 @@ export type OpenapifacadeSkill = {
     created_by_name?: string;
     description: string;
     description_cn?: string;
+    /**
+     * Default marketplace description. Omitted when unset.
+     */
+    description_override?: string;
+    /**
+     * English marketplace description. Omitted when unset.
+     */
+    description_override_en?: string;
+    /**
+     * Alias of name_en.
+     */
+    display_name?: string;
+    /**
+     * Alias of name_cn.
+     */
+    display_name_cn?: string;
+    /**
+     * Custom marketplace name. Omitted when unset.
+     */
+    display_name_override?: string;
+    /**
+     * English marketplace name. Omitted when unset.
+     */
+    display_name_override_en?: string;
     has_package: boolean;
     icon_url?: string;
     id: string;
+    /**
+     * Enterprise market item ID for display updates.
+     */
+    market_item_id?: string;
+    /**
+     * Current market item revision. Use as expected_revision for display updates.
+     */
+    market_item_revision?: number;
     name: string;
     name_cn?: string;
     name_en?: string;
@@ -4234,6 +6672,10 @@ export type OpenapifacadeSkill = {
     revision: number;
     source_type?: 'official';
     status: string;
+    /**
+     * Configured surfaces: qwenwork_pc (desktop) and/or qwenwork_web (web).
+     */
+    supported_surfaces?: Array<string> | null;
     updated_at?: string;
     updated_by?: string;
     updated_by_email?: string;
@@ -4250,14 +6692,27 @@ export type OpenapifacadeSkillCreate = {
     clients?: Array<string> | null;
     description?: string;
     description_cn?: string;
+    /**
+     * Alias of name_en.
+     */
+    display_name?: string;
+    /**
+     * Alias of name_cn.
+     */
+    display_name_cn?: string;
     icon_upload_id?: string;
     icon_url?: string;
     name: string;
     name_cn?: string;
     name_en?: string;
     status?: 'draft' | 'pending' | 'active';
+    /**
+     * Desktop (qwenwork_pc) and/or web (qwenwork_web). Omit or pass null to use both.
+     */
+    supported_surfaces?: Array<'qwenwork_pc' | 'qwenwork_web'> | null;
     upload_id?: string;
     version?: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeSkillResponse = {
@@ -4269,9 +6724,41 @@ export type OpenapifacadeSkillResponse = {
     created_at: string;
     description: string;
     description_cn?: string;
+    /**
+     * Default marketplace description. Omitted when unset.
+     */
+    description_override?: string;
+    /**
+     * English marketplace description. Omitted when unset.
+     */
+    description_override_en?: string;
+    /**
+     * Alias of name_en.
+     */
+    display_name?: string;
+    /**
+     * Alias of name_cn.
+     */
+    display_name_cn?: string;
+    /**
+     * Custom marketplace name. Omitted when unset.
+     */
+    display_name_override?: string;
+    /**
+     * English marketplace name. Omitted when unset.
+     */
+    display_name_override_en?: string;
     has_package: boolean;
     icon_url?: string;
     id: string;
+    /**
+     * Enterprise market item ID for display updates.
+     */
+    market_item_id?: string;
+    /**
+     * Current market item revision. Use as expected_revision for display updates.
+     */
+    market_item_revision?: number;
     name: string;
     name_cn?: string;
     name_en?: string;
@@ -4280,6 +6767,10 @@ export type OpenapifacadeSkillResponse = {
     revision: number;
     source_type?: 'official';
     status: string;
+    /**
+     * Configured surfaces: qwenwork_pc (desktop) and/or qwenwork_web (web).
+     */
+    supported_surfaces?: Array<string> | null;
     updated_at: string;
     version?: string;
 };
@@ -4294,15 +6785,215 @@ export type OpenapifacadeSkillUpdate = {
     clients?: Array<string> | null;
     description?: string;
     description_cn?: string;
+    /**
+     * Alias of name_en.
+     */
+    display_name?: string;
+    /**
+     * Alias of name_cn.
+     */
+    display_name_cn?: string;
     expected_market_item_revision?: number;
     expected_revision?: number;
+    force_upgrade?: boolean;
     icon_upload_id?: string;
     icon_url?: string;
     name_cn?: string;
     name_en?: string;
     status?: 'draft' | 'pending' | 'active' | 'inactive' | 'rejected' | 'deleting';
+    /**
+     * Desktop (qwenwork_pc) and/or web (qwenwork_web). Omit or pass null to keep the current selection.
+     */
+    supported_surfaces?: Array<'qwenwork_pc' | 'qwenwork_web'> | null;
+    upgrade_notes?: string;
     upload_id?: string;
     version?: string;
+    [key: string]: unknown;
+};
+
+export type SpacePolicies = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    items: Array<SpacePolicy>;
+    system_default?: SpaceEffectivePolicy;
+};
+
+export type SpacePolicy = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    all_users: boolean;
+    allow_create: boolean;
+    creator_limit: number;
+    desktop_enabled?: boolean | null;
+    enabled: boolean;
+    exclude: SpaceSubjectsOpenApiInput;
+    id: string;
+    include: SpaceSubjectsOpenApiInput;
+    name: string;
+    priority: number;
+    revision: number;
+    space_enabled: boolean;
+    web_enabled?: boolean | null;
+    [key: string]: unknown;
+};
+
+export type SpaceSubjectsOpenApiInput = {
+    departments: Array<string> | null;
+    user_groups: Array<string> | null;
+    users: Array<string> | null;
+    [key: string]: unknown;
+};
+
+export type SpaceEffectivePolicy = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    allow_create: boolean;
+    creator_limit: number;
+    desktop_enabled: boolean;
+    policy_id: string | null;
+    space_enabled: boolean;
+    web_enabled: boolean;
+};
+
+export type OpenapispaceBusinessError = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    /**
+     * Stable business error code
+     */
+    code?: string;
+    /**
+     * Human-readable error description
+     */
+    detail: string;
+    /**
+     * Structured validation context
+     */
+    details?: OpenapiErrorDetails;
+    /**
+     * Stable HTTP error type
+     */
+    error: string;
+    /**
+     * Correlation ID when available.
+     */
+    request_id?: string;
+};
+
+export type SpaceOrganizationSpaces = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    items: Array<SpaceOrganizationSpace>;
+    total: number;
+};
+
+export type SpaceOrganizationSpace = {
+    agent_id: string;
+    creator_user_id: string;
+    digital_employee_user_id: string;
+    member_count: number;
+    space_id: string;
+    title: string;
+};
+
+export type SpaceCreateRequest = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    background_color?: string;
+    description?: string;
+    digital_employee_icon?: string;
+    digital_employee_name?: string;
+    employee_id: string;
+    files?: Array<SpaceFileOpenApiInput> | null;
+    icon?: string;
+    member_ids?: Array<string> | null;
+    title: string;
+    [key: string]: unknown;
+};
+
+export type SpaceFileOpenApiInput = {
+    content_base64: string;
+    content_type: string;
+    filename: string;
+    [key: string]: unknown;
+};
+
+export type SpaceCreated = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    employee_id: string;
+    files: Array<SpaceFileReceipt>;
+    space_id: string;
+};
+
+export type SpaceFileReceipt = {
+    file_id: string;
+    filename: string;
+    sha256: string;
+};
+
+export type OpenapispaceCreationError = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    /**
+     * Stable business error code
+     */
+    code?: string;
+    /**
+     * Human-readable error description
+     */
+    detail: string;
+    /**
+     * Structured validation context
+     */
+    details?: OpenapiErrorDetails;
+    /**
+     * Stable HTTP error type
+     */
+    error: string;
+    /**
+     * Confirmed progress when file import fails after space creation. Retry the original key and entire body; a failed file may already have been stored.
+     */
+    partial_result?: SpaceMaterialProgress;
+    /**
+     * Correlation ID when available.
+     */
+    request_id?: string;
+};
+
+export type SpaceMaterialProgress = {
+    employee_id: string;
+    failed_file: SpaceMaterialFailure;
+    files: Array<SpaceMaterialReceipt>;
+    pending_files: Array<string>;
+    space_id: string;
+};
+
+export type SpaceMaterialFailure = {
+    code: string;
+    filename: string;
+};
+
+export type SpaceMaterialReceipt = {
+    file_id: string;
+    filename: string;
+    sha256: string;
 };
 
 export type OpenapifacadeTrustedDevicePolicyList = {
@@ -4353,8 +7044,9 @@ export type OpenapifacadeTrustedDevicePolicyCreate = {
     name: string;
     priority: number;
     scope_type: 'all' | 'specified';
-    subjects: Array<OpenapifacadeScopeSubject> | null;
+    subjects: Array<OpenapifacadeScopeSubjectOpenApiInput> | null;
     validation_enabled: boolean;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeTrustedDevicePolicyEvaluation = {
@@ -4363,6 +7055,7 @@ export type OpenapifacadeTrustedDevicePolicyEvaluation = {
      */
     readonly $schema?: string;
     user_id: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeTrustedDevicePolicyEvaluationResponse = {
@@ -4385,9 +7078,10 @@ export type OpenapifacadeTrustedDevicePolicyUpdate = {
     name: string;
     priority: number | null;
     scope_type: 'all' | 'specified';
-    subjects: Array<OpenapifacadeScopeSubject> | null;
+    subjects: Array<OpenapifacadeScopeSubjectOpenApiInput> | null;
     validation_enabled: boolean;
     version: number;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeTrustedDeviceTrustRequestListResponse = {
@@ -4455,6 +7149,7 @@ export type OpenapifacadeTrustedDeviceTrustRequestReview = {
     comment?: string;
     ids: Array<string> | null;
     status: 'approved' | 'rejected';
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeTrustedDeviceTrustRequestReviewResponse = {
@@ -4538,8 +7233,9 @@ export type OpenapifacadeTrustedDeviceCreate = {
     model?: string;
     operating_system?: string;
     serial_number?: string | null;
-    trusted: boolean;
+    trusted?: boolean;
     user_id: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeTrustedDeviceBatchDeleteRequest = {
@@ -4548,6 +7244,7 @@ export type OpenapifacadeTrustedDeviceBatchDeleteRequest = {
      */
     readonly $schema?: string;
     ids: Array<string> | null;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeTrustedDeviceBatchDeleteResponse = {
@@ -4582,8 +7279,9 @@ export type OpenapifacadeTrustedDeviceTrustedStateUpdate = {
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
-    trusted: boolean;
+    trusted?: boolean;
     version: number;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeUserGroupList = {
@@ -4614,14 +7312,16 @@ export type OpenapifacadeUserGroupWrite = {
      */
     readonly $schema?: string;
     description?: string;
-    members: Array<OpenapifacadeUserGroupMember> | null;
+    members?: Array<OpenapifacadeUserGroupMemberOpenApiInput> | null;
     name: string;
+    [key: string]: unknown;
 };
 
-export type OpenapifacadeUserGroupMember = {
+export type OpenapifacadeUserGroupMemberOpenApiInput = {
     include_descendants?: boolean;
     subject_id: string;
     subject_type: 'user' | 'org_unit';
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeUserGroupMutation = {
@@ -4635,6 +7335,12 @@ export type OpenapifacadeUserGroupMutation = {
     members: Array<OpenapifacadeUserGroupMember> | null;
     name: string;
     updated_at: string;
+};
+
+export type OpenapifacadeUserGroupMember = {
+    include_descendants?: boolean;
+    subject_id: string;
+    subject_type: 'user' | 'org_unit';
 };
 
 export type OpenapifacadeClientLogUserListResponse = {
@@ -4651,10 +7357,17 @@ export type OpenapifacadeClientLogUserListResponse = {
 };
 
 export type OpenapifacadeClientLogUserListItem = {
+    /**
+     * True only when the user cancelled a collaboration operation. Omitted otherwise.
+     */
+    cancelled?: boolean;
     event_description: string;
     event_id: string;
     event_time: string;
     event_type: string;
+    /**
+     * A cancelled collaboration operation did not succeed and returns failure with cancelled set to true.
+     */
     result: 'success' | 'failure';
     source?: string;
     source_ip: string;
@@ -4668,11 +7381,18 @@ export type OpenapifacadeClientLogUserDetailResponse = {
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
+    /**
+     * True only when the user cancelled a collaboration operation. Omitted otherwise.
+     */
+    cancelled?: boolean;
     data?: OpenapifacadeClientLogUserData;
     event_description: string;
     event_id: string;
     event_time: string;
     event_type: string;
+    /**
+     * A cancelled collaboration operation did not succeed and returns failure with cancelled set to true.
+     */
     result: 'success' | 'failure';
     session_id?: string | null;
     source: string;
@@ -4696,13 +7416,14 @@ export type OpenapifacadeUserList = {
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
-    items: Array<OpenapifacadeUser> | null;
+    items: Array<OpenapifacadeUserListItem> | null;
+    last_used_at_status?: 'available' | 'unavailable';
     page: number;
     page_size: number;
     total: number;
 };
 
-export type OpenapifacadeUser = {
+export type OpenapifacadeUserListItem = {
     /**
      * A URL to the JSON Schema for this object.
      */
@@ -4719,6 +7440,7 @@ export type OpenapifacadeUser = {
     email_domain_valid: boolean;
     job_number?: string;
     last_active_at?: string;
+    last_used_at?: string | null;
     name: string;
     nick_name: string;
     phone?: string;
@@ -4790,6 +7512,40 @@ export type OpenapifacadeUserCreate = {
      * Optional organization-scoped external identity. Trimmed before validation; case-sensitive. Omitted, null or blank creates no binding.
      */
     third_party_user_id?: string | null;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeUser = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    account?: string;
+    created_at: string;
+    credential: OpenapifacadeUserCredential;
+    department_ids: Array<string> | null;
+    /**
+     * Department assignments, including the primary assignment.
+     */
+    departments: Array<OpenapifacadeUserDepartment>;
+    email?: string;
+    email_domain_valid: boolean;
+    job_number?: string;
+    last_active_at?: string;
+    name: string;
+    nick_name: string;
+    phone?: string;
+    phone_number_masked?: string;
+    qid: string;
+    seat_status: 'assigned' | 'unassigned';
+    source: 'manual' | 'directory-sync';
+    status: 'pending' | 'active' | 'disabled';
+    sync_management?: OpenapifacadeUserSyncManagement;
+    /**
+     * External user identifier; empty when not configured.
+     */
+    third_party_user_id: string;
+    updated_at: string;
 };
 
 export type OpenapiuserConflictError = {
@@ -4828,6 +7584,7 @@ export type OpenapifacadeUserPatch = {
      * Bind an unbound user or repeat the current identity. Omitted or null preserves the latest binding. Blank values are rejected; changing an existing binding returns 409.
      */
     third_party_user_id?: string | null;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeUserSeatUpdate = {
@@ -4836,6 +7593,7 @@ export type OpenapifacadeUserSeatUpdate = {
      */
     readonly $schema?: string;
     authorized: boolean;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeUserStatusUpdate = {
@@ -4844,6 +7602,110 @@ export type OpenapifacadeUserStatusUpdate = {
      */
     readonly $schema?: string;
     enabled: boolean;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeWebPolicyList = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    groups: Array<OpenapifacadeWebPolicyGroup> | null;
+    revision: number;
+};
+
+export type OpenapifacadeWebPolicyGroup = {
+    allowed: boolean;
+    enabled: boolean;
+    id: string;
+    is_default: boolean;
+    name: string;
+    priority: number;
+    scope: OpenapifacadeWebPolicyScope;
+    updated_at: string | null;
+};
+
+export type OpenapifacadeWebPolicyScope = {
+    all_users: boolean;
+    department_ids: Array<string> | null;
+    user_group_ids: Array<string> | null;
+    user_ids: Array<string> | null;
+};
+
+export type OpenapifacadeWebPolicyCreate = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    allowed: boolean | null;
+    enabled: boolean | null;
+    expected_revision: number | null;
+    name: string;
+    priority: number;
+    scope: OpenapifacadeWebPolicyScopeOpenApiInput;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeWebPolicyScopeOpenApiInput = {
+    all_users: boolean;
+    department_ids: Array<string> | null;
+    user_group_ids: Array<string> | null;
+    user_ids: Array<string> | null;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeWebPolicyResponse = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    group: OpenapifacadeWebPolicyGroup;
+    revision: number;
+};
+
+export type OpenapifacadeWebPolicyMatchRequest = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    user_id: string;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeWebPolicyMatch = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    allowed: boolean;
+    group_id: string;
+    name: string;
+    priority: number;
+    reason: 'allowed' | 'account_unavailable' | 'web_access_disabled' | 'web_access_policy_denied';
+    revision: number;
+};
+
+export type OpenapifacadeWebPolicyWrite = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    allowed?: boolean;
+    enabled?: boolean;
+    expected_revision: number | null;
+    name?: string;
+    priority?: number;
+    scope?: OpenapifacadeWebPolicyScopeOpenApiInput;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeWebPolicyDelete = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    expected_revision: number | null;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeAdminMenuPermissionListWritable = {
@@ -4878,24 +7740,78 @@ export type OpenapifacadeAdminRoleListWritable = {
     total_pages: number;
 };
 
-export type OpenapifacadeAdminRoleWriteWritable = {
+export type OpenapifacadeAdminRoleCreateWritable = {
     description?: string;
-    member_ids: Array<string> | null;
+    include_system_presets?: boolean;
+    inherit_parent_permissions?: boolean | null;
+    member_ids?: Array<string> | null;
     name: string;
-    permissions: Array<string> | null;
-    scopes: Array<OpenapifacadeAdminRoleScope> | null;
+    parent_id?: string | null;
+    permissions?: Array<string> | null;
+    scopes?: Array<OpenapifacadeAdminRoleScopeOpenApiInput> | null;
+    user_scope_mode?: 'all' | 'selected';
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeAdminRoleMutationWritable = {
     created_at: string;
     description: string;
     id: string;
+    inherit_parent_permissions: boolean;
     member_ids: Array<string> | null;
     name: string;
     permissions: Array<string> | null;
     scopes: Array<OpenapifacadeAdminRoleScope> | null;
     system: boolean;
     updated_at: string;
+};
+
+export type OpenapifacadeAdminRoleDetailWritable = {
+    created_at: string;
+    created_by: string | null;
+    description: string;
+    enabled: boolean;
+    id: string;
+    name: string;
+    parent_id: string | null;
+    parent_is_super_admin: boolean;
+    system: boolean;
+    updated_at: string;
+    updated_by: string | null;
+};
+
+export type OpenapifacadeAdminRoleWriteWritable = {
+    description?: string;
+    include_system_presets?: boolean;
+    inherit_parent_permissions?: boolean | null;
+    member_ids?: Array<string> | null;
+    name: string;
+    permissions?: Array<string> | null;
+    scopes?: Array<OpenapifacadeAdminRoleScopeOpenApiInput> | null;
+    user_scope_mode?: 'all' | 'selected';
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeAdminRolePeopleWritable = {
+    items: Array<OpenapifacadeAdminRolePerson>;
+    page: number;
+    page_size: number;
+    total_items: number;
+    total_pages: number;
+};
+
+export type OpenapifacadeAdminRolePermissionsWritable = {
+    all_permissions: boolean;
+    catalog: OpenapifacadeAdminMenuPermissionListWritable;
+    effective_permissions: Array<string>;
+    inherit_parent_permissions: boolean;
+    permissions: Array<string>;
+};
+
+export type OpenapifacadeAdminRoleUserScopeWritable = {
+    include_system_presets: boolean;
+    scopes: Array<OpenapifacadeAdminRoleUserScopeEntry>;
+    user_scope_mode: 'all' | 'selected';
 };
 
 export type OpenapifacadeClientLogAiListResponseWritable = {
@@ -4966,6 +7882,7 @@ export type OpenapifacadeAnalyticsExportRequestWritable = {
      */
     include_conversation_counts?: boolean | null;
     period: 'cycle' | '7d' | '30d' | 'month' | 'last_month';
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeAnalyticsMemberListWritable = {
@@ -4998,6 +7915,7 @@ export type OpenapifacadeAppUserTokenIssueWritable = {
      * Existing active user QID within the application's authorized user scope; must not be the zero UUID.
      */
     qid: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeAppUserTokenWritable = {
@@ -5071,7 +7989,8 @@ export type OpenapifacadeConnectorAccessPolicyUpdateWritable = {
     /**
      * At most 50 non-deleted rules per organization, including disabled rules. Exceeding it returns 409 connector_execution_rule_limit_exceeded.
      */
-    rules: Array<OpenapifacadeConnectorAccessPolicyRuleWrite> | null;
+    rules: Array<OpenapifacadeConnectorAccessPolicyRuleWriteOpenApiInput> | null;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeCategoryListWritable = {
@@ -5103,6 +8022,7 @@ export type OpenapifacadeCategoryResponseWritable = {
 export type OpenapifacadeCategoryCreateWritable = {
     name: string;
     order?: number;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeCategoryUpdateWritable = {
@@ -5112,6 +8032,7 @@ export type OpenapifacadeCategoryUpdateWritable = {
     expected_revision: number;
     name?: string;
     order?: number;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadePolicyGroupListWritable = {
@@ -5143,7 +8064,10 @@ export type OpenapifacadePolicyGroupWritable = {
     subject_counts: OpenapifacadePolicySubjectCounts;
     subject_scope: string;
     subjects?: Array<OpenapifacadePolicySubject>;
-    surfaces: Array<string> | null;
+    /**
+     * Saved target surfaces: qwenwork_pc (desktop), qwenwork_web (Web and embedded DingTalk). For model_targets, this is the derived union; read model_targets for per-model selections.
+     */
+    surfaces: Array<'qwenwork_pc' | 'qwenwork_web'> | null;
     updated_at: string;
     valid_from?: string;
     valid_to?: string;
@@ -5153,16 +8077,64 @@ export type OpenapifacadePolicyWriteWritable = {
     description?: string;
     display_order?: number;
     mode: 'allowlist' | 'denylist';
-    model_targets?: OpenapifacadeModelTargets;
+    /**
+     * Model policies only. On update, omission replaces any existing per-model configuration with legacy group-wide surfaces; send the full saved model_targets to preserve per-model restrictions. Explicit model_targets determines the saved surface union after owner validation and capability filtering.
+     */
+    model_targets?: OpenapifacadeModelTargetsOpenApiInput;
     name: string;
     resource_ids: Array<string> | null;
     resource_scope: 'all' | 'selected';
     status?: 'enabled' | 'disabled';
     subject_scope: 'all_users' | 'selected';
-    subjects: Array<OpenapifacadePolicySubject> | null;
-    surfaces: Array<string> | null;
+    subjects: Array<OpenapifacadePolicySubjectOpenApiInput> | null;
+    /**
+     * Target surfaces: qwenwork_pc (desktop) and qwenwork_web (Web and embedded DingTalk). Ordinary groups retain the legacy desktop default for omitted, null or empty values on create and update; PATCH replaces the selection. Updating a system-managed agent group requires an explicit nonempty selection. Model policies with model_targets derive surfaces from that configuration. Selecting Web does not activate organization Web access or change resource supported_surfaces.
+     */
+    surfaces?: Array<'qwenwork_pc' | 'qwenwork_web'> | null;
     valid_from?: string;
     valid_to?: string;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeConnectorReviewListWritable = {
+    items: Array<OpenapifacadeConnectorReviewSummary>;
+    page?: number;
+    page_size?: number;
+    total_pages?: number;
+    total_rows: number;
+};
+
+export type OpenapifacadeConnectorReviewResponseWritable = {
+    change_type: 'create' | 'upgrade';
+    created_at: string;
+    id: string;
+    reject_reason?: string;
+    resource_id?: string;
+    resource_identity: string;
+    resource_type: string;
+    reviewed_at?: string;
+    reviewer_email?: string;
+    reviewer_id?: string;
+    reviewer_name?: string;
+    snapshot: OpenapifacadeConnectorReviewSnapshot;
+    status: 'pending' | 'approved' | 'rejected' | 'cancelled';
+    submitted_by: string;
+    submitted_by_email?: string;
+    submitted_by_name?: string;
+    updated_at: string;
+};
+
+export type OpenapifacadeConnectorReviewDecisionWritable = {
+    category_id?: string;
+    clear_category?: boolean;
+    decision: 'approve' | 'reject';
+    reason?: string;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeConnectorReviewResultWritable = {
+    id: string;
+    status: 'approved' | 'rejected';
 };
 
 export type OpenapifacadeConnectorListWritable = {
@@ -5175,26 +8147,36 @@ export type OpenapifacadeConnectorListWritable = {
 };
 
 export type OpenapifacadeConnectorCreateWritable = {
-    api_key?: OpenapifacadeConnectorApiKeyConfig;
+    api_key?: OpenapifacadeConnectorApiKeyConfigOpenApiInput;
     auth_type: 'none' | 'oauth' | 'key';
     category_id?: string;
     clients?: Array<string> | null;
     command?: string;
+    connector_config?: OpenapifacadeConnectorCreateConfigOpenApiInput;
     description?: string;
     description_cn?: string;
     display_name?: string;
     display_name_cn?: string;
     icon_upload_id?: string;
     icon_url?: string;
+    /**
+     * Alias of display_name_cn.
+     */
+    name_cn?: string;
+    /**
+     * Alias of display_name.
+     */
+    name_en?: string;
     oauth_client_registration?: 'dcr';
     oauth_scopes?: string;
     server_key: string;
     transport: 'http' | 'stdio';
     url?: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeConnectorResponseWritable = {
-    api_key?: OpenapifacadeConnectorApiKeyConfig;
+    api_key?: OpenapifacadeConnectorApiKeyView;
     auth_type: string;
     clients: Array<string> | null;
     command?: string;
@@ -5203,15 +8185,27 @@ export type OpenapifacadeConnectorResponseWritable = {
     description_cn?: string;
     display_name?: string;
     display_name_cn?: string;
+    execution_mode?: 'direct' | 'acg';
     icon_url?: string;
     id: string;
+    /**
+     * Alias of display_name_cn.
+     */
+    name_cn?: string;
+    /**
+     * Alias of display_name.
+     */
+    name_en?: string;
     oauth_client_registration?: string;
     oauth_scopes?: string;
     origin: string;
+    request_headers?: Array<OpenapifacadeConnectorHeaderView> | null;
     revision: number;
     server_key: string;
+    shared_credential?: OpenapifacadeConnectorCredentialState;
     source_type?: 'official';
     status: string;
+    supported_surfaces?: Array<string> | null;
     transport: string;
     updated_at: string;
     url?: string;
@@ -5222,6 +8216,7 @@ export type OpenapifacadeConnectorUpdateWritable = {
     category_id?: string;
     clear_category?: boolean;
     clients?: Array<string> | null;
+    connector_config?: OpenapifacadeConnectorConfigOpenApiInputWritable;
     description?: string;
     description_cn?: string;
     display_name?: string;
@@ -5230,7 +8225,35 @@ export type OpenapifacadeConnectorUpdateWritable = {
     expected_revision?: number;
     icon_upload_id?: string;
     icon_url?: string;
+    /**
+     * Alias of display_name_cn.
+     */
+    name_cn?: string;
+    /**
+     * Alias of display_name.
+     */
+    name_en?: string;
     status?: string;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeConnectorConfigOpenApiInputWritable = {
+    api_key?: OpenapifacadeConnectorApiKeyConfigOpenApiInput;
+    auth_type?: 'none' | 'oauth' | 'key';
+    execution_mode?: 'direct' | 'acg';
+    oauth_client_registration?: 'dcr';
+    oauth_scopes?: string;
+    request_headers?: Array<OpenapifacadeConnectorHeaderOpenApiInput> | null;
+    shared_credential?: OpenapifacadeConnectorCredentialChangeOpenApiInputWritable;
+    supported_surfaces?: Array<string> | null;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeConnectorCredentialChangeOpenApiInputWritable = {
+    action: 'set' | 'delete';
+    api_key?: string;
+    expected_auth_revision: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeDepartmentListWritable = {
@@ -5252,16 +8275,19 @@ export type OpenapifacadeDepartmentCreateWritable = {
     external_id?: string;
     name: string;
     parent_id?: string | null;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeDepartmentPatchWritable = {
     external_id?: string;
     name?: string;
     parent_id?: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeDirectorySyncRunCreateWritable = {
     source_id: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeDirectorySyncRunResponseWritable = {
@@ -5305,7 +8331,7 @@ export type OpenapifacadeDirectorySourceWritable = {
 
 export type OpenapifacadeDirectorySourceWriteWritable = {
     config_revision?: number;
-    credentials?: OpenapifacadeDirectorySourceCredentials;
+    credentials?: OpenapifacadeDirectorySourceCredentialsOpenApiInput;
     default_seat: boolean;
     deletion_alert_email?: string;
     deletion_alert_enabled: boolean;
@@ -5315,8 +8341,9 @@ export type OpenapifacadeDirectorySourceWriteWritable = {
     name: string;
     schedule: 'manual' | 'daily' | 'every_6_hours';
     schedule_anchor_at?: string;
-    settings: OpenapifacadeDirectorySourceSettings;
+    settings: OpenapifacadeDirectorySourceSettingsOpenApiInput;
     source_type: 'dingtalk' | 'feishu' | 'wecom' | 'windows_ad' | 'openldap' | 'entra_id' | 'scim';
+    [key: string]: unknown;
 };
 
 export type EnvironmentpackagesListResponseWritable = {
@@ -5349,6 +8376,7 @@ export type EnvironmentpackagesUploadedPackageWriteWritable = {
     platform: 'windows' | 'macos' | 'linux';
     upload_id: string;
     version: string;
+    [key: string]: unknown;
 };
 
 export type EnvironmentpackagesUploadResponseWritable = {
@@ -5362,6 +8390,7 @@ export type EnvironmentpackagesUploadResponseWritable = {
 export type EnvironmentpackagesEnabledWriteWritable = {
     enabled: boolean;
     expected_revision: number;
+    [key: string]: unknown;
 };
 
 export type EnvironmentvariableResponseWritable = {
@@ -5377,6 +8406,7 @@ export type EnvironmentvariableWriteRequestWritable = {
     key: string;
     revision: number;
     value: string;
+    [key: string]: unknown;
 };
 
 export type EnvironmentvariableChangeResponseWritable = {
@@ -5388,6 +8418,138 @@ export type EnvironmentvariableEnabledRequestWritable = {
     enabled: boolean;
     revision: number;
     risk_confirmed?: boolean;
+    [key: string]: unknown;
+};
+
+export type ManagedresourceOpenEnvironmentPageWritable = {
+    data: Array<ManagedresourceOpenEnvironmentWritable>;
+    next_page: string | null;
+};
+
+export type ManagedresourceOpenEnvironmentWritable = {
+    archived_at: string | null;
+    builtin: boolean;
+    config: ManagedresourceOpenCloudView;
+    created_at: string;
+    description: string | null;
+    extensions: ManagedresourceOpenEnvironmentExtensions;
+    forced_revision: number | null;
+    has_private_assets: boolean;
+    id: string;
+    metadata: {
+        [key: string]: string;
+    };
+    name: string;
+    revision: number;
+    scope: 'organization';
+    status: 'enabled' | 'disabled' | 'archived';
+    type: 'environment';
+    updated_at: string;
+};
+
+export type OpenapienvCreateInputWritable = {
+    config?: OpenapienvCloudInputOpenApiInput;
+    description?: string | null;
+    metadata?: {
+        [key: string]: string;
+    };
+    name: string;
+    scope?: 'organization';
+    [key: string]: unknown;
+};
+
+export type ManagedresourceOpenEnvironmentDraftReceiptWritable = {
+    archive_count: number;
+    base_revision: number | null;
+    environment_id: string;
+    generation: number;
+    type: 'environment_draft';
+};
+
+export type ManagedresourceOpenChoicePageWritable = {
+    data: Array<ManagedresourceOpenChoice>;
+    next_page: string | null;
+};
+
+export type OpenapienvUpdateInputWritable = {
+    config?: OpenapienvCloudInputOpenApiInput;
+    description?: string | null;
+    metadata?: {
+        [key: string]: string | null;
+    };
+    name?: string;
+    scope?: 'organization';
+    [key: string]: unknown;
+};
+
+export type ManagedresourceOpenArchiveListWritable = {
+    data: Array<ManagedresourceOpenArchiveEntry>;
+    environment_id: string;
+    generation: number;
+    revision: number | null;
+    view: 'draft' | 'published';
+};
+
+export type ManagedresourceOpenPublishInputWritable = {
+    generation: number;
+    note: string;
+    [key: string]: unknown;
+};
+
+export type ManagedresourceOpenVerificationWritable = {
+    base_revision: number | null;
+    environment_id: string;
+    generation: number;
+    /**
+     * Only set for failed verification. Known codes: installer_unavailable, authorization_unavailable, sandbox_create_failed, package_install_failed, archive_install_failed, timeout, status_unavailable, install_failed. Handle unknown codes as generic failures.
+     */
+    reason: string | null;
+    status: 'not_started' | 'creating' | 'installing' | 'succeeded' | 'failed';
+};
+
+export type ManagedresourceOpenVerifyInputWritable = {
+    generation: number;
+    [key: string]: unknown;
+};
+
+export type ManagedresourceOpenVersionPageWritable = {
+    data: Array<ManagedresourceOpenVersionSummary>;
+    next_page: string | null;
+};
+
+export type ManagedresourceOpenVersionWritable = {
+    config: ManagedresourceOpenCloudView;
+    created_at: string;
+    description: string | null;
+    environment_id: string;
+    extensions: ManagedresourceOpenEnvironmentExtensions;
+    has_private_assets: boolean;
+    metadata: {
+        [key: string]: string;
+    };
+    name: string;
+    note: string | null;
+    revision: number;
+    scope: 'organization';
+};
+
+export type OpenapifacadeExpertSuitePackageDownloadWritable = {
+    /**
+     * Temporary signed URL for the expert suite ZIP.
+     */
+    download_url: string;
+    /**
+     * Expiration time of the signed URL.
+     */
+    expires_at: string;
+    /**
+     * SHA-256 checksum of the ZIP bytes in hexadecimal.
+     */
+    sha256: string;
+    /**
+     * Size of the ZIP in bytes.
+     */
+    size_bytes: number;
 };
 
 export type OpenapifacadeUploadReviewListWritable = {
@@ -5446,6 +8608,24 @@ export type OpenapifacadeUploadReviewResponseWritable = {
     updated_at: string;
 };
 
+export type OpenapifacadeReviewContentWritable = {
+    commands?: Array<{
+        [key: string]: unknown;
+    }> | null;
+    connectors?: Array<{
+        [key: string]: unknown;
+    }> | null;
+    file_name: string;
+    markdown?: string;
+    readme_content?: string;
+    readme_content_cn?: string;
+    sha256: string;
+    size_bytes: number;
+    skills?: Array<{
+        [key: string]: unknown;
+    }> | null;
+};
+
 export type OpenapifacadeUploadReviewDecisionWritable = {
     category_id?: string;
     clear_category?: boolean;
@@ -5453,6 +8633,7 @@ export type OpenapifacadeUploadReviewDecisionWritable = {
     decision: 'approve' | 'reject';
     force_upgrade?: boolean;
     reason?: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeExpertSuiteListWritable = {
@@ -5468,7 +8649,7 @@ export type OpenapifacadeExpertSuiteCreateWritable = {
     category_id?: string;
     clients?: Array<string> | null;
     command_count?: number;
-    connector_refs?: Array<OpenapifacadeExpertSuiteConnectorRef> | null;
+    connector_refs?: Array<OpenapifacadeExpertSuiteConnectorRefOpenApiInput> | null;
     description?: string;
     description_cn?: string;
     display_name?: string;
@@ -5476,10 +8657,23 @@ export type OpenapifacadeExpertSuiteCreateWritable = {
     icon_upload_id?: string;
     icon_url?: string;
     name: string;
+    /**
+     * Alias of display_name_cn.
+     */
+    name_cn?: string;
+    /**
+     * Alias of display_name.
+     */
+    name_en?: string;
     skill_count?: number;
     status?: 'draft' | 'pending' | 'active';
+    /**
+     * Desktop (qwenwork_pc) and/or web (qwenwork_web). Omit or pass null to use both.
+     */
+    supported_surfaces?: Array<'qwenwork_pc' | 'qwenwork_web'> | null;
     upload_id?: string;
     version?: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeExpertSuiteResponseWritable = {
@@ -5512,12 +8706,44 @@ export type OpenapifacadeExpertSuiteResponseWritable = {
     created_by?: string;
     description: string;
     description_cn?: string;
+    /**
+     * Default marketplace description. Omitted when unset.
+     */
+    description_override?: string;
+    /**
+     * English marketplace description. Omitted when unset.
+     */
+    description_override_en?: string;
     display_name?: string;
     display_name_cn?: string;
+    /**
+     * Custom marketplace name. Omitted when unset.
+     */
+    display_name_override?: string;
+    /**
+     * English marketplace name. Omitted when unset.
+     */
+    display_name_override_en?: string;
     has_package: boolean;
     icon_url?: string;
     id: string;
+    /**
+     * Enterprise market item ID for display updates.
+     */
+    market_item_id?: string;
+    /**
+     * Current market item revision. Use as expected_revision for display updates.
+     */
+    market_item_revision?: number;
     name: string;
+    /**
+     * Alias of display_name_cn.
+     */
+    name_cn?: string;
+    /**
+     * Alias of display_name.
+     */
+    name_en?: string;
     origin: string;
     readme_content?: string;
     readme_content_cn?: string;
@@ -5539,6 +8765,10 @@ export type OpenapifacadeExpertSuiteResponseWritable = {
     }> | null;
     source_type?: 'official';
     status: 'draft' | 'pending' | 'active' | 'inactive' | 'rejected' | 'deleting';
+    /**
+     * Configured surfaces: qwenwork_pc (desktop) and/or qwenwork_web (web).
+     */
+    supported_surfaces?: Array<string> | null;
     updated_at: string;
     updated_by?: string;
     version?: string;
@@ -5549,7 +8779,7 @@ export type OpenapifacadeExpertSuiteUpdateWritable = {
     clear_category?: boolean;
     clients?: Array<string> | null;
     command_count?: number;
-    connector_refs?: Array<OpenapifacadeExpertSuiteConnectorRef>;
+    connector_refs?: Array<OpenapifacadeExpertSuiteConnectorRefOpenApiInput>;
     description?: string;
     description_cn?: string;
     display_name?: string;
@@ -5559,11 +8789,24 @@ export type OpenapifacadeExpertSuiteUpdateWritable = {
     force_upgrade?: boolean;
     icon_upload_id?: string;
     icon_url?: string;
+    /**
+     * Alias of display_name_cn.
+     */
+    name_cn?: string;
+    /**
+     * Alias of display_name.
+     */
+    name_en?: string;
     skill_count?: number;
     status?: 'draft' | 'pending' | 'active' | 'inactive' | 'rejected' | 'deleting';
+    /**
+     * Desktop (qwenwork_pc) and/or web (qwenwork_web). Omit or pass null to keep the current selection.
+     */
+    supported_surfaces?: Array<'qwenwork_pc' | 'qwenwork_web'> | null;
     upgrade_notes?: string;
     upload_id?: string;
     version?: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeForceLogoutTaskListWritable = {
@@ -5602,8 +8845,9 @@ export type OpenapifacadeForceLogoutTaskCreateWritable = {
     reason: string;
     scheduled_at?: string | null;
     scope_type: 'all' | 'specified';
-    subjects: Array<OpenapifacadeScopeSubject> | null;
+    subjects: Array<OpenapifacadeScopeSubjectOpenApiInput> | null;
     target_client: 'pc';
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeForceLogoutTaskUpdateWritable = {
@@ -5612,14 +8856,16 @@ export type OpenapifacadeForceLogoutTaskUpdateWritable = {
     reason: string;
     scheduled_at?: string | null;
     scope_type: 'all' | 'specified';
-    subjects: Array<OpenapifacadeScopeSubject> | null;
+    subjects: Array<OpenapifacadeScopeSubjectOpenApiInput> | null;
     target_client: 'pc';
     version: number;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeForceLogoutTaskCancelWritable = {
     reason?: string;
     version: number;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeTrustedDeviceForceLogoutExecutionUserListResponseWritable = {
@@ -5643,6 +8889,7 @@ export type OpenapifacadeHookPolicyWriteWritable = {
     enabled: boolean | null;
     event_name: 'SessionStart' | 'PreUserPromptSubmit' | 'UserPromptSubmit' | 'PreToolUse' | 'PostToolUse' | 'Stop' | 'PreCompact' | 'PostCompact' | 'ConnectorAdded' | 'ExpertSuiteAdded' | 'SkillAdded' | 'Notification';
     name: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeHookPolicyResponseWritable = {
@@ -5665,7 +8912,8 @@ export type OpenapifacadeImChannelListWritable = {
 };
 
 export type OpenapifacadeEnabledUpdateWritable = {
-    enabled: boolean;
+    enabled?: boolean;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeImChannelResponseWritable = {
@@ -5675,20 +8923,29 @@ export type OpenapifacadeImChannelResponseWritable = {
 };
 
 export type OpenapifacadeIndividualQuotaListResponseWritable = {
-    items: Array<OpenapifacadeIndividualQuota> | null;
+    items: Array<OpenapifacadeIndividualQuotaListItem> | null;
     page: number;
     page_size: number;
     total: number;
 };
 
-export type OpenapifacadeIndividualQuotaCreateWritable = {
-    per_user_limit: number;
+export type OpenapifacadeIndividualQuotaCreateWritable = unknown & {
+    /**
+     * Use domain limits without legacy amount or validity fields. Clear individual overrides using DELETE.
+     */
+    limits?: {
+        byok?: OpenapifacadeIndividualLimitInput;
+        official?: OpenapifacadeIndividualLimitInput;
+    };
+    per_user_limit?: number;
     user_id: string;
     validity?: 'permanent' | 'current_cycle';
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeIndividualQuotaMutationResponseWritable = {
     item: OpenapifacadeIndividualQuota;
+    limits?: OpenapifacadeIndividualLimits;
 };
 
 export type OpenapifacadeIndividualQuotaDetailWritable = {
@@ -5697,6 +8954,7 @@ export type OpenapifacadeIndividualQuotaDetailWritable = {
      */
     cycle_used_credits?: number | null;
     individual_quota: OpenapifacadeConfiguredUserQuota | null;
+    limits?: OpenapifacadeDetailLimits;
     /**
      * Current resolved limit in whole credits; not confirmation of upstream enforcement.
      */
@@ -5710,8 +8968,16 @@ export type OpenapifacadeIndividualQuotaDetailWritable = {
 };
 
 export type OpenapifacadeIndividualQuotaPatchWritable = {
+    /**
+     * Use domain limits without legacy amount or validity fields. Clear individual overrides using DELETE. Legacy MaaS PATCH also accepts an explicit null for a single domain key to clear its override. Only clearing the selected domain can yield a null item. Omitted keys are unchanged.
+     */
+    limits?: {
+        byok?: OpenapifacadeIndividualLimitInput;
+        official?: OpenapifacadeIndividualLimitInput;
+    };
     per_user_limit?: number;
     validity?: 'permanent' | 'current_cycle';
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeJoinRequestListWritable = {
@@ -5725,6 +8991,7 @@ export type OpenapifacadeJoinRequestListWritable = {
 export type OpenapifacadeApprovalDecisionWritable = {
     decision: 'approve' | 'approve_with_seat' | 'reject';
     review_reason?: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeApprovalDecisionResponseWritable = {
@@ -5771,11 +9038,13 @@ export type OpenapifacadeMailServerWriteWritable = {
     tls_mode: 'tls' | 'starttls' | 'none';
     username?: string;
     version: number;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeMailServerActivationWritable = {
     enabled: boolean;
     version: number;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeMailTemplateListWritable = {
@@ -5807,6 +9076,14 @@ export type OpenapifacadeMailTemplateWriteWritable = {
     subject: string;
     text: string;
     version: number;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeMailContentOpenApiInputWritable = {
+    html: string;
+    subject: string;
+    text: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeMailTestCreateWritable = {
@@ -5826,6 +9103,7 @@ export type OpenapifacadeMailTestCreateWritable = {
      * One test recipient; accepted means SMTP acceptance, not inbox delivery.
      */
     to_email: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeMailTestFailureWritable = {
@@ -5835,12 +9113,169 @@ export type OpenapifacadeMailTestFailureWritable = {
     error: string;
 };
 
+export type ManagedresourceFeaturePageWritable = {
+    items: Array<ManagedresourceFeaturePolicy> | null;
+};
+
+export type OpenapiopenApiManagedAgentFeatureSaveBodyWritable = {
+    all_users: boolean;
+    desktop_enabled: boolean;
+    enabled: boolean;
+    id: string;
+    include: Array<ManagedresourceQuotaSubjectOpenApiInput> | null;
+    name: string;
+    priority: number;
+    revision: number;
+    web_enabled: boolean;
+    [key: string]: unknown;
+};
+
+export type ManagedresourceFeatureRuleWritable = {
+    all_users: boolean;
+    desktop_enabled: boolean;
+    enabled: boolean;
+    id: string;
+    include: Array<ManagedresourceQuotaSubject> | null;
+    name: string;
+    priority: number;
+    revision: number;
+    web_enabled: boolean;
+};
+
+export type ManagedresourceFeatureMatchWritable = {
+    desktop_enabled: boolean;
+    policy_id: string;
+    web_enabled: boolean;
+};
+
 export type OpenapifacadeManagedAgentReleasePageWritable = {
     counts: OpenapifacadeManagedAgentReleaseCounts;
     items: Array<OpenapifacadeManagedAgentReleaseListItem> | null;
     page: number;
     page_size: number;
     total: number;
+};
+
+export type ManagedresourceOpenApiManagedAgentTemplateReviewPageWritable = {
+    data: Array<ManagedresourceOpenApiManagedAgentTemplateReviewWritable> | null;
+    next_page: string | null;
+};
+
+export type ManagedresourceOpenApiManagedAgentTemplateReviewWritable = {
+    applicant: string;
+    created_at: string;
+    decided_at: string | null;
+    id: string;
+    note?: string;
+    pending_release_number?: number;
+    release_number?: number;
+    reviewer?: string;
+    snapshot: ManagedresourceOpenApiManagedAgentTemplateSnapshot;
+    status: 'pending' | 'approved' | 'rejected';
+    template_id: string;
+    type: 'managed_agent_template_review';
+    version: number;
+};
+
+export type ManagedresourceTemplateDecisionWritable = {
+    decision: 'approved' | 'rejected';
+    note?: string;
+    [key: string]: unknown;
+};
+
+export type ManagedresourceOpenApiManagedAgentTemplatePageWritable = {
+    data: Array<ManagedresourceOpenApiManagedAgentTemplateWritable> | null;
+    next_page: string | null;
+};
+
+export type ManagedresourceOpenApiManagedAgentTemplateWritable = {
+    avatar_preset?: string;
+    budget_credits?: number;
+    connectors: Array<ManagedresourceOpenApiTemplateConnector> | null;
+    copied_from?: ManagedresourceTemplateSelection;
+    created_at: string;
+    created_by: string;
+    credit_source?: 'agent' | 'invoker';
+    description: string;
+    enabled: boolean;
+    environment?: ManagedresourceOpenApiTemplateEnvironment;
+    expert_kits: Array<ManagedresourceOpenApiTemplateExpertKit> | null;
+    head_version: number;
+    id: string;
+    industry?: string;
+    metadata: {
+        [key: string]: string;
+    };
+    model: ManagedresourceModel | null;
+    name: string;
+    origin: 'enterprise' | 'official';
+    owner_user_id?: string;
+    published_version: number | null;
+    release_number?: number;
+    review_status?: string;
+    skills: Array<ManagedresourceOpenApiTemplateSkill> | null;
+    system: string | null;
+    tools: Array<ManagedresourceTool> | null;
+    type: 'managed_agent_template';
+    updated_at: string;
+    usage_guide: ManagedresourceTemplateUsageGuide;
+    version: number;
+};
+
+export type OpenapiopenApiManagedAgentTemplateCreateBodyWritable = {
+    avatar_preset?: string;
+    budget_credits?: number;
+    connectors?: Array<ManagedresourceOpenApiTemplateConnectorOpenApiInput> | null;
+    copy_from?: ManagedresourceTemplateSelectionOpenApiInput;
+    credit_source?: 'agent' | 'invoker';
+    description: string;
+    environment?: ManagedresourceOpenApiTemplateEnvironmentOpenApiInput;
+    expert_kits?: Array<ManagedresourceOpenApiTemplateExpertKitOpenApiInput> | null;
+    industry?: string;
+    metadata?: {
+        [key: string]: string;
+    };
+    model?: string | ManagedresourceModelOpenApiInput | null;
+    name: string;
+    owner_user_id?: string;
+    skills?: Array<ManagedresourceOpenApiTemplateSkillOpenApiInput> | null;
+    system?: string;
+    tools?: Array<ManagedresourceToolOpenApiInput> | null;
+    usage_guide?: ManagedresourceTemplateUsageGuideOpenApiInput;
+    [key: string]: unknown;
+};
+
+export type OpenapiopenApiManagedAgentTemplateUpdateBodyWritable = {
+    avatar_preset?: string;
+    budget_credits?: number;
+    connectors?: Array<ManagedresourceOpenApiTemplateConnectorOpenApiInput> | null;
+    credit_source?: 'agent' | 'invoker';
+    description?: string;
+    environment?: ManagedresourceOpenApiTemplateEnvironmentOpenApiInput | null;
+    expert_kits?: Array<ManagedresourceOpenApiTemplateExpertKitOpenApiInput> | null;
+    industry?: string;
+    metadata?: {
+        [key: string]: string | null;
+    };
+    model?: string | ManagedresourceModelOpenApiInput | null;
+    name?: string;
+    owner_user_id?: string;
+    skills?: Array<ManagedresourceOpenApiTemplateSkillOpenApiInput> | null;
+    system?: string;
+    tools?: Array<ManagedresourceToolOpenApiInput> | null;
+    usage_guide?: ManagedresourceTemplateUsageGuideOpenApiInput;
+    version: number;
+    [key: string]: unknown;
+};
+
+export type ManagedresourceTemplateToggleWritable = {
+    enabled: boolean | null;
+    [key: string]: unknown;
+};
+
+export type OpenapiopenApiManagedAgentTemplateVersionBodyWritable = {
+    version: number;
+    [key: string]: unknown;
 };
 
 export type ManagedresourceAgentPageWritable = {
@@ -5863,6 +9298,8 @@ export type ManagedresourceAgentRecordWritable = {
     model: ManagedresourceModel;
     multiagent?: unknown;
     name: string;
+    official_connectors?: Array<ManagedresourceOfficialConnectorSelection> | null;
+    official_expert_kits?: Array<ManagedresourceOfficialKitSelection> | null;
     skills: Array<ManagedresourceSkill> | null;
     system: string | null;
     tools: Array<ManagedresourceTool> | null;
@@ -5872,18 +9309,19 @@ export type ManagedresourceAgentRecordWritable = {
 };
 
 export type OpenapimanagedAgentCreateBodyWritable = {
-    connectors?: Array<ManagedresourceConnectorBinding> | null;
+    connectors?: Array<ManagedresourceConnectorRequirementsOpenApiInput> | null;
     description?: string;
     expert_kit_ids?: Array<string> | null;
     metadata?: {
         [key: string]: string | null;
     };
-    model: string | ManagedresourceModel;
-    multiagent?: OpenapimanagedMultiagent;
+    model: string | ManagedresourceModelOpenApiInput;
+    multiagent?: OpenapimanagedMultiagentOpenApiInput;
     name: string;
-    skills?: Array<ManagedresourceSkill> | null;
+    skills?: Array<ManagedresourceSkillOpenApiInput> | null;
     system?: string;
-    tools?: Array<ManagedresourceTool> | null;
+    tools?: Array<ManagedresourceToolOpenApiInput> | null;
+    [key: string]: unknown;
 };
 
 export type ManagedresourceAgentOptionsWritable = {
@@ -5894,25 +9332,65 @@ export type ManagedresourceAgentOptionsWritable = {
     tools: Array<ManagedresourceOption> | null;
 };
 
-export type OpenapimanagedAgentUpdateBodyWritable = {
+export type OpenapifacadeManagedAgentDetailWritable = {
+    archived_at: string | null;
+    budget_credits?: number;
+    category_id?: string;
+    category_revision?: number;
     connectors?: Array<ManagedresourceConnectorBinding> | null;
+    created_at: string;
+    dependencies?: Array<ManagedresourceDependencySummary> | null;
+    description: string | null;
+    draft_config_revision?: number;
+    expert_kit_ids: Array<string> | null;
+    id: string;
+    ma_personal_skills?: Array<OpenapifacadeManagedAgentSkillRef> | null;
+    manifest?: ManagedresourceManifest;
+    metadata: {
+        [key: string]: string;
+    };
+    model: ManagedresourceModel;
+    multiagent?: unknown;
+    name: string;
+    official_connectors?: Array<ManagedresourceOfficialConnectorSelection> | null;
+    official_expert_kits?: Array<ManagedresourceOfficialKitSelection> | null;
+    owner_user_id?: string;
+    pending_request_id?: string;
+    publish_status?: string;
+    skills: Array<ManagedresourceSkill> | null;
+    system: string | null;
+    tools: Array<ManagedresourceTool> | null;
+    type: string;
+    updated_at: string;
+    version: number;
+};
+
+export type OpenapimanagedAgentUpdateBodyWritable = {
+    budget_credits?: number | null;
+    category_id?: string | null;
+    connectors?: Array<ManagedresourceConnectorRequirementsOpenApiInput> | null;
     description?: string;
+    expected_category_revision?: number;
     expert_kit_ids?: Array<string> | null;
+    ma_personal_skills?: Array<OpenapifacadeManagedAgentSkillRefOpenApiInput>;
     metadata?: {
         [key: string]: string | null;
     };
-    model?: string | ManagedresourceModel;
-    multiagent?: OpenapimanagedMultiagent;
+    model?: string | ManagedresourceModelOpenApiInput;
+    multiagent?: OpenapimanagedMultiagentOpenApiInput;
     name?: string;
-    skills?: Array<ManagedresourceSkill> | null;
+    owner_user_id?: string;
+    skills?: Array<ManagedresourceSkillOpenApiInput> | null;
     system?: string;
-    tools?: Array<ManagedresourceTool> | null;
+    tools?: Array<ManagedresourceToolOpenApiInput> | null;
     version?: number;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeManagedAgentOfflineRequestWritable = {
     expected_published_version: string;
     release_notes?: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeManagedAgentReleaseRequestWritable = {
@@ -5933,9 +9411,17 @@ export type OpenapifacadeManagedAgentReleaseRequestWritable = {
     withdrawn_by: string | null;
 };
 
+export type OpenapifacadeManagedAgentPublishRequestWritable = {
+    expected_display_version?: string;
+    expected_draft_revision: number;
+    release_notes?: string;
+    [key: string]: unknown;
+};
+
 export type OpenapifacadeManagedAgentReleaseReviewWritable = {
     decision: 'approved' | 'rejected';
     review_comment?: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeManagedAgentRollbackRequestWritable = {
@@ -5943,6 +9429,52 @@ export type OpenapifacadeManagedAgentRollbackRequestWritable = {
     expected_published_version: string;
     release_notes?: string;
     target_published_version: string;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeMarketRenameWritable = {
+    /**
+     * Default description. Empty restores source behavior.
+     */
+    description_override?: string;
+    /**
+     * English description. Empty restores fallback.
+     */
+    description_override_en?: string;
+    /**
+     * Default display name. Empty restores source behavior.
+     */
+    display_name_override?: string;
+    /**
+     * English display name. Empty restores fallback.
+     */
+    display_name_override_en?: string;
+    /**
+     * Current market_item_revision, not the resource revision.
+     */
+    expected_revision: number;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeMarketRenameResultWritable = {
+    /**
+     * Default marketplace description. Omitted when unset.
+     */
+    description_override?: string;
+    /**
+     * English marketplace description. Omitted when unset.
+     */
+    description_override_en?: string;
+    /**
+     * Saved display name, or an empty string after reset.
+     */
+    display_name_override: string;
+    /**
+     * English marketplace name. Omitted when unset.
+     */
+    display_name_override_en?: string;
+    market_item_id: string;
+    market_item_revision: number;
 };
 
 export type OpenapifacadeMeteringPolicyWritable = {
@@ -5956,6 +9488,172 @@ export type OpenapifacadeMeteringPolicyWritable = {
     updated_at: string;
 };
 
+export type OpenapifacadeSourceDatasetWritable = {
+    ds: string | null;
+    metering_source: 'OFFICIAL' | 'CUSTOM';
+    state: string;
+    updated_at?: string;
+};
+
+export type OpenapifacadeSourceOverviewWritable = {
+    attribution?: string;
+    cycle_end?: string;
+    cycle_start?: string;
+    daily_trend: Array<OpenapifacadeSourcePoint>;
+    ds: string | null;
+    end_date?: string;
+    metering_source: 'OFFICIAL' | 'CUSTOM';
+    organization_credits?: string;
+    start_date?: string;
+    state: string;
+    timezone?: string;
+    unit?: string;
+    updated_at?: string;
+};
+
+export type OpenapifacadeSourceUsageWritable = {
+    attribution?: string;
+    cycle_end?: string;
+    cycle_start?: string;
+    ds: string | null;
+    end_date?: string;
+    items: Array<OpenapifacadeSourceUsageRow>;
+    metering_source: 'OFFICIAL' | 'CUSTOM';
+    page: number;
+    page_size: number;
+    start_date?: string;
+    state: string;
+    timezone?: string;
+    total: number;
+    unit?: string;
+    updated_at?: string;
+    version: string;
+};
+
+export type OpenapifacadeSourceExportWritable = {
+    ds: string;
+    period: 'cycle' | '7d' | '30d' | 'month' | 'last_month';
+    version?: string;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeSourceTrendWritable = {
+    ds: string | null;
+    metering_source: 'OFFICIAL' | 'CUSTOM';
+    points: Array<OpenapifacadeSourcePoint>;
+    state: string;
+    timezone?: string;
+    trend_state?: string;
+    updated_at?: string;
+    user_id: string;
+};
+
+export type OpenapifacadeSourceOverridesWritable = {
+    items: Array<OpenapifacadeSourceOverride>;
+    metering_source: 'OFFICIAL' | 'CUSTOM';
+    page: number;
+    page_size: number;
+    total: number;
+};
+
+export type OpenapifacadeSourceIndividualQuotaCreateWritable = {
+    per_user_limit: number;
+    user_id: string;
+    validity?: 'permanent' | 'current_cycle';
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeSourceReceiptWritable = {
+    metering_source: 'OFFICIAL' | 'CUSTOM';
+    operation_id: string;
+    revision: number;
+    sync_status: string;
+    user_id: string;
+};
+
+export type OpenapifacadeSourceResolutionWritable = {
+    configured_quota?: OpenapifacadeConfiguredUserQuota;
+    confirmed_at?: string;
+    confirmed_quota?: OpenapifacadeConfiguredUserQuota;
+    confirmed_revision: number;
+    cycle_end?: string;
+    effective_quota_minor?: string;
+    metering_source: 'OFFICIAL' | 'CUSTOM';
+    override_revision: number;
+    policy_group?: OpenapifacadeConfiguredUserQuota;
+    revision: number;
+    state: string;
+    sync_status: string;
+    used_minor?: string;
+    user_id: string;
+};
+
+export type OpenapifacadeSourceIndividualQuotaPatchWritable = {
+    per_user_limit?: number;
+    validity?: 'permanent' | 'current_cycle';
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeSourceCycleWritable = {
+    metering_source: 'OFFICIAL' | 'CUSTOM';
+    next_used_reset_at?: string;
+    observed_at?: string;
+    state: 'AVAILABLE' | 'DISABLED' | 'UNVERIFIED' | 'UNAVAILABLE' | 'NOT_APPLICABLE' | 'NOT_CONFIGURED';
+};
+
+export type OpenapifacadeSourceBalanceWritable = {
+    allowance_minor?: string;
+    metering_source: 'OFFICIAL' | 'CUSTOM';
+    next_used_reset_at?: string;
+    observed_at?: string;
+    remaining_minor?: string;
+    state: 'AVAILABLE' | 'DISABLED' | 'UNVERIFIED' | 'UNAVAILABLE' | 'NOT_APPLICABLE' | 'NOT_CONFIGURED';
+    used_minor?: string;
+};
+
+export type OpenapifacadeSourcePoliciesWritable = {
+    items: Array<OpenapifacadeSourcePolicy>;
+    metering_source: 'OFFICIAL' | 'CUSTOM';
+    page: number;
+    page_size: number;
+    total: number;
+};
+
+export type OpenapifacadeSourcePolicyCreateWritable = {
+    description?: string;
+    name: string;
+    per_user_limit: number;
+    priority: number;
+    scopes: Array<OpenapifacadeQuotaPolicyScopeOpenApiInput>;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeSourcePolicyMutationWritable = {
+    item: OpenapifacadeSourcePolicy;
+    metering_source: 'OFFICIAL' | 'CUSTOM';
+    sync_status: string;
+};
+
+export type OpenapifacadeSourcePolicyPatchWritable = {
+    description?: string;
+    name?: string;
+    per_user_limit?: number;
+    priority?: number;
+    revision: string;
+    scopes?: Array<OpenapifacadeQuotaPolicyScopeOpenApiInput>;
+    status?: 'enabled' | 'disabled';
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeSourceBatchRequestWritable = {
+    user_ids: Array<string>;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeSourceBatchWritable = {
+    items: Array<OpenapifacadeSourceResolutionWritable>;
+};
+
 export type ModelcontrolPreflightTestWritable = {
     api_key?: string | null;
     cmaas_enabled?: boolean;
@@ -5963,6 +9661,7 @@ export type ModelcontrolPreflightTestWritable = {
     pass_third_party_user_id?: boolean;
     protocol_profile: 'openai_chat_completions_v1';
     upstream_model: string;
+    [key: string]: unknown;
 };
 
 export type ModelcontrolPreflightTestResponseWritable = {
@@ -6052,6 +9751,7 @@ export type ModelcontrolModelCreateWritable = {
     protocol_profile: 'openai_chat_completions_v1';
     provider_adapter: 'openai_compatible';
     upstream_model: string;
+    [key: string]: unknown;
 };
 
 export type ModelcontrolModelPatchWritable = {
@@ -6081,6 +9781,7 @@ export type ModelcontrolModelPatchWritable = {
     protocol_profile?: 'openai_chat_completions_v1';
     require_test?: boolean;
     upstream_model?: string;
+    [key: string]: unknown;
 };
 
 export type OpenapiModelDeleteConflictErrorWritable = {
@@ -6104,6 +9805,7 @@ export type OpenapifacadeTrustedNetworkReplaceWritable = {
      * IP addresses or CIDR ranges. CIDRs with host bits are normalized to their network address, preserving the prefix length (42.120.72.78/16 becomes 42.120.0.0/16). Duplicate normalized entries are rejected.
      */
     ip_whitelist: Array<string>;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeTrustedNetworkReplaceResponseWritable = {
@@ -6124,14 +9826,129 @@ export type OpenapifacadeOrganizationWritable = {
 
 export type OpenapifacadeOrganizationUpdateWritable = {
     name: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeAccessDomainWritable = {
     login_url: string;
 };
 
+export type OpenapifacadePublicationDetailWritable = {
+    applicant_id: string;
+    approval_id: string;
+    audience_department_ids?: Array<string> | null;
+    audience_user_ids?: Array<string> | null;
+    can_decide: boolean;
+    created_at: string;
+    current_version: string;
+    database: boolean | null;
+    deployment_state: string;
+    network: string;
+    page_id: string;
+    page_name: string;
+    reason?: string;
+    reviewed_at?: string;
+    reviewer_id?: string;
+    state: string;
+    superseded_by?: string;
+    version: string;
+    visibility: string;
+};
+
+export type OpenapipublicationBusinessErrorWritable = {
+    /**
+     * Stable business error code
+     */
+    code?: string;
+    /**
+     * Human-readable error description
+     */
+    detail: string;
+    /**
+     * Structured validation context
+     */
+    details?: OpenapiErrorDetails;
+    /**
+     * Stable HTTP error type
+     */
+    error: string;
+    request_id?: string;
+};
+
+export type OpenapifacadePublicationApprovalWritable = {
+    audience_department_ids?: Array<string> | null;
+    reason?: string;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadePublicationDecisionWritable = {
+    approval_id: string;
+    request_id: string;
+    reviewed_at: string;
+    state: string;
+};
+
+export type OpenapipublicationDecisionConflictWritable = {
+    code: 'publication_superseded' | 'publication_decided' | 'publication_conflict';
+    detail: string;
+    error: string;
+    request_id?: string;
+    state: 'pending' | 'approved' | 'rejected' | 'superseded';
+    superseded_by?: string;
+};
+
+export type OpenapifacadePublicationFilesWritable = {
+    items: Array<OpenapifacadePublicationFile>;
+    next_offset: number | null;
+};
+
+export type OpenapifacadePublicationPreviewInputWritable = {
+    path?: string;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadePublicationPreviewWritable = {
+    expires_at: string;
+    url: string;
+    version: string;
+};
+
+export type OpenapifacadePublicationRejectionWritable = {
+    reason: string;
+    [key: string]: unknown;
+};
+
 export type OpenapiopenApiHomepageReadWritable = {
     config: {
+        defaultModel?: {
+            forceDefault: boolean;
+            /**
+             * All current main model resource IDs in preference order, including disabled entries.
+             */
+            modelOrder: Array<string>;
+        };
+        defaultWorkbench?: {
+            enabled: boolean;
+            /**
+             * Required when enabled. When disabled, an explicit target replaces the saved choice and omission preserves it.
+             */
+            target?: {
+                contributionId?: string;
+                displayName?: string;
+                kind: 'builtin' | 'qwapp';
+                manifestAppId?: string;
+                /**
+                 * Required for builtin targets.
+                 */
+                modeId?: 'general' | 'design' | 'slides' | 'writing';
+                /**
+                 * Required for qwapp targets.
+                 */
+                resourceId?: string;
+                [key: string]: unknown;
+            };
+            [key: string]: unknown;
+        };
         recommendedPrompts?: Array<{
             category?: string;
             createdAt?: string;
@@ -6205,6 +10022,35 @@ export type OpenapiopenApiHomepageReadWritable = {
 
 export type OpenapiopenApiHomepageWriteWritable = {
     config: {
+        defaultModel?: {
+            forceDefault: boolean;
+            /**
+             * All current main model resource IDs in preference order, including disabled entries.
+             */
+            modelOrder: Array<string>;
+        };
+        defaultWorkbench?: {
+            enabled: boolean;
+            /**
+             * Required when enabled. When disabled, an explicit target replaces the saved choice and omission preserves it.
+             */
+            target?: {
+                contributionId?: string;
+                displayName?: string;
+                kind: 'builtin' | 'qwapp';
+                manifestAppId?: string;
+                /**
+                 * Required for builtin targets.
+                 */
+                modeId?: 'general' | 'design' | 'slides' | 'writing';
+                /**
+                 * Required for qwapp targets.
+                 */
+                resourceId?: string;
+                [key: string]: unknown;
+            };
+            [key: string]: unknown;
+        };
         recommendedPrompts?: Array<{
             category?: string;
             createdAt?: string;
@@ -6270,10 +10116,40 @@ export type OpenapiopenApiHomepageWriteWritable = {
         [key: string]: unknown;
     };
     expected_revision: number;
+    [key: string]: unknown;
 };
 
 export type OpenapiopenApiHomepagePublicationWritable = {
     config: {
+        defaultModel?: {
+            forceDefault: boolean;
+            /**
+             * All current main model resource IDs in preference order, including disabled entries.
+             */
+            modelOrder: Array<string>;
+        };
+        defaultWorkbench?: {
+            enabled: boolean;
+            /**
+             * Required when enabled. When disabled, an explicit target replaces the saved choice and omission preserves it.
+             */
+            target?: {
+                contributionId?: string;
+                displayName?: string;
+                kind: 'builtin' | 'qwapp';
+                manifestAppId?: string;
+                /**
+                 * Required for builtin targets.
+                 */
+                modeId?: 'general' | 'design' | 'slides' | 'writing';
+                /**
+                 * Required for qwapp targets.
+                 */
+                resourceId?: string;
+                [key: string]: unknown;
+            };
+            [key: string]: unknown;
+        };
         recommendedPrompts?: Array<{
             category?: string;
             createdAt?: string;
@@ -6386,6 +10262,7 @@ export type OpenapiopenApiPlaceholderWriteWritable = {
         [key: string]: unknown;
     };
     expected_revision: number;
+    [key: string]: unknown;
 };
 
 export type OpenapiopenApiPlaceholderPublicationWritable = {
@@ -6452,6 +10329,7 @@ export type OpenapiopenApiLoginWriteWritable = {
         [key: string]: unknown;
     };
     expected_revision: number;
+    [key: string]: unknown;
 };
 
 export type OpenapiopenApiLoginPublicationWritable = {
@@ -6481,6 +10359,7 @@ export type OpenapiopenApiLoginPublicationWritable = {
 export type PersonalizationLoginBackgroundUploadSessionRequestWritable = {
     media_type: 'image/png' | 'image/jpeg';
     size_bytes: number;
+    [key: string]: unknown;
 };
 
 export type PersonalizationLoginBackgroundUploadSessionResponseWritable = {
@@ -6524,7 +10403,7 @@ export type PersonalizationPolicyCreateRequestWritable = {
     expected_revision: number | null;
     name: string;
     priority: number;
-    scope: PersonalizationPolicyScope;
+    scope: PersonalizationPolicyScopeOpenApiInput;
     /**
      * Only supplied sections are replaced. Preserve other fields within a submitted section.
      */
@@ -6560,6 +10439,35 @@ export type PersonalizationPolicyCreateRequestWritable = {
             [key: string]: unknown;
         };
         homepage?: {
+            defaultModel?: {
+                forceDefault: boolean;
+                /**
+                 * All current main model resource IDs in preference order, including disabled entries.
+                 */
+                modelOrder: Array<string>;
+            };
+            defaultWorkbench?: {
+                enabled: boolean;
+                /**
+                 * Required when enabled. When disabled, an explicit target replaces the saved choice and omission preserves it.
+                 */
+                target?: {
+                    contributionId?: string;
+                    displayName?: string;
+                    kind: 'builtin' | 'qwapp';
+                    manifestAppId?: string;
+                    /**
+                     * Required for builtin targets.
+                     */
+                    modeId?: 'general' | 'design' | 'slides' | 'writing';
+                    /**
+                     * Required for qwapp targets.
+                     */
+                    resourceId?: string;
+                    [key: string]: unknown;
+                };
+                [key: string]: unknown;
+            };
             recommendedPrompts?: Array<{
                 category?: string;
                 createdAt?: string;
@@ -6714,6 +10622,7 @@ export type PersonalizationPolicyCreateRequestWritable = {
             [key: string]: unknown;
         };
     };
+    [key: string]: unknown;
 };
 
 export type PersonalizationPolicyChangeResponseWritable = {
@@ -6723,9 +10632,272 @@ export type PersonalizationPolicyChangeResponseWritable = {
 
 export type PersonalizationPolicyResponseWritable = {
     can_manage: boolean;
-    group: PersonalizationPolicyGroup;
+    group: PersonalizationPolicyGroupWritable;
     navigation_items?: Array<PersonalizationNavigationDefinition> | null;
     revision: number;
+};
+
+export type PersonalizationPolicyGroupWritable = {
+    created_at: string | null;
+    created_by: string | null;
+    enabled: boolean;
+    id: string;
+    is_default: boolean;
+    name: string;
+    priority: number;
+    scope: PersonalizationPolicyScope;
+    sections?: {
+        'credit-shortage'?: {
+            config: {
+                actionEnabled?: boolean;
+                actionName?: {
+                    en?: string;
+                    'zh-CN'?: string;
+                    'zh-TW'?: string;
+                    [key: string]: unknown;
+                };
+                actionURL?: string;
+                description?: {
+                    en?: string;
+                    'zh-CN'?: string;
+                    'zh-TW'?: string;
+                    [key: string]: unknown;
+                };
+                enabled?: boolean;
+                title?: {
+                    en?: string;
+                    'zh-CN'?: string;
+                    'zh-TW'?: string;
+                    [key: string]: unknown;
+                };
+                [key: string]: unknown;
+            };
+            created_at: string;
+            publication_id: string;
+            published_at: string;
+            published_by: string;
+            revision: number;
+        };
+        'credit-usage'?: {
+            config: {
+                embeddedUrl?: string;
+                mode?: 'default' | 'embedded' | 'redirect';
+                redirectUrl?: string;
+                [key: string]: unknown;
+            };
+            created_at: string;
+            publication_id: string;
+            published_at: string;
+            published_by: string;
+            revision: number;
+        };
+        homepage?: {
+            config: {
+                defaultModel?: {
+                    forceDefault: boolean;
+                    /**
+                     * All current main model resource IDs in preference order, including disabled entries.
+                     */
+                    modelOrder: Array<string>;
+                };
+                defaultWorkbench?: {
+                    enabled: boolean;
+                    /**
+                     * Required when enabled. When disabled, an explicit target replaces the saved choice and omission preserves it.
+                     */
+                    target?: {
+                        contributionId?: string;
+                        displayName?: string;
+                        kind: 'builtin' | 'qwapp';
+                        manifestAppId?: string;
+                        /**
+                         * Required for builtin targets.
+                         */
+                        modeId?: 'general' | 'design' | 'slides' | 'writing';
+                        /**
+                         * Required for qwapp targets.
+                         */
+                        resourceId?: string;
+                        [key: string]: unknown;
+                    };
+                    [key: string]: unknown;
+                };
+                recommendedPrompts?: Array<{
+                    category?: string;
+                    createdAt?: string;
+                    createdByEmail?: string;
+                    createdByName?: string;
+                    displayPrompt?: string;
+                    /**
+                     * Optional independently authored translations. When supplied, zh-CN is required on CN sites and en on INTL sites; the corresponding legacy string is synchronized to that value. Missing optional translations fall back to the site language.
+                     */
+                    displayPromptI18n?: {
+                        en?: string;
+                        'zh-CN'?: string;
+                        'zh-TW'?: string;
+                        [key: string]: unknown;
+                    };
+                    enabled?: boolean;
+                    id?: string;
+                    inputPrompt?: string;
+                    /**
+                     * Optional independently authored translations. When supplied, zh-CN is required on CN sites and en on INTL sites; the corresponding legacy string is synchronized to that value. Missing optional translations fall back to the site language.
+                     */
+                    inputPromptI18n?: {
+                        en?: string;
+                        'zh-CN'?: string;
+                        'zh-TW'?: string;
+                        [key: string]: unknown;
+                    };
+                    sourceRecordId?: string;
+                    updatedAt?: string;
+                    updatedByEmail?: string;
+                    updatedByName?: string;
+                    [key: string]: unknown;
+                }>;
+                visibility?: {
+                    featureSpotlights?: {
+                        visible?: boolean;
+                        [key: string]: unknown;
+                    };
+                    recommendedPrompts?: {
+                        visible?: boolean;
+                        [key: string]: unknown;
+                    };
+                    [key: string]: unknown;
+                };
+                welcome?: {
+                    en?: string;
+                    withProject?: {
+                        en?: string;
+                        'zh-CN'?: string;
+                        'zh-TW'?: string;
+                        [key: string]: unknown;
+                    };
+                    withoutProject?: {
+                        en?: string;
+                        'zh-CN'?: string;
+                        'zh-TW'?: string;
+                        [key: string]: unknown;
+                    };
+                    'zh-CN'?: string;
+                    'zh-TW'?: string;
+                    [key: string]: unknown;
+                };
+                [key: string]: unknown;
+            };
+            created_at: string;
+            publication_id: string;
+            published_at: string;
+            published_by: string;
+            revision: number;
+        };
+        'input-placeholder'?: {
+            config: {
+                generating?: {
+                    en?: string;
+                    'zh-CN'?: string;
+                    'zh-TW'?: string;
+                    [key: string]: unknown;
+                };
+                normal?: {
+                    en?: string;
+                    'zh-CN'?: string;
+                    'zh-TW'?: string;
+                    [key: string]: unknown;
+                };
+                [key: string]: unknown;
+            };
+            created_at: string;
+            publication_id: string;
+            published_at: string;
+            published_by: string;
+            revision: number;
+        };
+        navigation?: {
+            config: {
+                consultation?: PersonalizationNavigationConsultation;
+                helpNotice?: {
+                    content?: {
+                        en?: Array<PersonalizationHelpNoticeSpan> | null;
+                        'zh-CN'?: Array<PersonalizationHelpNoticeSpan> | null;
+                        'zh-TW'?: Array<PersonalizationHelpNoticeSpan> | null;
+                    };
+                    enabled: boolean;
+                };
+                nodes?: Array<{
+                    custom?: boolean;
+                    enabled?: boolean;
+                    icon?: string;
+                    id?: string;
+                    kind?: string;
+                    locked?: boolean;
+                    /**
+                     * Optional minimum desktop release including a numeric build, for example 2.0.1-26110404. Only unlocked custom item links may set it. Empty means unrestricted. Compared by numeric product version then build; release labels do not affect ordering. Web clients are unaffected.
+                     */
+                    minDesktopVersion?: string;
+                    name?: string;
+                    nameI18n?: {
+                        en?: string;
+                        'zh-CN'?: string;
+                        'zh-TW'?: string;
+                        [key: string]: unknown;
+                    };
+                    openMode?: string;
+                    parentId?: string | null;
+                    plugin?: {
+                        envVars?: string;
+                        route?: string;
+                        source?: string;
+                        version?: string;
+                        web?: {
+                            key?: string;
+                            kind?: string;
+                            sha256?: string;
+                            sizeBytes?: number;
+                            url?: string;
+                            [key: string]: unknown;
+                        };
+                        webUploadId?: string;
+                        [key: string]: unknown;
+                    };
+                    url?: string;
+                    [key: string]: unknown;
+                }>;
+                userMenu?: {
+                    fixed?: {
+                        balance?: {
+                            visible?: boolean;
+                            [key: string]: unknown;
+                        };
+                        organization?: {
+                            visible?: boolean;
+                            [key: string]: unknown;
+                        };
+                        plan?: {
+                            visible?: boolean;
+                            [key: string]: unknown;
+                        };
+                        preferences?: {
+                            visible?: boolean;
+                            [key: string]: unknown;
+                        };
+                        [key: string]: unknown;
+                    };
+                    items?: Array<PersonalizationNavigationMenuItem>;
+                    [key: string]: unknown;
+                };
+                [key: string]: unknown;
+            };
+            created_at: string;
+            publication_id: string;
+            published_at: string;
+            published_by: string;
+            revision: number;
+        };
+    };
+    updated_at: string | null;
+    updated_by: string | null;
 };
 
 export type PersonalizationPolicyUpdateRequestWritable = {
@@ -6733,7 +10905,7 @@ export type PersonalizationPolicyUpdateRequestWritable = {
     expected_revision: number | null;
     name?: string;
     priority?: number;
-    scope?: PersonalizationPolicyScope;
+    scope?: PersonalizationPolicyScopeOpenApiInput;
     /**
      * Only supplied sections are replaced. Preserve other fields within a submitted section.
      */
@@ -6769,6 +10941,35 @@ export type PersonalizationPolicyUpdateRequestWritable = {
             [key: string]: unknown;
         };
         homepage?: {
+            defaultModel?: {
+                forceDefault: boolean;
+                /**
+                 * All current main model resource IDs in preference order, including disabled entries.
+                 */
+                modelOrder: Array<string>;
+            };
+            defaultWorkbench?: {
+                enabled: boolean;
+                /**
+                 * Required when enabled. When disabled, an explicit target replaces the saved choice and omission preserves it.
+                 */
+                target?: {
+                    contributionId?: string;
+                    displayName?: string;
+                    kind: 'builtin' | 'qwapp';
+                    manifestAppId?: string;
+                    /**
+                     * Required for builtin targets.
+                     */
+                    modeId?: 'general' | 'design' | 'slides' | 'writing';
+                    /**
+                     * Required for qwapp targets.
+                     */
+                    resourceId?: string;
+                    [key: string]: unknown;
+                };
+                [key: string]: unknown;
+            };
             recommendedPrompts?: Array<{
                 category?: string;
                 createdAt?: string;
@@ -6923,15 +11124,18 @@ export type PersonalizationPolicyUpdateRequestWritable = {
             [key: string]: unknown;
         };
     };
+    [key: string]: unknown;
 };
 
 export type PersonalizationPolicyDeleteRequestWritable = {
     expected_revision: number | null;
+    [key: string]: unknown;
 };
 
 export type PublicPolicyUploadInputBodyWritable = {
     bundle_type: 'web';
     size_bytes: number;
+    [key: string]: unknown;
 };
 
 export type PersonalizationWebPluginBundleUploadSessionResponseWritable = {
@@ -6950,6 +11154,7 @@ export type PolicydeliveryListResponseWritable = {
 };
 
 export type PolicydeliveryConfigWritable = {
+    auto_enable?: boolean;
     auto_install: boolean;
     modified_at?: string;
     modified_by?: string;
@@ -6959,9 +11164,84 @@ export type PolicydeliveryConfigWritable = {
 };
 
 export type OpenapifacadePolicyDeliveryWriteWritable = {
-    auto_install: boolean;
-    expected_revision: number;
+    auto_install?: boolean;
+    expected_revision?: number;
     policy_type: 'skill_publish' | 'connector_publish' | 'expert_suite_publish';
+    [key: string]: unknown;
+};
+
+export type OpenapifacadePublicationPoliciesWritable = {
+    items: Array<OpenapifacadePublicationPolicy>;
+    next_cursor: string;
+    system_page_limit: number;
+};
+
+export type OpenapifacadePublicationPolicyInputWritable = {
+    allow_database: boolean;
+    allow_publish: boolean;
+    description?: string;
+    enabled: boolean;
+    name: string;
+    page_limit?: number;
+    priority: number;
+    rules: OpenapifacadePublicationRulesOpenApiInput;
+    scope: OpenapifacadePublicationScopeOpenApiInput;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadePublicationReceiptWritable = {
+    id: string;
+    revision: number;
+};
+
+export type OpenapifacadePublicationPolicyDetailWritable = {
+    access_mode?: string;
+    allow_database: boolean;
+    allow_publish: boolean;
+    description?: string;
+    effective_page_limit: number;
+    enabled: boolean;
+    id: string;
+    is_default: boolean;
+    name: string;
+    page_limit?: number;
+    priority: number;
+    revision: number;
+    rules: OpenapifacadePublicationRules;
+    scope: OpenapifacadePublicationScope;
+    system_page_limit: number;
+};
+
+export type OpenapifacadePublicationPolicyUpdateWritable = {
+    allow_database: boolean;
+    allow_publish: boolean;
+    description?: string;
+    enabled: boolean;
+    expected_revision: number;
+    name: string;
+    page_limit?: number;
+    priority: number;
+    rules: OpenapifacadePublicationRulesOpenApiInput;
+    scope: OpenapifacadePublicationScopeOpenApiInput;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadePublicationMatchWritable = {
+    access_mode?: string;
+    allow_database: boolean;
+    allow_public: boolean;
+    allow_publish: boolean;
+    id: string;
+    is_default: boolean;
+    name: string;
+    page_limit: number;
+    revision: number;
+    rules: OpenapifacadePublicationRules;
+};
+
+export type OpenapifacadePublicationRequestsWritable = {
+    items: Array<OpenapifacadePublicationSummary>;
+    next_cursor: string;
 };
 
 export type OpenapifacadeQuotaBalanceWritable = {
@@ -6987,6 +11267,7 @@ export type OpenapifacadeQuotaPolicyWritable = {
     description?: string;
     id: number;
     is_default: boolean;
+    limits?: OpenapifacadePolicyLimits;
     name: string;
     /**
      * Per-user allowance in whole credits
@@ -6998,24 +11279,60 @@ export type OpenapifacadeQuotaPolicyWritable = {
     updated_at: string;
 };
 
-export type OpenapifacadeQuotaPolicyCreateWritable = {
+export type OpenapifacadeQuotaPolicyCreateWritable = unknown & {
     description?: string;
+    /**
+     * Use domain limits without legacy amount or validity fields. Clear individual overrides using DELETE.
+     */
+    limits?: {
+        byok?: number;
+        official?: number;
+    };
     name: string;
-    per_user_limit: number;
+    per_user_limit?: number;
     priority: number;
-    scopes?: Array<OpenapifacadeQuotaPolicyScope> | null;
+    scopes?: Array<OpenapifacadeQuotaPolicyScopeOpenApiInput> | null;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeQuotaPolicyPatchWritable = {
     description?: string;
+    /**
+     * Use domain limits without legacy amount or validity fields. Clear individual overrides using DELETE.
+     */
+    limits?: {
+        byok?: number;
+        official?: number;
+    };
     name?: string;
     per_user_limit?: number;
     priority?: number;
-    scopes?: Array<OpenapifacadeQuotaPolicyScope>;
+    scopes?: Array<OpenapifacadeQuotaPolicyScopeOpenApiInput>;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeQuotaCalendarWritable = {
+    can_change: boolean;
+    next_change_allowed_at: string | null;
+    next_credit_grant_at?: string;
+    next_reset_at: string | null;
+    period_start: string | null;
+    reset_blocked: boolean;
+    reset_day: number;
+    timezone: string;
+    transition_reset_at: string | null;
+    version: number;
+};
+
+export type OpenapifacadeCalendarChangeWritable = {
+    expected_version: number;
+    reset_day: number;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeUserQuotaBatchRequestWritable = {
     user_ids: Array<string> | null;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeUserQuotaBatchResponseWritable = {
@@ -7027,6 +11344,7 @@ export type OpenapifacadeResourceUploadCreateWritable = {
     resource_type: 'skill' | 'connector' | 'expert_kit';
     size_bytes?: number;
     upload_kind?: 'package' | 'icon';
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeResourceUploadResponseWritable = {
@@ -7054,6 +11372,7 @@ export type OpenapifacadeResourceUploadResponseWritable = {
 export type OpenapifacadeResourceUploadCompleteWritable = {
     sha256: string;
     size_bytes: number;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeSeatRequestListWritable = {
@@ -7086,6 +11405,7 @@ export type OpenapifacadeSensitiveWordLibraryCreateWritable = {
     enabled?: boolean;
     keywords: Array<string> | null;
     name: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeSensitiveWordLibraryResponseWritable = {
@@ -7100,6 +11420,7 @@ export type OpenapifacadeSensitiveWordLibraryResponseWritable = {
 
 export type SensitivewordTestRequestWritable = {
     text: string;
+    [key: string]: unknown;
 };
 
 export type SensitivewordTestResponseWritable = {
@@ -7112,6 +11433,40 @@ export type OpenapifacadeSensitiveWordLibraryUpdateWritable = {
     enabled: boolean | null;
     keywords: Array<string> | null;
     name: string;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeSessionTracePageWritable = {
+    ai_log: OpenapifacadeSessionTraceLog;
+    next_cursor?: number;
+    nodes: Array<OpenapifacadeSessionTraceNode>;
+    otel_trace_id?: string;
+    session_ended_at?: string;
+    session_id: string;
+    session_started_at?: string;
+    turn_ended_at?: string;
+    turn_id: string;
+    turn_started_at?: string;
+    user_id: string;
+};
+
+export type OpenapifacadeSkillPackageDownloadWritable = {
+    /**
+     * Temporary signed URL for the skill ZIP.
+     */
+    download_url: string;
+    /**
+     * Expiration time of the signed URL.
+     */
+    expires_at: string;
+    /**
+     * SHA-256 checksum of the ZIP bytes in hexadecimal.
+     */
+    sha256: string;
+    /**
+     * Size of the ZIP in bytes.
+     */
+    size_bytes: number;
 };
 
 export type OpenapifacadeSkillListWritable = {
@@ -7128,14 +11483,27 @@ export type OpenapifacadeSkillCreateWritable = {
     clients?: Array<string> | null;
     description?: string;
     description_cn?: string;
+    /**
+     * Alias of name_en.
+     */
+    display_name?: string;
+    /**
+     * Alias of name_cn.
+     */
+    display_name_cn?: string;
     icon_upload_id?: string;
     icon_url?: string;
     name: string;
     name_cn?: string;
     name_en?: string;
     status?: 'draft' | 'pending' | 'active';
+    /**
+     * Desktop (qwenwork_pc) and/or web (qwenwork_web). Omit or pass null to use both.
+     */
+    supported_surfaces?: Array<'qwenwork_pc' | 'qwenwork_web'> | null;
     upload_id?: string;
     version?: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeSkillResponseWritable = {
@@ -7143,9 +11511,41 @@ export type OpenapifacadeSkillResponseWritable = {
     created_at: string;
     description: string;
     description_cn?: string;
+    /**
+     * Default marketplace description. Omitted when unset.
+     */
+    description_override?: string;
+    /**
+     * English marketplace description. Omitted when unset.
+     */
+    description_override_en?: string;
+    /**
+     * Alias of name_en.
+     */
+    display_name?: string;
+    /**
+     * Alias of name_cn.
+     */
+    display_name_cn?: string;
+    /**
+     * Custom marketplace name. Omitted when unset.
+     */
+    display_name_override?: string;
+    /**
+     * English marketplace name. Omitted when unset.
+     */
+    display_name_override_en?: string;
     has_package: boolean;
     icon_url?: string;
     id: string;
+    /**
+     * Enterprise market item ID for display updates.
+     */
+    market_item_id?: string;
+    /**
+     * Current market item revision. Use as expected_revision for display updates.
+     */
+    market_item_revision?: number;
     name: string;
     name_cn?: string;
     name_en?: string;
@@ -7154,6 +11554,10 @@ export type OpenapifacadeSkillResponseWritable = {
     revision: number;
     source_type?: 'official';
     status: string;
+    /**
+     * Configured surfaces: qwenwork_pc (desktop) and/or qwenwork_web (web).
+     */
+    supported_surfaces?: Array<string> | null;
     updated_at: string;
     version?: string;
 };
@@ -7164,15 +11568,135 @@ export type OpenapifacadeSkillUpdateWritable = {
     clients?: Array<string> | null;
     description?: string;
     description_cn?: string;
+    /**
+     * Alias of name_en.
+     */
+    display_name?: string;
+    /**
+     * Alias of name_cn.
+     */
+    display_name_cn?: string;
     expected_market_item_revision?: number;
     expected_revision?: number;
+    force_upgrade?: boolean;
     icon_upload_id?: string;
     icon_url?: string;
     name_cn?: string;
     name_en?: string;
     status?: 'draft' | 'pending' | 'active' | 'inactive' | 'rejected' | 'deleting';
+    /**
+     * Desktop (qwenwork_pc) and/or web (qwenwork_web). Omit or pass null to keep the current selection.
+     */
+    supported_surfaces?: Array<'qwenwork_pc' | 'qwenwork_web'> | null;
+    upgrade_notes?: string;
     upload_id?: string;
     version?: string;
+    [key: string]: unknown;
+};
+
+export type SpacePoliciesWritable = {
+    items: Array<SpacePolicyWritable>;
+    system_default?: SpaceEffectivePolicyWritable;
+};
+
+export type SpacePolicyWritable = {
+    all_users: boolean;
+    allow_create: boolean;
+    creator_limit: number;
+    desktop_enabled?: boolean | null;
+    enabled: boolean;
+    exclude: SpaceSubjectsOpenApiInput;
+    id: string;
+    include: SpaceSubjectsOpenApiInput;
+    name: string;
+    priority: number;
+    revision: number;
+    space_enabled: boolean;
+    web_enabled?: boolean | null;
+    [key: string]: unknown;
+};
+
+export type SpaceEffectivePolicyWritable = {
+    allow_create: boolean;
+    creator_limit: number;
+    desktop_enabled: boolean;
+    policy_id: string | null;
+    space_enabled: boolean;
+    web_enabled: boolean;
+};
+
+export type OpenapispaceBusinessErrorWritable = {
+    /**
+     * Stable business error code
+     */
+    code?: string;
+    /**
+     * Human-readable error description
+     */
+    detail: string;
+    /**
+     * Structured validation context
+     */
+    details?: OpenapiErrorDetails;
+    /**
+     * Stable HTTP error type
+     */
+    error: string;
+    /**
+     * Correlation ID when available.
+     */
+    request_id?: string;
+};
+
+export type SpaceOrganizationSpacesWritable = {
+    items: Array<SpaceOrganizationSpace>;
+    total: number;
+};
+
+export type SpaceCreateRequestWritable = {
+    background_color?: string;
+    description?: string;
+    digital_employee_icon?: string;
+    digital_employee_name?: string;
+    employee_id: string;
+    files?: Array<SpaceFileOpenApiInput> | null;
+    icon?: string;
+    member_ids?: Array<string> | null;
+    title: string;
+    [key: string]: unknown;
+};
+
+export type SpaceCreatedWritable = {
+    employee_id: string;
+    files: Array<SpaceFileReceipt>;
+    space_id: string;
+};
+
+export type OpenapispaceCreationErrorWritable = {
+    /**
+     * Stable business error code
+     */
+    code?: string;
+    /**
+     * Human-readable error description
+     */
+    detail: string;
+    /**
+     * Structured validation context
+     */
+    details?: OpenapiErrorDetails;
+    /**
+     * Stable HTTP error type
+     */
+    error: string;
+    /**
+     * Confirmed progress when file import fails after space creation. Retry the original key and entire body; a failed file may already have been stored.
+     */
+    partial_result?: SpaceMaterialProgress;
+    /**
+     * Correlation ID when available.
+     */
+    request_id?: string;
 };
 
 export type OpenapifacadeTrustedDevicePolicyListWritable = {
@@ -7211,12 +11735,14 @@ export type OpenapifacadeTrustedDevicePolicyCreateWritable = {
     name: string;
     priority: number;
     scope_type: 'all' | 'specified';
-    subjects: Array<OpenapifacadeScopeSubject> | null;
+    subjects: Array<OpenapifacadeScopeSubjectOpenApiInput> | null;
     validation_enabled: boolean;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeTrustedDevicePolicyEvaluationWritable = {
     user_id: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeTrustedDevicePolicyEvaluationResponseWritable = {
@@ -7231,9 +11757,10 @@ export type OpenapifacadeTrustedDevicePolicyUpdateWritable = {
     name: string;
     priority: number | null;
     scope_type: 'all' | 'specified';
-    subjects: Array<OpenapifacadeScopeSubject> | null;
+    subjects: Array<OpenapifacadeScopeSubjectOpenApiInput> | null;
     validation_enabled: boolean;
     version: number;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeTrustedDeviceTrustRequestListResponseWritable = {
@@ -7248,6 +11775,7 @@ export type OpenapifacadeTrustedDeviceTrustRequestReviewWritable = {
     comment?: string;
     ids: Array<string> | null;
     status: 'approved' | 'rejected';
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeTrustedDeviceTrustRequestReviewResponseWritable = {
@@ -7302,12 +11830,14 @@ export type OpenapifacadeTrustedDeviceCreateWritable = {
     model?: string;
     operating_system?: string;
     serial_number?: string | null;
-    trusted: boolean;
+    trusted?: boolean;
     user_id: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeTrustedDeviceBatchDeleteRequestWritable = {
     ids: Array<string> | null;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeTrustedDeviceBatchDeleteResponseWritable = {
@@ -7323,8 +11853,9 @@ export type OpenapifacadeTrustedDeviceImportResponseWritable = {
 };
 
 export type OpenapifacadeTrustedDeviceTrustedStateUpdateWritable = {
-    trusted: boolean;
+    trusted?: boolean;
     version: number;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeUserGroupListWritable = {
@@ -7337,8 +11868,9 @@ export type OpenapifacadeUserGroupListWritable = {
 
 export type OpenapifacadeUserGroupWriteWritable = {
     description?: string;
-    members: Array<OpenapifacadeUserGroupMember> | null;
+    members?: Array<OpenapifacadeUserGroupMemberOpenApiInput> | null;
     name: string;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeUserGroupMutationWritable = {
@@ -7360,11 +11892,18 @@ export type OpenapifacadeClientLogUserListResponseWritable = {
 };
 
 export type OpenapifacadeClientLogUserDetailResponseWritable = {
+    /**
+     * True only when the user cancelled a collaboration operation. Omitted otherwise.
+     */
+    cancelled?: boolean;
     data?: OpenapifacadeClientLogUserData;
     event_description: string;
     event_id: string;
     event_time: string;
     event_type: string;
+    /**
+     * A cancelled collaboration operation did not succeed and returns failure with cancelled set to true.
+     */
     result: 'success' | 'failure';
     session_id?: string | null;
     source: string;
@@ -7375,13 +11914,14 @@ export type OpenapifacadeClientLogUserDetailResponseWritable = {
 };
 
 export type OpenapifacadeUserListWritable = {
-    items: Array<OpenapifacadeUserWritable> | null;
+    items: Array<OpenapifacadeUserListItemWritable> | null;
+    last_used_at_status?: 'available' | 'unavailable';
     page: number;
     page_size: number;
     total: number;
 };
 
-export type OpenapifacadeUserWritable = {
+export type OpenapifacadeUserListItemWritable = {
     account?: string;
     created_at: string;
     credential: OpenapifacadeUserCredential;
@@ -7394,6 +11934,7 @@ export type OpenapifacadeUserWritable = {
     email_domain_valid: boolean;
     job_number?: string;
     last_active_at?: string;
+    last_used_at?: string | null;
     name: string;
     nick_name: string;
     phone?: string;
@@ -7437,6 +11978,36 @@ export type OpenapifacadeUserCreateWritable = {
      * Optional organization-scoped external identity. Trimmed before validation; case-sensitive. Omitted, null or blank creates no binding.
      */
     third_party_user_id?: string | null;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeUserWritable = {
+    account?: string;
+    created_at: string;
+    credential: OpenapifacadeUserCredential;
+    department_ids: Array<string> | null;
+    /**
+     * Department assignments, including the primary assignment.
+     */
+    departments: Array<OpenapifacadeUserDepartment>;
+    email?: string;
+    email_domain_valid: boolean;
+    job_number?: string;
+    last_active_at?: string;
+    name: string;
+    nick_name: string;
+    phone?: string;
+    phone_number_masked?: string;
+    qid: string;
+    seat_status: 'assigned' | 'unassigned';
+    source: 'manual' | 'directory-sync';
+    status: 'pending' | 'active' | 'disabled';
+    sync_management?: OpenapifacadeUserSyncManagement;
+    /**
+     * External user identifier; empty when not configured.
+     */
+    third_party_user_id: string;
+    updated_at: string;
 };
 
 export type OpenapifacadeUserPatchWritable = {
@@ -7454,14 +12025,66 @@ export type OpenapifacadeUserPatchWritable = {
      * Bind an unbound user or repeat the current identity. Omitted or null preserves the latest binding. Blank values are rejected; changing an existing binding returns 409.
      */
     third_party_user_id?: string | null;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeUserSeatUpdateWritable = {
     authorized: boolean;
+    [key: string]: unknown;
 };
 
 export type OpenapifacadeUserStatusUpdateWritable = {
     enabled: boolean;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeWebPolicyListWritable = {
+    groups: Array<OpenapifacadeWebPolicyGroup> | null;
+    revision: number;
+};
+
+export type OpenapifacadeWebPolicyCreateWritable = {
+    allowed: boolean | null;
+    enabled: boolean | null;
+    expected_revision: number | null;
+    name: string;
+    priority: number;
+    scope: OpenapifacadeWebPolicyScopeOpenApiInput;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeWebPolicyResponseWritable = {
+    group: OpenapifacadeWebPolicyGroup;
+    revision: number;
+};
+
+export type OpenapifacadeWebPolicyMatchRequestWritable = {
+    user_id: string;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeWebPolicyMatchWritable = {
+    allowed: boolean;
+    group_id: string;
+    name: string;
+    priority: number;
+    reason: 'allowed' | 'account_unavailable' | 'web_access_disabled' | 'web_access_policy_denied';
+    revision: number;
+};
+
+export type OpenapifacadeWebPolicyWriteWritable = {
+    allowed?: boolean;
+    enabled?: boolean;
+    expected_revision: number | null;
+    name?: string;
+    priority?: number;
+    scope?: OpenapifacadeWebPolicyScopeOpenApiInput;
+    [key: string]: unknown;
+};
+
+export type OpenapifacadeWebPolicyDeleteWritable = {
+    expected_revision: number | null;
+    [key: string]: unknown;
 };
 
 export type OpenApiListAdminMenuPermissionsData = {
@@ -7535,7 +12158,7 @@ export type OpenApiListAdminRolesResponses = {
 export type OpenApiListAdminRolesResponse = OpenApiListAdminRolesResponses[keyof OpenApiListAdminRolesResponses];
 
 export type OpenApiCreateAdminRoleData = {
-    body: OpenapifacadeAdminRoleWriteWritable;
+    body: OpenapifacadeAdminRoleCreateWritable;
     headers: {
         'Idempotency-Key': string;
     };
@@ -7605,6 +12228,41 @@ export type OpenApiDeleteAdminRoleResponses = {
 
 export type OpenApiDeleteAdminRoleResponse = OpenApiDeleteAdminRoleResponses[keyof OpenApiDeleteAdminRoleResponses];
 
+export type OpenApiGetAdminRoleData = {
+    body?: never;
+    path: {
+        roleId: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/admin-roles/{roleId}';
+};
+
+export type OpenApiGetAdminRoleErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiGetAdminRoleError = OpenApiGetAdminRoleErrors[keyof OpenApiGetAdminRoleErrors];
+
+export type OpenApiGetAdminRoleResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeAdminRoleDetail;
+};
+
+export type OpenApiGetAdminRoleResponse = OpenApiGetAdminRoleResponses[keyof OpenApiGetAdminRoleResponses];
+
 export type OpenApiUpdateAdminRoleData = {
     body: OpenapifacadeAdminRoleWriteWritable;
     path: {
@@ -7639,6 +12297,154 @@ export type OpenApiUpdateAdminRoleResponses = {
 };
 
 export type OpenApiUpdateAdminRoleResponse = OpenApiUpdateAdminRoleResponses[keyof OpenApiUpdateAdminRoleResponses];
+
+export type OpenApiListAdminRoleMembersData = {
+    body?: never;
+    path: {
+        roleId: string;
+    };
+    query?: {
+        page?: number;
+        page_size?: number;
+        search?: string;
+    };
+    url: '/api/openapi/v1/admin-roles/{roleId}/members';
+};
+
+export type OpenApiListAdminRoleMembersErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiListAdminRoleMembersError = OpenApiListAdminRoleMembersErrors[keyof OpenApiListAdminRoleMembersErrors];
+
+export type OpenApiListAdminRoleMembersResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeAdminRolePeople;
+};
+
+export type OpenApiListAdminRoleMembersResponse = OpenApiListAdminRoleMembersResponses[keyof OpenApiListAdminRoleMembersResponses];
+
+export type OpenApiGetAdminRolePermissionsData = {
+    body?: never;
+    path: {
+        roleId: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/admin-roles/{roleId}/permissions';
+};
+
+export type OpenApiGetAdminRolePermissionsErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiGetAdminRolePermissionsError = OpenApiGetAdminRolePermissionsErrors[keyof OpenApiGetAdminRolePermissionsErrors];
+
+export type OpenApiGetAdminRolePermissionsResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeAdminRolePermissions;
+};
+
+export type OpenApiGetAdminRolePermissionsResponse = OpenApiGetAdminRolePermissionsResponses[keyof OpenApiGetAdminRolePermissionsResponses];
+
+export type OpenApiGetAdminRoleUserScopeData = {
+    body?: never;
+    path: {
+        roleId: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/admin-roles/{roleId}/user-scope';
+};
+
+export type OpenApiGetAdminRoleUserScopeErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiGetAdminRoleUserScopeError = OpenApiGetAdminRoleUserScopeErrors[keyof OpenApiGetAdminRoleUserScopeErrors];
+
+export type OpenApiGetAdminRoleUserScopeResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeAdminRoleUserScope;
+};
+
+export type OpenApiGetAdminRoleUserScopeResponse = OpenApiGetAdminRoleUserScopeResponses[keyof OpenApiGetAdminRoleUserScopeResponses];
+
+export type OpenApiListAdminRoleScopeUsersData = {
+    body?: never;
+    path: {
+        roleId: string;
+    };
+    query?: {
+        page?: number;
+        page_size?: number;
+        search?: string;
+    };
+    url: '/api/openapi/v1/admin-roles/{roleId}/user-scope/users';
+};
+
+export type OpenApiListAdminRoleScopeUsersErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiListAdminRoleScopeUsersError = OpenApiListAdminRoleScopeUsersErrors[keyof OpenApiListAdminRoleScopeUsersErrors];
+
+export type OpenApiListAdminRoleScopeUsersResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeAdminRolePeople;
+};
+
+export type OpenApiListAdminRoleScopeUsersResponse = OpenApiListAdminRoleScopeUsersResponses[keyof OpenApiListAdminRoleScopeUsersResponses];
 
 export type OpenApiListAiLogsData = {
     body?: never;
@@ -8739,14 +13545,180 @@ export type OpenApiUpdateConnectorPolicyResponses = {
 
 export type OpenApiUpdateConnectorPolicyResponse = OpenApiUpdateConnectorPolicyResponses[keyof OpenApiUpdateConnectorPolicyResponses];
 
+export type OpenApiListConnectorUploadReviewsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        page?: number;
+        page_size?: number;
+        /**
+         * Case-insensitive search over resource names, version, category, submitter and reviewer identities.
+         */
+        keyword?: string;
+        /**
+         * Omit for all states. total_rows counts matching create and upgrade submissions.
+         */
+        status?: 'pending' | 'approved' | 'rejected' | 'cancelled';
+    };
+    url: '/api/openapi/v1/connector-upload-reviews';
+};
+
+export type OpenApiListConnectorUploadReviewsErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiListConnectorUploadReviewsError = OpenApiListConnectorUploadReviewsErrors[keyof OpenApiListConnectorUploadReviewsErrors];
+
+export type OpenApiListConnectorUploadReviewsResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeConnectorReviewList;
+};
+
+export type OpenApiListConnectorUploadReviewsResponse = OpenApiListConnectorUploadReviewsResponses[keyof OpenApiListConnectorUploadReviewsResponses];
+
+export type OpenApiGetConnectorUploadReviewData = {
+    body?: never;
+    path: {
+        reviewId: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/connector-upload-reviews/{reviewId}';
+};
+
+export type OpenApiGetConnectorUploadReviewErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiGetConnectorUploadReviewError = OpenApiGetConnectorUploadReviewErrors[keyof OpenApiGetConnectorUploadReviewErrors];
+
+export type OpenApiGetConnectorUploadReviewResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeConnectorReviewResponse;
+};
+
+export type OpenApiGetConnectorUploadReviewResponse = OpenApiGetConnectorUploadReviewResponses[keyof OpenApiGetConnectorUploadReviewResponses];
+
+export type OpenApiDownloadConnectorUploadReviewPackageData = {
+    body?: never;
+    path: {
+        reviewId: string;
+        /**
+         * Artifact ID from the pending connector review snapshot.
+         */
+        artifactId: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/connector-upload-reviews/{reviewId}/artifacts/{artifactId}/download';
+};
+
+export type OpenApiDownloadConnectorUploadReviewPackageErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiDownloadConnectorUploadReviewPackageError = OpenApiDownloadConnectorUploadReviewPackageErrors[keyof OpenApiDownloadConnectorUploadReviewPackageErrors];
+
+export type OpenApiDownloadConnectorUploadReviewPackageResponses = {
+    /**
+     * Original submitted file
+     */
+    200: Blob | File;
+};
+
+export type OpenApiDownloadConnectorUploadReviewPackageResponse = OpenApiDownloadConnectorUploadReviewPackageResponses[keyof OpenApiDownloadConnectorUploadReviewPackageResponses];
+
+export type OpenApiDecideConnectorUploadReviewData = {
+    body: OpenapifacadeConnectorReviewDecisionWritable;
+    headers: {
+        'Idempotency-Key': string;
+    };
+    path: {
+        reviewId: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/connector-upload-reviews/{reviewId}/decision';
+};
+
+export type OpenApiDecideConnectorUploadReviewErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiDecideConnectorUploadReviewError = OpenApiDecideConnectorUploadReviewErrors[keyof OpenApiDecideConnectorUploadReviewErrors];
+
+export type OpenApiDecideConnectorUploadReviewResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeConnectorReviewResult;
+};
+
+export type OpenApiDecideConnectorUploadReviewResponse = OpenApiDecideConnectorUploadReviewResponses[keyof OpenApiDecideConnectorUploadReviewResponses];
+
 export type OpenApiListConnectorsData = {
     body?: never;
     path?: never;
     query?: {
+        /**
+         * Include local program connectors for marketplace display management. Disabled by default.
+         */
+        include_programs?: boolean;
+        shared_credential?: boolean;
+        /**
+         * Include built-in connectors. Disabled by default. Market membership and category filters exclude built-ins.
+         */
+        include_builtin?: boolean;
         keyword?: string;
         status?: 'draft' | 'pending' | 'active' | 'inactive' | 'rejected' | 'deleting';
         origin?: 'all' | 'org' | 'public';
         category_id?: string;
+        market_enabled?: boolean;
         page?: number;
         page_size?: number;
     };
@@ -8785,7 +13757,9 @@ export type OpenApiCreateConnectorData = {
         'Idempotency-Key': string;
     };
     path?: never;
-    query?: never;
+    query?: {
+        shared_credential?: boolean;
+    };
     url: '/api/openapi/v1/connectors';
 };
 
@@ -8854,10 +13828,15 @@ export type OpenApiDeleteConnectorResponse = OpenApiDeleteConnectorResponses[key
 
 export type OpenApiUpdateConnectorData = {
     body: OpenapifacadeConnectorUpdateWritable;
+    headers?: {
+        'Idempotency-Key'?: string;
+    };
     path: {
         resourceId: string;
     };
-    query?: never;
+    query?: {
+        shared_credential?: boolean;
+    };
     url: '/api/openapi/v1/connectors/{resourceId}';
 };
 
@@ -9646,6 +14625,783 @@ export type OpenApiSetEnvironmentSystemEnabledResponses = {
 
 export type OpenApiSetEnvironmentSystemEnabledResponse = OpenApiSetEnvironmentSystemEnabledResponses[keyof OpenApiSetEnvironmentSystemEnabledResponses];
 
+export type OpenApiListManagedEnvironmentsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        page?: string;
+        limit?: number;
+        include_archived?: boolean;
+    };
+    url: '/api/openapi/v1/environments';
+};
+
+export type OpenApiListManagedEnvironmentsErrors = {
+    /**
+     * Request rejected (400)
+     */
+    400: OpenapiErrorResponse;
+    /**
+     * Request rejected (401)
+     */
+    401: OpenapiErrorResponse;
+    /**
+     * Request rejected (403)
+     */
+    403: OpenapiErrorResponse;
+    /**
+     * Request rejected (404)
+     */
+    404: OpenapiErrorResponse;
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiListManagedEnvironmentsError = OpenApiListManagedEnvironmentsErrors[keyof OpenApiListManagedEnvironmentsErrors];
+
+export type OpenApiListManagedEnvironmentsResponses = {
+    /**
+     * OK
+     */
+    200: ManagedresourceOpenEnvironmentPage;
+};
+
+export type OpenApiListManagedEnvironmentsResponse = OpenApiListManagedEnvironmentsResponses[keyof OpenApiListManagedEnvironmentsResponses];
+
+export type OpenApiCreateManagedEnvironmentData = {
+    body: OpenapienvCreateInputWritable;
+    headers?: {
+        'Idempotency-Key'?: string;
+    };
+    path?: never;
+    query?: {
+        mode?: 'auto' | 'draft';
+    };
+    url: '/api/openapi/v1/environments';
+};
+
+export type OpenApiCreateManagedEnvironmentErrors = {
+    /**
+     * Request rejected (400)
+     */
+    400: OpenapiErrorResponse;
+    /**
+     * Request rejected (401)
+     */
+    401: OpenapiErrorResponse;
+    /**
+     * Request rejected (403)
+     */
+    403: OpenapiErrorResponse;
+    /**
+     * Request rejected (404)
+     */
+    404: OpenapiErrorResponse;
+    /**
+     * Request rejected (409)
+     */
+    409: OpenapiErrorResponse;
+    /**
+     * Request rejected (415)
+     */
+    415: OpenapiErrorResponse;
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiCreateManagedEnvironmentError = OpenApiCreateManagedEnvironmentErrors[keyof OpenApiCreateManagedEnvironmentErrors];
+
+export type OpenApiCreateManagedEnvironmentResponses = {
+    /**
+     * OK
+     */
+    200: ManagedresourceOpenEnvironment;
+    /**
+     * Saved an unpublished draft
+     */
+    201: ManagedresourceOpenEnvironmentDraftReceipt;
+};
+
+export type OpenApiCreateManagedEnvironmentResponse = OpenApiCreateManagedEnvironmentResponses[keyof OpenApiCreateManagedEnvironmentResponses];
+
+export type OpenApiListManagedEnvironmentChoicesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        page?: string;
+        limit?: number;
+    };
+    url: '/api/openapi/v1/environments/choices';
+};
+
+export type OpenApiListManagedEnvironmentChoicesErrors = {
+    /**
+     * Request rejected (400)
+     */
+    400: OpenapiErrorResponse;
+    /**
+     * Request rejected (401)
+     */
+    401: OpenapiErrorResponse;
+    /**
+     * Request rejected (403)
+     */
+    403: OpenapiErrorResponse;
+    /**
+     * Request rejected (404)
+     */
+    404: OpenapiErrorResponse;
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiListManagedEnvironmentChoicesError = OpenApiListManagedEnvironmentChoicesErrors[keyof OpenApiListManagedEnvironmentChoicesErrors];
+
+export type OpenApiListManagedEnvironmentChoicesResponses = {
+    /**
+     * OK
+     */
+    200: ManagedresourceOpenChoicePage;
+};
+
+export type OpenApiListManagedEnvironmentChoicesResponse = OpenApiListManagedEnvironmentChoicesResponses[keyof OpenApiListManagedEnvironmentChoicesResponses];
+
+export type OpenApiGetManagedEnvironmentData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/environments/{id}';
+};
+
+export type OpenApiGetManagedEnvironmentErrors = {
+    /**
+     * Request rejected (400)
+     */
+    400: OpenapiErrorResponse;
+    /**
+     * Request rejected (401)
+     */
+    401: OpenapiErrorResponse;
+    /**
+     * Request rejected (403)
+     */
+    403: OpenapiErrorResponse;
+    /**
+     * Request rejected (404)
+     */
+    404: OpenapiErrorResponse;
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiGetManagedEnvironmentError = OpenApiGetManagedEnvironmentErrors[keyof OpenApiGetManagedEnvironmentErrors];
+
+export type OpenApiGetManagedEnvironmentResponses = {
+    /**
+     * OK
+     */
+    200: ManagedresourceOpenEnvironment;
+};
+
+export type OpenApiGetManagedEnvironmentResponse = OpenApiGetManagedEnvironmentResponses[keyof OpenApiGetManagedEnvironmentResponses];
+
+export type OpenApiUpdateManagedEnvironmentData = {
+    body: OpenapienvUpdateInputWritable;
+    headers?: {
+        'If-Match'?: string;
+    };
+    path: {
+        id: string;
+    };
+    query?: {
+        mode?: 'auto' | 'draft';
+        generation?: number;
+    };
+    url: '/api/openapi/v1/environments/{id}';
+};
+
+export type OpenApiUpdateManagedEnvironmentErrors = {
+    /**
+     * Request rejected (400)
+     */
+    400: OpenapiErrorResponse;
+    /**
+     * Request rejected (401)
+     */
+    401: OpenapiErrorResponse;
+    /**
+     * Request rejected (403)
+     */
+    403: OpenapiErrorResponse;
+    /**
+     * Request rejected (404)
+     */
+    404: OpenapiErrorResponse;
+    /**
+     * Request rejected (409)
+     */
+    409: OpenapiErrorResponse;
+    /**
+     * Request rejected (412)
+     */
+    412: OpenapiErrorResponse;
+    /**
+     * Request rejected (415)
+     */
+    415: OpenapiErrorResponse;
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiUpdateManagedEnvironmentError = OpenApiUpdateManagedEnvironmentErrors[keyof OpenApiUpdateManagedEnvironmentErrors];
+
+export type OpenApiUpdateManagedEnvironmentResponses = {
+    /**
+     * OK
+     */
+    200: ManagedresourceOpenEnvironment;
+    /**
+     * Saved an unpublished draft
+     */
+    201: ManagedresourceOpenEnvironmentDraftReceipt;
+};
+
+export type OpenApiUpdateManagedEnvironmentResponse = OpenApiUpdateManagedEnvironmentResponses[keyof OpenApiUpdateManagedEnvironmentResponses];
+
+export type OpenApiArchiveManagedEnvironmentData = {
+    body?: never;
+    headers?: {
+        'If-Match'?: string;
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/environments/{id}/archive';
+};
+
+export type OpenApiArchiveManagedEnvironmentErrors = {
+    /**
+     * Request rejected (400)
+     */
+    400: OpenapiErrorResponse;
+    /**
+     * Request rejected (401)
+     */
+    401: OpenapiErrorResponse;
+    /**
+     * Request rejected (403)
+     */
+    403: OpenapiErrorResponse;
+    /**
+     * Request rejected (404)
+     */
+    404: OpenapiErrorResponse;
+    /**
+     * Request rejected (409)
+     */
+    409: OpenapiErrorResponse;
+    /**
+     * Request rejected (412)
+     */
+    412: OpenapiErrorResponse;
+    /**
+     * Request rejected (415)
+     */
+    415: OpenapiErrorResponse;
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiArchiveManagedEnvironmentError = OpenApiArchiveManagedEnvironmentErrors[keyof OpenApiArchiveManagedEnvironmentErrors];
+
+export type OpenApiArchiveManagedEnvironmentResponses = {
+    /**
+     * OK
+     */
+    200: ManagedresourceOpenEnvironment;
+};
+
+export type OpenApiArchiveManagedEnvironmentResponse = OpenApiArchiveManagedEnvironmentResponses[keyof OpenApiArchiveManagedEnvironmentResponses];
+
+export type OpenApiListEnvironmentArchivesData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: {
+        view?: 'published' | 'draft';
+        revision?: number;
+    };
+    url: '/api/openapi/v1/environments/{id}/archives';
+};
+
+export type OpenApiListEnvironmentArchivesErrors = {
+    /**
+     * Request rejected (400)
+     */
+    400: OpenapiErrorResponse;
+    /**
+     * Request rejected (401)
+     */
+    401: OpenapiErrorResponse;
+    /**
+     * Request rejected (403)
+     */
+    403: OpenapiErrorResponse;
+    /**
+     * Request rejected (404)
+     */
+    404: OpenapiErrorResponse;
+    /**
+     * Request rejected (409)
+     */
+    409: OpenapiErrorResponse;
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiListEnvironmentArchivesError = OpenApiListEnvironmentArchivesErrors[keyof OpenApiListEnvironmentArchivesErrors];
+
+export type OpenApiListEnvironmentArchivesResponses = {
+    /**
+     * OK
+     */
+    200: ManagedresourceOpenArchiveList;
+};
+
+export type OpenApiListEnvironmentArchivesResponse = OpenApiListEnvironmentArchivesResponses[keyof OpenApiListEnvironmentArchivesResponses];
+
+export type OpenApiUploadEnvironmentArchiveData = {
+    body: {
+        /**
+         * Repeated ZIP files, up to 100 MiB each
+         */
+        files?: Array<Blob | File>;
+        generation: number;
+        /**
+         * Ordered SHA-256 list, sent as one JSON part
+         */
+        retain: Array<string>;
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/environments/{id}/archives';
+};
+
+export type OpenApiUploadEnvironmentArchiveErrors = {
+    /**
+     * Request rejected (400)
+     */
+    400: OpenapiErrorResponse;
+    /**
+     * Request rejected (401)
+     */
+    401: OpenapiErrorResponse;
+    /**
+     * Request rejected (403)
+     */
+    403: OpenapiErrorResponse;
+    /**
+     * Request rejected (404)
+     */
+    404: OpenapiErrorResponse;
+    /**
+     * Request rejected (409)
+     */
+    409: OpenapiErrorResponse;
+    /**
+     * Request rejected (413)
+     */
+    413: OpenapiErrorResponse;
+    /**
+     * Request rejected (415)
+     */
+    415: OpenapiErrorResponse;
+    /**
+     * Request rejected (422)
+     */
+    422: OpenapiErrorResponse;
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiUploadEnvironmentArchiveError = OpenApiUploadEnvironmentArchiveErrors[keyof OpenApiUploadEnvironmentArchiveErrors];
+
+export type OpenApiUploadEnvironmentArchiveResponses = {
+    /**
+     * OK
+     */
+    200: ManagedresourceOpenArchiveList;
+};
+
+export type OpenApiUploadEnvironmentArchiveResponse = OpenApiUploadEnvironmentArchiveResponses[keyof OpenApiUploadEnvironmentArchiveResponses];
+
+export type OpenApiPublishEnvironmentData = {
+    body: ManagedresourceOpenPublishInputWritable;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/environments/{id}/publish';
+};
+
+export type OpenApiPublishEnvironmentErrors = {
+    /**
+     * Request rejected (400)
+     */
+    400: OpenapiErrorResponse;
+    /**
+     * Request rejected (401)
+     */
+    401: OpenapiErrorResponse;
+    /**
+     * Request rejected (403)
+     */
+    403: OpenapiErrorResponse;
+    /**
+     * Request rejected (404)
+     */
+    404: OpenapiErrorResponse;
+    /**
+     * Request rejected (409)
+     */
+    409: OpenapiErrorResponse;
+    /**
+     * Request rejected (415)
+     */
+    415: OpenapiErrorResponse;
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiPublishEnvironmentError = OpenApiPublishEnvironmentErrors[keyof OpenApiPublishEnvironmentErrors];
+
+export type OpenApiPublishEnvironmentResponses = {
+    /**
+     * OK
+     */
+    200: ManagedresourceOpenEnvironment;
+};
+
+export type OpenApiPublishEnvironmentResponse = OpenApiPublishEnvironmentResponses[keyof OpenApiPublishEnvironmentResponses];
+
+export type OpenApiGetEnvironmentVerificationData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: {
+        generation?: number;
+    };
+    url: '/api/openapi/v1/environments/{id}/verification';
+};
+
+export type OpenApiGetEnvironmentVerificationErrors = {
+    /**
+     * Request rejected (400)
+     */
+    400: OpenapiErrorResponse;
+    /**
+     * Request rejected (401)
+     */
+    401: OpenapiErrorResponse;
+    /**
+     * Request rejected (403)
+     */
+    403: OpenapiErrorResponse;
+    /**
+     * Request rejected (404)
+     */
+    404: OpenapiErrorResponse;
+    /**
+     * Request rejected (409)
+     */
+    409: OpenapiErrorResponse;
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiGetEnvironmentVerificationError = OpenApiGetEnvironmentVerificationErrors[keyof OpenApiGetEnvironmentVerificationErrors];
+
+export type OpenApiGetEnvironmentVerificationResponses = {
+    /**
+     * OK
+     */
+    200: ManagedresourceOpenVerification;
+};
+
+export type OpenApiGetEnvironmentVerificationResponse = OpenApiGetEnvironmentVerificationResponses[keyof OpenApiGetEnvironmentVerificationResponses];
+
+export type OpenApiVerifyEnvironmentData = {
+    body: ManagedresourceOpenVerifyInputWritable;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/environments/{id}/verify';
+};
+
+export type OpenApiVerifyEnvironmentErrors = {
+    /**
+     * Request rejected (400)
+     */
+    400: OpenapiErrorResponse;
+    /**
+     * Request rejected (401)
+     */
+    401: OpenapiErrorResponse;
+    /**
+     * Request rejected (403)
+     */
+    403: OpenapiErrorResponse;
+    /**
+     * Request rejected (404)
+     */
+    404: OpenapiErrorResponse;
+    /**
+     * Request rejected (409)
+     */
+    409: OpenapiErrorResponse;
+    /**
+     * Request rejected (415)
+     */
+    415: OpenapiErrorResponse;
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiVerifyEnvironmentError = OpenApiVerifyEnvironmentErrors[keyof OpenApiVerifyEnvironmentErrors];
+
+export type OpenApiVerifyEnvironmentResponses = {
+    /**
+     * Accepted
+     */
+    202: ManagedresourceOpenVerification;
+};
+
+export type OpenApiVerifyEnvironmentResponse = OpenApiVerifyEnvironmentResponses[keyof OpenApiVerifyEnvironmentResponses];
+
+export type OpenApiListManagedEnvironmentVersionsData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: {
+        page?: string;
+        limit?: number;
+    };
+    url: '/api/openapi/v1/environments/{id}/versions';
+};
+
+export type OpenApiListManagedEnvironmentVersionsErrors = {
+    /**
+     * Request rejected (400)
+     */
+    400: OpenapiErrorResponse;
+    /**
+     * Request rejected (401)
+     */
+    401: OpenapiErrorResponse;
+    /**
+     * Request rejected (403)
+     */
+    403: OpenapiErrorResponse;
+    /**
+     * Request rejected (404)
+     */
+    404: OpenapiErrorResponse;
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiListManagedEnvironmentVersionsError = OpenApiListManagedEnvironmentVersionsErrors[keyof OpenApiListManagedEnvironmentVersionsErrors];
+
+export type OpenApiListManagedEnvironmentVersionsResponses = {
+    /**
+     * OK
+     */
+    200: ManagedresourceOpenVersionPage;
+};
+
+export type OpenApiListManagedEnvironmentVersionsResponse = OpenApiListManagedEnvironmentVersionsResponses[keyof OpenApiListManagedEnvironmentVersionsResponses];
+
+export type OpenApiGetManagedEnvironmentVersionData = {
+    body?: never;
+    path: {
+        id: string;
+        revision: number;
+    };
+    query?: never;
+    url: '/api/openapi/v1/environments/{id}/versions/{revision}';
+};
+
+export type OpenApiGetManagedEnvironmentVersionErrors = {
+    /**
+     * Request rejected (400)
+     */
+    400: OpenapiErrorResponse;
+    /**
+     * Request rejected (401)
+     */
+    401: OpenapiErrorResponse;
+    /**
+     * Request rejected (403)
+     */
+    403: OpenapiErrorResponse;
+    /**
+     * Request rejected (404)
+     */
+    404: OpenapiErrorResponse;
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiGetManagedEnvironmentVersionError = OpenApiGetManagedEnvironmentVersionErrors[keyof OpenApiGetManagedEnvironmentVersionErrors];
+
+export type OpenApiGetManagedEnvironmentVersionResponses = {
+    /**
+     * OK
+     */
+    200: ManagedresourceOpenVersion;
+};
+
+export type OpenApiGetManagedEnvironmentVersionResponse = OpenApiGetManagedEnvironmentVersionResponses[keyof OpenApiGetManagedEnvironmentVersionResponses];
+
 export type OpenApiListExpertSuiteCategoriesData = {
     body?: never;
     path?: never;
@@ -9788,6 +15544,44 @@ export type OpenApiUpdateExpertSuiteCategoryResponses = {
 };
 
 export type OpenApiUpdateExpertSuiteCategoryResponse = OpenApiUpdateExpertSuiteCategoryResponses[keyof OpenApiUpdateExpertSuiteCategoryResponses];
+
+export type OpenApiDownloadExpertSuitePackageData = {
+    body?: never;
+    path: {
+        /**
+         * ID of the managed expert suite from the expert suite list.
+         */
+        resourceId: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/expert-suite-packages/{resourceId}/download';
+};
+
+export type OpenApiDownloadExpertSuitePackageErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiDownloadExpertSuitePackageError = OpenApiDownloadExpertSuitePackageErrors[keyof OpenApiDownloadExpertSuitePackageErrors];
+
+export type OpenApiDownloadExpertSuitePackageResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeExpertSuitePackageDownload;
+};
+
+export type OpenApiDownloadExpertSuitePackageResponse = OpenApiDownloadExpertSuitePackageResponses[keyof OpenApiDownloadExpertSuitePackageResponses];
 
 export type OpenApiListExpertSuitePoliciesData = {
     body?: never;
@@ -9976,6 +15770,76 @@ export type OpenApiListExpertSuiteUploadReviewsResponses = {
 
 export type OpenApiListExpertSuiteUploadReviewsResponse = OpenApiListExpertSuiteUploadReviewsResponses[keyof OpenApiListExpertSuiteUploadReviewsResponses];
 
+export type OpenApiGetExpertSuiteUploadReviewData = {
+    body?: never;
+    path: {
+        reviewId: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/expert-suite-upload-reviews/{reviewId}';
+};
+
+export type OpenApiGetExpertSuiteUploadReviewErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiGetExpertSuiteUploadReviewError = OpenApiGetExpertSuiteUploadReviewErrors[keyof OpenApiGetExpertSuiteUploadReviewErrors];
+
+export type OpenApiGetExpertSuiteUploadReviewResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeUploadReviewResponse;
+};
+
+export type OpenApiGetExpertSuiteUploadReviewResponse = OpenApiGetExpertSuiteUploadReviewResponses[keyof OpenApiGetExpertSuiteUploadReviewResponses];
+
+export type OpenApiGetExpertSuiteUploadReviewContentData = {
+    body?: never;
+    path: {
+        reviewId: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/expert-suite-upload-reviews/{reviewId}/content';
+};
+
+export type OpenApiGetExpertSuiteUploadReviewContentErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiGetExpertSuiteUploadReviewContentError = OpenApiGetExpertSuiteUploadReviewContentErrors[keyof OpenApiGetExpertSuiteUploadReviewContentErrors];
+
+export type OpenApiGetExpertSuiteUploadReviewContentResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeReviewContent;
+};
+
+export type OpenApiGetExpertSuiteUploadReviewContentResponse = OpenApiGetExpertSuiteUploadReviewContentResponses[keyof OpenApiGetExpertSuiteUploadReviewContentResponses];
+
 export type OpenApiDecideExpertSuiteUploadReviewData = {
     body: OpenapifacadeUploadReviewDecisionWritable;
     headers: {
@@ -10013,6 +15877,41 @@ export type OpenApiDecideExpertSuiteUploadReviewResponses = {
 };
 
 export type OpenApiDecideExpertSuiteUploadReviewResponse = OpenApiDecideExpertSuiteUploadReviewResponses[keyof OpenApiDecideExpertSuiteUploadReviewResponses];
+
+export type OpenApiDownloadExpertSuiteUploadReviewPackageData = {
+    body?: never;
+    path: {
+        reviewId: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/expert-suite-upload-reviews/{reviewId}/download';
+};
+
+export type OpenApiDownloadExpertSuiteUploadReviewPackageErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiDownloadExpertSuiteUploadReviewPackageError = OpenApiDownloadExpertSuiteUploadReviewPackageErrors[keyof OpenApiDownloadExpertSuiteUploadReviewPackageErrors];
+
+export type OpenApiDownloadExpertSuiteUploadReviewPackageResponses = {
+    /**
+     * Original submitted file
+     */
+    200: Blob | File;
+};
+
+export type OpenApiDownloadExpertSuiteUploadReviewPackageResponse = OpenApiDownloadExpertSuiteUploadReviewPackageResponses[keyof OpenApiDownloadExpertSuiteUploadReviewPackageResponses];
 
 export type OpenApiListExpertSuitesData = {
     body?: never;
@@ -10127,6 +16026,44 @@ export type OpenApiDeleteExpertSuiteResponses = {
 };
 
 export type OpenApiDeleteExpertSuiteResponse = OpenApiDeleteExpertSuiteResponses[keyof OpenApiDeleteExpertSuiteResponses];
+
+export type OpenApiGetExpertSuiteData = {
+    body?: never;
+    path: {
+        /**
+         * ID of the managed resource from the list endpoint.
+         */
+        resourceId: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/expert-suites/{resourceId}';
+};
+
+export type OpenApiGetExpertSuiteErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiGetExpertSuiteError = OpenApiGetExpertSuiteErrors[keyof OpenApiGetExpertSuiteErrors];
+
+export type OpenApiGetExpertSuiteResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeExpertSuiteResponse;
+};
+
+export type OpenApiGetExpertSuiteResponse = OpenApiGetExpertSuiteResponses[keyof OpenApiGetExpertSuiteResponses];
 
 export type OpenApiUpdateExpertSuiteData = {
     body: OpenapifacadeExpertSuiteUpdateWritable;
@@ -10641,6 +16578,10 @@ export type OpenApiListIndividualQuotasData = {
         keyword?: string;
         page?: number;
         page_size?: number;
+        /**
+         * Request limits for all available domains. Omit for the original single-domain response.
+         */
+        quota_domain?: 'all';
     };
     url: '/api/openapi/v1/individual-quota-configs';
 };
@@ -10709,7 +16650,9 @@ export type OpenApiDeleteIndividualQuotaData = {
     path: {
         user_id: string;
     };
-    query?: never;
+    query?: {
+        quota_domain?: 'official' | 'byok' | 'all';
+    };
     url: '/api/openapi/v1/individual-quota-configs/{user_id}';
 };
 
@@ -10744,7 +16687,12 @@ export type OpenApiGetIndividualQuotaData = {
     path: {
         user_id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Request limits for all available domains.
+         */
+        quota_domain?: 'all';
+    };
     url: '/api/openapi/v1/individual-quota-configs/{user_id}';
 };
 
@@ -11079,7 +17027,7 @@ export type OpenApiUpdateMailTemplateResponses = {
 export type OpenApiUpdateMailTemplateResponse = OpenApiUpdateMailTemplateResponses[keyof OpenApiUpdateMailTemplateResponses];
 
 export type OpenApiPreviewMailTemplateData = {
-    body: OpenapifacadeMailContentWritable;
+    body: OpenapifacadeMailContentOpenApiInputWritable;
     path: {
         template_id: string;
     };
@@ -11152,6 +17100,144 @@ export type OpenApiCreateMailTestResponses = {
 };
 
 export type OpenApiCreateMailTestResponse = OpenApiCreateMailTestResponses[keyof OpenApiCreateMailTestResponses];
+
+export type OpenApiListManagedAgentFeaturePoliciesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/openapi/v1/managed-agent-feature-policies';
+};
+
+export type OpenApiListManagedAgentFeaturePoliciesErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiListManagedAgentFeaturePoliciesError = OpenApiListManagedAgentFeaturePoliciesErrors[keyof OpenApiListManagedAgentFeaturePoliciesErrors];
+
+export type OpenApiListManagedAgentFeaturePoliciesResponses = {
+    /**
+     * OK
+     */
+    200: ManagedresourceFeaturePage;
+};
+
+export type OpenApiListManagedAgentFeaturePoliciesResponse = OpenApiListManagedAgentFeaturePoliciesResponses[keyof OpenApiListManagedAgentFeaturePoliciesResponses];
+
+export type OpenApiSaveManagedAgentFeaturePolicyData = {
+    body: OpenapiopenApiManagedAgentFeatureSaveBodyWritable;
+    path?: never;
+    query?: never;
+    url: '/api/openapi/v1/managed-agent-feature-policies';
+};
+
+export type OpenApiSaveManagedAgentFeaturePolicyErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiSaveManagedAgentFeaturePolicyError = OpenApiSaveManagedAgentFeaturePolicyErrors[keyof OpenApiSaveManagedAgentFeaturePolicyErrors];
+
+export type OpenApiSaveManagedAgentFeaturePolicyResponses = {
+    /**
+     * OK
+     */
+    200: ManagedresourceFeatureRule;
+};
+
+export type OpenApiSaveManagedAgentFeaturePolicyResponse = OpenApiSaveManagedAgentFeaturePolicyResponses[keyof OpenApiSaveManagedAgentFeaturePolicyResponses];
+
+export type OpenApiMatchManagedAgentFeaturePolicyData = {
+    body?: never;
+    path?: never;
+    query: {
+        user_id: string;
+    };
+    url: '/api/openapi/v1/managed-agent-feature-policies/match';
+};
+
+export type OpenApiMatchManagedAgentFeaturePolicyErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiMatchManagedAgentFeaturePolicyError = OpenApiMatchManagedAgentFeaturePolicyErrors[keyof OpenApiMatchManagedAgentFeaturePolicyErrors];
+
+export type OpenApiMatchManagedAgentFeaturePolicyResponses = {
+    /**
+     * OK
+     */
+    200: ManagedresourceFeatureMatch;
+};
+
+export type OpenApiMatchManagedAgentFeaturePolicyResponse = OpenApiMatchManagedAgentFeaturePolicyResponses[keyof OpenApiMatchManagedAgentFeaturePolicyResponses];
+
+export type OpenApiDeleteManagedAgentFeaturePolicyData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query: {
+        revision: number;
+    };
+    url: '/api/openapi/v1/managed-agent-feature-policies/{id}';
+};
+
+export type OpenApiDeleteManagedAgentFeaturePolicyErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiDeleteManagedAgentFeaturePolicyError = OpenApiDeleteManagedAgentFeaturePolicyErrors[keyof OpenApiDeleteManagedAgentFeaturePolicyErrors];
+
+export type OpenApiDeleteManagedAgentFeaturePolicyResponses = {
+    /**
+     * No Content
+     */
+    204: void;
+};
+
+export type OpenApiDeleteManagedAgentFeaturePolicyResponse = OpenApiDeleteManagedAgentFeaturePolicyResponses[keyof OpenApiDeleteManagedAgentFeaturePolicyResponses];
 
 export type OpenApiListManagedAgentPoliciesData = {
     body?: never;
@@ -11337,6 +17423,367 @@ export type OpenApiListManagedAgentReleaseRequestsResponses = {
 
 export type OpenApiListManagedAgentReleaseRequestsResponse = OpenApiListManagedAgentReleaseRequestsResponses[keyof OpenApiListManagedAgentReleaseRequestsResponses];
 
+export type OpenApiListManagedAgentTemplateReviewsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        page?: string;
+        limit?: number;
+        status?: 'pending' | 'approved' | 'rejected';
+    };
+    url: '/api/openapi/v1/managed-agent-template-reviews';
+};
+
+export type OpenApiListManagedAgentTemplateReviewsErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiListManagedAgentTemplateReviewsError = OpenApiListManagedAgentTemplateReviewsErrors[keyof OpenApiListManagedAgentTemplateReviewsErrors];
+
+export type OpenApiListManagedAgentTemplateReviewsResponses = {
+    /**
+     * OK
+     */
+    200: ManagedresourceOpenApiManagedAgentTemplateReviewPage;
+};
+
+export type OpenApiListManagedAgentTemplateReviewsResponse = OpenApiListManagedAgentTemplateReviewsResponses[keyof OpenApiListManagedAgentTemplateReviewsResponses];
+
+export type OpenApiGetManagedAgentTemplateReviewData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/managed-agent-template-reviews/{id}';
+};
+
+export type OpenApiGetManagedAgentTemplateReviewErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiGetManagedAgentTemplateReviewError = OpenApiGetManagedAgentTemplateReviewErrors[keyof OpenApiGetManagedAgentTemplateReviewErrors];
+
+export type OpenApiGetManagedAgentTemplateReviewResponses = {
+    /**
+     * OK
+     */
+    200: ManagedresourceOpenApiManagedAgentTemplateReview;
+};
+
+export type OpenApiGetManagedAgentTemplateReviewResponse = OpenApiGetManagedAgentTemplateReviewResponses[keyof OpenApiGetManagedAgentTemplateReviewResponses];
+
+export type OpenApiReviewManagedAgentTemplateData = {
+    body: ManagedresourceTemplateDecisionWritable;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/managed-agent-template-reviews/{id}/decisions';
+};
+
+export type OpenApiReviewManagedAgentTemplateErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiReviewManagedAgentTemplateError = OpenApiReviewManagedAgentTemplateErrors[keyof OpenApiReviewManagedAgentTemplateErrors];
+
+export type OpenApiReviewManagedAgentTemplateResponses = {
+    /**
+     * OK
+     */
+    200: ManagedresourceOpenApiManagedAgentTemplateReview;
+};
+
+export type OpenApiReviewManagedAgentTemplateResponse = OpenApiReviewManagedAgentTemplateResponses[keyof OpenApiReviewManagedAgentTemplateResponses];
+
+export type OpenApiListManagedAgentTemplatesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        page?: string;
+        limit?: number;
+        origin?: 'enterprise' | 'official';
+        industry?: string;
+        search?: string;
+        selectable?: boolean;
+    };
+    url: '/api/openapi/v1/managed-agent-templates';
+};
+
+export type OpenApiListManagedAgentTemplatesErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiListManagedAgentTemplatesError = OpenApiListManagedAgentTemplatesErrors[keyof OpenApiListManagedAgentTemplatesErrors];
+
+export type OpenApiListManagedAgentTemplatesResponses = {
+    /**
+     * OK
+     */
+    200: ManagedresourceOpenApiManagedAgentTemplatePage;
+};
+
+export type OpenApiListManagedAgentTemplatesResponse = OpenApiListManagedAgentTemplatesResponses[keyof OpenApiListManagedAgentTemplatesResponses];
+
+export type OpenApiCreateManagedAgentTemplateData = {
+    body: OpenapiopenApiManagedAgentTemplateCreateBodyWritable;
+    headers: {
+        'Idempotency-Key': string;
+    };
+    path?: never;
+    query?: never;
+    url: '/api/openapi/v1/managed-agent-templates';
+};
+
+export type OpenApiCreateManagedAgentTemplateErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiCreateManagedAgentTemplateError = OpenApiCreateManagedAgentTemplateErrors[keyof OpenApiCreateManagedAgentTemplateErrors];
+
+export type OpenApiCreateManagedAgentTemplateResponses = {
+    /**
+     * Created
+     */
+    201: ManagedresourceOpenApiManagedAgentTemplate;
+};
+
+export type OpenApiCreateManagedAgentTemplateResponse = OpenApiCreateManagedAgentTemplateResponses[keyof OpenApiCreateManagedAgentTemplateResponses];
+
+export type OpenApiGetManagedAgentTemplateData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: {
+        published?: boolean;
+        selectable?: boolean;
+    };
+    url: '/api/openapi/v1/managed-agent-templates/{id}';
+};
+
+export type OpenApiGetManagedAgentTemplateErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiGetManagedAgentTemplateError = OpenApiGetManagedAgentTemplateErrors[keyof OpenApiGetManagedAgentTemplateErrors];
+
+export type OpenApiGetManagedAgentTemplateResponses = {
+    /**
+     * OK
+     */
+    200: ManagedresourceOpenApiManagedAgentTemplate;
+};
+
+export type OpenApiGetManagedAgentTemplateResponse = OpenApiGetManagedAgentTemplateResponses[keyof OpenApiGetManagedAgentTemplateResponses];
+
+export type OpenApiUpdateManagedAgentTemplateData = {
+    body: OpenapiopenApiManagedAgentTemplateUpdateBodyWritable;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/managed-agent-templates/{id}';
+};
+
+export type OpenApiUpdateManagedAgentTemplateErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiUpdateManagedAgentTemplateError = OpenApiUpdateManagedAgentTemplateErrors[keyof OpenApiUpdateManagedAgentTemplateErrors];
+
+export type OpenApiUpdateManagedAgentTemplateResponses = {
+    /**
+     * OK
+     */
+    200: ManagedresourceOpenApiManagedAgentTemplate;
+};
+
+export type OpenApiUpdateManagedAgentTemplateResponse = OpenApiUpdateManagedAgentTemplateResponses[keyof OpenApiUpdateManagedAgentTemplateResponses];
+
+export type OpenApiSetManagedAgentTemplateEnabledData = {
+    body: ManagedresourceTemplateToggleWritable;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/managed-agent-templates/{id}/enablement';
+};
+
+export type OpenApiSetManagedAgentTemplateEnabledErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiSetManagedAgentTemplateEnabledError = OpenApiSetManagedAgentTemplateEnabledErrors[keyof OpenApiSetManagedAgentTemplateEnabledErrors];
+
+export type OpenApiSetManagedAgentTemplateEnabledResponses = {
+    /**
+     * OK
+     */
+    200: ManagedresourceOpenApiManagedAgentTemplate;
+};
+
+export type OpenApiSetManagedAgentTemplateEnabledResponse = OpenApiSetManagedAgentTemplateEnabledResponses[keyof OpenApiSetManagedAgentTemplateEnabledResponses];
+
+export type OpenApiRequestManagedAgentTemplateOfflineData = {
+    body: OpenapiopenApiManagedAgentTemplateVersionBodyWritable;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/managed-agent-templates/{id}/offline-requests';
+};
+
+export type OpenApiRequestManagedAgentTemplateOfflineErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiRequestManagedAgentTemplateOfflineError = OpenApiRequestManagedAgentTemplateOfflineErrors[keyof OpenApiRequestManagedAgentTemplateOfflineErrors];
+
+export type OpenApiRequestManagedAgentTemplateOfflineResponses = {
+    /**
+     * OK
+     */
+    200: ManagedresourceOpenApiManagedAgentTemplate;
+};
+
+export type OpenApiRequestManagedAgentTemplateOfflineResponse = OpenApiRequestManagedAgentTemplateOfflineResponses[keyof OpenApiRequestManagedAgentTemplateOfflineResponses];
+
+export type OpenApiRequestManagedAgentTemplatePublishData = {
+    body: OpenapiopenApiManagedAgentTemplateVersionBodyWritable;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/managed-agent-templates/{id}/publish-requests';
+};
+
+export type OpenApiRequestManagedAgentTemplatePublishErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiRequestManagedAgentTemplatePublishError = OpenApiRequestManagedAgentTemplatePublishErrors[keyof OpenApiRequestManagedAgentTemplatePublishErrors];
+
+export type OpenApiRequestManagedAgentTemplatePublishResponses = {
+    /**
+     * OK
+     */
+    200: ManagedresourceOpenApiManagedAgentTemplate;
+};
+
+export type OpenApiRequestManagedAgentTemplatePublishResponse = OpenApiRequestManagedAgentTemplatePublishResponses[keyof OpenApiRequestManagedAgentTemplatePublishResponses];
+
 export type OpenApiListManagedAgentsData = {
     body?: never;
     path?: never;
@@ -11474,13 +17921,16 @@ export type OpenApiGetManagedAgentResponses = {
     /**
      * OK
      */
-    200: ManagedresourceAgentRecord;
+    200: OpenapifacadeManagedAgentDetail;
 };
 
 export type OpenApiGetManagedAgentResponse = OpenApiGetManagedAgentResponses[keyof OpenApiGetManagedAgentResponses];
 
 export type OpenApiUpdateManagedAgentData = {
     body: OpenapimanagedAgentUpdateBodyWritable;
+    headers?: {
+        'Idempotency-Key'?: string;
+    };
     path: {
         id: string;
     };
@@ -11587,6 +18037,44 @@ export type OpenApiRequestManagedAgentOfflineResponses = {
 
 export type OpenApiRequestManagedAgentOfflineResponse = OpenApiRequestManagedAgentOfflineResponses[keyof OpenApiRequestManagedAgentOfflineResponses];
 
+export type OpenApiRequestManagedAgentPublishData = {
+    body: OpenapifacadeManagedAgentPublishRequestWritable;
+    headers: {
+        'Idempotency-Key': string;
+    };
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/managed-agents/{id}/publish-requests';
+};
+
+export type OpenApiRequestManagedAgentPublishErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiRequestManagedAgentPublishError = OpenApiRequestManagedAgentPublishErrors[keyof OpenApiRequestManagedAgentPublishErrors];
+
+export type OpenApiRequestManagedAgentPublishResponses = {
+    /**
+     * Created
+     */
+    201: OpenapifacadeManagedAgentReleaseRequest;
+};
+
+export type OpenApiRequestManagedAgentPublishResponse = OpenApiRequestManagedAgentPublishResponses[keyof OpenApiRequestManagedAgentPublishResponses];
+
 export type OpenApiReviewManagedAgentReleaseData = {
     body: OpenapifacadeManagedAgentReleaseReviewWritable;
     path: {
@@ -11622,6 +18110,42 @@ export type OpenApiReviewManagedAgentReleaseResponses = {
 };
 
 export type OpenApiReviewManagedAgentReleaseResponse = OpenApiReviewManagedAgentReleaseResponses[keyof OpenApiReviewManagedAgentReleaseResponses];
+
+export type OpenApiWithdrawManagedAgentReleaseData = {
+    body?: never;
+    path: {
+        id: string;
+        request_id: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/managed-agents/{id}/release-requests/{request_id}/withdrawals';
+};
+
+export type OpenApiWithdrawManagedAgentReleaseErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiWithdrawManagedAgentReleaseError = OpenApiWithdrawManagedAgentReleaseErrors[keyof OpenApiWithdrawManagedAgentReleaseErrors];
+
+export type OpenApiWithdrawManagedAgentReleaseResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeManagedAgentReleaseRequest;
+};
+
+export type OpenApiWithdrawManagedAgentReleaseResponse = OpenApiWithdrawManagedAgentReleaseResponses[keyof OpenApiWithdrawManagedAgentReleaseResponses];
 
 export type OpenApiRequestManagedAgentRollbackData = {
     body: OpenapifacadeManagedAgentRollbackRequestWritable;
@@ -11699,6 +18223,44 @@ export type OpenApiListManagedAgentVersionsResponses = {
 
 export type OpenApiListManagedAgentVersionsResponse = OpenApiListManagedAgentVersionsResponses[keyof OpenApiListManagedAgentVersionsResponses];
 
+export type OpenApiRenameMarketItemData = {
+    body: OpenapifacadeMarketRenameWritable;
+    path: {
+        /**
+         * Market item ID, not the resource ID.
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/markets/enterprise/items/{id}';
+};
+
+export type OpenApiRenameMarketItemErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiRenameMarketItemError = OpenApiRenameMarketItemErrors[keyof OpenApiRenameMarketItemErrors];
+
+export type OpenApiRenameMarketItemResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeMarketRenameResult;
+};
+
+export type OpenApiRenameMarketItemResponse = OpenApiRenameMarketItemResponses[keyof OpenApiRenameMarketItemResponses];
+
 export type OpenApiGetMeteringPolicyData = {
     body?: never;
     path?: never;
@@ -11731,6 +18293,736 @@ export type OpenApiGetMeteringPolicyResponses = {
 };
 
 export type OpenApiGetMeteringPolicyResponse = OpenApiGetMeteringPolicyResponses[keyof OpenApiGetMeteringPolicyResponses];
+
+export type OpenApiMeteringGetAnalyticsDashboardLatestDsData = {
+    body?: never;
+    path: {
+        metering_source: 'official' | 'custom';
+    };
+    query?: never;
+    url: '/api/openapi/v1/metering-sources/{metering_source}/analytics/dashboard/latest-ds';
+};
+
+export type OpenApiMeteringGetAnalyticsDashboardLatestDsErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiMeteringGetAnalyticsDashboardLatestDsError = OpenApiMeteringGetAnalyticsDashboardLatestDsErrors[keyof OpenApiMeteringGetAnalyticsDashboardLatestDsErrors];
+
+export type OpenApiMeteringGetAnalyticsDashboardLatestDsResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeSourceDataset;
+};
+
+export type OpenApiMeteringGetAnalyticsDashboardLatestDsResponse = OpenApiMeteringGetAnalyticsDashboardLatestDsResponses[keyof OpenApiMeteringGetAnalyticsDashboardLatestDsResponses];
+
+export type OpenApiMeteringGetAnalyticsOrgOverviewData = {
+    body?: never;
+    path: {
+        metering_source: 'official' | 'custom';
+    };
+    query: {
+        ds: string;
+        period: 'cycle' | '7d' | '30d' | 'month' | 'last_month';
+    };
+    url: '/api/openapi/v1/metering-sources/{metering_source}/analytics/dashboard/overview';
+};
+
+export type OpenApiMeteringGetAnalyticsOrgOverviewErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiMeteringGetAnalyticsOrgOverviewError = OpenApiMeteringGetAnalyticsOrgOverviewErrors[keyof OpenApiMeteringGetAnalyticsOrgOverviewErrors];
+
+export type OpenApiMeteringGetAnalyticsOrgOverviewResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeSourceOverview;
+};
+
+export type OpenApiMeteringGetAnalyticsOrgOverviewResponse = OpenApiMeteringGetAnalyticsOrgOverviewResponses[keyof OpenApiMeteringGetAnalyticsOrgOverviewResponses];
+
+export type OpenApiMeteringListAnalyticsDepartmentUsageData = {
+    body?: never;
+    path: {
+        metering_source: 'official' | 'custom';
+    };
+    query: {
+        ds: string;
+        period: 'cycle' | '7d' | '30d' | 'month' | 'last_month';
+        /**
+         * Repeated department UUIDs, unique and nonzero; includes descendants.
+         */
+        department_id: Array<string>;
+    };
+    url: '/api/openapi/v1/metering-sources/{metering_source}/analytics/usage/departments';
+};
+
+export type OpenApiMeteringListAnalyticsDepartmentUsageErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiMeteringListAnalyticsDepartmentUsageError = OpenApiMeteringListAnalyticsDepartmentUsageErrors[keyof OpenApiMeteringListAnalyticsDepartmentUsageErrors];
+
+export type OpenApiMeteringListAnalyticsDepartmentUsageResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeSourceUsage;
+};
+
+export type OpenApiMeteringListAnalyticsDepartmentUsageResponse = OpenApiMeteringListAnalyticsDepartmentUsageResponses[keyof OpenApiMeteringListAnalyticsDepartmentUsageResponses];
+
+export type OpenApiMeteringGetAnalyticsUsageLatestDsData = {
+    body?: never;
+    path: {
+        metering_source: 'official' | 'custom';
+    };
+    query?: never;
+    url: '/api/openapi/v1/metering-sources/{metering_source}/analytics/usage/latest-ds';
+};
+
+export type OpenApiMeteringGetAnalyticsUsageLatestDsErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiMeteringGetAnalyticsUsageLatestDsError = OpenApiMeteringGetAnalyticsUsageLatestDsErrors[keyof OpenApiMeteringGetAnalyticsUsageLatestDsErrors];
+
+export type OpenApiMeteringGetAnalyticsUsageLatestDsResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeSourceDataset;
+};
+
+export type OpenApiMeteringGetAnalyticsUsageLatestDsResponse = OpenApiMeteringGetAnalyticsUsageLatestDsResponses[keyof OpenApiMeteringGetAnalyticsUsageLatestDsResponses];
+
+export type OpenApiMeteringExportAnalyticsMemberUsageData = {
+    body: OpenapifacadeSourceExportWritable;
+    path: {
+        metering_source: 'official' | 'custom';
+    };
+    query?: never;
+    url: '/api/openapi/v1/metering-sources/{metering_source}/analytics/usage/member-export';
+};
+
+export type OpenApiMeteringExportAnalyticsMemberUsageErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiMeteringExportAnalyticsMemberUsageError = OpenApiMeteringExportAnalyticsMemberUsageErrors[keyof OpenApiMeteringExportAnalyticsMemberUsageErrors];
+
+export type OpenApiMeteringExportAnalyticsMemberUsageResponses = {
+    /**
+     * UTF-8 BOM member-usage CSV generated from one published Enterprise dataset
+     */
+    200: Blob | File;
+};
+
+export type OpenApiMeteringExportAnalyticsMemberUsageResponse = OpenApiMeteringExportAnalyticsMemberUsageResponses[keyof OpenApiMeteringExportAnalyticsMemberUsageResponses];
+
+export type OpenApiMeteringListAnalyticsMemberUsageData = {
+    body?: never;
+    path: {
+        metering_source: 'official' | 'custom';
+    };
+    query: {
+        ds: string;
+        period: 'cycle' | '7d' | '30d' | 'month' | 'last_month';
+        keyword?: string;
+        /**
+         * Optional department filter; includes descendants.
+         */
+        department_id?: string;
+        sort?: 'used_credits' | 'quota_usage_rate' | 'last_used_at';
+        order?: 'asc' | 'desc';
+        page?: number;
+        page_size?: number;
+        /**
+         * Pass the first page version on subsequent pages.
+         */
+        version?: string;
+    };
+    url: '/api/openapi/v1/metering-sources/{metering_source}/analytics/usage/members';
+};
+
+export type OpenApiMeteringListAnalyticsMemberUsageErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiMeteringListAnalyticsMemberUsageError = OpenApiMeteringListAnalyticsMemberUsageErrors[keyof OpenApiMeteringListAnalyticsMemberUsageErrors];
+
+export type OpenApiMeteringListAnalyticsMemberUsageResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeSourceUsage;
+};
+
+export type OpenApiMeteringListAnalyticsMemberUsageResponse = OpenApiMeteringListAnalyticsMemberUsageResponses[keyof OpenApiMeteringListAnalyticsMemberUsageResponses];
+
+export type OpenApiMeteringGetAnalyticsMemberDailyTrendData = {
+    body?: never;
+    path: {
+        metering_source: 'official' | 'custom';
+        /**
+         * Canonical lowercase, nonzero member UUID. Invalid IDs return 422 data_statistics_invalid_request.
+         */
+        user_id: string;
+    };
+    query: {
+        ds: string;
+        days?: number;
+    };
+    url: '/api/openapi/v1/metering-sources/{metering_source}/analytics/usage/members/{user_id}/daily-trend';
+};
+
+export type OpenApiMeteringGetAnalyticsMemberDailyTrendErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiMeteringGetAnalyticsMemberDailyTrendError = OpenApiMeteringGetAnalyticsMemberDailyTrendErrors[keyof OpenApiMeteringGetAnalyticsMemberDailyTrendErrors];
+
+export type OpenApiMeteringGetAnalyticsMemberDailyTrendResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeSourceTrend;
+};
+
+export type OpenApiMeteringGetAnalyticsMemberDailyTrendResponse = OpenApiMeteringGetAnalyticsMemberDailyTrendResponses[keyof OpenApiMeteringGetAnalyticsMemberDailyTrendResponses];
+
+export type OpenApiMeteringListIndividualQuotasData = {
+    body?: never;
+    path: {
+        metering_source: 'official' | 'custom';
+    };
+    query?: {
+        page?: number;
+        page_size?: number;
+    };
+    url: '/api/openapi/v1/metering-sources/{metering_source}/individual-quota-configs';
+};
+
+export type OpenApiMeteringListIndividualQuotasErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiMeteringListIndividualQuotasError = OpenApiMeteringListIndividualQuotasErrors[keyof OpenApiMeteringListIndividualQuotasErrors];
+
+export type OpenApiMeteringListIndividualQuotasResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeSourceOverrides;
+};
+
+export type OpenApiMeteringListIndividualQuotasResponse = OpenApiMeteringListIndividualQuotasResponses[keyof OpenApiMeteringListIndividualQuotasResponses];
+
+export type OpenApiMeteringCreateIndividualQuotaData = {
+    body: OpenapifacadeSourceIndividualQuotaCreateWritable;
+    headers: {
+        'Idempotency-Key': string;
+    };
+    path: {
+        metering_source: 'official' | 'custom';
+    };
+    query?: never;
+    url: '/api/openapi/v1/metering-sources/{metering_source}/individual-quota-configs';
+};
+
+export type OpenApiMeteringCreateIndividualQuotaErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiMeteringCreateIndividualQuotaError = OpenApiMeteringCreateIndividualQuotaErrors[keyof OpenApiMeteringCreateIndividualQuotaErrors];
+
+export type OpenApiMeteringCreateIndividualQuotaResponses = {
+    /**
+     * Created
+     */
+    201: OpenapifacadeSourceReceipt;
+};
+
+export type OpenApiMeteringCreateIndividualQuotaResponse = OpenApiMeteringCreateIndividualQuotaResponses[keyof OpenApiMeteringCreateIndividualQuotaResponses];
+
+export type OpenApiMeteringDeleteIndividualQuotaData = {
+    body?: never;
+    headers: {
+        'Idempotency-Key': string;
+    };
+    path: {
+        metering_source: 'official' | 'custom';
+        user_id: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/metering-sources/{metering_source}/individual-quota-configs/{user_id}';
+};
+
+export type OpenApiMeteringDeleteIndividualQuotaErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiMeteringDeleteIndividualQuotaError = OpenApiMeteringDeleteIndividualQuotaErrors[keyof OpenApiMeteringDeleteIndividualQuotaErrors];
+
+export type OpenApiMeteringDeleteIndividualQuotaResponses = {
+    /**
+     * No Content
+     */
+    204: void;
+};
+
+export type OpenApiMeteringDeleteIndividualQuotaResponse = OpenApiMeteringDeleteIndividualQuotaResponses[keyof OpenApiMeteringDeleteIndividualQuotaResponses];
+
+export type OpenApiMeteringGetIndividualQuotaData = {
+    body?: never;
+    path: {
+        metering_source: 'official' | 'custom';
+        user_id: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/metering-sources/{metering_source}/individual-quota-configs/{user_id}';
+};
+
+export type OpenApiMeteringGetIndividualQuotaErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiMeteringGetIndividualQuotaError = OpenApiMeteringGetIndividualQuotaErrors[keyof OpenApiMeteringGetIndividualQuotaErrors];
+
+export type OpenApiMeteringGetIndividualQuotaResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeSourceResolution;
+};
+
+export type OpenApiMeteringGetIndividualQuotaResponse = OpenApiMeteringGetIndividualQuotaResponses[keyof OpenApiMeteringGetIndividualQuotaResponses];
+
+export type OpenApiMeteringUpdateIndividualQuotaData = {
+    body: OpenapifacadeSourceIndividualQuotaPatchWritable;
+    headers: {
+        'Idempotency-Key': string;
+    };
+    path: {
+        metering_source: 'official' | 'custom';
+        user_id: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/metering-sources/{metering_source}/individual-quota-configs/{user_id}';
+};
+
+export type OpenApiMeteringUpdateIndividualQuotaErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiMeteringUpdateIndividualQuotaError = OpenApiMeteringUpdateIndividualQuotaErrors[keyof OpenApiMeteringUpdateIndividualQuotaErrors];
+
+export type OpenApiMeteringUpdateIndividualQuotaResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeSourceReceipt;
+};
+
+export type OpenApiMeteringUpdateIndividualQuotaResponse = OpenApiMeteringUpdateIndividualQuotaResponses[keyof OpenApiMeteringUpdateIndividualQuotaResponses];
+
+export type OpenApiMeteringGetMeteringPolicyData = {
+    body?: never;
+    path: {
+        metering_source: 'official' | 'custom';
+    };
+    query?: never;
+    url: '/api/openapi/v1/metering-sources/{metering_source}/metering-policy';
+};
+
+export type OpenApiMeteringGetMeteringPolicyErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiMeteringGetMeteringPolicyError = OpenApiMeteringGetMeteringPolicyErrors[keyof OpenApiMeteringGetMeteringPolicyErrors];
+
+export type OpenApiMeteringGetMeteringPolicyResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeSourceCycle;
+};
+
+export type OpenApiMeteringGetMeteringPolicyResponse = OpenApiMeteringGetMeteringPolicyResponses[keyof OpenApiMeteringGetMeteringPolicyResponses];
+
+export type OpenApiMeteringGetQuotaBalanceData = {
+    body?: never;
+    path: {
+        metering_source: 'official' | 'custom';
+    };
+    query?: never;
+    url: '/api/openapi/v1/metering-sources/{metering_source}/quota-balance';
+};
+
+export type OpenApiMeteringGetQuotaBalanceErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiMeteringGetQuotaBalanceError = OpenApiMeteringGetQuotaBalanceErrors[keyof OpenApiMeteringGetQuotaBalanceErrors];
+
+export type OpenApiMeteringGetQuotaBalanceResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeSourceBalance;
+};
+
+export type OpenApiMeteringGetQuotaBalanceResponse = OpenApiMeteringGetQuotaBalanceResponses[keyof OpenApiMeteringGetQuotaBalanceResponses];
+
+export type OpenApiMeteringListQuotaPoliciesData = {
+    body?: never;
+    path: {
+        metering_source: 'official' | 'custom';
+    };
+    query?: {
+        page?: number;
+        page_size?: number;
+        keyword?: string;
+    };
+    url: '/api/openapi/v1/metering-sources/{metering_source}/quota-policies';
+};
+
+export type OpenApiMeteringListQuotaPoliciesErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiMeteringListQuotaPoliciesError = OpenApiMeteringListQuotaPoliciesErrors[keyof OpenApiMeteringListQuotaPoliciesErrors];
+
+export type OpenApiMeteringListQuotaPoliciesResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeSourcePolicies;
+};
+
+export type OpenApiMeteringListQuotaPoliciesResponse = OpenApiMeteringListQuotaPoliciesResponses[keyof OpenApiMeteringListQuotaPoliciesResponses];
+
+export type OpenApiMeteringCreateQuotaPolicyData = {
+    body: OpenapifacadeSourcePolicyCreateWritable;
+    headers: {
+        'Idempotency-Key': string;
+    };
+    path: {
+        metering_source: 'official' | 'custom';
+    };
+    query?: never;
+    url: '/api/openapi/v1/metering-sources/{metering_source}/quota-policies';
+};
+
+export type OpenApiMeteringCreateQuotaPolicyErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiMeteringCreateQuotaPolicyError = OpenApiMeteringCreateQuotaPolicyErrors[keyof OpenApiMeteringCreateQuotaPolicyErrors];
+
+export type OpenApiMeteringCreateQuotaPolicyResponses = {
+    /**
+     * Created
+     */
+    201: OpenapifacadeSourcePolicyMutation;
+};
+
+export type OpenApiMeteringCreateQuotaPolicyResponse = OpenApiMeteringCreateQuotaPolicyResponses[keyof OpenApiMeteringCreateQuotaPolicyResponses];
+
+export type OpenApiMeteringDeleteQuotaPolicyData = {
+    body?: never;
+    headers: {
+        'Idempotency-Key': string;
+    };
+    path: {
+        metering_source: 'official' | 'custom';
+        policyId: number;
+    };
+    query: {
+        revision: string;
+    };
+    url: '/api/openapi/v1/metering-sources/{metering_source}/quota-policies/{policyId}';
+};
+
+export type OpenApiMeteringDeleteQuotaPolicyErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiMeteringDeleteQuotaPolicyError = OpenApiMeteringDeleteQuotaPolicyErrors[keyof OpenApiMeteringDeleteQuotaPolicyErrors];
+
+export type OpenApiMeteringDeleteQuotaPolicyResponses = {
+    /**
+     * No Content
+     */
+    204: void;
+};
+
+export type OpenApiMeteringDeleteQuotaPolicyResponse = OpenApiMeteringDeleteQuotaPolicyResponses[keyof OpenApiMeteringDeleteQuotaPolicyResponses];
+
+export type OpenApiMeteringUpdateQuotaPolicyData = {
+    body: OpenapifacadeSourcePolicyPatchWritable;
+    headers: {
+        'Idempotency-Key': string;
+    };
+    path: {
+        metering_source: 'official' | 'custom';
+        policyId: number;
+    };
+    query?: never;
+    url: '/api/openapi/v1/metering-sources/{metering_source}/quota-policies/{policyId}';
+};
+
+export type OpenApiMeteringUpdateQuotaPolicyErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiMeteringUpdateQuotaPolicyError = OpenApiMeteringUpdateQuotaPolicyErrors[keyof OpenApiMeteringUpdateQuotaPolicyErrors];
+
+export type OpenApiMeteringUpdateQuotaPolicyResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeSourcePolicyMutation;
+};
+
+export type OpenApiMeteringUpdateQuotaPolicyResponse = OpenApiMeteringUpdateQuotaPolicyResponses[keyof OpenApiMeteringUpdateQuotaPolicyResponses];
+
+export type OpenApiMeteringBatchUserQuotasData = {
+    body: OpenapifacadeSourceBatchRequestWritable;
+    path: {
+        metering_source: 'official' | 'custom';
+    };
+    query?: never;
+    url: '/api/openapi/v1/metering-sources/{metering_source}/resolved-user-quota-queries';
+};
+
+export type OpenApiMeteringBatchUserQuotasErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiMeteringBatchUserQuotasError = OpenApiMeteringBatchUserQuotasErrors[keyof OpenApiMeteringBatchUserQuotasErrors];
+
+export type OpenApiMeteringBatchUserQuotasResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeSourceBatch;
+};
+
+export type OpenApiMeteringBatchUserQuotasResponse = OpenApiMeteringBatchUserQuotasResponses[keyof OpenApiMeteringBatchUserQuotasResponses];
 
 export type OpenApiListModelPoliciesData = {
     body?: never;
@@ -12405,6 +19697,197 @@ export type OpenApiGetOrganizationAccessDomainResponses = {
 
 export type OpenApiGetOrganizationAccessDomainResponse = OpenApiGetOrganizationAccessDomainResponses[keyof OpenApiGetOrganizationAccessDomainResponses];
 
+export type OpenApiGetPublicationRequestData = {
+    body?: never;
+    path: {
+        page_id: string;
+        approval_id: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/pages/{page_id}/publication-requests/{approval_id}';
+};
+
+export type OpenApiGetPublicationRequestErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * Page or an upstream dependency is unavailable. Check a decision before retrying. rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapipublicationBusinessError | OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapipublicationBusinessError;
+};
+
+export type OpenApiGetPublicationRequestError = OpenApiGetPublicationRequestErrors[keyof OpenApiGetPublicationRequestErrors];
+
+export type OpenApiGetPublicationRequestResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadePublicationDetail;
+};
+
+export type OpenApiGetPublicationRequestResponse = OpenApiGetPublicationRequestResponses[keyof OpenApiGetPublicationRequestResponses];
+
+export type OpenApiApprovePublicationRequestData = {
+    body: OpenapifacadePublicationApprovalWritable;
+    path: {
+        page_id: string;
+        approval_id: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/pages/{page_id}/publication-requests/{approval_id}/approvals';
+};
+
+export type OpenApiApprovePublicationRequestErrors = {
+    /**
+     * The decision was not applied. Inspect state and superseded_by before retrying.
+     */
+    409: OpenapipublicationDecisionConflict;
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * Page or an upstream dependency is unavailable. Check a decision before retrying. rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapipublicationBusinessError | OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapipublicationBusinessError;
+};
+
+export type OpenApiApprovePublicationRequestError = OpenApiApprovePublicationRequestErrors[keyof OpenApiApprovePublicationRequestErrors];
+
+export type OpenApiApprovePublicationRequestResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadePublicationDecision;
+};
+
+export type OpenApiApprovePublicationRequestResponse = OpenApiApprovePublicationRequestResponses[keyof OpenApiApprovePublicationRequestResponses];
+
+export type OpenApiListPublicationRequestFilesData = {
+    body?: never;
+    path: {
+        page_id: string;
+        approval_id: string;
+    };
+    query?: {
+        directory?: string;
+        offset?: number;
+    };
+    url: '/api/openapi/v1/pages/{page_id}/publication-requests/{approval_id}/files';
+};
+
+export type OpenApiListPublicationRequestFilesErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * Page or an upstream dependency is unavailable. Check a decision before retrying. rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapipublicationBusinessError | OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapipublicationBusinessError;
+};
+
+export type OpenApiListPublicationRequestFilesError = OpenApiListPublicationRequestFilesErrors[keyof OpenApiListPublicationRequestFilesErrors];
+
+export type OpenApiListPublicationRequestFilesResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadePublicationFiles;
+};
+
+export type OpenApiListPublicationRequestFilesResponse = OpenApiListPublicationRequestFilesResponses[keyof OpenApiListPublicationRequestFilesResponses];
+
+export type OpenApiCreatePublicationRequestPreviewData = {
+    body: OpenapifacadePublicationPreviewInputWritable;
+    path: {
+        page_id: string;
+        approval_id: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/pages/{page_id}/publication-requests/{approval_id}/previews';
+};
+
+export type OpenApiCreatePublicationRequestPreviewErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * Page or an upstream dependency is unavailable. Check a decision before retrying. rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapipublicationBusinessError | OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapipublicationBusinessError;
+};
+
+export type OpenApiCreatePublicationRequestPreviewError = OpenApiCreatePublicationRequestPreviewErrors[keyof OpenApiCreatePublicationRequestPreviewErrors];
+
+export type OpenApiCreatePublicationRequestPreviewResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadePublicationPreview;
+};
+
+export type OpenApiCreatePublicationRequestPreviewResponse = OpenApiCreatePublicationRequestPreviewResponses[keyof OpenApiCreatePublicationRequestPreviewResponses];
+
+export type OpenApiRejectPublicationRequestData = {
+    body: OpenapifacadePublicationRejectionWritable;
+    path: {
+        page_id: string;
+        approval_id: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/pages/{page_id}/publication-requests/{approval_id}/rejections';
+};
+
+export type OpenApiRejectPublicationRequestErrors = {
+    /**
+     * The decision was not applied. Inspect state and superseded_by before retrying.
+     */
+    409: OpenapipublicationDecisionConflict;
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * Page or an upstream dependency is unavailable. Check a decision before retrying. rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapipublicationBusinessError | OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapipublicationBusinessError;
+};
+
+export type OpenApiRejectPublicationRequestError = OpenApiRejectPublicationRequestErrors[keyof OpenApiRejectPublicationRequestErrors];
+
+export type OpenApiRejectPublicationRequestResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadePublicationDecision;
+};
+
+export type OpenApiRejectPublicationRequestResponse = OpenApiRejectPublicationRequestResponses[keyof OpenApiRejectPublicationRequestResponses];
+
 export type OpenApiGetPersonalizationHomepageData = {
     body?: never;
     path?: never;
@@ -12965,6 +20448,259 @@ export type OpenApiPutPolicyDeliveryConfigResponses = {
 
 export type OpenApiPutPolicyDeliveryConfigResponse = OpenApiPutPolicyDeliveryConfigResponses[keyof OpenApiPutPolicyDeliveryConfigResponses];
 
+export type OpenApiListPublicationPoliciesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        state?: 'enabled' | 'disabled';
+        cursor?: string;
+        limit?: number;
+    };
+    url: '/api/openapi/v1/publication-policies';
+};
+
+export type OpenApiListPublicationPoliciesErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * Page or an upstream dependency is unavailable. Check a decision before retrying. rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapipublicationBusinessError | OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapipublicationBusinessError;
+};
+
+export type OpenApiListPublicationPoliciesError = OpenApiListPublicationPoliciesErrors[keyof OpenApiListPublicationPoliciesErrors];
+
+export type OpenApiListPublicationPoliciesResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadePublicationPolicies;
+};
+
+export type OpenApiListPublicationPoliciesResponse = OpenApiListPublicationPoliciesResponses[keyof OpenApiListPublicationPoliciesResponses];
+
+export type OpenApiCreatePublicationPolicyData = {
+    body: OpenapifacadePublicationPolicyInputWritable;
+    headers: {
+        'Idempotency-Key': string;
+    };
+    path?: never;
+    query?: never;
+    url: '/api/openapi/v1/publication-policies';
+};
+
+export type OpenApiCreatePublicationPolicyErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * Page or an upstream dependency is unavailable. Check a decision before retrying. rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapipublicationBusinessError | OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapipublicationBusinessError;
+};
+
+export type OpenApiCreatePublicationPolicyError = OpenApiCreatePublicationPolicyErrors[keyof OpenApiCreatePublicationPolicyErrors];
+
+export type OpenApiCreatePublicationPolicyResponses = {
+    /**
+     * Created
+     */
+    201: OpenapifacadePublicationReceipt;
+};
+
+export type OpenApiCreatePublicationPolicyResponse = OpenApiCreatePublicationPolicyResponses[keyof OpenApiCreatePublicationPolicyResponses];
+
+export type OpenApiDeletePublicationPolicyData = {
+    body?: never;
+    path: {
+        policy_id: string;
+    };
+    query: {
+        expected_revision: number;
+    };
+    url: '/api/openapi/v1/publication-policies/{policy_id}';
+};
+
+export type OpenApiDeletePublicationPolicyErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * Page or an upstream dependency is unavailable. Check a decision before retrying. rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapipublicationBusinessError | OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapipublicationBusinessError;
+};
+
+export type OpenApiDeletePublicationPolicyError = OpenApiDeletePublicationPolicyErrors[keyof OpenApiDeletePublicationPolicyErrors];
+
+export type OpenApiDeletePublicationPolicyResponses = {
+    /**
+     * No Content
+     */
+    204: void;
+};
+
+export type OpenApiDeletePublicationPolicyResponse = OpenApiDeletePublicationPolicyResponses[keyof OpenApiDeletePublicationPolicyResponses];
+
+export type OpenApiGetPublicationPolicyData = {
+    body?: never;
+    path: {
+        policy_id: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/publication-policies/{policy_id}';
+};
+
+export type OpenApiGetPublicationPolicyErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * Page or an upstream dependency is unavailable. Check a decision before retrying. rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapipublicationBusinessError | OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapipublicationBusinessError;
+};
+
+export type OpenApiGetPublicationPolicyError = OpenApiGetPublicationPolicyErrors[keyof OpenApiGetPublicationPolicyErrors];
+
+export type OpenApiGetPublicationPolicyResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadePublicationPolicyDetail;
+};
+
+export type OpenApiGetPublicationPolicyResponse = OpenApiGetPublicationPolicyResponses[keyof OpenApiGetPublicationPolicyResponses];
+
+export type OpenApiUpdatePublicationPolicyData = {
+    body: OpenapifacadePublicationPolicyUpdateWritable;
+    path: {
+        policy_id: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/publication-policies/{policy_id}';
+};
+
+export type OpenApiUpdatePublicationPolicyErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * Page or an upstream dependency is unavailable. Check a decision before retrying. rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapipublicationBusinessError | OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapipublicationBusinessError;
+};
+
+export type OpenApiUpdatePublicationPolicyError = OpenApiUpdatePublicationPolicyErrors[keyof OpenApiUpdatePublicationPolicyErrors];
+
+export type OpenApiUpdatePublicationPolicyResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadePublicationReceipt;
+};
+
+export type OpenApiUpdatePublicationPolicyResponse = OpenApiUpdatePublicationPolicyResponses[keyof OpenApiUpdatePublicationPolicyResponses];
+
+export type OpenApiGetPublicationPolicyMatchData = {
+    body?: never;
+    path?: never;
+    query: {
+        user_id: string;
+    };
+    url: '/api/openapi/v1/publication-policy-matches';
+};
+
+export type OpenApiGetPublicationPolicyMatchErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * Page or an upstream dependency is unavailable. Check a decision before retrying. rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapipublicationBusinessError | OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapipublicationBusinessError;
+};
+
+export type OpenApiGetPublicationPolicyMatchError = OpenApiGetPublicationPolicyMatchErrors[keyof OpenApiGetPublicationPolicyMatchErrors];
+
+export type OpenApiGetPublicationPolicyMatchResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadePublicationMatch;
+};
+
+export type OpenApiGetPublicationPolicyMatchResponse = OpenApiGetPublicationPolicyMatchResponses[keyof OpenApiGetPublicationPolicyMatchResponses];
+
+export type OpenApiListPublicationRequestsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        state?: 'pending' | 'approved' | 'rejected' | 'superseded';
+        page_id?: string;
+        cursor?: string;
+        limit?: number;
+    };
+    url: '/api/openapi/v1/publication-requests';
+};
+
+export type OpenApiListPublicationRequestsErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * Page or an upstream dependency is unavailable. Check a decision before retrying. rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapipublicationBusinessError | OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapipublicationBusinessError;
+};
+
+export type OpenApiListPublicationRequestsError = OpenApiListPublicationRequestsErrors[keyof OpenApiListPublicationRequestsErrors];
+
+export type OpenApiListPublicationRequestsResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadePublicationRequests;
+};
+
+export type OpenApiListPublicationRequestsResponse = OpenApiListPublicationRequestsResponses[keyof OpenApiListPublicationRequestsResponses];
+
 export type OpenApiGetQuotaBalanceData = {
     body?: never;
     path?: never;
@@ -13005,6 +20741,10 @@ export type OpenApiListQuotaPoliciesData = {
         keyword?: string;
         page?: number;
         page_size?: number;
+        /**
+         * Request limits for all available domains. Omit for the original single-domain response.
+         */
+        quota_domain?: 'all';
     };
     url: '/api/openapi/v1/quota-policies';
 };
@@ -13138,10 +20878,114 @@ export type OpenApiUpdateQuotaPolicyResponses = {
 
 export type OpenApiUpdateQuotaPolicyResponse = OpenApiUpdateQuotaPolicyResponses[keyof OpenApiUpdateQuotaPolicyResponses];
 
+export type OpenApiGetQuotaCalendarData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/openapi/v1/quota/reset-calendar';
+};
+
+export type OpenApiGetQuotaCalendarErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiGetQuotaCalendarError = OpenApiGetQuotaCalendarErrors[keyof OpenApiGetQuotaCalendarErrors];
+
+export type OpenApiGetQuotaCalendarResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeQuotaCalendar;
+};
+
+export type OpenApiGetQuotaCalendarResponse = OpenApiGetQuotaCalendarResponses[keyof OpenApiGetQuotaCalendarResponses];
+
+export type OpenApiUpdateQuotaCalendarData = {
+    body: OpenapifacadeCalendarChangeWritable;
+    path?: never;
+    query?: never;
+    url: '/api/openapi/v1/quota/reset-calendar';
+};
+
+export type OpenApiUpdateQuotaCalendarErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiUpdateQuotaCalendarError = OpenApiUpdateQuotaCalendarErrors[keyof OpenApiUpdateQuotaCalendarErrors];
+
+export type OpenApiUpdateQuotaCalendarResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeQuotaCalendar;
+};
+
+export type OpenApiUpdateQuotaCalendarResponse = OpenApiUpdateQuotaCalendarResponses[keyof OpenApiUpdateQuotaCalendarResponses];
+
+export type OpenApiPreviewQuotaCalendarData = {
+    body: OpenapifacadeCalendarChangeWritable;
+    path?: never;
+    query?: never;
+    url: '/api/openapi/v1/quota/reset-calendar/preview';
+};
+
+export type OpenApiPreviewQuotaCalendarErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiPreviewQuotaCalendarError = OpenApiPreviewQuotaCalendarErrors[keyof OpenApiPreviewQuotaCalendarErrors];
+
+export type OpenApiPreviewQuotaCalendarResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeQuotaCalendar;
+};
+
+export type OpenApiPreviewQuotaCalendarResponse = OpenApiPreviewQuotaCalendarResponses[keyof OpenApiPreviewQuotaCalendarResponses];
+
 export type OpenApiBatchUserQuotasData = {
     body: OpenapifacadeUserQuotaBatchRequestWritable;
     path?: never;
-    query?: never;
+    query?: {
+        /**
+         * Request limits for all available domains.
+         */
+        quota_domain?: 'all';
+    };
     url: '/api/openapi/v1/resolved-user-quota-queries';
 };
 
@@ -13592,6 +21436,45 @@ export type OpenApiUpdateSensitiveWordLibraryResponses = {
 
 export type OpenApiUpdateSensitiveWordLibraryResponse = OpenApiUpdateSensitiveWordLibraryResponses[keyof OpenApiUpdateSensitiveWordLibraryResponses];
 
+export type OpenApiGetSessionTraceData = {
+    body?: never;
+    path?: never;
+    query: {
+        user_id: string;
+        session_id: string;
+        turn_id: string;
+        cursor?: number;
+        limit?: number;
+    };
+    url: '/api/openapi/v1/session-traces';
+};
+
+export type OpenApiGetSessionTraceErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiGetSessionTraceError = OpenApiGetSessionTraceErrors[keyof OpenApiGetSessionTraceErrors];
+
+export type OpenApiGetSessionTraceResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeSessionTracePage;
+};
+
+export type OpenApiGetSessionTraceResponse = OpenApiGetSessionTraceResponses[keyof OpenApiGetSessionTraceResponses];
+
 export type OpenApiListSkillCategoriesData = {
     body?: never;
     path?: never;
@@ -13734,6 +21617,44 @@ export type OpenApiUpdateSkillCategoryResponses = {
 };
 
 export type OpenApiUpdateSkillCategoryResponse = OpenApiUpdateSkillCategoryResponses[keyof OpenApiUpdateSkillCategoryResponses];
+
+export type OpenApiDownloadSkillPackageData = {
+    body?: never;
+    path: {
+        /**
+         * ID of the managed skill from the skill list.
+         */
+        resourceId: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/skill-packages/{resourceId}/download';
+};
+
+export type OpenApiDownloadSkillPackageErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiDownloadSkillPackageError = OpenApiDownloadSkillPackageErrors[keyof OpenApiDownloadSkillPackageErrors];
+
+export type OpenApiDownloadSkillPackageResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeSkillPackageDownload;
+};
+
+export type OpenApiDownloadSkillPackageResponse = OpenApiDownloadSkillPackageResponses[keyof OpenApiDownloadSkillPackageResponses];
 
 export type OpenApiListSkillPoliciesData = {
     body?: never;
@@ -13884,6 +21805,14 @@ export type OpenApiListSkillUploadReviewsData = {
     query?: {
         page?: number;
         page_size?: number;
+        /**
+         * Case-insensitive search over resource names, version, category, submitter and reviewer identities.
+         */
+        keyword?: string;
+        /**
+         * Omit for all states. total_rows counts matching create and upgrade submissions.
+         */
+        status?: 'pending' | 'approved' | 'rejected' | 'cancelled';
     };
     url: '/api/openapi/v1/skill-upload-reviews';
 };
@@ -13913,6 +21842,76 @@ export type OpenApiListSkillUploadReviewsResponses = {
 };
 
 export type OpenApiListSkillUploadReviewsResponse = OpenApiListSkillUploadReviewsResponses[keyof OpenApiListSkillUploadReviewsResponses];
+
+export type OpenApiGetSkillUploadReviewData = {
+    body?: never;
+    path: {
+        reviewId: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/skill-upload-reviews/{reviewId}';
+};
+
+export type OpenApiGetSkillUploadReviewErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiGetSkillUploadReviewError = OpenApiGetSkillUploadReviewErrors[keyof OpenApiGetSkillUploadReviewErrors];
+
+export type OpenApiGetSkillUploadReviewResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeUploadReviewResponse;
+};
+
+export type OpenApiGetSkillUploadReviewResponse = OpenApiGetSkillUploadReviewResponses[keyof OpenApiGetSkillUploadReviewResponses];
+
+export type OpenApiGetSkillUploadReviewContentData = {
+    body?: never;
+    path: {
+        reviewId: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/skill-upload-reviews/{reviewId}/content';
+};
+
+export type OpenApiGetSkillUploadReviewContentErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiGetSkillUploadReviewContentError = OpenApiGetSkillUploadReviewContentErrors[keyof OpenApiGetSkillUploadReviewContentErrors];
+
+export type OpenApiGetSkillUploadReviewContentResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeReviewContent;
+};
+
+export type OpenApiGetSkillUploadReviewContentResponse = OpenApiGetSkillUploadReviewContentResponses[keyof OpenApiGetSkillUploadReviewContentResponses];
 
 export type OpenApiDecideSkillUploadReviewData = {
     body: OpenapifacadeUploadReviewDecisionWritable;
@@ -13951,6 +21950,41 @@ export type OpenApiDecideSkillUploadReviewResponses = {
 };
 
 export type OpenApiDecideSkillUploadReviewResponse = OpenApiDecideSkillUploadReviewResponses[keyof OpenApiDecideSkillUploadReviewResponses];
+
+export type OpenApiDownloadSkillUploadReviewPackageData = {
+    body?: never;
+    path: {
+        reviewId: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/skill-upload-reviews/{reviewId}/download';
+};
+
+export type OpenApiDownloadSkillUploadReviewPackageErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiDownloadSkillUploadReviewPackageError = OpenApiDownloadSkillUploadReviewPackageErrors[keyof OpenApiDownloadSkillUploadReviewPackageErrors];
+
+export type OpenApiDownloadSkillUploadReviewPackageResponses = {
+    /**
+     * Original submitted file
+     */
+    200: Blob | File;
+};
+
+export type OpenApiDownloadSkillUploadReviewPackageResponse = OpenApiDownloadSkillUploadReviewPackageResponses[keyof OpenApiDownloadSkillUploadReviewPackageResponses];
 
 export type OpenApiListSkillsData = {
     body?: never;
@@ -14065,6 +22099,44 @@ export type OpenApiDeleteSkillResponses = {
 
 export type OpenApiDeleteSkillResponse = OpenApiDeleteSkillResponses[keyof OpenApiDeleteSkillResponses];
 
+export type OpenApiGetSkillData = {
+    body?: never;
+    path: {
+        /**
+         * ID of the managed resource from the list endpoint.
+         */
+        resourceId: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/skills/{resourceId}';
+};
+
+export type OpenApiGetSkillErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiGetSkillError = OpenApiGetSkillErrors[keyof OpenApiGetSkillErrors];
+
+export type OpenApiGetSkillResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeSkillResponse;
+};
+
+export type OpenApiGetSkillResponse = OpenApiGetSkillResponses[keyof OpenApiGetSkillResponses];
+
 export type OpenApiUpdateSkillData = {
     body: OpenapifacadeSkillUpdateWritable;
     path: {
@@ -14099,6 +22171,216 @@ export type OpenApiUpdateSkillResponses = {
 };
 
 export type OpenApiUpdateSkillResponse = OpenApiUpdateSkillResponses[keyof OpenApiUpdateSkillResponses];
+
+export type OpenApiListSpacePoliciesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/openapi/v1/space-policy-groups';
+};
+
+export type OpenApiListSpacePoliciesErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * Space or one of its dependencies is unavailable. Retry a creation with the original key and body. rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapispaceBusinessError | OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapispaceBusinessError;
+};
+
+export type OpenApiListSpacePoliciesError = OpenApiListSpacePoliciesErrors[keyof OpenApiListSpacePoliciesErrors];
+
+export type OpenApiListSpacePoliciesResponses = {
+    /**
+     * OK
+     */
+    200: SpacePolicies;
+};
+
+export type OpenApiListSpacePoliciesResponse = OpenApiListSpacePoliciesResponses[keyof OpenApiListSpacePoliciesResponses];
+
+export type OpenApiSaveSpacePolicyData = {
+    body: SpacePolicyWritable;
+    path?: never;
+    query?: never;
+    url: '/api/openapi/v1/space-policy-groups';
+};
+
+export type OpenApiSaveSpacePolicyErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * Space or one of its dependencies is unavailable. Retry a creation with the original key and body. rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapispaceBusinessError | OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapispaceBusinessError;
+};
+
+export type OpenApiSaveSpacePolicyError = OpenApiSaveSpacePolicyErrors[keyof OpenApiSaveSpacePolicyErrors];
+
+export type OpenApiSaveSpacePolicyResponses = {
+    /**
+     * OK
+     */
+    200: SpacePolicy;
+};
+
+export type OpenApiSaveSpacePolicyResponse = OpenApiSaveSpacePolicyResponses[keyof OpenApiSaveSpacePolicyResponses];
+
+export type OpenApiDeleteSpacePolicyData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query: {
+        revision: number;
+    };
+    url: '/api/openapi/v1/space-policy-groups/{id}';
+};
+
+export type OpenApiDeleteSpacePolicyErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * Space or one of its dependencies is unavailable. Retry a creation with the original key and body. rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapispaceBusinessError | OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapispaceBusinessError;
+};
+
+export type OpenApiDeleteSpacePolicyError = OpenApiDeleteSpacePolicyErrors[keyof OpenApiDeleteSpacePolicyErrors];
+
+export type OpenApiDeleteSpacePolicyResponses = {
+    /**
+     * No Content
+     */
+    204: void;
+};
+
+export type OpenApiDeleteSpacePolicyResponse = OpenApiDeleteSpacePolicyResponses[keyof OpenApiDeleteSpacePolicyResponses];
+
+export type OpenApiGetSpacePolicyMatchData = {
+    body?: never;
+    path?: never;
+    query: {
+        employee_id: string;
+    };
+    url: '/api/openapi/v1/space-policy-matches';
+};
+
+export type OpenApiGetSpacePolicyMatchErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * Space or one of its dependencies is unavailable. Retry a creation with the original key and body. rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapispaceBusinessError | OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapispaceBusinessError;
+};
+
+export type OpenApiGetSpacePolicyMatchError = OpenApiGetSpacePolicyMatchErrors[keyof OpenApiGetSpacePolicyMatchErrors];
+
+export type OpenApiGetSpacePolicyMatchResponses = {
+    /**
+     * OK
+     */
+    200: SpaceEffectivePolicy;
+};
+
+export type OpenApiGetSpacePolicyMatchResponse = OpenApiGetSpacePolicyMatchResponses[keyof OpenApiGetSpacePolicyMatchResponses];
+
+export type OpenApiListOrganizationSpacesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        offset?: number;
+        limit?: number;
+    };
+    url: '/api/openapi/v1/spaces';
+};
+
+export type OpenApiListOrganizationSpacesErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * Space or one of its dependencies is unavailable. Retry a creation with the original key and body. rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapispaceBusinessError | OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapispaceBusinessError;
+};
+
+export type OpenApiListOrganizationSpacesError = OpenApiListOrganizationSpacesErrors[keyof OpenApiListOrganizationSpacesErrors];
+
+export type OpenApiListOrganizationSpacesResponses = {
+    /**
+     * OK
+     */
+    200: SpaceOrganizationSpaces;
+};
+
+export type OpenApiListOrganizationSpacesResponse = OpenApiListOrganizationSpacesResponses[keyof OpenApiListOrganizationSpacesResponses];
+
+export type OpenApiCreateSpaceForEmployeeData = {
+    body: SpaceCreateRequestWritable;
+    headers: {
+        'Idempotency-Key': string;
+    };
+    path?: never;
+    query?: never;
+    url: '/api/openapi/v1/spaces';
+};
+
+export type OpenApiCreateSpaceForEmployeeErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * Space or one of its dependencies is unavailable. Retry a creation with the original key and body. rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapispaceCreationError | OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapispaceCreationError;
+};
+
+export type OpenApiCreateSpaceForEmployeeError = OpenApiCreateSpaceForEmployeeErrors[keyof OpenApiCreateSpaceForEmployeeErrors];
+
+export type OpenApiCreateSpaceForEmployeeResponses = {
+    /**
+     * Created
+     */
+    201: SpaceCreated;
+};
+
+export type OpenApiCreateSpaceForEmployeeResponse = OpenApiCreateSpaceForEmployeeResponses[keyof OpenApiCreateSpaceForEmployeeResponses];
 
 export type OpenApiListTrustedDevicePoliciesData = {
     body?: never;
@@ -14873,7 +23155,10 @@ export type OpenApiListUserLogsData = {
         description?: string;
         source_ip?: string;
         q?: string;
-        result?: 'success' | 'failure';
+        /**
+         * cancelled applies only to collaboration_operation user events.
+         */
+        result?: 'success' | 'failure' | 'cancelled';
         range?: 'last7';
         from?: string;
         to?: string;
@@ -14935,7 +23220,10 @@ export type OpenApiExportUserLogsData = {
         description?: string;
         source_ip?: string;
         q?: string;
-        result?: 'success' | 'failure';
+        /**
+         * cancelled applies only to collaboration_operation user events.
+         */
+        result?: 'success' | 'failure' | 'cancelled';
         range?: 'last7';
         from?: string;
         to?: string;
@@ -15449,3 +23737,210 @@ export type OpenApiUpdateUserStatusResponses = {
 };
 
 export type OpenApiUpdateUserStatusResponse = OpenApiUpdateUserStatusResponses[keyof OpenApiUpdateUserStatusResponses];
+
+export type OpenApiListWebPolicyGroupsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/openapi/v1/web-access/policy-groups';
+};
+
+export type OpenApiListWebPolicyGroupsErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiListWebPolicyGroupsError = OpenApiListWebPolicyGroupsErrors[keyof OpenApiListWebPolicyGroupsErrors];
+
+export type OpenApiListWebPolicyGroupsResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeWebPolicyList;
+};
+
+export type OpenApiListWebPolicyGroupsResponse = OpenApiListWebPolicyGroupsResponses[keyof OpenApiListWebPolicyGroupsResponses];
+
+export type OpenApiCreateWebPolicyGroupData = {
+    body: OpenapifacadeWebPolicyCreateWritable;
+    headers: {
+        'Idempotency-Key': string;
+    };
+    path?: never;
+    query?: never;
+    url: '/api/openapi/v1/web-access/policy-groups';
+};
+
+export type OpenApiCreateWebPolicyGroupErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiCreateWebPolicyGroupError = OpenApiCreateWebPolicyGroupErrors[keyof OpenApiCreateWebPolicyGroupErrors];
+
+export type OpenApiCreateWebPolicyGroupResponses = {
+    /**
+     * Created
+     */
+    201: OpenapifacadeWebPolicyResponse;
+};
+
+export type OpenApiCreateWebPolicyGroupResponse = OpenApiCreateWebPolicyGroupResponses[keyof OpenApiCreateWebPolicyGroupResponses];
+
+export type OpenApiMatchWebPolicyGroupData = {
+    body: OpenapifacadeWebPolicyMatchRequestWritable;
+    path?: never;
+    query?: never;
+    url: '/api/openapi/v1/web-access/policy-groups/match';
+};
+
+export type OpenApiMatchWebPolicyGroupErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiMatchWebPolicyGroupError = OpenApiMatchWebPolicyGroupErrors[keyof OpenApiMatchWebPolicyGroupErrors];
+
+export type OpenApiMatchWebPolicyGroupResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeWebPolicyMatch;
+};
+
+export type OpenApiMatchWebPolicyGroupResponse = OpenApiMatchWebPolicyGroupResponses[keyof OpenApiMatchWebPolicyGroupResponses];
+
+export type OpenApiDeleteWebPolicyGroupData = {
+    body: OpenapifacadeWebPolicyDeleteWritable;
+    path: {
+        group_id: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/web-access/policy-groups/{group_id}';
+};
+
+export type OpenApiDeleteWebPolicyGroupErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiDeleteWebPolicyGroupError = OpenApiDeleteWebPolicyGroupErrors[keyof OpenApiDeleteWebPolicyGroupErrors];
+
+export type OpenApiDeleteWebPolicyGroupResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeWebPolicyResponse;
+};
+
+export type OpenApiDeleteWebPolicyGroupResponse = OpenApiDeleteWebPolicyGroupResponses[keyof OpenApiDeleteWebPolicyGroupResponses];
+
+export type OpenApiGetWebPolicyGroupData = {
+    body?: never;
+    path: {
+        group_id: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/web-access/policy-groups/{group_id}';
+};
+
+export type OpenApiGetWebPolicyGroupErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiGetWebPolicyGroupError = OpenApiGetWebPolicyGroupErrors[keyof OpenApiGetWebPolicyGroupErrors];
+
+export type OpenApiGetWebPolicyGroupResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeWebPolicyResponse;
+};
+
+export type OpenApiGetWebPolicyGroupResponse = OpenApiGetWebPolicyGroupResponses[keyof OpenApiGetWebPolicyGroupResponses];
+
+export type OpenApiUpdateWebPolicyGroupData = {
+    body: OpenapifacadeWebPolicyWriteWritable;
+    path: {
+        group_id: string;
+    };
+    query?: never;
+    url: '/api/openapi/v1/web-access/policy-groups/{group_id}';
+};
+
+export type OpenApiUpdateWebPolicyGroupErrors = {
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiadmissionErrorBody;
+    /**
+     * Flat business error
+     */
+    default: OpenapiErrorResponse;
+};
+
+export type OpenApiUpdateWebPolicyGroupError = OpenApiUpdateWebPolicyGroupErrors[keyof OpenApiUpdateWebPolicyGroupErrors];
+
+export type OpenApiUpdateWebPolicyGroupResponses = {
+    /**
+     * OK
+     */
+    200: OpenapifacadeWebPolicyResponse;
+};
+
+export type OpenApiUpdateWebPolicyGroupResponse = OpenApiUpdateWebPolicyGroupResponses[keyof OpenApiUpdateWebPolicyGroupResponses];

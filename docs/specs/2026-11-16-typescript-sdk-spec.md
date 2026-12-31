@@ -9,7 +9,7 @@
 
 以一个 npm 包提供管理 OpenAPI 与 APP 用户 API 的类型化调用，统一处理 HTTP、错误、取消、分页和 SSE，减少接入方重复编写协议代码。业务授权、组织隔离、资源归属、额度和执行状态仍由服务端 owner 决定。
 
-当前契约固定在 `main@5a99a8752751f4bc42f71ceaf45bf2127bf236b8`，核验日期为 2026-12-02。操作按 HTTP Method + Path 计数。新增公开方法需要更新 SDK 的显式选择清单。
+当前契约固定在 `main@7adf3f22dce8d4f0cd587c2246bce91e47b79f8e`。操作按 HTTP Method + Path 计数。新增公开方法需要更新 SDK 的显式选择清单。
 
 主要约束来源为[API 规范](https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise/-/blob/2bdd142e963cf4a5ef2491c71c808de2e423ce55/docs/specs/2026-08-15-api-design-spec.md)、[功能排除清单](https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise/-/blob/2bdd142e963cf4a5ef2491c71c808de2e423ce55/docs/specs/2026-08-21-openapi-auth-design.md#23-openapi-功能排除清单)、[用户 Token 规范](https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise/-/blob/2bdd142e963cf4a5ef2491c71c808de2e423ce55/docs/specs/2026-10-29-app-user-tokens.md)及各服务生成契约。SDK 不以统一风格为由修改服务端路径、字段、分页或错误语义。
 
@@ -17,23 +17,24 @@
 
 ### 2.1 操作覆盖
 
-一期目标为 **211 个管理操作 + 130 个 APP HTTP/SSE 操作，共 341 个基础操作**。辅助方法不重复计入该数量；这是当前基线的覆盖目标，不是全部接口已经通过 SDK 验收的声明。
+一期目标为 **307 个管理操作 + 173 个 APP HTTP/SSE 操作，共 480 个基础操作**。辅助方法不重复计入该数量；这是当前基线的覆盖目标，不是全部接口已经通过 SDK 验收的声明。
 
 | 客户端 / 资源 | 基线操作数 | 范围 |
 | --- | ---: | --- |
-| Admin | 211 | 管理契约内的组织、用户、AI 资产、模型、安全、额度、统计、日志、个性化、客户端和开放平台操作，包含用户 Token 申请 |
-| App / native.sessions | 24 | 普通与托管 Agent 会话、Prompt、排队、回合、产物、事件历史、SSE、语音文本润色；不含三个 WebSocket 操作 |
+| Admin | 307 | 管理契约内的组织、用户、AI 资产、模型、安全、额度、统计、日志、个性化、客户端和开放平台操作，包含用户 Token 申请 |
+| App / native.sessions | 25 | 普通与托管 Agent 会话、Prompt、排队、回合、产物、事件历史、SSE、语音文本润色；不含三个 WebSocket 操作 |
 | App / scheduler | 15 | 计划任务、执行记录、立即执行、重跑和会话分组 |
-| App / ai-assets | 38 | 目录、安装、偏好、连接器授权、技能/套件提审，以及旧智能体查询、依赖预检与固定版本授权 |
-| App / agents | 2 | 企业智能体列表与版本详情 |
-| App / sessions | 8 | 会话创建/列表/详情/更新/软删除，事件发送/历史/SSE |
-| App / drive | 38 | 文件、目录、资料中心、分享、容量及 OSS 直传 |
+| App / ai-assets | 44 | 个人技能、更新查询、目录、安装、偏好、连接器授权、技能/套件提审，以及旧智能体查询、依赖预检与固定版本授权 |
+| App / agents | 3 | 企业智能体列表、版本详情和连接器预检 |
+| App / deployments、deploymentRuns | 10 | 部署生命周期、手动运行及运行记录 |
+| App / sessions | 11 | 置顶、最近、已读位置、会话创建/列表/详情/更新/软删除，事件发送/历史/SSE |
+| App / drive | 60 | 协作云盘、最近访问、文件、目录、资料中心、分享、容量及 OSS 直传 |
 | App / quota、billings | 2 | 个人额度与积分流水 |
 | App / feedback | 3 | 截图上传、反馈提交与本人历史 |
 
-Admin 的集合由[管理生成契约](https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise/-/blob/2bdd142e963cf4a5ef2491c71c808de2e423ce55/contracts/openapi/qwenwork-openapi-v1.json)确定。APP 的集合由[公开单接口 Markdown](https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise/-/blob/2bdd142e963cf4a5ef2491c71c808de2e423ce55/packages/qwep-console-web/public/app-openapi/overview.md)对应的 125 个操作减去下述三个 WebSocket 操作确定，再逐项对照 §5 的 owner 契约；Markdown 用于核对公开范围，不用于生成字段类型。
+Admin 逐项核对管理契约与公开文档。APP 从[单接口文档](https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise/-/tree/7adf3f22dce8d4f0cd587c2246bce91e47b79f8e/packages/qwep-console-web/public/app-openapi)的 158 项中排除 3 个 WebSocket 操作，并保留 18 个仍在服务契约中的既有入口（7 个 AI 资产与固定版本授权操作、11 个个人云盘操作）。类型均由服务契约生成。
 
-当前 130 个 APP 操作已逐项找到 Method、Path 与 operationId 对应关系。Session 和 Scheduler 的 source 文件不同，不能使用已退役 scheduler package 的契约。该静态对应不替代权限、副作用及真实调用验收。
+当前 173 个 APP 操作已逐项找到 Method、Path 与 operationId 对应关系。Session 和 Scheduler 的 source 文件不同，不能使用已退役 scheduler package 的契约。该静态对应不替代权限、副作用及真实调用验收。
 
 ### 2.2 一期辅助能力
 
@@ -55,9 +56,11 @@ Admin 的集合由[管理生成契约](https://gitlab-qw-enterprise.aliyun-inc.c
 
 ### 2.4 托管 Agent 运行
 
+当前基线新增 96 个管理操作和 43 个 APP 操作。管理端恢复环境管理，开放发布申请和撤回、模板审核等能力。APP 新增部署、运行记录、预检与会话读取位置。下文按时间保留之前的变更记录。
+
 2026-11-26 扩展的能力如下，资源名使用 2026-12-02 调整后的命名：APP 提供独立 `agents` 查询与 `sessions` 会话/事件能力，使用用户 Access Token。原生 `native.sessions.create` 通过 `agent_id` 选择企业 Agent，旧 `managed_agent` DTO 已由上游移除；管理与员工端 Environment 操作同步移除。服务器解析默认运行配置，不由 SDK 代选资源或操作授权。
 
-本次范围新增 4 个管理操作（发布申请列表、审批决定、下线申请、回滚申请）、10 个 APP 操作，撤下 12 个环境操作；总数由 339 变为 341。管理端配置、历史版本、归档、使用权策略及原 APP 资产查询/预检/固定连接器授权继续保留。Console-only 发布提交/撤回、Internal 执行控制与 SDK 多步骤执行器不在公开范围。
+2026-11-26 的版本新增 4 个管理操作（发布申请列表、审批决定、下线申请、回滚申请）、10 个 APP 操作，撤下 12 个环境操作；总数由 339 变为 341。管理端配置、历史版本、归档、使用权策略及原 APP 资产查询/预检/固定连接器授权继续保留。Console-only 发布提交/撤回、Internal 执行控制与 SDK 多步骤执行器不在公开范围。
 
 字段与限制以固定提交的七份 owner 契约及处理代码为准。分支已有环境验收记录不替代本 SDK 的真实调用证据；本次仅本地类型、协议、打包和浏览器 mock 验证。正式发布前仍须在已确认支持的部署版本验证用户 Token、授权、真实执行与恢复。
 
@@ -160,7 +163,7 @@ App 按 `agents`、`sessions`、`native.sessions`、`scheduler`、`aiAssets`、`
 
 统一约定：集合查询为 `list`，单资源读取为 `retrieve`，写入为 `create/update/delete`，业务动作保留 `activate/archive/cancel/preflight` 等明确名称。路径 ID 按路径顺序作为前置参数，query/body 使用类型化参数对象，请求选项最后传入。不同位置的同名字段必须使用明确的 `query/body` 子对象消歧。
 
-不能根据 HTTP 动词推测方法能力，例如不存在单用户 GET 就不生成 `users.retrieve()`。每个公开方法须在映射清单中绑定唯一的 source + operationId + Method + Path；名称碰撞或无法推导时生成失败，显式审查映射后继续。完整 341 项方法表在实施时由该清单生成，Spec 不手抄全部接口签名。
+不能根据 HTTP 动词推测方法能力，例如不存在单用户 GET 就不生成 `users.retrieve()`。每个公开方法须在映射清单中绑定唯一的 source + operationId + Method + Path；名称碰撞或无法推导时生成失败，显式审查映射后继续。完整 480 项方法表在实施时由该清单生成，Spec 不手抄全部接口签名。
 
 ### 4.3 类型与返回值
 
@@ -174,7 +177,7 @@ App 按 `agents`、`sessions`、`native.sessions`、`scheduler`、`aiAssets`、`
 
 2026-12-02 公共入口调整：原 `app.managedSessions` 改为 `app.sessions`，原 `app.sessions` 改为 `app.native.sessions`。两者是同一套服务端会话与 Agent 的不同协议入口，保留各自 HTTP 路由、请求/响应结构和事件检查点语义。原生入口传入 `agent_id` 后同样进入 Managed 配置解析与运行链路；不传时创建普通平台会话。类型前缀分别为 `Sessions*` 与 `NativeSessions*`。旧名称不作为兼容别名保留。
 
-`app.agents.list/iterate/retrieve` 返回当前身份可用的 Agent；公开 ID 按原值传递，不剥离 `agent_` 前缀。`app.sessions` 封装八个公开操作，路径统一为 `/api/openapi/app/v1/managed-agent/v1/sessions`。SDK 自动附加 `anthropic-version: 2026-10-21` 和 `anthropic-beta: managed-agents-2026-04-01`，调用方仍只提供企业用户 Token，不传第三方平台 Key。
+`app.agents.list/iterate/retrieve` 返回当前身份可用的 Agent；公开 ID 按原值传递，不剥离 `agent_` 前缀。`app.sessions` 封装十一个公开操作，路径统一为 `/api/openapi/app/v1/managed-agent/v1/sessions`。SDK 自动附加 `anthropic-version: 2026-10-21` 和 `anthropic-beta: managed-agents-2026-04-01`，调用方仍只提供企业用户 Token，不传第三方平台 Key。
 
 | 调用 | 语义与边界 |
 | --- | --- |
@@ -186,9 +189,9 @@ App 按 `agents`、`sessions`、`native.sessions`、`scheduler`、`aiAssets`、`
 | `sessions.events.list/iterate/stream` | 历史与 SSE 保留同一事件对象；支持显式不透明检查点恢复，详见 §8.3 |
 | `native.sessions.create({ agent_id, initial_prompt })` | 原 APP 入口，使用当前 Agent 版本；初始任务必填，返回 202 仅表示受理 |
 
-输入从 owner Schema 生成，不写替代业务 DTO。契约保留 `environment_id`，但服务端仅接受默认值 `default`，通常省略；不展示可配置环境管理能力。`aiAssets.agents.preflight` 与固定 Agent 连接器授权为保留扩展，不是新创建请求的参数准备流程，SDK 不拼入旧 digest/环境字段。
+输入从 owner Schema 生成，不写替代业务 DTO。契约保留 `environment_id`，但服务端仅接受默认值 `default`，通常省略。管理员可通过 `admin.managedEnvironments` 单独管理环境及版本。`aiAssets.agents.preflight` 与固定 Agent 连接器授权为保留扩展，不是新创建请求的参数准备流程，SDK 不拼入旧 digest/环境字段。
 
-创建、更新、删除、发送事件均无服务端幂等承诺，SDK 不自动重试；结果未知时先查询，不能因超时推断未生效。错误保留 `error.type`、原始 body 和 `request-id`/`X-Request-Id`。创建返回 running 可能仍在准备，EOF、可选缺项或未知事件均不当作执行成功。管理下线/回滚依契约要求调用方传稳定幂等键；乐观版本和审批枚举保持 wire 语义。
+创建会话、发送事件和手动运行部署支持可选 UUID 幂等键，仅提供键时可重试瞬时故障。更新与删除会话不自动重试。结果未知时先查询，不能因超时推断未生效。错误保留 `error.type`、原始 body 和 `request-id`/`X-Request-Id`。创建返回 running 可能仍在准备，EOF、可选缺项或未知事件均不当作执行成功。管理下线/回滚依契约要求调用方传稳定幂等键；乐观版本和审批枚举保持 wire 语义。
 
 ## 5. 代码生成方案
 
@@ -198,13 +201,13 @@ App 按 `agents`、`sessions`、`native.sessions`、`scheduler`、`aiAssets`、`
 
 | 来源 | 选择规则 |
 | --- | --- |
-| [qwenwork-openapi-v1.json](https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise/-/blob/5a99a8752751f4bc42f71ceaf45bf2127bf236b8/contracts/openapi/qwenwork-openapi-v1.json) | 管理 211 个操作；复核公开权限与排除清单 |
-| [session-app-openapi.json](https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise/-/blob/5a99a8752751f4bc42f71ceaf45bf2127bf236b8/packages/qwenwork-session-mgmt/session-app-openapi.json) | 选择公开 Session HTTP/SSE 24 个操作，包含 §2.4 托管创建字段及可达类型，排除语音 WS |
-| [session-openapi.json](https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise/-/blob/5a99a8752751f4bc42f71ceaf45bf2127bf236b8/packages/qwenwork-session-mgmt/session-openapi.json) | 只选择公开 Scheduler 15 个操作，不导出其他路由 |
-| [qwenwork-biz-service.json](https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise/-/blob/5a99a8752751f4bc42f71ceaf45bf2127bf236b8/contracts/openapi/qwenwork-biz-service.json) | 选择 APP ai-assets、agents、quota、billings 42 个操作 |
-| [qwenwork-barn-app.json](https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise/-/blob/5a99a8752751f4bc42f71ceaf45bf2127bf236b8/contracts/openapi/qwenwork-barn-app.json) | 公开文件 38 个操作，继续执行 EX-007/EX-008 |
-| [qwenwork-client-platform-service.json](https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise/-/blob/5a99a8752751f4bc42f71ceaf45bf2127bf236b8/contracts/openapi/qwenwork-client-platform-service.json) | 仅选择 APP feedback 3 个操作 |
-| [session-claude-openapi.json](https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise/-/blob/5a99a8752751f4bc42f71ceaf45bf2127bf236b8/packages/qwenwork-session-mgmt/session-claude-openapi.json) | 选择 8 个已公开企业智能体会话及事件操作 |
+| [qwenwork-openapi-v1.json](https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise/-/blob/7adf3f22dce8d4f0cd587c2246bce91e47b79f8e/contracts/openapi/qwenwork-openapi-v1.json) | 管理 307 个操作；复核公开权限与排除清单 |
+| [session-app-openapi.json](https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise/-/blob/7adf3f22dce8d4f0cd587c2246bce91e47b79f8e/packages/qwenwork-session-mgmt/session-app-openapi.json) | 选择公开 Session HTTP/SSE 25 个操作，包含 §2.4 托管创建字段及可达类型，排除语音 WS |
+| [session-openapi.json](https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise/-/blob/7adf3f22dce8d4f0cd587c2246bce91e47b79f8e/packages/qwenwork-session-mgmt/session-openapi.json) | 只选择公开 Scheduler 15 个操作，不导出其他路由 |
+| [qwenwork-biz-service.json](https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise/-/blob/7adf3f22dce8d4f0cd587c2246bce91e47b79f8e/contracts/openapi/qwenwork-biz-service.json) | 选择 APP ai-assets、agents、quota、billings 49 个操作 |
+| [qwenwork-barn-app.json](https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise/-/blob/7adf3f22dce8d4f0cd587c2246bce91e47b79f8e/contracts/openapi/qwenwork-barn-app.json) | 公开文件 60 个操作，继续执行 EX-007/EX-008 |
+| [qwenwork-client-platform-service.json](https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise/-/blob/7adf3f22dce8d4f0cd587c2246bce91e47b79f8e/contracts/openapi/qwenwork-client-platform-service.json) | 仅选择 APP feedback 3 个操作 |
+| [session-claude-openapi.json](https://gitlab-qw-enterprise.aliyun-inc.com/qwenwork/qwenwork-enterprise/-/blob/7adf3f22dce8d4f0cd587c2246bce91e47b79f8e/packages/qwenwork-session-mgmt/session-claude-openapi.json) | 选择 21 个企业智能体会话、事件、部署和运行记录操作 |
 
 实现时建立 SDK 自有的操作映射清单，保存 source、operationId、客户端、资源方法名，以及经核对的分页/重试/流式元数据。字段类型与业务校验只能引用 owner Schema，不复制手工 DTO；鉴权和 Scope 判定仍在服务端。通过显式操作白名单及可达 Schema 闭包生成最小输入，不按 URL 前缀或 tag 全量抓取。
 
@@ -218,7 +221,7 @@ App 按 `agents`、`sessions`、`native.sessions`、`scheduler`、`aiAssets`、`
 
 ### 5.2 工具与生成边界
 
-一期选用 `@hey-api/openapi-ts` 的 TypeScript、Fetch 与 SDK 插件生成内部类型和基础操作。SDK 生成脚本再依据已审查的映射产出资源门面绑定与公开类型导出，避免逐项手写 341 份转发逻辑；构造器、门面模板、错误、重试、分页、SSE 和上传辅助由 package 手写维护。生成器只作为开发依赖，生成时读取本地文件，不依赖在线 registry 托管 Schema。
+一期选用 `@hey-api/openapi-ts` 的 TypeScript、Fetch 与 SDK 插件生成内部类型和基础操作。SDK 生成脚本再依据已审查的映射产出资源门面绑定与公开类型导出，避免逐项手写 480 份转发逻辑；构造器、门面模板、错误、重试、分页、SSE 和上传辅助由 package 手写维护。生成器只作为开发依赖，生成时读取本地文件，不依赖在线 registry 托管 Schema。
 
 采用可实例注入的 Fetch 客户端和内部 flat operation 输出，禁止生成的全局 singleton 承载用户凭据。所有 API 网络请求经过同一通用 HTTP 核心；传输重试只能有一层，生成代码不能额外重复重试、鉴权回退或自动解包响应。OSS 上传使用独立、无业务凭据的传输路径。
 
@@ -359,7 +362,7 @@ SSE `id` 保留原始十进制字符串，与业务 `data.id`、`seq_id/seq_ids`
 
 | 编号 | 必须满足的结果 | 证据要求 |
 | --- | --- | --- |
-| SDK-01 | 341 个入选操作各有唯一基础方法；3 个 WS、内部接口和明确排除项不进入导出；字段发布差异已解决 | 源提交与摘要、生成覆盖报告、完整方法映射、声明文件/包内容负向检查 |
+| SDK-01 | 480 个入选操作各有唯一基础方法；3 个 WS、内部接口和明确排除项不进入导出；字段发布差异已解决 | 源提交与摘要、生成覆盖报告、完整方法映射、声明文件/包内容负向检查 |
 | SDK-02 | 固定版本重复生成无漂移；公开快照来源可追溯；非法或冲突 Schema、operationId 和映射失败关闭 | 仅 SDK checkout 重建、全部输出比较、快照摘要校验、冲突输入用例 |
 | SDK-03 | Admin/App 凭据及实例隔离，Token provider、取消和鉴权拒绝行为符合 §4 | 两用户/两实例隔离测试，浏览器 Admin 拒绝，401/403 无重放，凭据与日志泄漏检查 |
 | SDK-04 | URL/query/body/Header、null/缺省、FormData、204、HEAD、文件及重定向按原契约处理 | 每个操作至少一项生成契约用例；关键手工用例覆盖真实序列化与媒体类型 |
@@ -369,7 +372,7 @@ SSE `id` 保留原始十进制字符串，与业务 `data.id`、`seq_id/seq_ids`
 | SDK-08 | SSE 帧解析、未知事件、恢复边界、执行/订阅错误和回合/会话生命周期正确 | 字节分片/UTF-8/心跳夹具，断线后用已处理 id 恢复，真实服务 SSE 联调 |
 | SDK-09 | 上传按申请→OSS→complete 完成；重放、失败恢复和凭据隔离正确 | 真实隔离对象存储联调，加 PUT 成功后 complete 响应丢失等失败注入；代理上传负向检查 |
 | SDK-10 | 发布 tarball 在 Node 22/24 的 ESM/CJS 与三类浏览器可用，类型支持承诺成立 | 从 npm pack 产物安装的独立消费项目；TypeScript 5.5/选定较新版本编译，记录浏览器版本 |
-| SDK-11 | 普通与托管运行等关键流程通过，SDK 不代替服务端权限或用户确认；其余操作已分层验证 | 用户 Token→文件→普通会话，以及选择 Agent/版本→托管创建→消息/问答/中断→历史/SSE 恢复→软删除；验证权限撤销、版本固定与准备失败；341 项矩阵区分契约、路由、真实流程层 |
+| SDK-11 | 普通与托管运行等关键流程通过，SDK 不代替服务端权限或用户确认；其余操作已分层验证 | 用户 Token→文件→普通会话，以及选择 Agent/版本→托管创建→消息/问答/中断→历史/SSE 恢复→软删除；验证权限撤销、版本固定与准备失败；480 项矩阵区分契约、路由、真实流程层 |
 | SDK-12 | 版本、示例、文档和实际包一致；本地、CI、正式发布证据分别记录 | 可编译示例、兼容性差异、包清单、适用门禁与 MR 记录；未执行项不得写通过 |
 
 只持有 SDK checkout 即可完成生成、构建与本地包测试。类型、快照来源/生成漂移、mock、打包消费、浏览器和独立重建各有本地检查入口；CI 按下面的分支矩阵选择测试，不承诺每次运行完整兼容矩阵。服务端仓库的 `make repo-check`、`make architecture-check` 用于该仓库中实际受影响的文档、契约或代码，不能替代 SDK 检查，也不作为纯 SDK 构建的前置条件。跨仓真实路由/集成验证显式记录双方提交或制品版本，不要求开发机固定的目录布局。
@@ -384,9 +387,9 @@ CI 使用 Node 24：`develop`/`main` push 安装与构建后执行 `npm test`，
 
 集成脚本默认运行当前环境可测的完整套件：管理/App 查询、部门幂等、空用户组/分类 CRUD、未来暂停调度任务、文件/产物、普通会话/SSE 及 Managed Agent 配置/策略/版本/会话/事件。原来的部门、文件、会话场景默认纳入两个 CI 测试 job，无需额外参数；手动 `--smoke` 保留原轻量范围，旧 `--department-crud`/`--app-flow` 参数兼容。默认本地和 CI 都要求 QID，只有本地 `--smoke` 可省略；`--qid` 优先于环境变量。默认完整测试会产生独立资源和模型用量，写前记录唯一标识、创建后记录 ID、finally 清理并回读；清理失败/PENDING 阻断发布。组织配置与现有用户权限不变，详情见[集成指南](../guides/manual-integration-testing.md)。
 
-每轮报告分别提供场景汇总与全部 341 项 operation 的实际证据清单，包含 PASS/FAIL/NEGATIVE_ONLY/SKIP/NOT_RUN；负向验证不能替代成功路径，失败和未覆盖项不从分母排除。响应校验覆盖声明状态、顶层必需字段和基础类型，兼容 3.0 nullable/3.1 null；关键业务另做生命周期断言，不宣称递归 Schema 验证。报告保存五个集成模块的合并摘要（含托管场景，不含 `.env.local` 或专用夹具内容），不记录本地文件内容或运行凭据；部署版本未知时明确标注 unknown。用户确认暂无隔离组织或第二用户，本轮仅验收当前身份可测范围，其他夹具、外部身份及跨组织验收保持待办。
+每轮报告分别提供场景汇总与全部 480 项 operation 的实际证据清单，包含 PASS/FAIL/NEGATIVE_ONLY/SKIP/NOT_RUN；负向验证不能替代成功路径，失败和未覆盖项不从分母排除。响应校验覆盖声明状态、顶层必需字段和基础类型，兼容 3.0 nullable/3.1 null；关键业务另做生命周期断言，不宣称递归 Schema 验证。报告保存五个集成模块的合并摘要（含托管场景，不含 `.env.local` 或专用夹具内容），不记录本地文件内容或运行凭据；部署版本未知时明确标注 unknown。用户确认暂无隔离组织或第二用户，本轮仅验收当前身份可测范围，其他夹具、外部身份及跨组织验收保持待办。
 
-2026-11-17 曾按当时环境状态跳过四个 Agent/Environment 目录；历史报告保留。2026-11-26 已移除撤下的 Environment 用例，并恢复两个 Agent 目录的实际请求；不再保留固定部署 skip。Managed 集成模块为 32 项公开操作提供可执行用例，25 项使用本轮独立资源，7 项治理/连接器操作需通过 `--managed-fixtures FILE` 提供显式专用夹具；`--managed-only` 可单独运行。缺少夹具或创建前置失败时，后续用例原生 SKIP 并记录原因，HTTP/网络/鉴权或业务失败仍为 FAIL 并阻断发布。当前 stable 实测 2 PASS / 7 FAIL / 25 SKIP，未创建业务资源；详见[实测记录](../reports/2026-11-26-managed-agent-integration-validation.md)。动态详情缺少真实快照、安装或投稿夹具时同样记录 SKIP；未选择的操作保持 NOT_RUN，当前 341 项分母不缩减。
+2026-11-17 曾按当时环境状态跳过四个 Agent/Environment 目录；历史报告保留。2026-11-26 已移除撤下的 Environment 用例，并恢复两个 Agent 目录的实际请求；不再保留固定部署 skip。Managed 集成模块为 32 项公开操作提供可执行用例，25 项使用本轮独立资源，7 项治理/连接器操作需通过 `--managed-fixtures FILE` 提供显式专用夹具；`--managed-only` 可单独运行。缺少夹具或创建前置失败时，后续用例原生 SKIP 并记录原因，HTTP/网络/鉴权或业务失败仍为 FAIL 并阻断发布。当前 stable 实测 2 PASS / 7 FAIL / 25 SKIP，未创建业务资源；详见[实测记录](../reports/2026-11-26-managed-agent-integration-validation.md)。动态详情缺少真实快照、安装或投稿夹具时同样记录 SKIP；未选择的操作保持 NOT_RUN，当前 480 项分母不缩减。
 
 CI 手工输入包括测试密钥 `QWENWORK_OPENAPI_API_KEY`、发布密钥 `NPM_TOKEN`、测试用户标识 `QWENWORK_TEST_QID` 和可选的 `QWENWORK_BASE_URL` 覆盖。测试密钥和 QID 需对受信任的普通分支/MR 可用，发布密钥限定受保护分支及 `npmjs` 环境。配置使用 Variable 类型并关闭值展开，密钥使用日志遮蔽；QID 无默认值。逐项设置、脚本内部变量、预定义上下文与缺配置排查统一见 [CI 环境变量与密钥清单](../guides/ci-and-publishing.md#ci-环境变量与密钥清单)，不手工伪造 GitLab 的分支保护或提交信息。
 

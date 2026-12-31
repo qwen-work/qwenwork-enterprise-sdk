@@ -10,10 +10,2365 @@
     }
   ],
   "paths": {
+    "/api/openapi/app/v1/managed-agent/v1/deployment_runs": {
+      "get": {
+        "operationId": "appClaudeListDeploymentRuns",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "anthropic-version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2026-10-21"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "anthropic-beta",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "deployment_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "trigger_type",
+            "schema": {
+              "enum": [
+                "manual",
+                "schedule"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "has_error",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 20,
+              "format": "int64",
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "created_at[gt]",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "created_at[gte]",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "created_at[lt]",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "created_at[lte]",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeploymentRunList"
+                }
+              }
+            },
+            "description": "OK",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List confirmed session creation outcomes"
+      }
+    },
+    "/api/openapi/app/v1/managed-agent/v1/deployment_runs/{deployment_run_id}": {
+      "get": {
+        "operationId": "appClaudeGetDeploymentRun",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "anthropic-version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2026-10-21"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "anthropic-beta",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "deployment_run_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeploymentRun"
+                }
+              }
+            },
+            "description": "OK",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Read an execution by its opaque run ID"
+      }
+    },
+    "/api/openapi/app/v1/managed-agent/v1/deployments": {
+      "get": {
+        "operationId": "appClaudeListDeployments",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "anthropic-version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2026-10-21"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "anthropic-beta",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "agent_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "enum": [
+                "active",
+                "paused"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "include_archived",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 20,
+              "format": "int64",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "created_at[gte]",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "created_at[lte]",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeploymentList"
+                }
+              }
+            },
+            "description": "OK",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List compatible tasks including eligible Web plans"
+      },
+      "post": {
+        "operationId": "appClaudeCreateDeployment",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "anthropic-version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2026-10-21"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "anthropic-beta",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeploymentCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Deployment"
+                }
+              }
+            },
+            "description": "OK",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Create a manual or cron task without pinning an agent version"
+      }
+    },
+    "/api/openapi/app/v1/managed-agent/v1/deployments/{deployment_id}": {
+      "get": {
+        "operationId": "appClaudeGetDeployment",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "anthropic-version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2026-10-21"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "anthropic-beta",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Deployment"
+                }
+              }
+            },
+            "description": "OK",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Read an owned deployment"
+      },
+      "post": {
+        "operationId": "appClaudeUpdateDeployment",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "anthropic-version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2026-10-21"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "anthropic-beta",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeploymentUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Deployment"
+                }
+              }
+            },
+            "description": "OK",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Update supplied deployment fields"
+      }
+    },
+    "/api/openapi/app/v1/managed-agent/v1/deployments/{deployment_id}/archive": {
+      "post": {
+        "operationId": "appClaudeArchiveDeployment",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "anthropic-version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2026-10-21"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "anthropic-beta",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Deployment"
+                }
+              }
+            },
+            "description": "OK",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Archive a shared scheduler task"
+      }
+    },
+    "/api/openapi/app/v1/managed-agent/v1/deployments/{deployment_id}/pause": {
+      "post": {
+        "operationId": "appClaudePauseDeployment",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "anthropic-version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2026-10-21"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "anthropic-beta",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Deployment"
+                }
+              }
+            },
+            "description": "OK",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Pause automatic triggers"
+      }
+    },
+    "/api/openapi/app/v1/managed-agent/v1/deployments/{deployment_id}/run": {
+      "post": {
+        "operationId": "appClaudeRunDeployment",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "anthropic-version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2026-10-21"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "anthropic-beta",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Reuse this key for retries of the same manual run.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "schema": {
+              "description": "Reuse this key for retries of the same manual run.",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeploymentRun"
+                }
+              }
+            },
+            "description": "OK",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Already accepted. Reuse the same idempotency key.",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "x-should-retry": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Run once and wait for session creation"
+      }
+    },
+    "/api/openapi/app/v1/managed-agent/v1/deployments/{deployment_id}/unpause": {
+      "post": {
+        "operationId": "appClaudeUnpauseDeployment",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "anthropic-version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2026-10-21"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "anthropic-beta",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Deployment"
+                }
+              }
+            },
+            "description": "OK",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Resume automatic triggers"
+      }
+    },
     "/api/openapi/app/v1/managed-agent/v1/sessions": {
       "get": {
         "operationId": "appClaudeListSessions",
         "parameters": [
+          {
+            "description": "Only digital employee sessions currently available on this terminal, before grouping and pagination. Defaults to false to preserve history.",
+            "explode": false,
+            "in": "query",
+            "name": "available_only",
+            "schema": {
+              "description": "Only digital employee sessions currently available on this terminal, before grouping and pagination. Defaults to false to preserve history.",
+              "type": "boolean"
+            }
+          },
           {
             "explode": false,
             "in": "query",
@@ -319,6 +2674,16 @@
         "operationId": "appClaudeCreateSession",
         "parameters": [
           {
+            "description": "Optional canonical nonzero UUID. Same request replays its durable acknowledgement; conflicting reuse or pending/unknown outcomes return 409. All receipt states, including pending and unknown, are retained for at least 7 days from the last state change. Retries do not extend retention. After collection the same key starts a new request. Check business state before retrying outside this window. Without this header HTTP idempotency is disabled; question-level deduplication remains independent. Never change the key to retry an unknown outcome.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "schema": {
+              "description": "Optional canonical nonzero UUID. Same request replays its durable acknowledgement; conflicting reuse or pending/unknown outcomes return 409. All receipt states, including pending and unknown, are retained for at least 7 days from the last state change. Retries do not extend retention. After collection the same key starts a new request. Check business state before retrying outside this window. Without this header HTTP idempotency is disabled; question-level deduplication remains independent. Never change the key to retry an unknown outcome.",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
             "in": "header",
             "name": "anthropic-version",
             "required": true,
@@ -354,6 +2719,276 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Session"
+                }
+              }
+            },
+            "description": "OK",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Idempotency key conflict or pending/unconfirmed submission",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Create a Managed Agent session"
+      }
+    },
+    "/api/openapi/app/v1/managed-agent/v1/sessions/pinned": {
+      "get": {
+        "description": "Returns the current user's cloud roots in this organization, newest first. Recent excludes pinned rows. Each scheduler task contributes its newest matching execution with the task group's pin.",
+        "operationId": "appClaudeListPinnedSessions",
+        "parameters": [
+          {
+            "description": "Only digital employee sessions currently available on this terminal, before grouping and pagination. Defaults to false to preserve history.",
+            "explode": false,
+            "in": "query",
+            "name": "available_only",
+            "schema": {
+              "description": "Only digital employee sessions currently available on this terminal, before grouping and pagination. Defaults to false to preserve history.",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "header",
+            "name": "anthropic-version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2026-10-21"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "anthropic-beta",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 20,
+              "format": "int64",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Exact digital employee ID, applied before grouping and pagination.",
+            "explode": false,
+            "in": "query",
+            "name": "agent_id",
+            "schema": {
+              "description": "Exact digital employee ID, applied before grouping and pagination.",
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionList"
                 }
               }
             },
@@ -530,7 +3165,259 @@
             }
           }
         },
-        "summary": "Create a Managed Agent session"
+        "summary": "List pinned digital employee sessions"
+      }
+    },
+    "/api/openapi/app/v1/managed-agent/v1/sessions/recent": {
+      "get": {
+        "description": "Returns the current user's cloud roots in this organization, newest first. Recent excludes pinned rows. Each scheduler task contributes its newest matching execution with the task group's pin.",
+        "operationId": "appClaudeListRecentSessions",
+        "parameters": [
+          {
+            "description": "Only digital employee sessions currently available on this terminal, before grouping and pagination. Defaults to false to preserve history.",
+            "explode": false,
+            "in": "query",
+            "name": "available_only",
+            "schema": {
+              "description": "Only digital employee sessions currently available on this terminal, before grouping and pagination. Defaults to false to preserve history.",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "header",
+            "name": "anthropic-version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2026-10-21"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "anthropic-beta",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "default": 20,
+              "format": "int64",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Exact digital employee ID, applied before grouping and pagination.",
+            "explode": false,
+            "in": "query",
+            "name": "agent_id",
+            "schema": {
+              "description": "Exact digital employee ID, applied before grouping and pagination.",
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionList"
+                }
+              }
+            },
+            "description": "OK",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List recent digital employee sessions"
       }
     },
     "/api/openapi/app/v1/managed-agent/v1/sessions/{session_id}": {
@@ -1342,10 +4229,22 @@
             }
           }
         },
-        "summary": "Read accepted inputs and assembled session events"
+        "summary": "Read persisted business events in sequence order"
       },
       "post": {
         "operationId": "appClaudeSendEvents",
+        "parameters": [
+          {
+            "description": "Optional canonical nonzero UUID. Same request replays its durable acknowledgement; conflicting reuse or pending/unknown outcomes return 409. All receipt states, including pending and unknown, are retained for at least 7 days from the last state change. Retries do not extend retention. After collection the same key starts a new request. Check business state before retrying outside this window. Without this header HTTP idempotency is disabled; question-level deduplication remains independent. Never change the key to retry an unknown outcome.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "schema": {
+              "description": "Optional canonical nonzero UUID. Same request replays its durable acknowledgement; conflicting reuse or pending/unknown outcomes return 409. All receipt states, including pending and unknown, are retained for at least 7 days from the last state change. Retries do not extend retention. After collection the same key starts a new request. Check business state before retrying outside this window. Without this header HTTP idempotency is disabled; question-level deduplication remains independent. Never change the key to retry an unknown outcome.",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -1438,6 +4337,24 @@
               }
             },
             "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Idempotency key conflict or pending/unconfirmed submission",
             "headers": {
               "request-id": {
                 "description": "Request correlation ID",
@@ -1543,7 +4460,7 @@
     },
     "/api/openapi/app/v1/managed-agent/v1/sessions/{session_id}/events/stream": {
       "get": {
-        "description": "Streams complete durable events, without token previews. The page/Last-Event-ID checkpoint is an enterprise recovery extension.",
+        "description": "Uses the shared session subscription and replay pipeline, with complete-message Claude projection. Live events may arrive before they are visible in persisted history. No token deltas or HTTP receipt history are exposed. Omission of page/Last-Event-ID replays from the beginning. Live and cached events may skip sequence numbers. Checkpoints advance only after observed messages are complete and projected. A missing or late independent event below a checkpoint may be skipped on resume. Unresolved database replay gaps or incomplete messages at stream termination return a retryable error; resume from the last checkpoint. Session termination does not provide a producer-final completeness guarantee. The scoped v3 checkpoint accepts history page positions including projection offsets; older checkpoints return 400 and require a fresh read.",
         "operationId": "appClaudeStreamEvents",
         "parameters": [
           {
@@ -1744,12 +4661,1021 @@
             }
           }
         },
-        "summary": "Follow durable session events over SSE"
+        "summary": "Follow complete business events over SSE"
+      }
+    },
+    "/api/openapi/app/v1/managed-agent/v1/sessions/{session_id}/read-position": {
+      "post": {
+        "operationId": "appManagedReadPosition",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "anthropic-version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2026-10-21"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "anthropic-beta",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadPositionResponse"
+                }
+              }
+            },
+            "description": "OK",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "request-id": {
+                "description": "Request correlation ID",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Clear unread messages for an owned digital employee session"
       }
     }
   },
   "components": {
     "schemas": {
+      "DeploymentRunList": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/DeploymentRunList.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/DeploymentRun"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "next_page": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "data",
+          "next_page"
+        ],
+        "type": "object"
+      },
+      "DeploymentRun": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/DeploymentRun.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "agent": {
+            "$ref": "#/components/schemas/AgentReference"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "deployment_id": {
+            "type": "string"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ClaudeErrorDetail"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "session_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "trigger_context": {
+            "$ref": "#/components/schemas/TriggerContext"
+          },
+          "type": {
+            "enum": [
+              "deployment_run"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "deployment_id",
+          "created_at",
+          "agent",
+          "trigger_context",
+          "session_id",
+          "error"
+        ],
+        "type": "object"
+      },
+      "AgentReference": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "agent"
+            ],
+            "type": "string"
+          },
+          "version": {
+            "format": "int32",
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "type",
+          "id"
+        ],
+        "type": "object"
+      },
+      "ClaudeErrorDetail": {
+        "additionalProperties": false,
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "message"
+        ],
+        "type": "object"
+      },
+      "TriggerContext": {
+        "additionalProperties": false,
+        "properties": {
+          "scheduled_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "schedule",
+              "manual"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      "ErrorResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ClaudeErrorDetail"
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "error"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "type",
+          "error"
+        ],
+        "type": "object"
+      },
+      "DeploymentList": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/DeploymentList.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/Deployment"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "next_page": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "data",
+          "next_page"
+        ],
+        "type": "object"
+      },
+      "Deployment": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/Deployment.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "agent": {
+            "$ref": "#/components/schemas/AgentReference"
+          },
+          "archived_at": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "async_tools": {
+            "$ref": "#/components/schemas/DisabledTools"
+          },
+          "budget": {
+            "$ref": "#/components/schemas/DeploymentBudgetStruct"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "environment_id": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "initial_events": {
+            "items": {
+              "$ref": "#/components/schemas/InitialEvent"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "metadata": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "name": {
+            "type": "string"
+          },
+          "paused_reason": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ManualPause"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "resources": {
+            "items": {
+              "$ref": "#/components/schemas/Item"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "schedule": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DeploymentSchedule"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "active",
+              "paused"
+            ],
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "deployment"
+            ],
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "vault_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "name",
+          "description",
+          "agent",
+          "environment_id",
+          "initial_events",
+          "schedule",
+          "metadata",
+          "status",
+          "paused_reason",
+          "created_at",
+          "updated_at",
+          "archived_at",
+          "resources",
+          "vault_ids",
+          "async_tools",
+          "budget"
+        ],
+        "type": "object"
+      },
+      "DisabledTools": {
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "enum": [
+              "disabled"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      "DeploymentBudgetStruct": {
+        "additionalProperties": false,
+        "type": "object"
+      },
+      "InitialEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "items": {
+              "$ref": "#/components/schemas/TextBlock"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "type": {
+            "enum": [
+              "user.message"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "content"
+        ],
+        "type": "object"
+      },
+      "TextBlock": {
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "text"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "text"
+        ],
+        "type": "object"
+      },
+      "ManualPause": {
+        "additionalProperties": false,
+        "properties": {
+          "type": {
+            "enum": [
+              "manual"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      "Item": {
+        "additionalProperties": false,
+        "type": "object"
+      },
+      "DeploymentSchedule": {
+        "additionalProperties": false,
+        "properties": {
+          "expression": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "last_run_at": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "timezone": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "cron"
+            ],
+            "type": "string"
+          },
+          "upcoming_runs_at": {
+            "items": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "last_run_at",
+          "upcoming_runs_at",
+          "type",
+          "expression",
+          "timezone"
+        ],
+        "type": "object"
+      },
+      "DeploymentCreate": {
+        "additionalProperties": true,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/DeploymentCreate.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "agent": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "enum": [
+                      "agent"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "type"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "async_tools": {
+            "$ref": "#/components/schemas/DisabledToolsOpenAPIInput"
+          },
+          "description": {
+            "maxLength": 2048,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "environment_id": {
+            "enum": [
+              "default"
+            ],
+            "type": "string"
+          },
+          "initial_events": {
+            "items": {
+              "$ref": "#/components/schemas/InitialEventOpenAPIInput"
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "metadata": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "maxProperties": 0,
+            "type": "object"
+          },
+          "name": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "resources": {
+            "items": {
+              "$ref": "#/components/schemas/Item"
+            },
+            "maxItems": 0,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "schedule": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScheduleInputOpenAPIInput",
+                "description": "Omit or pass null for manual runs only. Otherwise supply a five-field cron schedule."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "vault_ids": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 0,
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "agent",
+          "environment_id",
+          "initial_events"
+        ],
+        "type": "object"
+      },
+      "DisabledToolsOpenAPIInput": {
+        "additionalProperties": true,
+        "properties": {
+          "type": {
+            "enum": [
+              "disabled"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      "InitialEventOpenAPIInput": {
+        "additionalProperties": true,
+        "properties": {
+          "content": {
+            "items": {
+              "$ref": "#/components/schemas/TextBlockOpenAPIInput"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "type": {
+            "enum": [
+              "user.message"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "content"
+        ],
+        "type": "object"
+      },
+      "TextBlockOpenAPIInput": {
+        "additionalProperties": true,
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "text"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "text"
+        ],
+        "type": "object"
+      },
+      "ScheduleInputOpenAPIInput": {
+        "additionalProperties": true,
+        "properties": {
+          "expression": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "timezone": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "cron"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "expression",
+          "timezone"
+        ],
+        "type": "object"
+      },
+      "DeploymentUpdate": {
+        "additionalProperties": true,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/DeploymentUpdate.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "agent": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "enum": [
+                      "agent"
+                    ],
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "type"
+                ],
+                "type": "object"
+              }
+            ]
+          },
+          "async_tools": {
+            "$ref": "#/components/schemas/DisabledToolsOpenAPIInput"
+          },
+          "description": {
+            "maxLength": 2048,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "environment_id": {
+            "enum": [
+              "default"
+            ],
+            "type": "string"
+          },
+          "initial_events": {
+            "items": {
+              "$ref": "#/components/schemas/InitialEventOpenAPIInput"
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "metadata": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "maxProperties": 0,
+            "type": "object"
+          },
+          "name": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "resources": {
+            "items": {
+              "$ref": "#/components/schemas/Item"
+            },
+            "maxItems": 0,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "schedule": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScheduleInputOpenAPIInput",
+                "description": "Omit to keep the schedule. Pass null for manual runs only."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "vault_ids": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 0,
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
       "SessionList": {
         "additionalProperties": false,
         "properties": {
@@ -1810,6 +5736,10 @@
           "agent": {
             "$ref": "#/components/schemas/AgentSnapshot"
           },
+          "agent_id": {
+            "description": "Public digital employee ID on list rows, also available as agent.id.",
+            "type": "string"
+          },
           "created_at": {
             "format": "date-time",
             "type": "string"
@@ -1835,6 +5765,10 @@
               "null"
             ]
           },
+          "pinned": {
+            "description": "Effective pin, included on the pinned and recent feeds.",
+            "type": "boolean"
+          },
           "resources": {
             "items": {
               "$ref": "#/components/schemas/Item"
@@ -1854,6 +5788,10 @@
               "rescheduling",
               "terminated"
             ],
+            "type": "string"
+          },
+          "task_id": {
+            "description": "Scheduler task ID on list rows with a valid scheduler binding.",
             "type": "string"
           },
           "title": {
@@ -1996,10 +5934,6 @@
         ],
         "type": "object"
       },
-      "Item": {
-        "additionalProperties": false,
-        "type": "object"
-      },
       "AgentSnapshotModelStruct": {
         "additionalProperties": false,
         "properties": {
@@ -2098,47 +6032,8 @@
         "additionalProperties": false,
         "type": "object"
       },
-      "ErrorResponse": {
-        "additionalProperties": false,
-        "properties": {
-          "error": {
-            "$ref": "#/components/schemas/ClaudeErrorDetail"
-          },
-          "request_id": {
-            "type": "string"
-          },
-          "type": {
-            "enum": [
-              "error"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "request_id",
-          "type",
-          "error"
-        ],
-        "type": "object"
-      },
-      "ClaudeErrorDetail": {
-        "additionalProperties": false,
-        "properties": {
-          "message": {
-            "type": "string"
-          },
-          "type": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "type",
-          "message"
-        ],
-        "type": "object"
-      },
       "CreateRequest": {
-        "additionalProperties": false,
+        "additionalProperties": true,
         "properties": {
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
@@ -2155,7 +6050,7 @@
                 "type": "string"
               },
               {
-                "$ref": "#/components/schemas/AgentReference"
+                "$ref": "#/components/schemas/AgentReferenceOpenAPIInput"
               }
             ]
           },
@@ -2165,7 +6060,7 @@
           },
           "initial_events": {
             "items": {
-              "$ref": "#/components/schemas/InitialEvent"
+              "$ref": "#/components/schemas/InitialEventOpenAPIInput"
             },
             "maxItems": 1,
             "type": [
@@ -2189,8 +6084,8 @@
         ],
         "type": "object"
       },
-      "AgentReference": {
-        "additionalProperties": false,
+      "AgentReferenceOpenAPIInput": {
+        "additionalProperties": true,
         "properties": {
           "id": {
             "type": "string"
@@ -2210,50 +6105,6 @@
         "required": [
           "type",
           "id"
-        ],
-        "type": "object"
-      },
-      "InitialEvent": {
-        "additionalProperties": false,
-        "properties": {
-          "content": {
-            "items": {
-              "$ref": "#/components/schemas/TextBlock"
-            },
-            "type": [
-              "array",
-              "null"
-            ]
-          },
-          "type": {
-            "enum": [
-              "user.message"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "type",
-          "content"
-        ],
-        "type": "object"
-      },
-      "TextBlock": {
-        "additionalProperties": false,
-        "properties": {
-          "text": {
-            "type": "string"
-          },
-          "type": {
-            "enum": [
-              "text"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "type",
-          "text"
         ],
         "type": "object"
       },
@@ -2372,7 +6223,7 @@
         "type": "object"
       },
       "UpdateBody": {
-        "additionalProperties": false,
+        "additionalProperties": true,
         "properties": {
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
@@ -2500,6 +6351,7 @@
             "type": "object"
           },
           "id": {
+            "description": "Stable business-event identity. Accepted messages and interrupts correlate by session and business turn; question answers correlate to the original question. Never derived from an HTTP receipt key.",
             "type": "string"
           },
           "input": {
@@ -2513,6 +6365,7 @@
             "type": "string"
           },
           "processed_at": {
+            "description": "POST acknowledgement time; in history/SSE, the business-event time from source metadata or storage (or the cancellation-request time). These times can differ while the event ID remains stable.",
             "format": "date-time",
             "type": "string"
           },
@@ -2535,7 +6388,7 @@
         "type": "object"
       },
       "SendRequest": {
-        "additionalProperties": false,
+        "additionalProperties": true,
         "properties": {
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
@@ -2548,7 +6401,7 @@
           },
           "events": {
             "items": {
-              "$ref": "#/components/schemas/InputEvent"
+              "$ref": "#/components/schemas/InputEventOpenAPIInput"
             },
             "maxItems": 1,
             "minItems": 1,
@@ -2563,12 +6416,12 @@
         ],
         "type": "object"
       },
-      "InputEvent": {
-        "additionalProperties": false,
+      "InputEventOpenAPIInput": {
+        "additionalProperties": true,
         "properties": {
           "content": {
             "items": {
-              "$ref": "#/components/schemas/TextBlock"
+              "$ref": "#/components/schemas/TextBlockOpenAPIInput"
             },
             "type": [
               "array",
@@ -2608,6 +6461,7 @@
             "type": "string"
           },
           "data": {
+            "description": "Accepted input acknowledgements. Empty for a noop interrupt with no active turn. Acceptance does not imply event persistence or turn completion.",
             "items": {
               "$ref": "#/components/schemas/Event"
             },
@@ -2619,6 +6473,31 @@
         },
         "required": [
           "data"
+        ],
+        "type": "object"
+      },
+      "ReadPositionResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/ReadPositionResponse.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "description": "Unread state cleared.",
+            "enum": [
+              "ok"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
         ],
         "type": "object"
       }

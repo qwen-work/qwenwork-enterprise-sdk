@@ -53,8 +53,8 @@ app.native.sessions.list({}, { idempotencyKey: 'wrong' });
 admin.users.retrieve('user');
 const invalid: NativeSessionsCreateParams = {
   initial_prompt: { text: 'hello' },
-  // @ts-expect-error the native entrypoint no longer accepts managed_agent
-  managed_agent: { agent_id: 'a' },
+  // @ts-expect-error native sessions take a string Agent ID
+  agent_id: { agent_id: 'a' },
 };
 void invalid;
 app.native.sessions.create({
@@ -74,8 +74,9 @@ app.native.sessions.modes.list({ 'Accept-Language': 'zh-CN' }, { timeout: 5000 }
 app.aiAssets.connectors.connection.retrieve('public', 'connector');
 const fixedConnector = app.aiAssets.agentAuthorizations.versions.connectors.connection;
 fixedConnector.retrieve('agent_a', 1, 'org', 'connector');
-// @ts-expect-error managed Agent versions can pin only organization connectors
 fixedConnector.retrieve('agent_a', 1, 'public', 'connector');
+// @ts-expect-error the handler only accepts org and public connectors
+fixedConnector.retrieve('agent_a', 1, 'personal', 'connector');
 const agentRetrieveParams: AgentsRetrieveParams = { version: 2 };
 const agentDetails: PromiseLike<AgentsRetrieveResponse> = app.agents.retrieve(
   'agent_a',
@@ -130,13 +131,21 @@ app.sessions.create({});
 app.sessions.events.send(
   'session',
   { events: [{ type: 'user.interrupt' }] },
-  // @ts-expect-error writes have no promised idempotency key
-  { idempotencyKey: 'key' },
+  // The service accepts a caller-supplied UUID for event delivery.
+  { idempotencyKey: '199b3474-ddba-49de-8fb7-5e81e8bb7f5e' },
 );
 // @ts-expect-error unsupported event types must not become public inputs
 app.sessions.events.send('session', { events: [{ type: 'system.message' }] });
-// @ts-expect-error environment management has been retired upstream
+app.deployments.list({ limit: 10 });
 admin.managedEnvironments.list();
+admin.individualQuotaConfigs.retrieve('user', { timeout: 1000 });
+app.quota.retrieve({ timeout: 1000 });
+app.native.sessions.sandboxes.retrieve('sandbox', { session_id: 's' });
+admin.resolvedUserQuotaQueries.create({ user_ids: ['user'] });
+admin.resolvedUserQuotaQueries.create({
+  body: { user_ids: ['user'] },
+  query: { quota_domain: 'all' },
+});
 app.drive.directUploads.create(
   { path: 'docs/file.txt', size: 3 },
   { idempotencyKey: 'stable-key' },

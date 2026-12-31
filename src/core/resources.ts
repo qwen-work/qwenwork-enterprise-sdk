@@ -15,20 +15,27 @@ type Generated = (options: Record<string, unknown>) => Promise<ResponseResult<un
 export function bindOperation(core: Transport, op: Operation, generated: unknown) {
   return (...args: unknown[]): SDKPromise<unknown> =>
     new SDKPromise(async () => {
-      // list-modes originally took only request options. Its new optional
-      // Accept-Language parameter must preserve those existing one-argument calls.
+      const count = op.pathParams.length;
+      const supplied = args[count];
       if (
-        op.operationId === 'list-modes' &&
-        args.length === 1 &&
-        args[0] &&
-        typeof args[0] === 'object' &&
-        Object.keys(args[0]).every((key) =>
+        op.previousInput === 'options' &&
+        args.length === count + 1 &&
+        supplied &&
+        typeof supplied === 'object' &&
+        Object.keys(supplied).every((key) =>
           ['signal', 'timeout', 'maxRetries', 'requestId', 'idempotencyKey'].includes(key),
         )
       )
-        args.unshift(undefined);
-      const count = op.pathParams.length,
-        params = op.mode === 'none' ? undefined : args[count];
+        args.splice(count, 0, undefined);
+      if (
+        op.previousInput === 'body' &&
+        supplied &&
+        typeof supplied === 'object' &&
+        !('body' in supplied) &&
+        !('query' in supplied)
+      )
+        args[count] = { body: supplied };
+      const params = op.mode === 'none' ? undefined : args[count];
       const options = (args[count + (op.mode === 'none' ? 0 : 1)] ?? {}) as RequestOptions;
       if (op.required && params === undefined)
         throw new TypeError('Request parameters are required');

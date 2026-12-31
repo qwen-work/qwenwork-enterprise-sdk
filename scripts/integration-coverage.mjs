@@ -67,7 +67,8 @@ export function operationCoverage(operations, cases) {
 
 function missingReason({ source, resource }) {
   if (
-    /^managed(Agent|Session)/.test(resource) ||
+    source === 'managedSessions' ||
+    /^managed(Agent|Session|Environment)/.test(resource) ||
     /^aiAssets\.(agents|environments|agentAuthorizations)\./.test(resource)
   )
     return 'Requires a verified compatible deployment and authorized managed Agent/session fixtures; this SDK run has no live evidence';
