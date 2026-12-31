@@ -2044,5 +2044,839 @@
     "operationId": "appClaudeStreamEvents",
     "method": "GET",
     "path": "/api/openapi/app/v1/managed-agent/v1/sessions/{session_id}/events/stream"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetAdminRole",
+    "method": "GET",
+    "path": "/api/openapi/v1/admin-roles/{roleId}"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListAdminRoleMembers",
+    "method": "GET",
+    "path": "/api/openapi/v1/admin-roles/{roleId}/members"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetAdminRolePermissions",
+    "method": "GET",
+    "path": "/api/openapi/v1/admin-roles/{roleId}/permissions"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetAdminRoleUserScope",
+    "method": "GET",
+    "path": "/api/openapi/v1/admin-roles/{roleId}/user-scope"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListAdminRoleScopeUsers",
+    "method": "GET",
+    "path": "/api/openapi/v1/admin-roles/{roleId}/user-scope/users"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListConnectorUploadReviews",
+    "method": "GET",
+    "path": "/api/openapi/v1/connector-upload-reviews"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetConnectorUploadReview",
+    "method": "GET",
+    "path": "/api/openapi/v1/connector-upload-reviews/{reviewId}"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDownloadConnectorUploadReviewPackage",
+    "method": "GET",
+    "path": "/api/openapi/v1/connector-upload-reviews/{reviewId}/artifacts/{artifactId}/download"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDecideConnectorUploadReview",
+    "method": "POST",
+    "path": "/api/openapi/v1/connector-upload-reviews/{reviewId}/decision"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListManagedEnvironments",
+    "method": "GET",
+    "path": "/api/openapi/v1/environments"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateManagedEnvironment",
+    "method": "POST",
+    "path": "/api/openapi/v1/environments"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListManagedEnvironmentChoices",
+    "method": "GET",
+    "path": "/api/openapi/v1/environments/choices"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetManagedEnvironment",
+    "method": "GET",
+    "path": "/api/openapi/v1/environments/{id}"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateManagedEnvironment",
+    "method": "POST",
+    "path": "/api/openapi/v1/environments/{id}"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIArchiveManagedEnvironment",
+    "method": "POST",
+    "path": "/api/openapi/v1/environments/{id}/archive"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListEnvironmentArchives",
+    "method": "GET",
+    "path": "/api/openapi/v1/environments/{id}/archives"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUploadEnvironmentArchive",
+    "method": "POST",
+    "path": "/api/openapi/v1/environments/{id}/archives"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIPublishEnvironment",
+    "method": "POST",
+    "path": "/api/openapi/v1/environments/{id}/publish"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetEnvironmentVerification",
+    "method": "GET",
+    "path": "/api/openapi/v1/environments/{id}/verification"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIVerifyEnvironment",
+    "method": "POST",
+    "path": "/api/openapi/v1/environments/{id}/verify"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListManagedEnvironmentVersions",
+    "method": "GET",
+    "path": "/api/openapi/v1/environments/{id}/versions"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetManagedEnvironmentVersion",
+    "method": "GET",
+    "path": "/api/openapi/v1/environments/{id}/versions/{revision}"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDownloadExpertSuitePackage",
+    "method": "GET",
+    "path": "/api/openapi/v1/expert-suite-packages/{resourceId}/download"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetExpertSuiteUploadReview",
+    "method": "GET",
+    "path": "/api/openapi/v1/expert-suite-upload-reviews/{reviewId}"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetExpertSuiteUploadReviewContent",
+    "method": "GET",
+    "path": "/api/openapi/v1/expert-suite-upload-reviews/{reviewId}/content"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDownloadExpertSuiteUploadReviewPackage",
+    "method": "GET",
+    "path": "/api/openapi/v1/expert-suite-upload-reviews/{reviewId}/download"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetExpertSuite",
+    "method": "GET",
+    "path": "/api/openapi/v1/expert-suites/{resourceId}"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListManagedAgentFeaturePolicies",
+    "method": "GET",
+    "path": "/api/openapi/v1/managed-agent-feature-policies"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPISaveManagedAgentFeaturePolicy",
+    "method": "PUT",
+    "path": "/api/openapi/v1/managed-agent-feature-policies"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIMatchManagedAgentFeaturePolicy",
+    "method": "GET",
+    "path": "/api/openapi/v1/managed-agent-feature-policies/match"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeleteManagedAgentFeaturePolicy",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/managed-agent-feature-policies/{id}"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListManagedAgentTemplateReviews",
+    "method": "GET",
+    "path": "/api/openapi/v1/managed-agent-template-reviews"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetManagedAgentTemplateReview",
+    "method": "GET",
+    "path": "/api/openapi/v1/managed-agent-template-reviews/{id}"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIReviewManagedAgentTemplate",
+    "method": "POST",
+    "path": "/api/openapi/v1/managed-agent-template-reviews/{id}/decisions"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListManagedAgentTemplates",
+    "method": "GET",
+    "path": "/api/openapi/v1/managed-agent-templates"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateManagedAgentTemplate",
+    "method": "POST",
+    "path": "/api/openapi/v1/managed-agent-templates"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetManagedAgentTemplate",
+    "method": "GET",
+    "path": "/api/openapi/v1/managed-agent-templates/{id}"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateManagedAgentTemplate",
+    "method": "PUT",
+    "path": "/api/openapi/v1/managed-agent-templates/{id}"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPISetManagedAgentTemplateEnabled",
+    "method": "PUT",
+    "path": "/api/openapi/v1/managed-agent-templates/{id}/enablement"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIRequestManagedAgentTemplateOffline",
+    "method": "POST",
+    "path": "/api/openapi/v1/managed-agent-templates/{id}/offline-requests"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIRequestManagedAgentTemplatePublish",
+    "method": "POST",
+    "path": "/api/openapi/v1/managed-agent-templates/{id}/publish-requests"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIRequestManagedAgentPublish",
+    "method": "POST",
+    "path": "/api/openapi/v1/managed-agents/{id}/publish-requests"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIWithdrawManagedAgentRelease",
+    "method": "POST",
+    "path": "/api/openapi/v1/managed-agents/{id}/release-requests/{request_id}/withdrawals"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIRenameMarketItem",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/markets/enterprise/items/{id}"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIMeteringGetAnalyticsDashboardLatestDS",
+    "method": "GET",
+    "path": "/api/openapi/v1/metering-sources/{metering_source}/analytics/dashboard/latest-ds"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIMeteringGetAnalyticsOrgOverview",
+    "method": "GET",
+    "path": "/api/openapi/v1/metering-sources/{metering_source}/analytics/dashboard/overview"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIMeteringListAnalyticsDepartmentUsage",
+    "method": "GET",
+    "path": "/api/openapi/v1/metering-sources/{metering_source}/analytics/usage/departments"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIMeteringGetAnalyticsUsageLatestDS",
+    "method": "GET",
+    "path": "/api/openapi/v1/metering-sources/{metering_source}/analytics/usage/latest-ds"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIMeteringExportAnalyticsMemberUsage",
+    "method": "POST",
+    "path": "/api/openapi/v1/metering-sources/{metering_source}/analytics/usage/member-export"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIMeteringListAnalyticsMemberUsage",
+    "method": "GET",
+    "path": "/api/openapi/v1/metering-sources/{metering_source}/analytics/usage/members"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIMeteringGetAnalyticsMemberDailyTrend",
+    "method": "GET",
+    "path": "/api/openapi/v1/metering-sources/{metering_source}/analytics/usage/members/{user_id}/daily-trend"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIMeteringListIndividualQuotas",
+    "method": "GET",
+    "path": "/api/openapi/v1/metering-sources/{metering_source}/individual-quota-configs"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIMeteringCreateIndividualQuota",
+    "method": "POST",
+    "path": "/api/openapi/v1/metering-sources/{metering_source}/individual-quota-configs"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIMeteringDeleteIndividualQuota",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/metering-sources/{metering_source}/individual-quota-configs/{user_id}"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIMeteringGetIndividualQuota",
+    "method": "GET",
+    "path": "/api/openapi/v1/metering-sources/{metering_source}/individual-quota-configs/{user_id}"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIMeteringUpdateIndividualQuota",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/metering-sources/{metering_source}/individual-quota-configs/{user_id}"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIMeteringGetMeteringPolicy",
+    "method": "GET",
+    "path": "/api/openapi/v1/metering-sources/{metering_source}/metering-policy"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIMeteringGetQuotaBalance",
+    "method": "GET",
+    "path": "/api/openapi/v1/metering-sources/{metering_source}/quota-balance"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIMeteringListQuotaPolicies",
+    "method": "GET",
+    "path": "/api/openapi/v1/metering-sources/{metering_source}/quota-policies"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIMeteringCreateQuotaPolicy",
+    "method": "POST",
+    "path": "/api/openapi/v1/metering-sources/{metering_source}/quota-policies"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIMeteringDeleteQuotaPolicy",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/metering-sources/{metering_source}/quota-policies/{policyId}"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIMeteringUpdateQuotaPolicy",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/metering-sources/{metering_source}/quota-policies/{policyId}"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIMeteringBatchUserQuotas",
+    "method": "POST",
+    "path": "/api/openapi/v1/metering-sources/{metering_source}/resolved-user-quota-queries"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetPublicationRequest",
+    "method": "GET",
+    "path": "/api/openapi/v1/pages/{page_id}/publication-requests/{approval_id}"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIApprovePublicationRequest",
+    "method": "POST",
+    "path": "/api/openapi/v1/pages/{page_id}/publication-requests/{approval_id}/approvals"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListPublicationRequestFiles",
+    "method": "GET",
+    "path": "/api/openapi/v1/pages/{page_id}/publication-requests/{approval_id}/files"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreatePublicationRequestPreview",
+    "method": "POST",
+    "path": "/api/openapi/v1/pages/{page_id}/publication-requests/{approval_id}/previews"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIRejectPublicationRequest",
+    "method": "POST",
+    "path": "/api/openapi/v1/pages/{page_id}/publication-requests/{approval_id}/rejections"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListPublicationPolicies",
+    "method": "GET",
+    "path": "/api/openapi/v1/publication-policies"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreatePublicationPolicy",
+    "method": "POST",
+    "path": "/api/openapi/v1/publication-policies"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeletePublicationPolicy",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/publication-policies/{policy_id}"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetPublicationPolicy",
+    "method": "GET",
+    "path": "/api/openapi/v1/publication-policies/{policy_id}"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdatePublicationPolicy",
+    "method": "PUT",
+    "path": "/api/openapi/v1/publication-policies/{policy_id}"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetPublicationPolicyMatch",
+    "method": "GET",
+    "path": "/api/openapi/v1/publication-policy-matches"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListPublicationRequests",
+    "method": "GET",
+    "path": "/api/openapi/v1/publication-requests"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetQuotaCalendar",
+    "method": "GET",
+    "path": "/api/openapi/v1/quota/reset-calendar"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateQuotaCalendar",
+    "method": "PUT",
+    "path": "/api/openapi/v1/quota/reset-calendar"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIPreviewQuotaCalendar",
+    "method": "POST",
+    "path": "/api/openapi/v1/quota/reset-calendar/preview"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetSessionTrace",
+    "method": "GET",
+    "path": "/api/openapi/v1/session-traces"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDownloadSkillPackage",
+    "method": "GET",
+    "path": "/api/openapi/v1/skill-packages/{resourceId}/download"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetSkillUploadReview",
+    "method": "GET",
+    "path": "/api/openapi/v1/skill-upload-reviews/{reviewId}"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetSkillUploadReviewContent",
+    "method": "GET",
+    "path": "/api/openapi/v1/skill-upload-reviews/{reviewId}/content"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDownloadSkillUploadReviewPackage",
+    "method": "GET",
+    "path": "/api/openapi/v1/skill-upload-reviews/{reviewId}/download"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetSkill",
+    "method": "GET",
+    "path": "/api/openapi/v1/skills/{resourceId}"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListSpacePolicies",
+    "method": "GET",
+    "path": "/api/openapi/v1/space-policy-groups"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPISaveSpacePolicy",
+    "method": "PUT",
+    "path": "/api/openapi/v1/space-policy-groups"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeleteSpacePolicy",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/space-policy-groups/{id}"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetSpacePolicyMatch",
+    "method": "GET",
+    "path": "/api/openapi/v1/space-policy-matches"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListOrganizationSpaces",
+    "method": "GET",
+    "path": "/api/openapi/v1/spaces"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateSpaceForEmployee",
+    "method": "POST",
+    "path": "/api/openapi/v1/spaces"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIListWebPolicyGroups",
+    "method": "GET",
+    "path": "/api/openapi/v1/web-access/policy-groups"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPICreateWebPolicyGroup",
+    "method": "POST",
+    "path": "/api/openapi/v1/web-access/policy-groups"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIMatchWebPolicyGroup",
+    "method": "POST",
+    "path": "/api/openapi/v1/web-access/policy-groups/match"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIDeleteWebPolicyGroup",
+    "method": "DELETE",
+    "path": "/api/openapi/v1/web-access/policy-groups/{group_id}"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIGetWebPolicyGroup",
+    "method": "GET",
+    "path": "/api/openapi/v1/web-access/policy-groups/{group_id}"
+  },
+  {
+    "source": "admin",
+    "operationId": "openAPIUpdateWebPolicyGroup",
+    "method": "PATCH",
+    "path": "/api/openapi/v1/web-access/policy-groups/{group_id}"
+  },
+  {
+    "source": "sessions",
+    "operationId": "update-read-position",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/sessions/{session_id}/read-position"
+  },
+  {
+    "source": "assets",
+    "operationId": "appListPersonalSkills",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/ai-assets/personal-skills"
+  },
+  {
+    "source": "assets",
+    "operationId": "appCreatePersonalSkill",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/ai-assets/personal-skills"
+  },
+  {
+    "source": "assets",
+    "operationId": "appUploadPersonalSkill",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/ai-assets/personal-skills/upload-credentials"
+  },
+  {
+    "source": "assets",
+    "operationId": "appDeletePersonalSkill",
+    "method": "DELETE",
+    "path": "/api/openapi/app/v1/ai-assets/personal-skills/{id}"
+  },
+  {
+    "source": "assets",
+    "operationId": "appGetPersonalSkill",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/ai-assets/personal-skills/{id}"
+  },
+  {
+    "source": "assets",
+    "operationId": "appQueryAIAssetUpdates",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/ai-assets/updates/query"
+  },
+  {
+    "source": "assets",
+    "operationId": "appClaudePreflightAgent",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/managed-agent/v1/agents/preflight"
+  },
+  {
+    "source": "drive",
+    "operationId": "app-post-artifacts-resource_type-resource_id-access",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/drive/artifacts/{resource_type}/{resource_id}/access"
+  },
+  {
+    "source": "drive",
+    "operationId": "barn.GET./api/openapi/app/v1/drive/collab/:space/entries/search",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/drive/collab/{space}/entries/search"
+  },
+  {
+    "source": "drive",
+    "operationId": "barn.GET./api/openapi/app/v1/drive/collab/:space/entries/:id",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/drive/collab/{space}/entries/{id}"
+  },
+  {
+    "source": "drive",
+    "operationId": "barn.GET./api/openapi/app/v1/drive/collab/:space/entries/:id/download",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/drive/collab/{space}/entries/{id}/download"
+  },
+  {
+    "source": "drive",
+    "operationId": "barn.GET./api/openapi/app/v1/drive/collab/:space/entries/:id/learning",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/drive/collab/{space}/entries/{id}/learning"
+  },
+  {
+    "source": "drive",
+    "operationId": "barn.GET./api/openapi/app/v1/drive/collab/:space/entries/:id/preview",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/drive/collab/{space}/entries/{id}/preview"
+  },
+  {
+    "source": "drive",
+    "operationId": "barn.POST./api/openapi/app/v1/drive/collab/:space/entries/:id/preview/refresh",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/drive/collab/{space}/entries/{id}/preview/refresh"
+  },
+  {
+    "source": "drive",
+    "operationId": "barn.DELETE./api/openapi/app/v1/drive/collab/:space/uploads/:id",
+    "method": "DELETE",
+    "path": "/api/openapi/app/v1/drive/collab/{space}/uploads/{id}"
+  },
+  {
+    "source": "drive",
+    "operationId": "barn.GET./api/openapi/app/v1/drive/collab/:space/uploads/:id",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/drive/collab/{space}/uploads/{id}"
+  },
+  {
+    "source": "drive",
+    "operationId": "barn.POST./api/openapi/app/v1/drive/collab/:space/uploads/:id/complete",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/drive/collab/{space}/uploads/{id}/complete"
+  },
+  {
+    "source": "drive",
+    "operationId": "barn.POST./api/openapi/app/v1/drive/collab/:space/:collection/directories",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/drive/collab/{space}/{collection}/directories"
+  },
+  {
+    "source": "drive",
+    "operationId": "barn.GET./api/openapi/app/v1/drive/collab/:space/:collection/directories/children",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/drive/collab/{space}/{collection}/directories/children"
+  },
+  {
+    "source": "drive",
+    "operationId": "barn.GET./api/openapi/app/v1/drive/collab/:space/:collection/entries",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/drive/collab/{space}/{collection}/entries"
+  },
+  {
+    "source": "drive",
+    "operationId": "barn.POST./api/openapi/app/v1/drive/collab/:space/:collection/entries/copy",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/drive/collab/{space}/{collection}/entries/copy"
+  },
+  {
+    "source": "drive",
+    "operationId": "barn.POST./api/openapi/app/v1/drive/collab/:space/:collection/entries/delete",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/drive/collab/{space}/{collection}/entries/delete"
+  },
+  {
+    "source": "drive",
+    "operationId": "barn.POST./api/openapi/app/v1/drive/collab/:space/:collection/entries/move",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/drive/collab/{space}/{collection}/entries/move"
+  },
+  {
+    "source": "drive",
+    "operationId": "barn.GET./api/openapi/app/v1/drive/collab/:space/:collection/files/download",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/drive/collab/{space}/{collection}/files/download"
+  },
+  {
+    "source": "drive",
+    "operationId": "barn.POST./api/openapi/app/v1/drive/collab/:space/:collection/imports",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/drive/collab/{space}/{collection}/imports"
+  },
+  {
+    "source": "drive",
+    "operationId": "barn.POST./api/openapi/app/v1/drive/collab/:space/:collection/links",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/drive/collab/{space}/{collection}/links"
+  },
+  {
+    "source": "drive",
+    "operationId": "barn.POST./api/openapi/app/v1/drive/collab/:space/:collection/uploads",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/drive/collab/{space}/{collection}/uploads"
+  },
+  {
+    "source": "drive",
+    "operationId": "app-get-recent-accesses",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/drive/recent-accesses"
+  },
+  {
+    "source": "drive",
+    "operationId": "app-delete-recent-accesses-resource_type-resource_id",
+    "method": "DELETE",
+    "path": "/api/openapi/app/v1/drive/recent-accesses/{resource_type}/{resource_id}"
+  },
+  {
+    "source": "managedSessions",
+    "operationId": "appClaudeListDeploymentRuns",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/managed-agent/v1/deployment_runs"
+  },
+  {
+    "source": "managedSessions",
+    "operationId": "appClaudeGetDeploymentRun",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/managed-agent/v1/deployment_runs/{deployment_run_id}"
+  },
+  {
+    "source": "managedSessions",
+    "operationId": "appClaudeListDeployments",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/managed-agent/v1/deployments"
+  },
+  {
+    "source": "managedSessions",
+    "operationId": "appClaudeCreateDeployment",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/managed-agent/v1/deployments"
+  },
+  {
+    "source": "managedSessions",
+    "operationId": "appClaudeGetDeployment",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/managed-agent/v1/deployments/{deployment_id}"
+  },
+  {
+    "source": "managedSessions",
+    "operationId": "appClaudeUpdateDeployment",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/managed-agent/v1/deployments/{deployment_id}"
+  },
+  {
+    "source": "managedSessions",
+    "operationId": "appClaudeArchiveDeployment",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/managed-agent/v1/deployments/{deployment_id}/archive"
+  },
+  {
+    "source": "managedSessions",
+    "operationId": "appClaudePauseDeployment",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/managed-agent/v1/deployments/{deployment_id}/pause"
+  },
+  {
+    "source": "managedSessions",
+    "operationId": "appClaudeRunDeployment",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/managed-agent/v1/deployments/{deployment_id}/run"
+  },
+  {
+    "source": "managedSessions",
+    "operationId": "appClaudeUnpauseDeployment",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/managed-agent/v1/deployments/{deployment_id}/unpause"
+  },
+  {
+    "source": "managedSessions",
+    "operationId": "appClaudeListPinnedSessions",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/managed-agent/v1/sessions/pinned"
+  },
+  {
+    "source": "managedSessions",
+    "operationId": "appClaudeListRecentSessions",
+    "method": "GET",
+    "path": "/api/openapi/app/v1/managed-agent/v1/sessions/recent"
+  },
+  {
+    "source": "managedSessions",
+    "operationId": "appManagedReadPosition",
+    "method": "POST",
+    "path": "/api/openapi/app/v1/managed-agent/v1/sessions/{session_id}/read-position"
   }
 ]

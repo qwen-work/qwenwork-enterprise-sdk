@@ -189,6 +189,7 @@ function harness(fault = {}) {
   };
   app.agents.list = call('assets', 'agents.list', () => ({
     data: [...agents.values()],
+    next_page: fault.nextPage,
   }));
   app.agents.retrieve = call('assets', 'agents.retrieve', (id, params) =>
     clone(versions.find((v) => v.id === id && v.version === params?.version) ?? get(agents, id)),
@@ -423,7 +424,9 @@ test('managed integration flow covers core operations, pins versions, answers qu
     ],
   );
   const coverage = operationCoverage(operations.filter(isManagedOperation), h.report.cases);
-  assert.equal(coverage.length, 32);
+  assert.equal(coverage.length, 62);
+  assert.equal(coverage.filter((c) => c.status === 'NOT_RUN').length, 30);
+  assert.equal(coverage.find((c) => c.resource === 'deployments.run').status, 'NOT_RUN');
   assert.equal(coverage.filter((c) => c.status === 'PASS').length, 25);
   assert.equal(coverage.filter((c) => c.status === 'NEGATIVE_ONLY').length, 7);
   assert.ok(
@@ -471,6 +474,74 @@ test('App sessions can use a visible test Agent independently of Admin, preservi
       ),
     ),
   );
+});
+
+test('published App fixture is selected before the temporary allowlist and isolated from Admin writes', async () => {
+  const h = harness({ nextPage: 'page-two' });
+  const shared = {
+    id: 'agent_published',
+    name: 'SDK test',
+    model: { id: 'qwen-flash' },
+    version: 3,
+    publish_status: 'published',
+    owner_user_id: 'test-owner',
+    metadata: {},
+  };
+  for (const [id, overrides] of Object.entries({
+    unmarked: { name: 'unrelated' },
+    archived: { archived_at: 'yesterday' },
+    transient: { metadata: { sdk_integration_run: 'another-run' } },
+    custom: { system: 'custom prompt' },
+    connector: { connectors: [{}] },
+    private: { ma_personal_skills: [{}] },
+    disabled: { model: { id: 'unavailable' } },
+    draft: { publish_status: 'draft' },
+    unbound: { owner_user_id: undefined },
+  }))
+    h.agents.set(id, { ...shared, id, ...overrides });
+  h.app.agents.iterate = async function* ({ page }) {
+    assert.equal(page, 'page-two');
+    assert.ok(!h.policies.has('policy_owned'));
+    h.agents.set(shared.id, structuredClone(shared));
+    yield shared;
+  };
+  await managedAgentChecks(h.ctx, h.admin, h.app);
+  assert.deepEqual(
+    h.report.cases.filter((c) => c.status === 'FAIL'),
+    [],
+  );
+  const calls = (resource) => h.calls.filter((c) => c.resource === resource);
+  assert.deepEqual(calls('managedAgentPolicies.create')[0].args[0].resource_ids, ['agent_owned']);
+  assert.ok(
+    h.calls.indexOf(calls('managedAgentPolicies.delete')[0]) <
+      h.calls.indexOf(calls('native.sessions.create')[0]),
+  );
+  assert.equal(calls('native.sessions.create')[0].args[0].agent_id, shared.id);
+  assert.deepEqual(
+    calls('sessions.create').map((c) => c.args[0].agent),
+    Array(3).fill({ type: 'agent', id: shared.id, version: shared.version }),
+  );
+  assert.deepEqual(h.agents.get(shared.id), shared);
+  assert.ok(h.agents.get('agent_owned').archived_at);
+  assert.ok(h.report.fixtures.every((f) => f.status === 'PASS'));
+});
+
+test('invalid explicit App fixture or failed allowlist removal prevents all session writes', async () => {
+  for (const invalid of [true, false]) {
+    const h = harness(invalid ? {} : { route: 'managedAgentPolicies.delete' });
+    const shared = { id: 'explicit', version: 3, connectors: invalid ? [{}] : [] };
+    h.agents.set(shared.id, shared);
+    await managedAgentChecks(h.ctx, h.admin, h.app, {
+      app: { agent_id: shared.id, agent_version: shared.version },
+    });
+    assert.deepEqual(
+      h.report.cases.filter((c) => c.status === 'FAIL').map((c) => c.name),
+      [invalid ? 'managed-app-agent-selection' : 'admin.managedAgentPolicies.delete'],
+    );
+    assert.ok(!h.calls.some((c) => c.resource.endsWith('sessions.create')));
+    assert.ok(h.agents.get('agent_owned').archived_at);
+    assert.deepEqual(h.agents.get(shared.id), shared);
+  }
 });
 
 test('lost Agent, policy and session create acknowledgements recover only exact owned resources', async () => {
@@ -639,11 +710,9 @@ test('explicit governance and connector fixtures exercise the remaining seven op
   assert.equal(h.auth.connected, false);
   assert.equal(h.auth.attempt_id, undefined);
   assert.ok(!JSON.stringify(h.report).includes('test-only-secret'));
-  assert.ok(
-    operationCoverage(operations.filter(isManagedOperation), h.report.cases).every(
-      (o) => o.status === 'PASS',
-    ),
-  );
+  const coverage = operationCoverage(operations.filter(isManagedOperation), h.report.cases);
+  assert.equal(coverage.filter((o) => o.status === 'PASS').length, 32);
+  assert.equal(coverage.filter((o) => o.status === 'NOT_RUN').length, 30);
 });
 
 test('governance fixture guard refuses unmarked existing Agents', async () => {

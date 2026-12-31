@@ -19,6 +19,48 @@
         "operationId": "list-sessions",
         "parameters": [
           {
+            "description": "Only digital employee sessions currently available on this terminal, before grouping and pagination. Defaults to false to preserve history.",
+            "explode": false,
+            "in": "query",
+            "name": "available_only",
+            "schema": {
+              "description": "Only digital employee sessions currently available on this terminal, before grouping and pagination. Defaults to false to preserve history.",
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Return only digital employee sessions in the current organization. An agent_id always restricts the result to that employee.",
+            "explode": false,
+            "in": "query",
+            "name": "managed_only",
+            "schema": {
+              "description": "Return only digital employee sessions in the current organization. An agent_id always restricts the result to that employee.",
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Only my debug sessions for the specified agent_id. Omitted or false excludes debug sessions.",
+            "explode": false,
+            "in": "query",
+            "name": "debug",
+            "schema": {
+              "description": "Only my debug sessions for the specified agent_id. Omitted or false excludes debug sessions.",
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Exact public managed agent ID (up to 128 bytes). Filters your current organization's sessions before pagination. Omit to keep the full list.",
+            "explode": false,
+            "in": "query",
+            "name": "agent_id",
+            "schema": {
+              "description": "Exact public managed agent ID (up to 128 bytes). Filters your current organization's sessions before pagination. Omit to keep the full list.",
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
             "description": "Case-insensitive literal substring of the session name; whitespace is trimmed. Percent and underscore are literal characters.",
             "explode": false,
             "in": "query",
@@ -175,8 +217,20 @@
         ]
       },
       "post": {
-        "description": "Creates a session and queues `initial_prompt` as its first turn.\n\n`initial_prompt` is **required** and begins executing automatically.\n\n**Returns 202.** Creation is two-phase: the response is sent once the session record exists, while the runtime is provisioned afterwards.\n\n**Poll for `status` to leave `starting`, not for it to become `idle`.** A session created with an `initial_prompt` has that work queued before the runtime is ready, so it goes from `starting` straight to `running` and reports no idle moment in between. Provisioning can also fail after the 202, in which case the session reaches `terminated` with `end_reason` `provision_failed`. Both outcomes are missed by waiting for one specific value.\n\nUnknown request fields are rejected with 422 rather than ignored.\n\n**`mode`** is an open enum. `flash` and `pro` are available on every deployment; other tiers depend on the account, so the available set is resolved per request — retrieve it from `GET /session-modes` rather than hard-coding a list. An unavailable mode returns 422 naming the allowed set, and creates nothing.\n\n**Multi-agent limits.** With `multi_agent.enabled` a session may spawn child sessions, subject to two platform limits that are not configurable per caller:\n\n- nesting depth ≤ 3 (parent→child chain length)\n- ≤ 15 direct children per parent\n\nExceeding either returns 403 without provisioning a runtime. Both limits bound how many sessions may exist in one tree, not how many run at once; a per-account runtime quota, where one applies, returns 429.\n\n**Creates are serialised per account.** While another create for the same account is in flight, this endpoint returns 409 `CONCURRENT_OPERATION` and creates nothing. The lock is released when the synchronous phase completes, and expires on its own if the process handling it stops, so a short backoff before retrying is sufficient.\n\n**Tracing.** An `X-Request-Id` sent with the request is echoed back and covers the synchronous phase. The asynchronous phase continues under the same trace after the response is sent.",
+        "description": "Creates a session and queues `initial_prompt` as its first turn.\n\n`initial_prompt` is **required** and begins executing automatically.\n\n**Returns 202.** Creation is two-phase: the response is sent once the session record exists, while the runtime is provisioned afterwards.\n\n**Poll for `status` to leave `starting`, not for it to become `idle`.** A session created with an `initial_prompt` has that work queued before the runtime is ready, so it goes from `starting` straight to `running` and reports no idle moment in between. Provisioning can also fail after the 202, in which case the session reaches `terminated` with `end_reason` `provision_failed`. Both outcomes are missed by waiting for one specific value.\n\nAdditional request properties are ignored. Required fields, types and business rules are still validated.\n\n**`mode`** is an open enum. `flash` and `pro` are available on every deployment; other tiers depend on the account, so the available set is resolved per request — retrieve it from `GET /session-modes` rather than hard-coding a list. An unavailable mode returns 422 naming the allowed set, and creates nothing.\n\n**Multi-agent limits.** With `multi_agent.enabled` a session may spawn child sessions, subject to two platform limits that are not configurable per caller:\n\n- nesting depth ≤ 3 (parent→child chain length)\n- ≤ 15 direct children per parent\n\nExceeding either returns 403 without provisioning a runtime. Both limits bound how many sessions may exist in one tree, not how many run at once; a per-account runtime quota, where one applies, returns 429.\n\n**Concurrent creation.** By default, the same account can create multiple sessions concurrently. Reuse the same Idempotency-Key when retrying the same request. If the deployment enables the per-account start lock, a concurrent create can return 409 `CONCURRENT_OPERATION` before dispatch. The lock can span asynchronous initialization. Only when `detail.retryable=true`, `detail.dispatched=false` and `detail.retry_with_new_key=true`, wait at least `Retry-After` seconds (`detail.retry_after_ms` milliseconds) before a bounded retry with a fresh Idempotency-Key. The old key replays the rejection. Never switch keys for pending or unconfirmed outcomes.\n\n**Tracing.** An `X-Request-Id` sent with the request is echoed back and covers the synchronous phase. The asynchronous phase continues under the same trace after the response is sent.",
         "operationId": "create-session",
+        "parameters": [
+          {
+            "description": "Optional canonical nonzero UUID. Reuse for retries of the same operation and body. All receipt states, including pending and unknown, are retained for at least 7 days from the last state change. Retries do not extend retention. After collection the same key starts a new request. Check business state before retrying outside this window. Pending/unknown outcomes and conflicting reuse return 409; never retry with a new key when outcome is unknown.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "schema": {
+              "description": "Optional canonical nonzero UUID. Reuse for retries of the same operation and body. All receipt states, including pending and unknown, are retained for at least 7 days from the last state change. Retries do not extend retention. After collection the same key starts a new request. Check business state before retrying outside this window. Pending/unknown outcomes and conflicting reuse return 409; never retry with a new key when outcome is unknown.",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -198,6 +252,30 @@
             },
             "description": "Accepted",
             "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Idempotency key conflict, pending/unconfirmed submission, or a business state conflict.",
+            "headers": {
+              "Retry-After": {
+                "description": "Minimum delay in seconds for a confirmed start-lock rejection only.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
               "X-Request-Id": {
                 "description": "Always returned; correlates this request with backend request_id logs.",
                 "schema": {
@@ -284,6 +362,38 @@
         "description": "Returns current-user pinned root sessions, newest first. Recent excludes pinned rows. Each scheduler task is represented by its latest nondeleted root session, with task_id and effective group pin. Desktop-local sessions and children are excluded. This is an offset cursor over a changing feed, not a frozen snapshot; use has_more and next_cursor. Requires IAM trusted ingress and current-user ownership. Foreign or deleted sessions return 404. Unknown request fields are rejected.",
         "operationId": "list-pinned-sessions",
         "parameters": [
+          {
+            "description": "Only digital employee sessions currently available on this terminal, before grouping and pagination. Defaults to false to preserve history.",
+            "explode": false,
+            "in": "query",
+            "name": "available_only",
+            "schema": {
+              "description": "Only digital employee sessions currently available on this terminal, before grouping and pagination. Defaults to false to preserve history.",
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Return only digital employee sessions in the current organization. An agent_id always restricts the result to that employee.",
+            "explode": false,
+            "in": "query",
+            "name": "managed_only",
+            "schema": {
+              "description": "Return only digital employee sessions in the current organization. An agent_id always restricts the result to that employee.",
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Filter by public employee ID before scheduler grouping and pagination.",
+            "explode": false,
+            "in": "query",
+            "name": "agent_id",
+            "schema": {
+              "description": "Filter by public employee ID before scheduler grouping and pagination.",
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
           {
             "explode": false,
             "in": "query",
@@ -405,6 +515,38 @@
         "operationId": "list-recent-sessions",
         "parameters": [
           {
+            "description": "Only digital employee sessions currently available on this terminal, before grouping and pagination. Defaults to false to preserve history.",
+            "explode": false,
+            "in": "query",
+            "name": "available_only",
+            "schema": {
+              "description": "Only digital employee sessions currently available on this terminal, before grouping and pagination. Defaults to false to preserve history.",
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Return only digital employee sessions in the current organization. An agent_id always restricts the result to that employee.",
+            "explode": false,
+            "in": "query",
+            "name": "managed_only",
+            "schema": {
+              "description": "Return only digital employee sessions in the current organization. An agent_id always restricts the result to that employee.",
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Filter by public employee ID before scheduler grouping and pagination.",
+            "explode": false,
+            "in": "query",
+            "name": "agent_id",
+            "schema": {
+              "description": "Filter by public employee ID before scheduler grouping and pagination.",
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          },
+          {
             "explode": false,
             "in": "query",
             "name": "cursor",
@@ -521,7 +663,7 @@
     },
     "/api/openapi/app/v1/sessions/sandboxes/{sandbox_id}/info": {
       "get": {
-        "description": "Refresh the runtime referenced by a session artifact before displaying its preview. The authenticated user must own a non-deleted session bound to this exact runtime id. Missing and other users' runtimes return 404 without disclosing existence. Release may be reported as state RELEASED or as 404 when the provider no longer has a handle. Provider failures remain errors and must not be interpreted as release. The VNC URL is temporary; refresh it instead of retaining an artifact's old URL. This read does not start, pause, resume or renew a runtime. Agent credentials are not admitted.",
+        "description": "Refresh the runtime referenced by a session artifact before displaying its preview. The authenticated user must own a non-deleted session bound to this exact runtime id. For a shared runtime, supply session_id to select that session's desktop. Missing and other users' runtimes return 404 without disclosing existence. Release may be reported as state RELEASED or as 404 when the provider no longer has a handle. Provider failures remain errors and must not be interpreted as release. The VNC URL is temporary; refresh it instead of retaining an artifact's old URL. This read does not start, pause, resume or renew a runtime. Agent credentials are not admitted.",
         "operationId": "get-sandbox-info",
         "parameters": [
           {
@@ -531,6 +673,16 @@
             "required": true,
             "schema": {
               "description": "Opaque runtime id from an artifact event. Preserve prefixes such as qw-.",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Session UUID selecting a desktop in a shared runtime. Must belong to the authenticated user and organization and be bound to this runtime. Invalid or inaccessible selectors return 404. Omit for legacy state lookup; an ambiguous shared runtime returns state without a VNC URL.",
+            "explode": false,
+            "in": "query",
+            "name": "session_id",
+            "schema": {
+              "description": "Session UUID selecting a desktop in a shared runtime. Must belong to the authenticated user and organization and be bound to this runtime. Invalid or inaccessible selectors return 404. Omit for legacy state lookup; an ambiguous shared runtime returns state without a VNC URL.",
               "type": "string"
             }
           }
@@ -1228,7 +1380,7 @@
         ]
       },
       "delete": {
-        "description": "Ends the session, releases its runtime, and removes it. This cannot be undone.\n\nAfter this call every endpoint for the session id returns 404 — detail, events, turns, output and prompt-queue — and the session no longer appears in `GET /sessions`, including with `?status=terminated`. The `status` and `end_reason` in this response are the final record. Read any transcript, turn outcome or output listing before deleting.\n\nTo interrupt the current turn while keeping the session usable, use `POST /sessions/{session_id}/cancel` instead. A session that is cancelled remains live and continues to consume runtime until it is deleted or its TTL expires.",
+        "description": "Ends the session, releases its runtime, and removes it. This cannot be undone. Clears unread state and notifies connected clients.\n\nAfter this call every endpoint for the session id returns 404 — detail, events, turns, output and prompt-queue — and the session no longer appears in `GET /sessions`, including with `?status=terminated`. The `status` and `end_reason` in this response are the final record. Read any transcript, turn outcome or output listing before deleting.\n\nTo interrupt the current turn while keeping the session usable, use `POST /sessions/{session_id}/cancel` instead. A session that is cancelled remains live and continues to consume runtime until it is deleted or its TTL expires.",
         "operationId": "delete-session",
         "parameters": [
           {
@@ -1730,7 +1882,7 @@
     },
     "/api/openapi/app/v1/sessions/{session_id}/events/stream": {
       "get": {
-        "description": "Server-Sent Events over a held-open connection. Same events as `GET /sessions/{session_id}/events` and the same `seq_id` space, delivered as they happen instead of when polled.\n\n**What this adds over polling.** Agent text arrives at the granularity the agent produces it — a reply is delivered as the successive pieces it is written in, not as one finished block. Polling cannot observe this: by the time an event is durable it has already been assembled.\n\n**Reading a message that arrives in pieces.** Group by `id`, not by `seq_id`. Every piece of one message carries the same `id`, and each piece's `seq_ids` lists the sequence numbers it accounts for. When a frame's `seq_ids` covers more than one value it is the assembled form of that message and REPLACES what you accumulated under that `id`; single-valued frames APPEND. This is why reconnecting mid-message is safe — the message returns whole rather than partially repeated.\n\n**Cursors.** Your resume point is the end of the first UNBROKEN run of sequence numbers you hold — not simply the highest one you have seen. Within one envelope, advance to the highest value in `seq_ids` rather than to `seq_id`: `seq_id` is the FIRST number an envelope covers, so an assembled message reports a lower number than it actually delivered, and resuming from it re-delivers that message's tail.\n\nNumbers you never receive are normal and are not loss. Some events exist that this endpoint does not publish, and they still consume numbers — so the values you see may skip. Do not treat a skip as a missing event, and do not wait for one to arrive. What matters is only that you resume from a point with nothing outstanding before it.\n\n**Resuming.** The `id:` field is written only at message boundaries, so a reconnect never resumes into the middle of one. If the gap cannot be bridged, an `error` frame with code `resync_required` names the endpoint to catch up on and the point to resume from; for a long absence that is the expected outcome rather than a fault.\n\n**Ending.** The stream always ends with a `done` frame or an `error` frame — never with a bare connection close, so a client is never left guessing whether it saw everything. `done` is an orderly close; within it, `session_terminated` means the session itself is over and reconnecting will never yield anything, while any other reason is a connection close and reconnecting resumes from the last id received. `error` carries a `code` and a `resume_from`, and every code on it is resumable from that point.\n\n**Authentication** uses the same IAM-protected ingress as other user endpoints. Use an IAM user access token in `Authorization: Bearer <token>`. Native EventSource must use the browser login mechanism supported by IAM; Session does not support query-token authentication.\n\n**Two failure surfaces.** Before the response begins, failures are ordinary HTTP status codes. Once the stream is open the status is already `200`, so later failures can only appear as an `error` frame or a dropped connection. A client must handle both.\n\n**Content safety.** `content_blocked` retracts text this stream has already delivered; discard everything received for the named `turn_id`. It is not replayable, so a retraction issued while you are disconnected does not arrive. Agent text still requires your own screening before republication.",
+        "description": "Server-Sent Events over a held-open connection. Same events as `GET /sessions/{session_id}/events` and the same `seq_id` space, delivered as they happen instead of when polled.\n\n**What this adds over polling.** Agent text arrives at the granularity the agent produces it — a reply is delivered as the successive pieces it is written in, not as one finished block. Polling cannot observe this: by the time an event is durable it has already been assembled.\n\n**Reading a message that arrives in pieces.** Group by `id`, not by `seq_id`. Every piece of one message carries the same `id`, and each piece's `seq_ids` lists the sequence numbers it accounts for. When a frame's `seq_ids` covers more than one value it is the assembled form of that message and REPLACES what you accumulated under that `id`; single-valued frames are increments. Order them by sequence number and ignore duplicates, including increments already covered by a replacement.\n\n**Live delivery.** Cached and live events are forwarded in delivery order. Missing or delayed sequence numbers do not pause delivery or trigger a history lookup.\n\n**Resuming.** Save the SSE id after processing the preceding events. The live SSE id tracks the highest sequence number sent, including fragments. Reconnecting from that id may miss earlier events. For complete history, read the events endpoint from your last contiguous position. If database replay cannot bridge a gap, an error with code `resync_required` identifies the recovery endpoint and resume position.\n\n**Ending.** A `done` frame signals orderly closure, without guaranteeing that every event arrived. The reason `session_terminated` means the session is over. For other reasons, reconnect using the last processed SSE id. An `error` frame includes a `code` and a `resume_from` hint.\n\n**Authentication** uses the same IAM-protected ingress as other user endpoints. Use an IAM user access token in `Authorization: Bearer <token>`. Native EventSource must use the browser login mechanism supported by IAM; Session does not support query-token authentication.\n\n**Two failure surfaces.** Before the response begins, failures are ordinary HTTP status codes. Once the stream is open the status is already `200`, so later failures can only appear as an `error` frame or a dropped connection. A client must handle both.\n\n**Content safety.** `content_blocked` retracts text this stream has already delivered; discard everything received for the named `turn_id`. It is not replayable, so a retraction issued while you are disconnected does not arrive. Agent text still requires your own screening before republication.",
         "operationId": "stream-events",
         "parameters": [
           {
@@ -1745,23 +1897,23 @@
             }
           },
           {
-            "description": "Resume after this seq_id.\n\nWhat to pass: the END OF THE FIRST UNBROKEN RUN of sequence numbers you hold — NOT the highest number you have seen. If you hold 1,2,3,7,8 then pass 3, not 8. Sequence numbers you never receive are normal (some events exist that this endpoint does not publish, and they still consume numbers), so a gap is not loss and will never be filled — but resuming past one would skip everything between.\n\nWithin a single frame, advance to the highest value in seq_ids rather than to seq_id: seq_id is the FIRST number a frame covers, so an assembled message reports a lower number than it actually delivered, and resuming from it re-delivers that message's tail.\n\nOMITTING this is not the same as passing 0: omitted means 'start from now' and replays nothing, while 0 means 'start from the beginning of the session'. A present-but-empty value (?cursor=) counts as omitted.\n\nEquivalent to the Last-Event-ID header, which takes precedence; supplying both with different values is a 422.",
+            "description": "Resume from the last processed SSE id. Live checkpoints track the highest sequence number sent, including unfinished fragments. Missing or delayed events may be skipped. For manual recovery without skipping earlier gaps, pass the end of your first unbroken run, not the highest sequence number seen.\n\nOMITTING this is not the same as passing 0: omitted means 'start from now' and replays nothing, while 0 means 'start from the beginning of the session'. A present-but-empty value (?cursor=) counts as omitted.\n\nEquivalent to the Last-Event-ID header, which takes precedence; supplying both with different values is a 422.",
             "explode": false,
             "in": "query",
             "name": "cursor",
             "schema": {
-              "description": "Resume after this seq_id.\n\nWhat to pass: the END OF THE FIRST UNBROKEN RUN of sequence numbers you hold — NOT the highest number you have seen. If you hold 1,2,3,7,8 then pass 3, not 8. Sequence numbers you never receive are normal (some events exist that this endpoint does not publish, and they still consume numbers), so a gap is not loss and will never be filled — but resuming past one would skip everything between.\n\nWithin a single frame, advance to the highest value in seq_ids rather than to seq_id: seq_id is the FIRST number a frame covers, so an assembled message reports a lower number than it actually delivered, and resuming from it re-delivers that message's tail.\n\nOMITTING this is not the same as passing 0: omitted means 'start from now' and replays nothing, while 0 means 'start from the beginning of the session'. A present-but-empty value (?cursor=) counts as omitted.\n\nEquivalent to the Last-Event-ID header, which takes precedence; supplying both with different values is a 422.",
+              "description": "Resume from the last processed SSE id. Live checkpoints track the highest sequence number sent, including unfinished fragments. Missing or delayed events may be skipped. For manual recovery without skipping earlier gaps, pass the end of your first unbroken run, not the highest sequence number seen.\n\nOMITTING this is not the same as passing 0: omitted means 'start from now' and replays nothing, while 0 means 'start from the beginning of the session'. A present-but-empty value (?cursor=) counts as omitted.\n\nEquivalent to the Last-Event-ID header, which takes precedence; supplying both with different values is a 422.",
               "format": "int64",
               "minimum": 0,
               "type": "integer"
             }
           },
           {
-            "description": "Standard SSE resume header, sent automatically by browser EventSource. Equivalent to ?cursor= and takes precedence over it.\n\nIt is a resume point, not a count — do not add one to it. The same rule as ?cursor= applies to what it should hold: the end of your first unbroken run of sequence numbers, not the highest you have seen. A browser sends back whatever id: this endpoint last wrote, and id: is only written at message boundaries, which is what makes the automatic behaviour correct.",
+            "description": "Standard SSE resume header, sent automatically by browser EventSource. Equivalent to ?cursor= and takes precedence over it.\n\nUse the last processed SSE id. To recover earlier gaps manually, use the end of your first unbroken run, not the highest number seen. A live SSE id can advance past a gap.",
             "in": "header",
             "name": "Last-Event-ID",
             "schema": {
-              "description": "Standard SSE resume header, sent automatically by browser EventSource. Equivalent to ?cursor= and takes precedence over it.\n\nIt is a resume point, not a count — do not add one to it. The same rule as ?cursor= applies to what it should hold: the end of your first unbroken run of sequence numbers, not the highest you have seen. A browser sends back whatever id: this endpoint last wrote, and id: is only written at message boundaries, which is what makes the automatic behaviour correct.",
+              "description": "Standard SSE resume header, sent automatically by browser EventSource. Equivalent to ?cursor= and takes precedence over it.\n\nUse the last processed SSE id. To recover earlier gaps manually, use the end of your first unbroken run, not the highest number seen. A live SSE id can advance past a gap.",
               "format": "int64",
               "type": "integer"
             }
@@ -2447,6 +2599,16 @@
         "operationId": "send-prompt",
         "parameters": [
           {
+            "description": "Optional canonical nonzero UUID. Reuse for retries of the same operation and body. All receipt states, including pending and unknown, are retained for at least 7 days from the last state change. Retries do not extend retention. After collection the same key starts a new request. Check business state before retrying outside this window. Pending/unknown outcomes and conflicting reuse return 409; never retry with a new key when outcome is unknown.",
+            "in": "header",
+            "name": "Idempotency-Key",
+            "schema": {
+              "description": "Optional canonical nonzero UUID. Reuse for retries of the same operation and body. All receipt states, including pending and unknown, are retained for at least 7 days from the last state change. Retries do not extend retention. After collection the same key starts a new request. Check business state before retrying outside this window. Pending/unknown outcomes and conflicting reuse return 409; never retry with a new key when outcome is unknown.",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
             "description": "Session id returned by POST /sessions.",
             "in": "path",
             "name": "session_id",
@@ -2478,6 +2640,24 @@
               }
             },
             "description": "Accepted",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Idempotency key conflict, pending/unconfirmed submission, or a business state conflict.",
             "headers": {
               "X-Request-Id": {
                 "description": "Always returned; correlates this request with backend request_id logs.",
@@ -3035,6 +3215,169 @@
         ]
       }
     },
+    "/api/openapi/app/v1/sessions/{session_id}/read-position": {
+      "post": {
+        "description": "Marks one session owned by the caller as read. No request body. Clears the entire unread count at execution time, including any messages that arrived before the update, and broadcasts new_message with hasNew=false and unreadCount=0. Other sessions are unaffected. Foreign or deleted sessions return 404.",
+        "operationId": "update-read-position",
+        "parameters": [
+          {
+            "description": "Session id returned by POST /sessions.",
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "description": "Session id returned by POST /sessions.",
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadPositionResponse"
+                }
+              }
+            },
+            "description": "OK",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unauthorized",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "API_RATE_LIMITED: organization, operation or user request budget exhausted. Wait at least Retry-After seconds before retrying.",
+            "headers": {
+              "Cache-Control": {
+                "description": "no-store",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Minimum retry delay in seconds.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Dependency unavailable, including RATE_LIMIT_UNAVAILABLE when admission cannot be determined.",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Mark a session as read",
+        "tags": [
+          "Sessions"
+        ]
+      }
+    },
     "/api/openapi/app/v1/sessions/{session_id}/turns": {
       "get": {
         "description": "One entry per turn, newest first. A turn appears here once execution has begun; a prompt still waiting is in `GET /sessions/{session_id}/prompt-queue`.\n\n### Turn status\n\n| `status` | meaning |\n|---|---|\n| `running` | executing |\n| `action_required` | executing, waiting on an answer — see `pending_action` |\n| `completed` | the agent finished on its own terms |\n| `interrupted` | ended by something outside the agent — see `interrupt_reason` |\n| `failed` | did not succeed — see `stop_reason` and `error` |\n\n`ended_at` is null exactly while `status` is `running` or `action_required`.\n\n`pending_action` is non-null exactly when `status` is `action_required`, and carries the question body and the `tool_call_id` used to answer it via `POST /sessions/{session_id}/question-response`. Answering returns the turn to `running` rather than ending it; the agent resumes and reports its outcome afterwards.\n\n`cancelled` is deprecated and no longer emitted. It covered both a caller cancellation and a runtime failure, which `interrupted` plus `interrupt_reason` distinguish.\n\n### Retryability\n\n`status` alone is not sufficient: an interrupted turn may or may not be worth retrying depending on what interrupted it. `interrupt_reason` distinguishes the cases:\n\n| `interrupt_reason` | cause | retryable |\n|---|---|---|\n| `user_requested` | the caller cancelled the turn | no |\n| `runtime_restarted` | the turn lost contact with its runtime, or its outcome never arrived | yes |\n| `runtime_unavailable` | the runtime became unavailable | yes, after a delay |\n| `session_ended` | the session ended mid-turn | no |\n| `action_required_timeout` | a pending question went unanswered | yes, with an answer supplied |\n\nFor `failed`, `stop_reason` distinguishes them: `refusal`, `max_tokens` and `max_turn_requests` are properties of the prompt itself, so an identical retry produces the same outcome. Other values may be retried after a delay.\n\nWhere the failure originated upstream, `error.category` and `error.remedy` state the required action. `retry` and `retry_after_backoff` indicate the same request may be repeated; every other remedy requires a change first. `new_session` indicates the condition affects every subsequent turn in the session.\n\n`stop_reason` does not indicate success on its own: abnormal teardowns also report `end_turn`. Use `status`.\n\n`final_message` is truncated to 50000 characters in this response, and `final_message_truncated` reports whether it was. The full text is available from `GET /sessions/{session_id}/turns/{turn_id}`.",
@@ -3332,6 +3675,10 @@
       "SessionSummary": {
         "additionalProperties": false,
         "properties": {
+          "agent_id": {
+            "description": "Public managed agent ID for sessions bound to a digital employee in the current organization. Omitted for ordinary sessions.",
+            "type": "string"
+          },
           "created_at": {
             "description": "When the session was created. ISO 8601 with microseconds and timezone.",
             "examples": [
@@ -3375,6 +3722,10 @@
             "examples": [
               "idle"
             ],
+            "type": "string"
+          },
+          "task_id": {
+            "description": "Scheduler task represented by this row; absent for ordinary sessions.",
             "type": "string"
           },
           "updated_at": {
@@ -3433,7 +3784,7 @@
         "type": "object"
       },
       "CreateSessionRequest": {
-        "additionalProperties": false,
+        "additionalProperties": true,
         "properties": {
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
@@ -3455,8 +3806,12 @@
             "maxLength": 32,
             "type": "string"
           },
+          "debug": {
+            "description": "Start an isolated managed agent debug session for an authorized editor. Requires agent_id and a human session.",
+            "type": "boolean"
+          },
           "initial_prompt": {
-            "$ref": "#/components/schemas/InitialPrompt",
+            "$ref": "#/components/schemas/InitialPromptOpenAPIInput",
             "description": "The task to run. Required. It begins executing automatically once provisioning finishes; no separate prompt call is needed."
           },
           "locale": {
@@ -3474,7 +3829,7 @@
             "type": "string"
           },
           "multi_agent": {
-            "$ref": "#/components/schemas/MultiAgentConfig",
+            "$ref": "#/components/schemas/MultiAgentConfigOpenAPIInput",
             "description": "Whether this session may spawn sub-sessions, and on which mode. Each sub-session runs in its own runtime, so enabling this increases the compute a session consumes."
           },
           "name": {
@@ -3491,16 +3846,6 @@
               "Asia/Shanghai"
             ],
             "type": "string"
-          },
-          "ttl_seconds": {
-            "description": "How long the session may live, in seconds. 60 to 86400, defaulting to 3600. On expiry the session terminates with end_reason \"timeout\".",
-            "examples": [
-              3600
-            ],
-            "format": "int64",
-            "maximum": 86400,
-            "minimum": 60,
-            "type": "integer"
           }
         },
         "required": [
@@ -3508,13 +3853,13 @@
         ],
         "type": "object"
       },
-      "InitialPrompt": {
-        "additionalProperties": false,
+      "InitialPromptOpenAPIInput": {
+        "additionalProperties": true,
         "properties": {
           "files": {
             "description": "Files to attach, at most 50. They must already be in storage — this API does not upload.",
             "items": {
-              "$ref": "#/components/schemas/PromptFile"
+              "$ref": "#/components/schemas/PromptFileOpenAPIInput"
             },
             "maxItems": 50,
             "type": "array"
@@ -3539,8 +3884,8 @@
         ],
         "type": "object"
       },
-      "PromptFile": {
-        "additionalProperties": false,
+      "PromptFileOpenAPIInput": {
+        "additionalProperties": true,
         "properties": {
           "path": {
             "description": "Storage path of an existing file, such as an upload or an earlier session's output. May not contain \"..\". Access is restricted to files owned by the authenticated account.",
@@ -3556,8 +3901,8 @@
         ],
         "type": "object"
       },
-      "MultiAgentConfig": {
-        "additionalProperties": false,
+      "MultiAgentConfigOpenAPIInput": {
+        "additionalProperties": true,
         "properties": {
           "child_mode": {
             "description": "Pin sub-sessions to a specific mode. Omit to let them inherit this session's mode — useful to run children on a cheaper tier.",
@@ -3596,7 +3941,7 @@
             "type": "string"
           },
           "first_turn_id": {
-            "description": "The turn the supplied initial_prompt will run as, available before it starts. Absent when the request carried no initial_prompt.\n\nUse it to filter the event stream by turn_id, or to read GET /sessions/{session_id}/turns/{turn_id} once the turn has run. It identifies the turn but does not promise the turn starts: dispatch happens after this response is sent, so if it fails no turn runs under this id and the turn endpoint keeps answering 404. Treat a turn id that never appears in the event stream as that case, and poll GET /sessions/{session_id} for the session's status rather than waiting on this id.",
+            "description": "The turn the supplied initial_prompt will run as, available before it starts. Absent when the request carried no initial_prompt.\n\nUse it to filter the event stream by turn_id, or to read GET /sessions/{session_id}/turns/{turn_id} once the turn has run. It identifies the turn but does not promise the turn starts: dispatch happens after this response is sent, so if it fails no turn runs under this id. The turn endpoint then answers with status failed once the failure is confirmed, or keeps answering 404 when no failure was recorded. Poll GET /sessions/{session_id} for the session's status and submission_failure rather than waiting on this id.",
             "examples": [
               "2f7a1e88-4c05-4b93-8d61-3ea90c5b7d24"
             ],
@@ -3660,6 +4005,10 @@
       "SessionFeedItem": {
         "additionalProperties": false,
         "properties": {
+          "agent_id": {
+            "description": "Public managed agent ID for sessions bound to a digital employee in the current organization. Omitted for ordinary sessions.",
+            "type": "string"
+          },
           "created_at": {
             "description": "When the session was created. ISO 8601 with microseconds and timezone.",
             "examples": [
@@ -3824,6 +4173,10 @@
             "description": "Description translations keyed by language, for example zh and en. Uses organization copy when configured. Independent of Accept-Language; may be absent when no translations are provided.",
             "type": "object"
           },
+          "force_default": {
+            "description": "True only on the default model when policy overrides the previous selection for a new task. Omitted otherwise.",
+            "type": "boolean"
+          },
           "frontier": {
             "description": "Whether this mode belongs to the frontier-model group. Omitted when false.",
             "type": "boolean"
@@ -3858,6 +4211,14 @@
             },
             "description": "Display-name translations keyed by language, for example zh and en. Uses organization copy when configured. Independent of Accept-Language; may be absent on older catalogues.",
             "type": "object"
+          },
+          "quota_domain": {
+            "description": "Personal quota domain of the selected main model. Omitted if unknown.",
+            "enum": [
+              "official",
+              "byok-spi"
+            ],
+            "type": "string"
           },
           "reasoning_config": {
             "$ref": "#/components/schemas/ModeReasoningConfig",
@@ -3960,7 +4321,7 @@
         "type": "object"
       },
       "VoicePolishRequest": {
-        "additionalProperties": false,
+        "additionalProperties": true,
         "properties": {
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
@@ -4037,6 +4398,17 @@
             "readOnly": true,
             "type": "string"
           },
+          "agent_id": {
+            "description": "Public digital employee ID in the current organization, null for ordinary sessions.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "can_switch_model": {
+            "description": "Whether this session supports per-turn model selection. If false or absent, omit mode on follow-up prompts. Model access is checked at submission.",
+            "type": "boolean"
+          },
           "children": {
             "description": "Sub-sessions spawned by this one, at most 15. Empty array when there are none. Each child is itself a session — call GET /sessions/{child_id} for its full detail.",
             "items": {
@@ -4096,7 +4468,7 @@
             "description": "Structured failure detail, or null if nothing failed. Present on abnormal termination."
           },
           "mode": {
-            "description": "The capability tier this session runs on. Open enum; GET /session-modes returns the available values.",
+            "description": "Original session model. Omitting mode on a prompt uses this model.",
             "examples": [
               "flash"
             ],
@@ -4144,6 +4516,10 @@
               "running"
             ],
             "type": "string"
+          },
+          "submission_failure": {
+            "$ref": "#/components/schemas/SubmissionFailure",
+            "description": "Latest unexecuted submission failure, for restoring the composer, not conversation history. Omitted when absent, superseded by a newer submission, or unsupported. Read on page load, reconnect and refresh_prompt_queue. Never automatically resend or overwrite a newer local draft."
           },
           "updated_at": {
             "description": "When the session record last changed. ISO 8601, same format as created_at.",
@@ -4239,6 +4615,10 @@
             "description": "Machine-checkable failure code. Open enum. Branch on known codes and treat the rest as a generic failure.",
             "type": "string"
           },
+          "detail": {
+            "$ref": "#/components/schemas/AdmissionDetail",
+            "description": "Specific admission failure when the message was refused before execution. Omitted for every other failure."
+          },
           "message": {
             "description": "Human-readable explanation, suitable for logs and operator display. The wording is not part of the contract and may change.",
             "type": "string"
@@ -4255,6 +4635,43 @@
         "required": [
           "code",
           "message"
+        ],
+        "type": "object"
+      },
+      "AdmissionDetail": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "description": "Specific admission failure reason, e.g. SKILL_DUPLICATE_NAME. Open set. Fall back to code when unknown.",
+            "type": "string"
+          },
+          "resource_name": {
+            "description": "Name of the affected resource, when it can be identified. Currently a skill name.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "type": "object"
+      },
+      "MultiAgentConfig": {
+        "additionalProperties": false,
+        "properties": {
+          "child_mode": {
+            "description": "Pin sub-sessions to a specific mode. Omit to let them inherit this session's mode — useful to run children on a cheaper tier.",
+            "type": "string"
+          },
+          "enabled": {
+            "description": "Whether the agent may spawn sub-sessions. Each sub-session runs in its own runtime, so enabling this increases the compute a session consumes. Sub-sessions appear in the children array on GET /sessions/{id}.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "enabled"
         ],
         "type": "object"
       },
@@ -4330,8 +4747,80 @@
         ],
         "type": "object"
       },
-      "RenameSessionRequest": {
+      "SubmissionFailure": {
         "additionalProperties": false,
+        "properties": {
+          "code": {
+            "description": "Stable reason code: PROMPT_HANDOFF_EXHAUSTED. The message never entered execution.",
+            "type": "string"
+          },
+          "detail": {
+            "$ref": "#/components/schemas/AdmissionDetail",
+            "description": "Specific admission failure, when known. Omitted otherwise."
+          },
+          "failed_at": {
+            "description": "Original failure time in RFC3339 format. Stable across notification retries and full reloads.",
+            "type": "string"
+          },
+          "files": {
+            "description": "Original Barn attachment references in submission order; empty array for text only. Not access grants. Revalidate availability and ownership on resend; never silently discard missing files.",
+            "items": {
+              "$ref": "#/components/schemas/SubmissionRecoveryFile"
+            },
+            "type": "array"
+          },
+          "message": {
+            "description": "Server-owned safe failure explanation. Do not treat this as assistant content.",
+            "type": "string"
+          },
+          "prompt_id": {
+            "description": "Original failed submission identity. Deduplicate draft recovery by account, session, prompt_id and failed_at.",
+            "type": "string"
+          },
+          "text": {
+            "description": "Original text to restore to an empty, unchanged composer. Preserve a newer draft and offer explicit recovery instead.",
+            "type": "string"
+          },
+          "turn_id": {
+            "description": "Original failed turn, never an active/running turn. Remove only this submission's optimistic UI.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "prompt_id",
+          "turn_id",
+          "code",
+          "message",
+          "failed_at",
+          "text",
+          "files"
+        ],
+        "type": "object"
+      },
+      "SubmissionRecoveryFile": {
+        "additionalProperties": false,
+        "properties": {
+          "mime_type": {
+            "description": "Optional original display MIME type, not a content validation result.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Original display filename; may be empty.",
+            "type": "string"
+          },
+          "path": {
+            "description": "Original product Barn path; may be reused with the existing files[].path submission contract. Not a signed URL or local browser File.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "name"
+        ],
+        "type": "object"
+      },
+      "RenameSessionRequest": {
+        "additionalProperties": true,
         "properties": {
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
@@ -4343,7 +4832,7 @@
             "type": "string"
           },
           "name": {
-            "description": "Display name; letters, digits, combining marks, spaces, hyphens, underscores and dots only.",
+            "description": "Display name. Allows letters, digits, combining marks (U+0300–U+036F), spaces, hyphens, underscores, dots, and brackets () （） [] ［］ 【】.",
             "maxLength": 50,
             "minLength": 1,
             "type": "string"
@@ -4524,7 +5013,7 @@
             "description": "The JSON-RPC 2.0 message, verbatim. The payload sits at raw.params.update for session/update, raw.params for other methods, and raw.result for type=result. See x-event-catalogue in open-events-schema.json for the shape each (type, method, sub_type) implies.\n\nDo NOT read ids out of here. raw carries the runtime's own identifiers — notably raw.params.sessionId, which is the agent runtime's session handle and is a DIFFERENT value from this API's session_id. Use the envelope's session_id, turn_id and seq_id; they are the ones every endpoint on this API accepts."
           },
           "seq_id": {
-            "description": "Monotonic sequence number within the session, and the pagination cursor. Persist the highest value processed and pass it as ?cursor= to resume without gaps or repeats.",
+            "description": "First sequence number covered by this event. For SSE reconnection, use the last processed SSE id.",
             "examples": [
               42
             ],
@@ -4532,7 +5021,7 @@
             "type": "integer"
           },
           "seq_ids": {
-            "description": "Sequence ids this envelope covers, ascending. It is what tells an INCREMENT apart from a WHOLE message, and the two must be handled differently.\n\nGroup incoming events by id. Then, within a group:\n\n- len(seq_ids) == 1 — a streaming increment. APPEND its text to what you have for that id.\n- len(seq_ids) > 1 — the assembled whole message, covering exactly those increments. REPLACE everything you have for that id with it; do not append.\n\nThe reason both exist: while a message streams you receive one envelope per fragment, all sharing one id. When it completes it is stored as a single event whose text is the entire message. So a caller reading history, or reconnecting mid-message, receives the whole thing in one envelope — appending it to fragments already held would duplicate the text.\n\nMeasured example. Five live envelopes, id=e57bee1f, seq_ids [26],[27],[28],[29],[30], text \"I'll \",\"make \",\"an ink-\",\"wash \",\"five\" — append. Later one envelope, same id, seq_ids [26..38], text \"I'll make an ink-wash five-in-a-row game.\" — replace.\n\nFor cursors: within one envelope advance to the HIGHEST value here, not to seq_id (seq_id is the LOWEST id the envelope covers, so resuming from it re-delivers the message's tail). Across envelopes, resume from the end of your first unbroken run of sequence numbers, not the highest seen. Numbers you never receive are normal and never arrive — some events occupy a sequence number without being published here — so a gap is not loss, but resuming past one would skip everything after it.",
+            "description": "Sequence ids this envelope covers, ascending. It is what tells an INCREMENT apart from a WHOLE message, and the two must be handled differently.\n\nGroup incoming events by id. Then, within a group:\n\n- len(seq_ids) == 1 — a streaming increment. Insert it in sequence order, ignoring duplicates and positions already covered by a whole message.\n- len(seq_ids) > 1 — the assembled whole message, covering exactly those increments. REPLACE everything you have for that id with it; do not append.\n\nThe reason both exist: while a message streams you receive one envelope per fragment, all sharing one id. When it completes it is stored as a single event whose text is the entire message. So a caller reading history, or reconnecting mid-message, receives the whole thing in one envelope — appending it to fragments already held would duplicate the text.\n\nMeasured example. Five live envelopes, id=e57bee1f, seq_ids [26],[27],[28],[29],[30], text \"I'll \",\"make \",\"an ink-\",\"wash \",\"five\" — append. Later one envelope, same id, seq_ids [26..38], text \"I'll make an ink-wash five-in-a-row game.\" — replace.\n\nWhen polling, advance over the first unbroken run of covered positions. For live SSE, checkpoints may advance across earlier gaps.",
             "items": {
               "format": "int64",
               "type": "integer"
@@ -4616,7 +5105,7 @@
         "additionalProperties": false,
         "properties": {
           "final_seq_id": {
-            "description": "Highest seq_id delivered on this connection. Equal to the last id you received, and the point to resume from.",
+            "description": "Final resume position. Includes the highest position sent during live delivery, even for unfinished fragments.",
             "format": "int64",
             "type": "integer"
           },
@@ -4657,7 +5146,7 @@
             "type": "string"
           },
           "resume_from": {
-            "description": "Highest seq_id delivered before the failure. Resume from here — do not add one. 0 means nothing was delivered on this connection, in which case keep the cursor you already held.",
+            "description": "Suggested recovery position. For live delivery, this is the last checkpoint, including any higher position sent with a live fragment.",
             "format": "int64",
             "type": "integer"
           }
@@ -4801,6 +5290,11 @@
             "description": "When storage last saw this entry change. ISO 8601 with microseconds and timezone.",
             "type": "string"
           },
+          "file_id": {
+            "description": "Stable drive UUID of this file or directory. Use it to identify the entry across path changes. Older storage services may omit it; path remains available.",
+            "format": "uuid",
+            "type": "string"
+          },
           "mime_type": {
             "description": "Content type, when storage reported one. Absent for a directory.",
             "type": "string"
@@ -4883,7 +5377,7 @@
         "type": "object"
       },
       "PinSessionRequest": {
-        "additionalProperties": false,
+        "additionalProperties": true,
         "properties": {
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
@@ -4933,7 +5427,7 @@
         "type": "object"
       },
       "PromptRequest": {
-        "additionalProperties": false,
+        "additionalProperties": true,
         "properties": {
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
@@ -4947,13 +5441,18 @@
           "files": {
             "description": "Files to attach, at most 50. They must already be in storage — this API does not upload.",
             "items": {
-              "$ref": "#/components/schemas/PromptFile"
+              "$ref": "#/components/schemas/PromptFileOpenAPIInput"
             },
             "maxItems": 50,
             "type": "array"
           },
+          "mode": {
+            "description": "Model key for this Web turn. Omit to use the original session model. An unavailable selection is rejected without fallback.",
+            "pattern": "^[A-Za-z0-9._:-]{1,128}$",
+            "type": "string"
+          },
           "reasoning_effort": {
-            "description": "Selected reasoning effort for this turn. Use an effort from the session mode's reasoning_config.",
+            "description": "Selected reasoning effort for this turn. Use an effort from the selected mode's reasoning_config.",
             "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$",
             "type": "string"
           },
@@ -5150,7 +5649,7 @@
         "type": "object"
       },
       "QuestionResponseRequest": {
-        "additionalProperties": false,
+        "additionalProperties": true,
         "properties": {
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
@@ -5179,7 +5678,7 @@
             "type": "string"
           },
           "updated_input": {
-            "$ref": "#/components/schemas/AnswerPayload",
+            "$ref": "#/components/schemas/AnswerPayloadOpenAPIInput",
             "description": "The answers themselves. This is the field to use for AskUserQuestion: put one entry in answers per question asked, in the same order pending_action.questions listed them."
           }
         },
@@ -5188,8 +5687,8 @@
         ],
         "type": "object"
       },
-      "AnswerPayload": {
-        "additionalProperties": false,
+      "AnswerPayloadOpenAPIInput": {
+        "additionalProperties": true,
         "properties": {
           "answers": {
             "description": "One answer per question, in the order given by pending_action.questions. For a question with options, send the option's label exactly as provided; for a free-form question, send arbitrary text.\n\nEach entry is a single string, so a multi_select question cannot be answered structurally. List the chosen labels in one entry (for example \"Spring, Summer\") — the text reaches the agent verbatim and it interprets them, which means the outcome depends on the agent rather than on this API. Prefer single-select questions where the choice has to be acted on reliably.",
@@ -5227,6 +5726,31 @@
         },
         "required": [
           "tool_call_id",
+          "status"
+        ],
+        "type": "object"
+      },
+      "ReadPositionResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/ReadPositionResponse.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "description": "Unread state cleared.",
+            "enum": [
+              "ok"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
           "status"
         ],
         "type": "object"
@@ -5549,15 +6073,25 @@
             "type": "string"
           },
           "barn_id": {
-            "description": "Storage id, exchanged for a download URL.",
+            "description": "Legacy storage path of the presented file. Use this as the drive path when rendered_file_id is absent.",
             "type": "string"
           },
           "mime_type": {
             "description": "Content type, e.g. application/pdf.",
             "type": "string"
           },
+          "output_file_id": {
+            "description": "Drive UUID of the corresponding session output if confirmed at presentation time. The output may change in later turns.",
+            "format": "uuid",
+            "type": "string"
+          },
           "path": {
-            "description": "Storage path, not a URL. Exchange it for a download link when the bytes are required; pre-signed URLs expire, so they are issued on request rather than listed here.",
+            "description": "Workspace path shown by the agent. Use rendered_file_id or the legacy barn_id for drive access.",
+            "type": "string"
+          },
+          "rendered_file_id": {
+            "description": "Drive UUID of the file presented in this turn. Use it to retrieve the presented copy.",
+            "format": "uuid",
             "type": "string"
           },
           "size": {

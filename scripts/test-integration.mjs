@@ -165,6 +165,10 @@ function safeError(error) {
     ['Managed preparation not confirmed', 'managed_preparation_not_confirmed'],
     ['Managed execution identity denied', 'execution_identity_denied'],
     [
+      'Managed tool policy or environment is unsupported',
+      'managed_tool_policy_or_environment_unsupported',
+    ],
+    [
       'Managed configuration is unavailable or access was revoked',
       'managed_configuration_unavailable',
     ],

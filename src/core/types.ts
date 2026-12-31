@@ -113,6 +113,7 @@ export interface Operation {
   headers: { name: string; required: boolean }[];
   defaultHeaders?: Record<string, string>;
   mode: 'none' | 'body' | 'query' | 'headers' | 'grouped';
+  previousInput?: 'body' | 'options';
   parts: string[];
   required: boolean;
   bodyRequired: boolean;

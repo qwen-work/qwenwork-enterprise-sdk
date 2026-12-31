@@ -22,6 +22,38 @@ const app = (fetch, options = {}) =>
     fetch,
     ...options,
   });
+
+test('optional query parameters preserve earlier body and request option signatures', async () => {
+  const calls = [];
+  const fetch = async (url, init) => {
+    calls.push([
+      new URL(url).search,
+      init.body && JSON.parse(init.body),
+      init.headers.get('x-request-id'),
+    ]);
+    return json({});
+  };
+  const admin = new QwenWorkAdmin({ baseURL: 'https://api.example.test', apiKey: 'key', fetch });
+  const body = { user_ids: ['user'] };
+  await admin.resolvedUserQuotaQueries.create(body);
+  await admin.resolvedUserQuotaQueries.create({ body, query: { quota_domain: 'all' } });
+  await admin.connectors.update('connector', { description: 'new' });
+  await admin.individualQuotaConfigs.retrieve('user', { requestId: 'quota-request' });
+  await app(fetch).quota.retrieve({ requestId: 'personal-request' });
+  assert.deepEqual(
+    calls.slice(0, 3).map((c) => c.slice(0, 2)),
+    [
+      ['', body],
+      ['?quota_domain=all', body],
+      ['', { description: 'new' }],
+    ],
+  );
+  assert.deepEqual(calls.slice(3), [
+    ['', undefined, 'quota-request'],
+    ['', undefined, 'personal-request'],
+  ]);
+  await assert.rejects(admin.connectors.update('connector', { query: {} }), /body is required/);
+});
 const admin = (fetch, options = {}) =>
   new QwenWorkAdmin({ baseURL: 'https://api.example.test', apiKey: 'admin', fetch, ...options });
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));

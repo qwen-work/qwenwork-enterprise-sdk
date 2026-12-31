@@ -178,6 +178,7 @@ export type AppPostArtifactsAccessesData = {
     body: {
         resource_id: string;
         resource_type: 'BARN_FILE' | 'PAGE_APP';
+        [key: string]: unknown;
     };
     headers?: {
         /**
@@ -210,7 +211,7 @@ export type AppPostArtifactsAccessesErrors = {
         request_id: string;
     };
     /**
-     * Flagship API error; code uses snake_case. Unknown or inaccessible resource IDs never reveal another user's data.
+     * Access denied. A frozen file returns operation_not_allowed.
      */
     403: {
         code: string;
@@ -219,7 +220,7 @@ export type AppPostArtifactsAccessesErrors = {
         request_id: string;
     };
     /**
-     * Flagship API error; code uses snake_case. Unknown or inaccessible resource IDs never reveal another user's data.
+     * resource_not_found: file is missing, deleted or outside the user's visible scope.
      */
     404: {
         code: string;
@@ -308,7 +309,9 @@ export type AppPostArtifactsAccessesBatchGetData = {
         resources: Array<{
             resource_id: string;
             resource_type: 'BARN_FILE' | 'PAGE_APP';
+            [key: string]: unknown;
         }>;
+        [key: string]: unknown;
     };
     headers?: {
         /**
@@ -716,6 +719,7 @@ export type AppPutArtifactsFavoritesData = {
         is_favorited: boolean;
         resource_id: string;
         resource_type: 'BARN_FILE' | 'PAGE_APP';
+        [key: string]: unknown;
     };
     headers?: {
         /**
@@ -846,7 +850,9 @@ export type AppPostArtifactsFavoritesBatchGetData = {
         resources: Array<{
             resource_id: string;
             resource_type: 'BARN_FILE' | 'PAGE_APP';
+            [key: string]: unknown;
         }>;
+        [key: string]: unknown;
     };
     headers?: {
         /**
@@ -1149,7 +1155,9 @@ export type AppPostArtifactsThumbnailsBatchCreateData = {
         resources: Array<{
             resource_id: string;
             resource_type: 'BARN_FILE' | 'PAGE_APP';
+            [key: string]: unknown;
         }>;
+        [key: string]: unknown;
     };
     headers?: {
         /**
@@ -1331,7 +1339,9 @@ export type AppPostArtifactsThumbnailsBatchGetData = {
         resources: Array<{
             resource_id: string;
             resource_type: 'BARN_FILE' | 'PAGE_APP';
+            [key: string]: unknown;
         }>;
+        [key: string]: unknown;
     };
     headers?: {
         /**
@@ -1769,6 +1779,7 @@ export type AppGetArtifactsResourceIdResponse = AppGetArtifactsResourceIdRespons
 export type AppPatchArtifactsResourceIdData = {
     body: {
         name: string;
+        [key: string]: unknown;
     };
     headers?: {
         /**
@@ -2586,6 +2597,7 @@ export type AppGetArtifactsResourceIdShareResponse = AppGetArtifactsResourceIdSh
 export type AppPutArtifactsResourceIdShareData = {
     body: {
         visibility: 'PRIVATE' | 'ORGANIZATION';
+        [key: string]: unknown;
     };
     headers?: {
         /**
@@ -2719,6 +2731,2022 @@ export type AppPutArtifactsResourceIdShareResponses = {
 
 export type AppPutArtifactsResourceIdShareResponse = AppPutArtifactsResourceIdShareResponses[keyof AppPutArtifactsResourceIdShareResponses];
 
+export type AppPostArtifactsResourceTypeResourceIdAccessData = {
+    body?: never;
+    headers?: {
+        /**
+         * Required for employee Cookie requests only.
+         */
+        'X-QwenWork-CSRF'?: '1';
+    };
+    path: {
+        resource_type: 'barn_file';
+        resource_id: string;
+    };
+    query?: never;
+    url: '/api/openapi/app/v1/drive/artifacts/{resource_type}/{resource_id}/access';
+};
+
+export type AppPostArtifactsResourceTypeResourceIdAccessErrors = {
+    /**
+     * invalid_argument for malformed inputs.
+     */
+    400: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Flagship API error; code uses snake_case. Unknown or inaccessible resource IDs never reveal another user's data.
+     */
+    401: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Access denied. A frozen file returns operation_not_allowed.
+     */
+    403: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * resource_not_found: file is missing, deleted or outside the user's visible scope.
+     */
+    404: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Flagship API error; code uses snake_case. Unknown or inaccessible resource IDs never reveal another user's data.
+     */
+    409: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Flagship API error; code uses snake_case. Unknown or inaccessible resource IDs never reveal another user's data.
+     */
+    413: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * unsupported_resource_type: only barn_file is supported.
+     */
+    422: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * api_rate_limited: shared organization, operation or user request budget exhausted.
+     */
+    429: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Flagship API error; code uses snake_case. Unknown or inaccessible resource IDs never reveal another user's data.
+     */
+    500: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Maintenance or dependency unavailable, including rate_limit_unavailable when request admission cannot be determined. Admission errors contain error, code, detail and request_id, and use Cache-Control: no-store.
+     */
+    503: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Flagship API error; code uses snake_case. Unknown or inaccessible resource IDs never reveal another user's data.
+     */
+    504: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+};
+
+export type AppPostArtifactsResourceTypeResourceIdAccessError = AppPostArtifactsResourceTypeResourceIdAccessErrors[keyof AppPostArtifactsResourceTypeResourceIdAccessErrors];
+
+export type AppPostArtifactsResourceTypeResourceIdAccessResponses = {
+    /**
+     * Success. No GET operation records access or enqueues work.
+     */
+    200: {
+        last_accessed_at: string;
+        resource_id: string;
+        resource_type: string;
+    };
+};
+
+export type AppPostArtifactsResourceTypeResourceIdAccessResponse = AppPostArtifactsResourceTypeResourceIdAccessResponses[keyof AppPostArtifactsResourceTypeResourceIdAccessResponses];
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesSearchData = {
+    body?: never;
+    path: {
+        space: string;
+    };
+    query?: {
+        keyword?: string;
+        collections?: string;
+        order?: string;
+        cursor?: string;
+        limit?: number;
+    };
+    url: '/api/openapi/app/v1/drive/collab/{space}/entries/search';
+};
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesSearchErrors = {
+    /**
+     * Request rejected or dependency unavailable
+     */
+    400: {
+        code: 'collab_invalid_request';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    401: unknown;
+    /**
+     * Request rejected or dependency unavailable
+     */
+    403: {
+        code: 'collab_forbidden';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    404: {
+        code: 'collab_not_found';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    409: {
+        code: 'collab_conflict' | 'path_exists' | 'version_mismatch' | 'entry_type_mismatch' | 'quota_exceeded';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * api_rate_limited: shared organization, operation or user request budget exhausted.
+     */
+    429: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Maintenance or dependency unavailable, including rate_limit_unavailable when request admission cannot be determined. Admission errors contain error, code, detail and request_id, and use Cache-Control: no-store.
+     */
+    503: {
+        code: 'collab_dependency_unavailable' | 'rate_limit_unavailable';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+};
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesSearchError = BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesSearchErrors[keyof BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesSearchErrors];
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesSearchResponses = {
+    /**
+     * Success
+     */
+    200: {
+        has_more?: boolean;
+        items?: Array<{
+            attribution?: {
+                actor: {
+                    id: string;
+                    type: string;
+                };
+            } | null;
+            collection?: string;
+            created_at: string;
+            id?: string;
+            mime_type?: string;
+            path: string;
+            provider?: string;
+            size_bytes: number;
+            type: 'FILE' | 'DIRECTORY' | 'LINK';
+            updated_at: string;
+            url?: string;
+            version: number;
+        }>;
+        next_cursor?: string | null;
+    };
+};
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesSearchResponse = BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesSearchResponses[keyof BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesSearchResponses];
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdData = {
+    body?: never;
+    path: {
+        space: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/openapi/app/v1/drive/collab/{space}/entries/{id}';
+};
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdErrors = {
+    /**
+     * Request rejected or dependency unavailable
+     */
+    400: {
+        code: 'collab_invalid_request';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    401: unknown;
+    /**
+     * Request rejected or dependency unavailable
+     */
+    403: {
+        code: 'collab_forbidden';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    404: {
+        code: 'collab_not_found';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    409: {
+        code: 'collab_conflict' | 'path_exists' | 'version_mismatch' | 'entry_type_mismatch' | 'quota_exceeded';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * api_rate_limited: shared organization, operation or user request budget exhausted.
+     */
+    429: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Maintenance or dependency unavailable, including rate_limit_unavailable when request admission cannot be determined. Admission errors contain error, code, detail and request_id, and use Cache-Control: no-store.
+     */
+    503: {
+        code: 'collab_dependency_unavailable' | 'rate_limit_unavailable';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+};
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdError = BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdErrors[keyof BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdErrors];
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdResponses = {
+    /**
+     * Success
+     */
+    200: {
+        attribution?: {
+            actor: {
+                id: string;
+                type: string;
+            };
+        } | null;
+        created_at: string;
+        id?: string;
+        mime_type?: string;
+        path: string;
+        provider?: string;
+        size_bytes: number;
+        type: 'FILE' | 'DIRECTORY' | 'LINK';
+        updated_at: string;
+        url?: string;
+        version: number;
+    };
+};
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdResponse = BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdResponses[keyof BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdResponses];
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdDownloadData = {
+    body?: never;
+    path: {
+        space: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/openapi/app/v1/drive/collab/{space}/entries/{id}/download';
+};
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdDownloadErrors = {
+    /**
+     * Request rejected or dependency unavailable
+     */
+    400: {
+        code: 'collab_invalid_request';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    401: unknown;
+    /**
+     * Request rejected or dependency unavailable
+     */
+    403: {
+        code: 'collab_forbidden';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    404: {
+        code: 'collab_not_found';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    409: {
+        code: 'collab_conflict' | 'path_exists' | 'version_mismatch' | 'entry_type_mismatch' | 'quota_exceeded';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * api_rate_limited: shared organization, operation or user request budget exhausted.
+     */
+    429: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Maintenance or dependency unavailable, including rate_limit_unavailable when request admission cannot be determined. Admission errors contain error, code, detail and request_id, and use Cache-Control: no-store.
+     */
+    503: {
+        code: 'collab_dependency_unavailable' | 'rate_limit_unavailable';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+};
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdDownloadError = BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdDownloadErrors[keyof BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdDownloadErrors];
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdDownloadResponses = {
+    /**
+     * Success
+     */
+    200: {
+        url?: string;
+        url_expires_in?: number;
+    };
+};
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdDownloadResponse = BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdDownloadResponses[keyof BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdDownloadResponses];
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdLearningData = {
+    body?: never;
+    path: {
+        space: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/openapi/app/v1/drive/collab/{space}/entries/{id}/learning';
+};
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdLearningErrors = {
+    /**
+     * Request rejected or dependency unavailable
+     */
+    400: {
+        code: 'collab_invalid_request';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    401: unknown;
+    /**
+     * Request rejected or dependency unavailable
+     */
+    403: {
+        code: 'collab_forbidden';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    404: {
+        code: 'collab_not_found';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    409: {
+        code: 'collab_conflict' | 'path_exists' | 'version_mismatch' | 'entry_type_mismatch' | 'quota_exceeded';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * api_rate_limited: shared organization, operation or user request budget exhausted.
+     */
+    429: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Maintenance or dependency unavailable, including rate_limit_unavailable when request admission cannot be determined. Admission errors contain error, code, detail and request_id, and use Cache-Control: no-store.
+     */
+    503: {
+        code: 'collab_dependency_unavailable' | 'rate_limit_unavailable';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+};
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdLearningError = BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdLearningErrors[keyof BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdLearningErrors];
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdLearningResponses = {
+    /**
+     * Success
+     */
+    200: {
+        status?: 'PENDING' | 'LEARNING' | 'READY' | 'FAILED' | 'STOPPED';
+    };
+};
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdLearningResponse = BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdLearningResponses[keyof BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdLearningResponses];
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdPreviewData = {
+    body?: never;
+    path: {
+        space: string;
+        id: string;
+    };
+    query?: {
+        size?: 'sm';
+    };
+    url: '/api/openapi/app/v1/drive/collab/{space}/entries/{id}/preview';
+};
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdPreviewErrors = {
+    /**
+     * Request rejected or dependency unavailable
+     */
+    400: {
+        code: 'collab_invalid_request';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    401: unknown;
+    /**
+     * Request rejected or dependency unavailable
+     */
+    403: {
+        code: 'collab_forbidden';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    404: {
+        code: 'collab_not_found';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    409: {
+        code: 'collab_conflict' | 'path_exists' | 'version_mismatch' | 'entry_type_mismatch' | 'quota_exceeded';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * api_rate_limited: shared organization, operation or user request budget exhausted.
+     */
+    429: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Maintenance or dependency unavailable, including rate_limit_unavailable when request admission cannot be determined. Admission errors contain error, code, detail and request_id, and use Cache-Control: no-store.
+     */
+    503: {
+        code: 'collab_dependency_unavailable' | 'rate_limit_unavailable';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+};
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdPreviewError = BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdPreviewErrors[keyof BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdPreviewErrors];
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdPreviewResponses = {
+    /**
+     * Success
+     */
+    200: {
+        kind: string;
+        office?: {
+            access_token: string;
+            expires_at: string;
+            url: string;
+        } | null;
+        url?: string;
+        url_expires_in: number;
+        version: number;
+    };
+};
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdPreviewResponse = BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdPreviewResponses[keyof BarnGetApiOpenapiAppV1DriveCollabSpaceEntriesIdPreviewResponses];
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceEntriesIdPreviewRefreshData = {
+    body: {
+        expected_version: number;
+        [key: string]: unknown;
+    };
+    path: {
+        space: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/openapi/app/v1/drive/collab/{space}/entries/{id}/preview/refresh';
+};
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceEntriesIdPreviewRefreshErrors = {
+    /**
+     * Request rejected or dependency unavailable
+     */
+    400: {
+        code: 'collab_invalid_request';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    401: unknown;
+    /**
+     * Request rejected or dependency unavailable
+     */
+    403: {
+        code: 'collab_forbidden';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    404: {
+        code: 'collab_not_found';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    409: {
+        code: 'collab_conflict' | 'path_exists' | 'version_mismatch' | 'entry_type_mismatch' | 'quota_exceeded';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * api_rate_limited: shared organization, operation or user request budget exhausted.
+     */
+    429: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Maintenance or dependency unavailable, including rate_limit_unavailable when request admission cannot be determined. Admission errors contain error, code, detail and request_id, and use Cache-Control: no-store.
+     */
+    503: {
+        code: 'collab_dependency_unavailable' | 'rate_limit_unavailable';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+};
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceEntriesIdPreviewRefreshError = BarnPostApiOpenapiAppV1DriveCollabSpaceEntriesIdPreviewRefreshErrors[keyof BarnPostApiOpenapiAppV1DriveCollabSpaceEntriesIdPreviewRefreshErrors];
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceEntriesIdPreviewRefreshResponses = {
+    /**
+     * Success
+     */
+    200: {
+        kind: string;
+        office?: {
+            access_token: string;
+            expires_at: string;
+            url: string;
+        } | null;
+        url?: string;
+        url_expires_in: number;
+        version: number;
+    };
+};
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceEntriesIdPreviewRefreshResponse = BarnPostApiOpenapiAppV1DriveCollabSpaceEntriesIdPreviewRefreshResponses[keyof BarnPostApiOpenapiAppV1DriveCollabSpaceEntriesIdPreviewRefreshResponses];
+
+export type BarnDeleteApiOpenapiAppV1DriveCollabSpaceUploadsIdData = {
+    body?: never;
+    path: {
+        space: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/openapi/app/v1/drive/collab/{space}/uploads/{id}';
+};
+
+export type BarnDeleteApiOpenapiAppV1DriveCollabSpaceUploadsIdErrors = {
+    /**
+     * Request rejected or dependency unavailable
+     */
+    400: {
+        code: 'collab_invalid_request';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    401: unknown;
+    /**
+     * Request rejected or dependency unavailable
+     */
+    403: {
+        code: 'collab_forbidden';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    404: {
+        code: 'collab_not_found';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    409: {
+        code: 'collab_conflict' | 'path_exists' | 'version_mismatch' | 'entry_type_mismatch' | 'quota_exceeded';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * api_rate_limited: shared organization, operation or user request budget exhausted.
+     */
+    429: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Maintenance or dependency unavailable, including rate_limit_unavailable when request admission cannot be determined. Admission errors contain error, code, detail and request_id, and use Cache-Control: no-store.
+     */
+    503: {
+        code: 'collab_dependency_unavailable' | 'rate_limit_unavailable';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+};
+
+export type BarnDeleteApiOpenapiAppV1DriveCollabSpaceUploadsIdError = BarnDeleteApiOpenapiAppV1DriveCollabSpaceUploadsIdErrors[keyof BarnDeleteApiOpenapiAppV1DriveCollabSpaceUploadsIdErrors];
+
+export type BarnDeleteApiOpenapiAppV1DriveCollabSpaceUploadsIdResponses = {
+    /**
+     * Deleted or cancelled
+     */
+    204: void;
+};
+
+export type BarnDeleteApiOpenapiAppV1DriveCollabSpaceUploadsIdResponse = BarnDeleteApiOpenapiAppV1DriveCollabSpaceUploadsIdResponses[keyof BarnDeleteApiOpenapiAppV1DriveCollabSpaceUploadsIdResponses];
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceUploadsIdData = {
+    body?: never;
+    path: {
+        space: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/openapi/app/v1/drive/collab/{space}/uploads/{id}';
+};
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceUploadsIdErrors = {
+    /**
+     * Request rejected or dependency unavailable
+     */
+    400: {
+        code: 'collab_invalid_request';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    401: unknown;
+    /**
+     * Request rejected or dependency unavailable
+     */
+    403: {
+        code: 'collab_forbidden';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    404: {
+        code: 'collab_not_found';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    409: {
+        code: 'collab_conflict' | 'path_exists' | 'version_mismatch' | 'entry_type_mismatch' | 'quota_exceeded';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * api_rate_limited: shared organization, operation or user request budget exhausted.
+     */
+    429: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Maintenance or dependency unavailable, including rate_limit_unavailable when request admission cannot be determined. Admission errors contain error, code, detail and request_id, and use Cache-Control: no-store.
+     */
+    503: {
+        code: 'collab_dependency_unavailable' | 'rate_limit_unavailable';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+};
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceUploadsIdError = BarnGetApiOpenapiAppV1DriveCollabSpaceUploadsIdErrors[keyof BarnGetApiOpenapiAppV1DriveCollabSpaceUploadsIdErrors];
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceUploadsIdResponses = {
+    /**
+     * Success
+     */
+    200: {
+        content_type: string;
+        multipart?: {
+            headers: {
+                [key: string]: string;
+            };
+            part_size: number;
+            parts: Array<{
+                offset: number;
+                part_number: number;
+                size: number;
+                url: string;
+            }>;
+        } | null;
+        session_expires_in: number;
+        size_bytes: number;
+        state: 'PENDING' | 'COMPLETED' | 'CANCELLED' | 'EXPIRED';
+        upload?: {
+            headers: {
+                [key: string]: string;
+            };
+            method: string;
+            url: string;
+            url_expires_in: number;
+        } | null;
+        upload_id: string;
+        upload_mode: 'SINGLE' | 'MULTIPART';
+    };
+};
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceUploadsIdResponse = BarnGetApiOpenapiAppV1DriveCollabSpaceUploadsIdResponses[keyof BarnGetApiOpenapiAppV1DriveCollabSpaceUploadsIdResponses];
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceUploadsIdCompleteData = {
+    body?: never;
+    path: {
+        space: string;
+        id: string;
+    };
+    query?: never;
+    url: '/api/openapi/app/v1/drive/collab/{space}/uploads/{id}/complete';
+};
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceUploadsIdCompleteErrors = {
+    /**
+     * Request rejected or dependency unavailable
+     */
+    400: {
+        code: 'collab_invalid_request';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    401: unknown;
+    /**
+     * Request rejected or dependency unavailable
+     */
+    403: {
+        code: 'collab_forbidden';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    404: {
+        code: 'collab_not_found';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    409: {
+        code: 'collab_conflict' | 'path_exists' | 'version_mismatch' | 'entry_type_mismatch' | 'quota_exceeded';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * api_rate_limited: shared organization, operation or user request budget exhausted.
+     */
+    429: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Maintenance or dependency unavailable, including rate_limit_unavailable when request admission cannot be determined. Admission errors contain error, code, detail and request_id, and use Cache-Control: no-store.
+     */
+    503: {
+        code: 'collab_dependency_unavailable' | 'rate_limit_unavailable';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+};
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceUploadsIdCompleteError = BarnPostApiOpenapiAppV1DriveCollabSpaceUploadsIdCompleteErrors[keyof BarnPostApiOpenapiAppV1DriveCollabSpaceUploadsIdCompleteErrors];
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceUploadsIdCompleteResponses = {
+    /**
+     * Success
+     */
+    200: {
+        attribution?: {
+            actor: {
+                id: string;
+                type: string;
+            };
+        } | null;
+        created_at: string;
+        id?: string;
+        mime_type?: string;
+        path: string;
+        provider?: string;
+        size_bytes: number;
+        type: 'FILE' | 'DIRECTORY' | 'LINK';
+        updated_at: string;
+        url?: string;
+        version: number;
+    };
+};
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceUploadsIdCompleteResponse = BarnPostApiOpenapiAppV1DriveCollabSpaceUploadsIdCompleteResponses[keyof BarnPostApiOpenapiAppV1DriveCollabSpaceUploadsIdCompleteResponses];
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionDirectoriesData = {
+    body: {
+        path: string;
+        [key: string]: unknown;
+    };
+    path: {
+        space: string;
+        collection: 'materials' | 'artifacts' | 'attachments';
+    };
+    query?: never;
+    url: '/api/openapi/app/v1/drive/collab/{space}/{collection}/directories';
+};
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionDirectoriesErrors = {
+    /**
+     * Request rejected or dependency unavailable
+     */
+    400: {
+        code: 'collab_invalid_request';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    401: unknown;
+    /**
+     * Request rejected or dependency unavailable
+     */
+    403: {
+        code: 'collab_forbidden';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    404: {
+        code: 'collab_not_found';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    409: {
+        code: 'collab_conflict' | 'path_exists' | 'version_mismatch' | 'entry_type_mismatch' | 'quota_exceeded';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * api_rate_limited: shared organization, operation or user request budget exhausted.
+     */
+    429: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Maintenance or dependency unavailable, including rate_limit_unavailable when request admission cannot be determined. Admission errors contain error, code, detail and request_id, and use Cache-Control: no-store.
+     */
+    503: {
+        code: 'collab_dependency_unavailable' | 'rate_limit_unavailable';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+};
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionDirectoriesError = BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionDirectoriesErrors[keyof BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionDirectoriesErrors];
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionDirectoriesResponses = {
+    /**
+     * Success
+     */
+    201: {
+        attribution?: {
+            actor: {
+                id: string;
+                type: string;
+            };
+        } | null;
+        created_at: string;
+        id?: string;
+        mime_type?: string;
+        path: string;
+        provider?: string;
+        size_bytes: number;
+        type: 'FILE' | 'DIRECTORY' | 'LINK';
+        updated_at: string;
+        url?: string;
+        version: number;
+    };
+};
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionDirectoriesResponse = BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionDirectoriesResponses[keyof BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionDirectoriesResponses];
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceCollectionDirectoriesChildrenData = {
+    body?: never;
+    path: {
+        space: string;
+        collection: 'materials' | 'artifacts' | 'attachments';
+    };
+    query: {
+        path: string;
+        order?: 'asc' | 'desc';
+        cursor?: string;
+        limit?: number;
+    };
+    url: '/api/openapi/app/v1/drive/collab/{space}/{collection}/directories/children';
+};
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceCollectionDirectoriesChildrenErrors = {
+    /**
+     * Request rejected or dependency unavailable
+     */
+    400: {
+        code: 'collab_invalid_request';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    401: unknown;
+    /**
+     * Request rejected or dependency unavailable
+     */
+    403: {
+        code: 'collab_forbidden';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    404: {
+        code: 'collab_not_found';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    409: {
+        code: 'collab_conflict' | 'path_exists' | 'version_mismatch' | 'entry_type_mismatch' | 'quota_exceeded';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * api_rate_limited: shared organization, operation or user request budget exhausted.
+     */
+    429: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Maintenance or dependency unavailable, including rate_limit_unavailable when request admission cannot be determined. Admission errors contain error, code, detail and request_id, and use Cache-Control: no-store.
+     */
+    503: {
+        code: 'collab_dependency_unavailable' | 'rate_limit_unavailable';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+};
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceCollectionDirectoriesChildrenError = BarnGetApiOpenapiAppV1DriveCollabSpaceCollectionDirectoriesChildrenErrors[keyof BarnGetApiOpenapiAppV1DriveCollabSpaceCollectionDirectoriesChildrenErrors];
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceCollectionDirectoriesChildrenResponses = {
+    /**
+     * Success
+     */
+    200: {
+        has_more?: boolean;
+        items?: Array<{
+            attribution?: {
+                actor: {
+                    id: string;
+                    type: string;
+                };
+            } | null;
+            created_at: string;
+            id?: string;
+            mime_type?: string;
+            path: string;
+            provider?: string;
+            size_bytes: number;
+            type: 'FILE' | 'DIRECTORY' | 'LINK';
+            updated_at: string;
+            url?: string;
+            version: number;
+        }>;
+        next_cursor?: string | null;
+    };
+};
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceCollectionDirectoriesChildrenResponse = BarnGetApiOpenapiAppV1DriveCollabSpaceCollectionDirectoriesChildrenResponses[keyof BarnGetApiOpenapiAppV1DriveCollabSpaceCollectionDirectoriesChildrenResponses];
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceCollectionEntriesData = {
+    body?: never;
+    path: {
+        space: string;
+        collection: 'materials' | 'artifacts' | 'attachments';
+    };
+    query: {
+        path: string;
+    };
+    url: '/api/openapi/app/v1/drive/collab/{space}/{collection}/entries';
+};
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceCollectionEntriesErrors = {
+    /**
+     * Request rejected or dependency unavailable
+     */
+    400: {
+        code: 'collab_invalid_request';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    401: unknown;
+    /**
+     * Request rejected or dependency unavailable
+     */
+    403: {
+        code: 'collab_forbidden';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    404: {
+        code: 'collab_not_found';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    409: {
+        code: 'collab_conflict' | 'path_exists' | 'version_mismatch' | 'entry_type_mismatch' | 'quota_exceeded';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * api_rate_limited: shared organization, operation or user request budget exhausted.
+     */
+    429: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Maintenance or dependency unavailable, including rate_limit_unavailable when request admission cannot be determined. Admission errors contain error, code, detail and request_id, and use Cache-Control: no-store.
+     */
+    503: {
+        code: 'collab_dependency_unavailable' | 'rate_limit_unavailable';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+};
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceCollectionEntriesError = BarnGetApiOpenapiAppV1DriveCollabSpaceCollectionEntriesErrors[keyof BarnGetApiOpenapiAppV1DriveCollabSpaceCollectionEntriesErrors];
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceCollectionEntriesResponses = {
+    /**
+     * Success
+     */
+    200: {
+        attribution?: {
+            actor: {
+                id: string;
+                type: string;
+            };
+        } | null;
+        created_at: string;
+        id?: string;
+        mime_type?: string;
+        path: string;
+        provider?: string;
+        size_bytes: number;
+        type: 'FILE' | 'DIRECTORY' | 'LINK';
+        updated_at: string;
+        url?: string;
+        version: number;
+    };
+};
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceCollectionEntriesResponse = BarnGetApiOpenapiAppV1DriveCollabSpaceCollectionEntriesResponses[keyof BarnGetApiOpenapiAppV1DriveCollabSpaceCollectionEntriesResponses];
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionEntriesCopyData = {
+    body: {
+        destination: {
+            collection: string;
+            path: string;
+        };
+        expected_version?: number | null;
+        path: string;
+        [key: string]: unknown;
+    };
+    path: {
+        space: string;
+        collection: 'materials' | 'artifacts' | 'attachments';
+    };
+    query?: never;
+    url: '/api/openapi/app/v1/drive/collab/{space}/{collection}/entries/copy';
+};
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionEntriesCopyErrors = {
+    /**
+     * Request rejected or dependency unavailable
+     */
+    400: {
+        code: 'collab_invalid_request';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    401: unknown;
+    /**
+     * Request rejected or dependency unavailable
+     */
+    403: {
+        code: 'collab_forbidden';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    404: {
+        code: 'collab_not_found';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    409: {
+        code: 'collab_conflict' | 'path_exists' | 'version_mismatch' | 'entry_type_mismatch' | 'quota_exceeded';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * api_rate_limited: shared organization, operation or user request budget exhausted.
+     */
+    429: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Maintenance or dependency unavailable, including rate_limit_unavailable when request admission cannot be determined. Admission errors contain error, code, detail and request_id, and use Cache-Control: no-store.
+     */
+    503: {
+        code: 'collab_dependency_unavailable' | 'rate_limit_unavailable';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+};
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionEntriesCopyError = BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionEntriesCopyErrors[keyof BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionEntriesCopyErrors];
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionEntriesCopyResponses = {
+    /**
+     * Success
+     */
+    201: {
+        attribution?: {
+            actor: {
+                id: string;
+                type: string;
+            };
+        } | null;
+        created_at: string;
+        id?: string;
+        mime_type?: string;
+        path: string;
+        provider?: string;
+        size_bytes: number;
+        type: 'FILE' | 'DIRECTORY' | 'LINK';
+        updated_at: string;
+        url?: string;
+        version: number;
+    };
+};
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionEntriesCopyResponse = BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionEntriesCopyResponses[keyof BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionEntriesCopyResponses];
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionEntriesDeleteData = {
+    body: {
+        expected_version?: number;
+        path: string;
+        [key: string]: unknown;
+    };
+    path: {
+        space: string;
+        collection: 'materials' | 'artifacts' | 'attachments';
+    };
+    query?: never;
+    url: '/api/openapi/app/v1/drive/collab/{space}/{collection}/entries/delete';
+};
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionEntriesDeleteErrors = {
+    /**
+     * Request rejected or dependency unavailable
+     */
+    400: {
+        code: 'collab_invalid_request';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    401: unknown;
+    /**
+     * Request rejected or dependency unavailable
+     */
+    403: {
+        code: 'collab_forbidden';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    404: {
+        code: 'collab_not_found';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    409: {
+        code: 'collab_conflict' | 'path_exists' | 'version_mismatch' | 'entry_type_mismatch' | 'quota_exceeded';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * api_rate_limited: shared organization, operation or user request budget exhausted.
+     */
+    429: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Maintenance or dependency unavailable, including rate_limit_unavailable when request admission cannot be determined. Admission errors contain error, code, detail and request_id, and use Cache-Control: no-store.
+     */
+    503: {
+        code: 'collab_dependency_unavailable' | 'rate_limit_unavailable';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+};
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionEntriesDeleteError = BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionEntriesDeleteErrors[keyof BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionEntriesDeleteErrors];
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionEntriesDeleteResponses = {
+    /**
+     * Deleted or cancelled
+     */
+    204: void;
+};
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionEntriesDeleteResponse = BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionEntriesDeleteResponses[keyof BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionEntriesDeleteResponses];
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionEntriesMoveData = {
+    body: {
+        destination: {
+            collection: string;
+            path: string;
+        };
+        expected_version: number | null;
+        path: string;
+        [key: string]: unknown;
+    };
+    path: {
+        space: string;
+        collection: 'materials' | 'artifacts' | 'attachments';
+    };
+    query?: never;
+    url: '/api/openapi/app/v1/drive/collab/{space}/{collection}/entries/move';
+};
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionEntriesMoveErrors = {
+    /**
+     * Request rejected or dependency unavailable
+     */
+    400: {
+        code: 'collab_invalid_request';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    401: unknown;
+    /**
+     * Request rejected or dependency unavailable
+     */
+    403: {
+        code: 'collab_forbidden';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    404: {
+        code: 'collab_not_found';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    409: {
+        code: 'collab_conflict' | 'path_exists' | 'version_mismatch' | 'entry_type_mismatch' | 'quota_exceeded';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * api_rate_limited: shared organization, operation or user request budget exhausted.
+     */
+    429: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Maintenance or dependency unavailable, including rate_limit_unavailable when request admission cannot be determined. Admission errors contain error, code, detail and request_id, and use Cache-Control: no-store.
+     */
+    503: {
+        code: 'collab_dependency_unavailable' | 'rate_limit_unavailable';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+};
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionEntriesMoveError = BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionEntriesMoveErrors[keyof BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionEntriesMoveErrors];
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionEntriesMoveResponses = {
+    /**
+     * Success
+     */
+    200: {
+        attribution?: {
+            actor: {
+                id: string;
+                type: string;
+            };
+        } | null;
+        created_at: string;
+        id?: string;
+        mime_type?: string;
+        path: string;
+        provider?: string;
+        size_bytes: number;
+        type: 'FILE' | 'DIRECTORY' | 'LINK';
+        updated_at: string;
+        url?: string;
+        version: number;
+    };
+};
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionEntriesMoveResponse = BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionEntriesMoveResponses[keyof BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionEntriesMoveResponses];
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceCollectionFilesDownloadData = {
+    body?: never;
+    path: {
+        space: string;
+        collection: 'materials' | 'artifacts' | 'attachments';
+    };
+    query: {
+        path: string;
+    };
+    url: '/api/openapi/app/v1/drive/collab/{space}/{collection}/files/download';
+};
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceCollectionFilesDownloadErrors = {
+    /**
+     * Request rejected or dependency unavailable
+     */
+    400: {
+        code: 'collab_invalid_request';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    401: unknown;
+    /**
+     * Request rejected or dependency unavailable
+     */
+    403: {
+        code: 'collab_forbidden';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    404: {
+        code: 'collab_not_found';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    409: {
+        code: 'collab_conflict' | 'path_exists' | 'version_mismatch' | 'entry_type_mismatch' | 'quota_exceeded';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * api_rate_limited: shared organization, operation or user request budget exhausted.
+     */
+    429: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Maintenance or dependency unavailable, including rate_limit_unavailable when request admission cannot be determined. Admission errors contain error, code, detail and request_id, and use Cache-Control: no-store.
+     */
+    503: {
+        code: 'collab_dependency_unavailable' | 'rate_limit_unavailable';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+};
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceCollectionFilesDownloadError = BarnGetApiOpenapiAppV1DriveCollabSpaceCollectionFilesDownloadErrors[keyof BarnGetApiOpenapiAppV1DriveCollabSpaceCollectionFilesDownloadErrors];
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceCollectionFilesDownloadResponses = {
+    /**
+     * Success
+     */
+    200: {
+        url?: string;
+        url_expires_in?: number;
+    };
+};
+
+export type BarnGetApiOpenapiAppV1DriveCollabSpaceCollectionFilesDownloadResponse = BarnGetApiOpenapiAppV1DriveCollabSpaceCollectionFilesDownloadResponses[keyof BarnGetApiOpenapiAppV1DriveCollabSpaceCollectionFilesDownloadResponses];
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionImportsData = {
+    body: unknown & {
+        path?: string;
+        source?: {
+            resource_id: string;
+            resource_type: 'barn_file';
+        };
+        source_path?: string;
+        source_revision?: string;
+        [key: string]: unknown;
+    };
+    path: {
+        space: string;
+        collection: 'materials' | 'artifacts' | 'attachments';
+    };
+    query?: never;
+    url: '/api/openapi/app/v1/drive/collab/{space}/{collection}/imports';
+};
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionImportsErrors = {
+    /**
+     * Request rejected or dependency unavailable
+     */
+    400: {
+        code: 'collab_invalid_request';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    401: unknown;
+    /**
+     * Request rejected or dependency unavailable
+     */
+    403: {
+        code: 'collab_forbidden';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    404: {
+        code: 'collab_not_found';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    409: {
+        code: 'collab_conflict' | 'path_exists' | 'version_mismatch' | 'entry_type_mismatch' | 'quota_exceeded';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * api_rate_limited: shared organization, operation or user request budget exhausted.
+     */
+    429: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Maintenance or dependency unavailable, including rate_limit_unavailable when request admission cannot be determined. Admission errors contain error, code, detail and request_id, and use Cache-Control: no-store.
+     */
+    503: {
+        code: 'collab_dependency_unavailable' | 'rate_limit_unavailable';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+};
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionImportsError = BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionImportsErrors[keyof BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionImportsErrors];
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionImportsResponses = {
+    /**
+     * Success
+     */
+    201: {
+        attribution?: {
+            actor: {
+                id: string;
+                type: string;
+            };
+        } | null;
+        created_at: string;
+        id?: string;
+        mime_type?: string;
+        path: string;
+        provider?: string;
+        size_bytes: number;
+        type: 'FILE' | 'DIRECTORY' | 'LINK';
+        updated_at: string;
+        url?: string;
+        version: number;
+    };
+};
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionImportsResponse = BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionImportsResponses[keyof BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionImportsResponses];
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionLinksData = {
+    body: {
+        expected_version?: number | null;
+        path: string;
+        provider?: string;
+        url: string;
+        [key: string]: unknown;
+    };
+    path: {
+        space: string;
+        collection: 'materials' | 'artifacts' | 'attachments';
+    };
+    query?: never;
+    url: '/api/openapi/app/v1/drive/collab/{space}/{collection}/links';
+};
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionLinksErrors = {
+    /**
+     * Request rejected or dependency unavailable
+     */
+    400: {
+        code: 'collab_invalid_request';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    401: unknown;
+    /**
+     * Request rejected or dependency unavailable
+     */
+    403: {
+        code: 'collab_forbidden';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    404: {
+        code: 'collab_not_found';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    409: {
+        code: 'collab_conflict' | 'path_exists' | 'version_mismatch' | 'entry_type_mismatch' | 'quota_exceeded';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * api_rate_limited: shared organization, operation or user request budget exhausted.
+     */
+    429: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Maintenance or dependency unavailable, including rate_limit_unavailable when request admission cannot be determined. Admission errors contain error, code, detail and request_id, and use Cache-Control: no-store.
+     */
+    503: {
+        code: 'collab_dependency_unavailable' | 'rate_limit_unavailable';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+};
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionLinksError = BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionLinksErrors[keyof BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionLinksErrors];
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionLinksResponses = {
+    /**
+     * Success
+     */
+    200: {
+        attribution?: {
+            actor: {
+                id: string;
+                type: string;
+            };
+        } | null;
+        created_at: string;
+        id?: string;
+        mime_type?: string;
+        path: string;
+        provider?: string;
+        size_bytes: number;
+        type: 'FILE' | 'DIRECTORY' | 'LINK';
+        updated_at: string;
+        url?: string;
+        version: number;
+    };
+};
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionLinksResponse = BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionLinksResponses[keyof BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionLinksResponses];
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionUploadsData = {
+    body: {
+        content_type: string;
+        expected_version?: number | null;
+        path: string;
+        size_bytes: number;
+        upload_mode: 'SINGLE' | 'MULTIPART';
+        [key: string]: unknown;
+    };
+    path: {
+        space: string;
+        collection: 'materials' | 'artifacts' | 'attachments';
+    };
+    query?: never;
+    url: '/api/openapi/app/v1/drive/collab/{space}/{collection}/uploads';
+};
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionUploadsErrors = {
+    /**
+     * Request rejected or dependency unavailable
+     */
+    400: {
+        code: 'collab_invalid_request';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    401: unknown;
+    /**
+     * Request rejected or dependency unavailable
+     */
+    403: {
+        code: 'collab_forbidden';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    404: {
+        code: 'collab_not_found';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Request rejected or dependency unavailable
+     */
+    409: {
+        code: 'collab_conflict' | 'path_exists' | 'version_mismatch' | 'entry_type_mismatch' | 'quota_exceeded';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * api_rate_limited: shared organization, operation or user request budget exhausted.
+     */
+    429: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Maintenance or dependency unavailable, including rate_limit_unavailable when request admission cannot be determined. Admission errors contain error, code, detail and request_id, and use Cache-Control: no-store.
+     */
+    503: {
+        code: 'collab_dependency_unavailable' | 'rate_limit_unavailable';
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+};
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionUploadsError = BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionUploadsErrors[keyof BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionUploadsErrors];
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionUploadsResponses = {
+    /**
+     * Success
+     */
+    201: {
+        content_type: string;
+        multipart?: {
+            headers: {
+                [key: string]: string;
+            };
+            part_size: number;
+            parts: Array<{
+                offset: number;
+                part_number: number;
+                size: number;
+                url: string;
+            }>;
+        } | null;
+        session_expires_in: number;
+        size_bytes: number;
+        state: 'PENDING' | 'COMPLETED' | 'CANCELLED' | 'EXPIRED';
+        upload?: {
+            headers: {
+                [key: string]: string;
+            };
+            method: string;
+            url: string;
+            url_expires_in: number;
+        } | null;
+        upload_id: string;
+        upload_mode: 'SINGLE' | 'MULTIPART';
+    };
+};
+
+export type BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionUploadsResponse = BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionUploadsResponses[keyof BarnPostApiOpenapiAppV1DriveCollabSpaceCollectionUploadsResponses];
+
 export type AppPostCopyPathData = {
     body: unknown & {
         from_file_id?: string;
@@ -2829,6 +4857,7 @@ export type AppCreateDriveDirectUploadData = {
         path: string;
         size: number;
         upload_mode?: 'single' | 'multipart';
+        [key: string]: unknown;
     };
     headers: {
         'Idempotency-Key': string;
@@ -3167,6 +5196,8 @@ export type AppGetDirectoriesData = {
         file_id: string;
         limit?: number;
         offset?: number;
+        sort?: 'file' | 'modified' | 'created';
+        order?: 'asc' | 'desc';
     };
     url: '/api/openapi/app/v1/drive/directories';
 };
@@ -3667,7 +5698,7 @@ export type AppGetDriveFileData = {
     path?: never;
     query?: {
         /**
-         * Nonzero file or directory UUID; mutually exclusive with path. ID reads return a download URL.
+         * Nonzero file or directory UUID. Do not combine with path. ID reads honor mode and size subject to storage support.
          */
         file_id?: string;
         /**
@@ -3851,6 +5882,9 @@ export type AppHeadFilesResponses = {
 };
 
 export type AppPatchFilesData = {
+    /**
+     * With file_id, provide filename, metadata or both. Metadata replaces user metadata. Use {} to clear it or omit the field to keep it.
+     */
     body: {
         filename?: string;
         metadata?: {
@@ -4034,6 +6068,307 @@ export type AppGetQuotaResponses = {
 };
 
 export type AppGetQuotaResponse = AppGetQuotaResponses[keyof AppGetQuotaResponses];
+
+export type AppGetRecentAccessesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        limit?: number;
+        cursor?: string;
+        /**
+         * Optional case-insensitive literal substring of the file name, including extension. Surrounding whitespace is trimmed. A blank keyword disables filtering. Keep the same keyword when following a cursor.
+         */
+        keyword?: string;
+    };
+    url: '/api/openapi/app/v1/drive/recent-accesses';
+};
+
+export type AppGetRecentAccessesErrors = {
+    /**
+     * invalid_argument for invalid parameters or invalid_cursor for an invalid or mismatched cursor.
+     */
+    400: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Flagship API error; code uses snake_case. Unknown or inaccessible resource IDs never reveal another user's data.
+     */
+    401: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Flagship API error; code uses snake_case. Unknown or inaccessible resource IDs never reveal another user's data.
+     */
+    403: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Flagship API error; code uses snake_case. Unknown or inaccessible resource IDs never reveal another user's data.
+     */
+    404: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Flagship API error; code uses snake_case. Unknown or inaccessible resource IDs never reveal another user's data.
+     */
+    409: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Flagship API error; code uses snake_case. Unknown or inaccessible resource IDs never reveal another user's data.
+     */
+    413: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Flagship API error; code uses snake_case. Unknown or inaccessible resource IDs never reveal another user's data.
+     */
+    422: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * api_rate_limited: shared organization, operation or user request budget exhausted.
+     */
+    429: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Flagship API error; code uses snake_case. Unknown or inaccessible resource IDs never reveal another user's data.
+     */
+    500: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Maintenance or dependency unavailable, including rate_limit_unavailable when request admission cannot be determined. Admission errors contain error, code, detail and request_id, and use Cache-Control: no-store.
+     */
+    503: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Flagship API error; code uses snake_case. Unknown or inaccessible resource IDs never reveal another user's data.
+     */
+    504: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+};
+
+export type AppGetRecentAccessesError = AppGetRecentAccessesErrors[keyof AppGetRecentAccessesErrors];
+
+export type AppGetRecentAccessesResponses = {
+    /**
+     * Success. No GET operation records access or enqueues work.
+     */
+    200: {
+        has_more: boolean;
+        items: Array<{
+            capabilities: {
+                can_attach_to_chat: boolean;
+                can_delete: boolean;
+                can_download: boolean;
+                can_preview: boolean;
+                can_rename: boolean;
+            };
+            category: string;
+            content_revision: string;
+            created_at: string;
+            creation_origin: string | null;
+            extension: string;
+            favorited_at: string | null;
+            is_favorited: boolean;
+            last_accessed_at: string;
+            mime_type: string;
+            name: string;
+            origin: {
+                session_id: string;
+                session_name: string | null;
+            } | null;
+            resource_id: string;
+            resource_type: string;
+            size: number;
+            thumbnail: {
+                content_revision: string;
+                error: {
+                    code: string;
+                    message: string;
+                } | null;
+                expires_at: string | null;
+                status: string;
+                url: string | null;
+            };
+            updated_at: string;
+        }>;
+        next_cursor: string | null;
+    };
+};
+
+export type AppGetRecentAccessesResponse = AppGetRecentAccessesResponses[keyof AppGetRecentAccessesResponses];
+
+export type AppDeleteRecentAccessesResourceTypeResourceIdData = {
+    body?: never;
+    headers?: {
+        /**
+         * Required for employee Cookie requests only.
+         */
+        'X-QwenWork-CSRF'?: '1';
+    };
+    path: {
+        resource_type: 'barn_file';
+        resource_id: string;
+    };
+    query?: {
+        /**
+         * Pass the exact last_accessed_at from the displayed row, preserving microseconds. A newer visit is left intact and the request returns 204. Omit for unconditional removal.
+         */
+        if_last_accessed_at?: string;
+    };
+    url: '/api/openapi/app/v1/drive/recent-accesses/{resource_type}/{resource_id}';
+};
+
+export type AppDeleteRecentAccessesResourceTypeResourceIdErrors = {
+    /**
+     * invalid_argument for malformed inputs.
+     */
+    400: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Flagship API error; code uses snake_case. Unknown or inaccessible resource IDs never reveal another user's data.
+     */
+    401: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Flagship API error; code uses snake_case. Unknown or inaccessible resource IDs never reveal another user's data.
+     */
+    403: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Flagship API error; code uses snake_case. Unknown or inaccessible resource IDs never reveal another user's data.
+     */
+    404: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Flagship API error; code uses snake_case. Unknown or inaccessible resource IDs never reveal another user's data.
+     */
+    409: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Flagship API error; code uses snake_case. Unknown or inaccessible resource IDs never reveal another user's data.
+     */
+    413: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * unsupported_resource_type: only barn_file is supported.
+     */
+    422: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * api_rate_limited: shared organization, operation or user request budget exhausted.
+     */
+    429: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Flagship API error; code uses snake_case. Unknown or inaccessible resource IDs never reveal another user's data.
+     */
+    500: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Maintenance or dependency unavailable, including rate_limit_unavailable when request admission cannot be determined. Admission errors contain error, code, detail and request_id, and use Cache-Control: no-store.
+     */
+    503: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+    /**
+     * Flagship API error; code uses snake_case. Unknown or inaccessible resource IDs never reveal another user's data.
+     */
+    504: {
+        code: string;
+        detail: string;
+        error: string;
+        request_id: string;
+    };
+};
+
+export type AppDeleteRecentAccessesResourceTypeResourceIdError = AppDeleteRecentAccessesResourceTypeResourceIdErrors[keyof AppDeleteRecentAccessesResourceTypeResourceIdErrors];
+
+export type AppDeleteRecentAccessesResourceTypeResourceIdResponses = {
+    /**
+     * Success. No GET operation records access or enqueues work.
+     */
+    204: void;
+};
+
+export type AppDeleteRecentAccessesResourceTypeResourceIdResponse = AppDeleteRecentAccessesResourceTypeResourceIdResponses[keyof AppDeleteRecentAccessesResourceTypeResourceIdResponses];
 
 export type AppGetSearchData = {
     body?: never;

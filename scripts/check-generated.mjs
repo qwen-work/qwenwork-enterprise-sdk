@@ -39,4 +39,4 @@ for (const file of expected.filter((x) => x.endsWith('.ts'))) {
       assert.match(path[1], /^\/api\/openapi\/(?:app\/)?v1\//, 'Nonpublic API');
   }
 }
-console.log(`Generation is reproducible: ${expected.length} files, 341 operations`);
+console.log(`Generation is reproducible: ${expected.length} files, 480 operations`);

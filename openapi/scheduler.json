@@ -11,6 +11,17 @@
         "operationId": "list-scheduled-executions",
         "parameters": [
           {
+            "description": "Exact public managed-agent ID in the execution snapshot; omitted or empty means all own executions.",
+            "explode": false,
+            "in": "query",
+            "name": "agent_id",
+            "schema": {
+              "description": "Exact public managed-agent ID in the execution snapshot; omitted or empty means all own executions.",
+              "maxLength": 128,
+              "type": "string"
+            }
+          },
+          {
             "explode": false,
             "in": "query",
             "name": "limit",
@@ -317,7 +328,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Execution"
+                  "$ref": "#/components/schemas/ScheduledExecutionResponse"
                 }
               }
             },
@@ -486,7 +497,7 @@
             "iamUser": []
           }
         ],
-        "summary": "Queue a new execution from a terminal source snapshot; active owned plan required",
+        "summary": "Queue a new execution from a terminal source snapshot; active or paused owned plan required",
         "tags": [
           "scheduled-tasks"
         ],
@@ -1136,6 +1147,17 @@
         "operationId": "list-single-scheduled-tasks",
         "parameters": [
           {
+            "description": "Exact public managed-agent ID; omitted or empty means all own plans.",
+            "explode": false,
+            "in": "query",
+            "name": "agent_id",
+            "schema": {
+              "description": "Exact public managed-agent ID; omitted or empty means all own plans.",
+              "maxLength": 128,
+              "type": "string"
+            }
+          },
+          {
             "explode": false,
             "in": "query",
             "name": "status",
@@ -1384,7 +1406,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Task"
+                  "$ref": "#/components/schemas/ScheduledTaskResponse"
                 }
               }
             },
@@ -1583,7 +1605,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Task"
+                  "$ref": "#/components/schemas/ScheduledTaskResponse"
                 }
               }
             },
@@ -1779,7 +1801,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/TaskPatch"
+                "$ref": "#/components/schemas/ScheduledTaskPatch"
               }
             }
           },
@@ -1790,7 +1812,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Task"
+                  "$ref": "#/components/schemas/ScheduledTaskResponse"
                 }
               }
             },
@@ -2795,7 +2817,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Execution"
+                  "$ref": "#/components/schemas/ScheduledExecutionResponse"
                 }
               }
             },
@@ -2964,7 +2986,7 @@
             "iamUser": []
           }
         ],
-        "summary": "Queue one manual execution without advancing the plan",
+        "summary": "Queue one manual execution from an active or paused owned plan without advancing it",
         "tags": [
           "scheduled-tasks"
         ],
@@ -3213,7 +3235,7 @@
           },
           "items": {
             "items": {
-              "$ref": "#/components/schemas/Execution"
+              "$ref": "#/components/schemas/ScheduledExecutionResponse"
             },
             "type": [
               "array",
@@ -3236,13 +3258,13 @@
         ],
         "type": "object"
       },
-      "Execution": {
+      "ScheduledExecutionResponse": {
         "additionalProperties": false,
         "properties": {
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
             "examples": [
-              "http://localhost:8002/schemas/Execution.json"
+              "http://localhost:8002/schemas/ScheduledExecutionResponse.json"
             ],
             "format": "uri",
             "readOnly": true,
@@ -3286,7 +3308,7 @@
             "type": "string"
           },
           "target": {
-            "$ref": "#/components/schemas/Target"
+            "$ref": "#/components/schemas/ScheduledTarget"
           },
           "task_id": {
             "type": "string"
@@ -3299,6 +3321,7 @@
           }
         },
         "required": [
+          "target",
           "run_type",
           "id",
           "task_id",
@@ -3308,7 +3331,6 @@
           "dispatch_id",
           "error_message",
           "task_name_snapshot",
-          "target",
           "trigger"
         ],
         "type": "object"
@@ -3331,7 +3353,7 @@
         ],
         "type": "object"
       },
-      "Target": {
+      "ScheduledTarget": {
         "additionalProperties": false,
         "properties": {
           "kind": {
@@ -3341,7 +3363,7 @@
             "type": "string"
           },
           "payload": {
-            "$ref": "#/components/schemas/SessionTarget"
+            "$ref": "#/components/schemas/ScheduledSessionTarget"
           }
         },
         "required": [
@@ -3350,14 +3372,15 @@
         ],
         "type": "object"
       },
-      "SessionTarget": {
+      "ScheduledSessionTarget": {
         "additionalProperties": false,
         "properties": {
           "agent_id": {
+            "description": "Public managed-agent IDs cannot be combined with mode. Legacy workspace UUIDs are accepted with or without mode.",
             "type": "string"
           },
           "delivery_mode": {
-            "description": "New targets accept only isolated or omission. Stored legacy bound targets normalize to isolated; historical execution snapshots may retain bound.",
+            "description": "New targets accept only isolated or omission; historical snapshots may retain bound.",
             "type": "string"
           },
           "files": {
@@ -3376,7 +3399,7 @@
             "type": "string"
           },
           "session_id": {
-            "description": "Historical binding only; must be omitted from new or updated targets.",
+            "description": "Historical binding only; omit from new or updated targets.",
             "type": "string"
           },
           "session_name": {
@@ -3605,7 +3628,7 @@
         "type": "object"
       },
       "RerunBody": {
-        "additionalProperties": false,
+        "additionalProperties": true,
         "properties": {
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
@@ -3807,7 +3830,7 @@
           },
           "items": {
             "items": {
-              "$ref": "#/components/schemas/Task"
+              "$ref": "#/components/schemas/ScheduledTaskResponse"
             },
             "type": [
               "array",
@@ -3830,13 +3853,13 @@
         ],
         "type": "object"
       },
-      "Task": {
+      "ScheduledTaskResponse": {
         "additionalProperties": false,
         "properties": {
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
             "examples": [
-              "http://localhost:8002/schemas/Task.json"
+              "http://localhost:8002/schemas/ScheduledTaskResponse.json"
             ],
             "format": "uri",
             "readOnly": true,
@@ -3854,6 +3877,11 @@
           },
           "id": {
             "type": "string"
+          },
+          "metadata": {
+            "additionalProperties": {},
+            "description": "Caller configuration only. Empty object when unset.",
+            "type": "object"
           },
           "name": {
             "type": "string"
@@ -3875,7 +3903,7 @@
             "type": "string"
           },
           "target": {
-            "$ref": "#/components/schemas/Target"
+            "$ref": "#/components/schemas/ScheduledTarget"
           },
           "trigger": {
             "$ref": "#/components/schemas/Trigger"
@@ -3886,13 +3914,13 @@
           }
         },
         "required": [
+          "target",
           "delete_after_run",
           "id",
           "owner",
           "name",
           "description",
           "trigger",
-          "target",
           "status",
           "schedule_by",
           "next_fire_at",
@@ -3902,7 +3930,7 @@
         "type": "object"
       },
       "ScheduledTaskCreateRequest": {
-        "additionalProperties": false,
+        "additionalProperties": true,
         "properties": {
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
@@ -3918,6 +3946,11 @@
           },
           "description": {
             "type": "string"
+          },
+          "metadata": {
+            "additionalProperties": {},
+            "description": "Opaque caller configuration (up to 64 KiB serialized JSON), never passed to execution.",
+            "type": "object"
           },
           "name": {
             "maxLength": 100,
@@ -3941,10 +3974,10 @@
             "type": "string"
           },
           "target": {
-            "$ref": "#/components/schemas/Target"
+            "$ref": "#/components/schemas/ScheduledTargetOpenAPIInput"
           },
           "trigger": {
-            "$ref": "#/components/schemas/Trigger"
+            "$ref": "#/components/schemas/TriggerOpenAPIInput"
           }
         },
         "required": [
@@ -3954,13 +3987,161 @@
         ],
         "type": "object"
       },
-      "TaskPatch": {
-        "additionalProperties": false,
+      "ScheduledTargetOpenAPIInput": {
+        "additionalProperties": true,
+        "properties": {
+          "kind": {
+            "enum": [
+              "cloud_session"
+            ],
+            "type": "string"
+          },
+          "payload": {
+            "$ref": "#/components/schemas/ScheduledSessionTargetOpenAPIInput"
+          }
+        },
+        "required": [
+          "kind",
+          "payload"
+        ],
+        "type": "object"
+      },
+      "ScheduledSessionTargetOpenAPIInput": {
+        "additionalProperties": true,
+        "properties": {
+          "agent_id": {
+            "description": "Public managed-agent IDs cannot be combined with mode. Legacy workspace UUIDs are accepted with or without mode.",
+            "type": "string"
+          },
+          "delivery_mode": {
+            "description": "New targets accept only isolated or omission; historical snapshots may retain bound.",
+            "type": "string"
+          },
+          "files": {
+            "items": {
+              "$ref": "#/components/schemas/FileRefOpenAPIInput"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "mode": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "session_id": {
+            "description": "Historical binding only; omit from new or updated targets.",
+            "type": "string"
+          },
+          "session_name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "prompt"
+        ],
+        "type": "object"
+      },
+      "FileRefOpenAPIInput": {
+        "additionalProperties": true,
+        "properties": {
+          "mime_type": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "oss_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "oss_id"
+        ],
+        "type": "object"
+      },
+      "TriggerOpenAPIInput": {
+        "additionalProperties": true,
+        "properties": {
+          "kind": {
+            "enum": [
+              "at",
+              "cron",
+              "every"
+            ],
+            "type": "string"
+          },
+          "spec": {
+            "$ref": "#/components/schemas/TriggerSpecOpenAPIInput"
+          }
+        },
+        "required": [
+          "kind",
+          "spec"
+        ],
+        "type": "object"
+      },
+      "TriggerSpecOpenAPIInput": {
+        "additionalProperties": true,
+        "properties": {
+          "expr": {
+            "description": "Required only for cron; standard five-field expression (minute hour day month weekday)",
+            "type": "string"
+          },
+          "fire": {
+            "description": "Required only for at; a future RFC3339 instant",
+            "format": "date-time",
+            "type": "string"
+          },
+          "interval_ns": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "rest_day": {
+            "$ref": "#/components/schemas/RestDayPolicyOpenAPIInput"
+          },
+          "start_from": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "tz": {
+            "description": "Cron IANA time zone; omitted means UTC",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "RestDayPolicyOpenAPIInput": {
+        "additionalProperties": true,
+        "properties": {
+          "enabled": {
+            "enum": [
+              false
+            ],
+            "type": "boolean"
+          },
+          "region": {
+            "type": "string"
+          },
+          "skip_on": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "enabled"
+        ],
+        "type": "object"
+      },
+      "ScheduledTaskPatch": {
+        "additionalProperties": true,
         "properties": {
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
             "examples": [
-              "http://localhost:8002/schemas/TaskPatch.json"
+              "http://localhost:8002/schemas/ScheduledTaskPatch.json"
             ],
             "format": "uri",
             "readOnly": true,
@@ -3971,6 +4152,11 @@
           },
           "description": {
             "type": "string"
+          },
+          "metadata": {
+            "additionalProperties": {},
+            "description": "Replace the entire object (up to 64 KiB serialized JSON). Send {} to clear, omit to retain.",
+            "type": "object"
           },
           "name": {
             "type": "string"
@@ -3983,10 +4169,10 @@
             "type": "string"
           },
           "target": {
-            "$ref": "#/components/schemas/Target"
+            "$ref": "#/components/schemas/ScheduledTargetOpenAPIInput"
           },
           "trigger": {
-            "$ref": "#/components/schemas/Trigger"
+            "$ref": "#/components/schemas/TriggerOpenAPIInput"
           }
         },
         "type": "object"
@@ -4005,7 +4191,7 @@
           },
           "items": {
             "items": {
-              "$ref": "#/components/schemas/Execution"
+              "$ref": "#/components/schemas/ScheduledExecutionResponse"
             },
             "type": [
               "array",

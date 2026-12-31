@@ -16,6 +16,7 @@ export type WebassetsConnectionResponse = {
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
+    attempt_expires_at?: string;
     attempt_id?: string;
     auth_revision: string;
     auth_type?: string;
@@ -23,6 +24,10 @@ export type WebassetsConnectionResponse = {
      * Effective administrator-selected desktop DWS mode. In default mode, connected/can_use/can_authorize are false here; the host uses the existing default application flow. Enterprise connection state describes the shared server binding.
      */
     authorization_mode?: 'default' | 'independent';
+    /**
+     * Microsoft desktop authorization mode revision.
+     */
+    authorization_revision?: number;
     authorized_attempt_id?: string;
     can_authorize: boolean;
     can_use: boolean;
@@ -30,6 +35,10 @@ export type WebassetsConnectionResponse = {
     configuration_revision?: number;
     connected: boolean;
     connection_id?: string;
+    /**
+     * Optional display icon for an authorized managed connector.
+     */
+    icon_url?: string;
     operation_id?: string;
     operation_pending: boolean;
     operation_status?: string;
@@ -84,12 +93,13 @@ export type OpenapiadmissionErrorBody = {
     request_id: string;
 };
 
-export type WebassetsCompleteAuthorizationRequest = {
+export type WebassetsCompleteAuthorizationRequestOpenApiInput = {
     /**
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
     connection_id?: string;
+    [key: string]: unknown;
 };
 
 export type WebassetsConnectResponse = {
@@ -97,6 +107,7 @@ export type WebassetsConnectResponse = {
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
+    attempt_expires_at?: string;
     attempt_id: string;
     auth_revision: string;
     client_return_uri?: string;
@@ -122,9 +133,17 @@ export type ManagedresourceView = {
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
+    /**
+     * Employee avatar. Resolve relative paths against the instance origin.
+     */
+    avatar_url?: string;
     config?: ManagedresourceCloudConfig;
     dependencies?: Array<ManagedresourceDependencySummary> | null;
     description: string;
+    /**
+     * Matching desktop companion. Resolve relative paths against the instance origin.
+     */
+    desktop_pet_url?: string;
     expert_kit_ids?: Array<string> | null;
     id: string;
     model?: ManagedresourceModel;
@@ -151,6 +170,8 @@ export type ManagedresourceDependencySummary = {
     id: string;
     kind: string;
     name: string;
+    release_seq?: number;
+    resource_revision?: string;
     version: string;
 };
 
@@ -159,6 +180,7 @@ export type ManagedresourceModel = {
 };
 
 export type ManagedresourceSkill = {
+    resource_revision?: string;
     skill_id: string;
     type?: string;
     version?: string;
@@ -232,7 +254,7 @@ export type ErrorDetail = {
     value?: unknown;
 };
 
-export type WebassetsManagedSelection = {
+export type WebassetsManagedSelectionOpenApiInput = {
     /**
      * A URL to the JSON Schema for this object.
      */
@@ -241,6 +263,7 @@ export type WebassetsManagedSelection = {
     agent_id: string;
     agent_version?: number;
     expected_bundle_digest?: string;
+    [key: string]: unknown;
 };
 
 export type WebassetsManagedPreflight = {
@@ -253,23 +276,38 @@ export type WebassetsManagedPreflight = {
     dependencies: Array<ManagedresourcePreflightDependency> | null;
     optional_confirmation_digest?: string;
     ready: boolean;
+    status?: 'ready' | 'user_required' | 'admin_required' | 'unsupported';
 };
 
 export type ManagedresourcePreflightDependency = {
     auth_type: string;
+    authorization_mode?: 'self' | 'shared';
+    authorization_policy?: ManagedresourceConnectorAuthorizationPolicy;
     can_authorize: boolean;
     connector_id: string;
+    enabled?: boolean;
     identity_mode?: 'current_user' | 'organization' | 'none';
     kind: string;
     name: string;
+    native_definition_revision?: number;
+    native_state?: string;
     origin: string;
     ready: boolean;
     reason?: string;
+    release_seq?: number;
+    repair_actor?: 'current_user' | 'administrator';
     required_permissions?: Array<string> | null;
     requirement?: 'required' | 'optional';
     resource_ref: string;
+    resource_revision?: string;
     revision: number;
     sources: Array<ManagedresourceDependencySource> | null;
+    version?: string;
+};
+
+export type ManagedresourceConnectorAuthorizationPolicy = {
+    allowed_modes: Array<string> | null;
+    selection_strategy: 'fixed' | 'explicit';
 };
 
 export type ManagedresourceDependencySource = {
@@ -293,10 +331,14 @@ export type ConnectorAppBuiltinConnector = {
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
-    builtin_key: 'dws' | 'lark' | 'wecom' | 'taobao-flash-sale-retail' | 'taobao-flash-sale-cli' | 'taobao-open-platform';
+    builtin_key: 'ms365' | 'ms365-china' | 'dws' | 'lark' | 'wecom' | 'taobao-flash-sale-retail' | 'taobao-flash-sale-cli' | 'taobao-open-platform';
     capabilities: ConnectorAppBuiltinCapabilities;
     description: string;
     description_cn: string;
+    /**
+     * Public brand icon for this connector.
+     */
+    icon_url?: string;
     id: string;
     name: string;
     name_cn: string;
@@ -332,12 +374,13 @@ export type ConnectorAppBuiltinState = {
     unavailable_reason?: string;
 };
 
-export type WebassetsBuiltinConfigurationRequest = {
+export type WebassetsBuiltinConfigurationRequestOpenApiInput = {
     /**
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
     bot_id: string;
+    [key: string]: unknown;
 };
 
 export type WebassetsMutationResult = {
@@ -384,15 +427,29 @@ export type EnterprisemarketAppAsset = {
     auto_provided: boolean | null;
     capabilities: EnterprisemarketAppAssetCapabilities;
     category: string;
+    /**
+     * Stable enterprise category UUID; omitted for an uncategorized resource.
+     */
+    category_id?: string;
+    /**
+     * Enterprise category ordering; zero is included when a category is assigned.
+     */
+    category_sort_order?: number;
     connection_status: string;
     connector_update?: EnterprisemarketAppConnectorUpdate;
     /**
      * Creator nickname, or the same creator name when the nickname is empty.
      */
     creator_nickname?: string;
+    credential_mapping?: Array<ConnectorOfficialCredentialMapping> | null;
+    credential_schema?: ConnectorOfficialCredentialSchema;
     dependencies?: EnterprisemarketAppAssetDependencies;
     description: string;
     description_cn: string;
+    /**
+     * Custom enterprise marketplace display name for a skill or expert kit. Omitted when unset.
+     */
+    display_name_override?: string;
     icon_url: string;
     id: string;
     /**
@@ -402,6 +459,9 @@ export type EnterprisemarketAppAsset = {
     manual_installed: string;
     market_item_id: string;
     name: string;
+    /**
+     * For skills and expert kits, the enterprise marketplace display name when set, otherwise the original Chinese name.
+     */
     name_cn: string;
     /**
      * English name of the skill or expert kit, when configured.
@@ -438,7 +498,32 @@ export type EnterprisemarketAppConnectorUpdate = {
 export type EnterprisemarketAppConnectorRelease = {
     release_id: string;
     revision: number;
+    /**
+     * Release notes for the target release.
+     */
+    upgrade_notes?: string;
     version: string;
+};
+
+export type ConnectorOfficialCredentialMapping = {
+    encoding: string;
+    header_name: string;
+    location: string;
+    prefix?: string;
+    value_template: string;
+};
+
+export type ConnectorOfficialCredentialSchema = {
+    fields: Array<ConnectorOfficialCredentialField> | null;
+};
+
+export type ConnectorOfficialCredentialField = {
+    field_key: string;
+    help_text?: string;
+    label?: string;
+    placeholder?: string;
+    required: boolean;
+    sensitive: boolean;
 };
 
 export type EnterprisemarketAppAssetDependencies = {
@@ -753,15 +838,15 @@ export type SubmissionUpgradeSnapshot = {
     resource_id: string;
 };
 
-export type SubmissionCompatiblePluginCreateRequest = {
+export type SubmissionCompatiblePluginCreateRequestOpenApiInput = {
     /**
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
     clients?: Array<string> | null;
-    commands?: Array<SubmissionCompatibleElement> | null;
+    commands?: Array<SubmissionCompatibleElementOpenApiInput> | null;
     connector_refs?: Array<string> | null;
-    connectors?: Array<SubmissionCompatibleElement> | null;
+    connectors?: Array<SubmissionCompatibleElementOpenApiInput> | null;
     description?: string;
     description_cn?: string;
     display_name?: string;
@@ -772,18 +857,20 @@ export type SubmissionCompatiblePluginCreateRequest = {
     readme_content?: string;
     readme_content_cn?: string;
     size_bytes: number;
-    skills?: Array<SubmissionCompatibleElement> | null;
+    skills?: Array<SubmissionCompatibleElementOpenApiInput> | null;
     upgrade_notes?: string;
     upgrade_resource_id?: string;
     upload_id: string;
     version?: string;
+    [key: string]: unknown;
 };
 
-export type SubmissionCompatibleElement = {
+export type SubmissionCompatibleElementOpenApiInput = {
     argument_hint?: string;
     description?: string;
     id?: string;
     name?: string;
+    [key: string]: unknown;
 };
 
 export type SubmissionCompatibleResponse = {
@@ -809,13 +896,14 @@ export type SubmissionCompatibleResponse = {
     version?: string;
 };
 
-export type UploadAppSubmissionCredentialsRequest = {
+export type UploadAppSubmissionCredentialsRequestOpenApiInput = {
     /**
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
     name: string;
     upgrade_resource_id?: string;
+    [key: string]: unknown;
 };
 
 export type UploadSubmissionCredentialsResponse = {
@@ -833,16 +921,296 @@ export type UploadSubmissionCredentialsResponse = {
     upload_url_expires_in_seconds: number;
 };
 
-export type WebassetsListResponse = {
+export type EnterprisemarketAppExpertKitListResponse = {
     /**
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
-    items: Array<WebassetsView>;
+    items: Array<EnterprisemarketAppExpertKitListItem>;
+    page: CatalogsourcePage;
+};
+
+export type EnterprisemarketAppExpertKitListItem = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    auth_type?: string;
+    auto_provided: boolean | null;
+    capabilities: EnterprisemarketAppAssetCapabilities;
+    category: string;
+    /**
+     * Stable enterprise category UUID; omitted for an uncategorized resource.
+     */
+    category_id?: string;
+    /**
+     * Enterprise category ordering; zero is included when a category is assigned.
+     */
+    category_sort_order?: number;
+    connection_status: string;
+    connector_update?: EnterprisemarketAppConnectorUpdate;
+    /**
+     * Creator nickname, or the same creator name when the nickname is empty.
+     */
+    creator_nickname?: string;
+    credential_mapping?: Array<ConnectorOfficialCredentialMapping> | null;
+    credential_schema?: ConnectorOfficialCredentialSchema;
+    dependencies?: EnterprisemarketAppAssetDependencies;
+    description: string;
+    description_cn: string;
+    /**
+     * Custom enterprise marketplace display name for a skill or expert kit. Omitted when unset.
+     */
+    display_name_override?: string;
+    icon_url: string;
+    id: string;
+    /**
+     * Cumulative successful installations in this organization across Web and Desktop; zero is included when available.
+     */
+    install_count?: number;
+    manual_installed: string;
+    market_item_id: string;
+    name: string;
+    /**
+     * For skills and expert kits, the enterprise marketplace display name when set, otherwise the original Chinese name.
+     */
+    name_cn: string;
+    /**
+     * English name of the skill or expert kit, when configured.
+     */
+    name_en?: string;
+    origin: 'org' | 'public';
+    preparation?: WebassetsPreparation;
+    requires_auth?: boolean;
+    resource_type: 'skill' | 'expert_kit' | 'connector';
+    state_etag?: string;
+    supported_surfaces: Array<string>;
+    surface_code: 'qwenwork_web';
+    unavailable_reason: string;
+    /**
+     * Release notes for the listed version. Empty when unavailable.
+     */
+    upgrade_notes?: string;
+    user_enabled: string;
+    version: string;
+};
+
+export type EnterprisemarketAppPackageDetail = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    auth_type?: string;
+    auto_provided: boolean | null;
+    capabilities: EnterprisemarketAppAssetCapabilities;
+    category: string;
+    /**
+     * Stable enterprise category UUID; omitted for an uncategorized resource.
+     */
+    category_id?: string;
+    /**
+     * Enterprise category ordering; zero is included when a category is assigned.
+     */
+    category_sort_order?: number;
+    connection_status: string;
+    connector_update?: EnterprisemarketAppConnectorUpdate;
+    content?: EnterprisemarketResourcePageContent;
+    /**
+     * Creator nickname, or the same creator name when the nickname is empty.
+     */
+    creator_nickname?: string;
+    credential_mapping?: Array<ConnectorOfficialCredentialMapping> | null;
+    credential_schema?: ConnectorOfficialCredentialSchema;
+    dependencies?: EnterprisemarketAppAssetDependencies;
+    description: string;
+    description_cn: string;
+    /**
+     * Custom enterprise marketplace display name for a skill or expert kit. Omitted when unset.
+     */
+    display_name_override?: string;
+    icon_url: string;
+    id: string;
+    /**
+     * Cumulative successful installations in this organization across Web and Desktop; zero is included when available.
+     */
+    install_count?: number;
+    manual_installed: string;
+    market_item_id: string;
+    name: string;
+    /**
+     * For skills and expert kits, the enterprise marketplace display name when set, otherwise the original Chinese name.
+     */
+    name_cn: string;
+    /**
+     * English name of the skill or expert kit, when configured.
+     */
+    name_en?: string;
+    origin: 'org' | 'public';
+    preparation?: WebassetsPreparation;
+    requires_auth?: boolean;
+    resource_type: 'skill' | 'expert_kit' | 'connector';
+    state_etag?: string;
+    supported_surfaces: Array<string>;
+    surface_code: 'qwenwork_web';
+    unavailable_reason: string;
+    user_enabled: string;
+    version: string;
+};
+
+export type EnterprisemarketResourcePageContent = {
+    commands?: Array<EnterprisemarketResourcePageComponent> | null;
+    readme_content?: string;
+    readme_content_cn?: string;
+    reason?: string;
+    revision_id?: string;
+    skills?: Array<EnterprisemarketResourcePageComponent> | null;
+    status: 'ready' | 'unavailable';
+    version: string;
+};
+
+export type EnterprisemarketResourcePageComponent = {
+    argument_hint?: string;
+    argument_hint_cn?: string;
+    description?: string;
+    description_cn?: string;
+    id: string;
+    name: string;
+    name_cn?: string;
+    user_invocable?: boolean;
+};
+
+export type WebassetsAppInstallationList = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    items: Array<WebassetsAppInstallation>;
     page: number;
     page_size: number;
     state_etag: string;
     total: number;
+};
+
+export type WebassetsAppInstallation = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    authorization?: WebassetsConnectionResponse;
+    auto_provided: boolean;
+    available: boolean;
+    /**
+     * Validated field definitions for available registration-only connectors when include_display is requested.
+     */
+    connector_display?: ConnectorCredentialMetadata;
+    connector_update?: EnterprisemarketAppConnectorUpdate;
+    display?: EnterprisemarketPackageDisplay;
+    /**
+     * Enterprise market display name for a skill or expert kit. When set, name_cn uses this value; otherwise it uses the original Chinese name if available.
+     */
+    display_name_override?: string;
+    manual_installed: boolean;
+    name?: string;
+    name_cn?: string;
+    preparation?: WebassetsPreparation;
+    resource: WebassetsResource;
+    state_etag: string;
+    unavailable_reason: string;
+    user_enabled: boolean;
+};
+
+export type ConnectorCredentialMetadata = {
+    credential_mapping?: Array<ConnectorOfficialCredentialMapping> | null;
+    credential_schema?: ConnectorOfficialCredentialSchema;
+};
+
+export type EnterprisemarketPackageDisplay = {
+    category: string;
+    description: string;
+    description_cn: string;
+    icon_url: string;
+    id: string;
+    market_item_id: string;
+    name: string;
+    name_cn: string;
+    origin: string;
+    resource_type: string;
+    runtime_name: string;
+    version: string;
+};
+
+export type WebassetsInstallRequestOpenApiInput = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    id: string;
+    market_item_id?: string;
+    origin: 'org' | 'public';
+    public_catalog_id?: string;
+    resource_type: 'skill' | 'expert_kit' | 'connector';
+    [key: string]: unknown;
+};
+
+export type PersonalskillListResponse = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    items: Array<PersonalskillResponse>;
+    page: number;
+    page_size: number;
+    total: number;
+};
+
+export type PersonalskillResponse = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    created_at: string;
+    description: string;
+    display_name: string;
+    enabled: boolean;
+    id: string;
+    name: string;
+    preparation_state: 'unknown';
+    readme_content?: string;
+    revision: number;
+    scan_request_id?: string;
+    scan_status?: 'scanning' | 'passed';
+    unavailable_reason?: string;
+    updated_at: string;
+    version: string;
+};
+
+export type PersonalskillAppCreateRequestOpenApiInput = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    display_name?: string;
+    name: string;
+    object_key: string;
+    size_bytes: number;
+    upload_id: string;
+    [key: string]: unknown;
+};
+
+export type PersonalskillUploadGrant = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    expires_at: string;
+    headers: {
+        [key: string]: string;
+    };
+    max_size_bytes: number;
+    method: 'PUT';
+    object_key: string;
+    upload_id: string;
+    url: string;
 };
 
 export type WebassetsView = {
@@ -864,27 +1232,16 @@ export type WebassetsView = {
     user_enabled: boolean;
 };
 
-export type WebassetsInstallRequest = {
-    /**
-     * A URL to the JSON Schema for this object.
-     */
-    readonly $schema?: string;
-    id: string;
-    market_item_id?: string;
-    origin: 'org' | 'public';
-    public_catalog_id?: string;
-    resource_type: 'skill' | 'expert_kit' | 'connector';
-};
-
-export type WebassetsPreferenceRequest = {
+export type WebassetsPreferenceRequestOpenApiInput = {
     /**
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
     enabled: boolean;
+    [key: string]: unknown;
 };
 
-export type SubmissionCompatibleSkillCreateRequest = {
+export type SubmissionCompatibleSkillCreateRequestOpenApiInput = {
     /**
      * A URL to the JSON Schema for this object.
      */
@@ -902,6 +1259,127 @@ export type SubmissionCompatibleSkillCreateRequest = {
     upgrade_resource_id?: string;
     upload_id: string;
     version?: string;
+    [key: string]: unknown;
+};
+
+export type EnterprisemarketAppSkillListResponse = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    items: Array<EnterprisemarketAppSkillListItem>;
+    page: CatalogsourcePage;
+};
+
+export type EnterprisemarketAppSkillListItem = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    auth_type?: string;
+    auto_provided: boolean | null;
+    capabilities: EnterprisemarketAppAssetCapabilities;
+    category: string;
+    /**
+     * Stable enterprise category UUID; omitted for an uncategorized resource.
+     */
+    category_id?: string;
+    /**
+     * Enterprise category ordering; zero is included when a category is assigned.
+     */
+    category_sort_order?: number;
+    connection_status: string;
+    connector_update?: EnterprisemarketAppConnectorUpdate;
+    /**
+     * Creator nickname, or the same creator name when the nickname is empty.
+     */
+    creator_nickname?: string;
+    credential_mapping?: Array<ConnectorOfficialCredentialMapping> | null;
+    credential_schema?: ConnectorOfficialCredentialSchema;
+    dependencies?: EnterprisemarketAppAssetDependencies;
+    description: string;
+    description_cn: string;
+    /**
+     * Custom enterprise marketplace display name for a skill or expert kit. Omitted when unset.
+     */
+    display_name_override?: string;
+    icon_url: string;
+    id: string;
+    /**
+     * Cumulative successful installations in this organization across Web and Desktop; zero is included when available.
+     */
+    install_count?: number;
+    manual_installed: string;
+    market_item_id: string;
+    name: string;
+    /**
+     * For skills and expert kits, the enterprise marketplace display name when set, otherwise the original Chinese name.
+     */
+    name_cn: string;
+    /**
+     * English name of the skill or expert kit, when configured.
+     */
+    name_en?: string;
+    origin: 'org' | 'public';
+    preparation?: WebassetsPreparation;
+    requires_auth?: boolean;
+    resource_type: 'skill' | 'expert_kit' | 'connector';
+    /**
+     * Official market skill, including organization-imported copies. Omitted for organization-authored skills.
+     */
+    source_type?: 'official';
+    state_etag?: string;
+    supported_surfaces: Array<string>;
+    surface_code: 'qwenwork_web';
+    unavailable_reason: string;
+    /**
+     * Release notes for the listed version. Empty when unavailable.
+     */
+    upgrade_notes?: string;
+    user_enabled: string;
+    version: string;
+};
+
+export type OpenapiappAssetUpdateQueryOpenApiInput = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    items: Array<WebassetsUpdateKeyOpenApiInput>;
+    [key: string]: unknown;
+};
+
+export type WebassetsUpdateKeyOpenApiInput = {
+    resource_id: string;
+    resource_type: 'skill' | 'expert_kit';
+    [key: string]: unknown;
+};
+
+export type WebassetsUpdateResponse = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    items: Array<WebassetsUpdateItem>;
+    state_etag: string;
+};
+
+export type WebassetsUpdateItem = {
+    release?: EnterprisemarketWebPackageUpdate;
+    resource_id: string;
+    resource_type: 'skill' | 'expert_kit';
+    status: 'available' | 'unavailable';
+};
+
+export type EnterprisemarketWebPackageUpdate = {
+    can_update: boolean;
+    force_upgrade_required: boolean;
+    has_update: boolean;
+    installed_version: string;
+    market_item_id: string;
+    revision_id: string;
+    upgrade_notes: string;
+    version: string;
 };
 
 export type BillingHistoryResponse = {
@@ -919,6 +1397,10 @@ export type BillingRecord = {
     amount: string;
     created_at: string;
     detail: BillingDetail;
+    /**
+     * Web turn used a BYOK model. Omitted when attribution is unavailable.
+     */
+    is_byok?: boolean;
     session_id?: string;
     source?: string;
     type: string;
@@ -943,17 +1425,49 @@ export type ManagedresourceClaudeAgent = {
      */
     readonly $schema?: string;
     archived_at: string | null;
+    /**
+     * Employee avatar. Resolve relative paths against the instance origin.
+     */
+    avatar_url?: string;
+    /**
+     * Current employee directory category name, omitted when uncategorized.
+     */
+    category?: string;
+    /**
+     * Current employee directory category ID.
+     */
+    category_id?: string;
+    /**
+     * Connectors attached to this agent version.
+     */
+    connectors?: Array<ManagedresourceMemberAgentConnector> | null;
     created_at: string;
     description: string | null;
+    /**
+     * Matching desktop companion. Resolve relative paths against the instance origin.
+     */
+    desktop_pet_url?: string;
+    /**
+     * Visible environment for new tasks on this agent version.
+     */
+    environment?: ManagedresourceMemberAgentEnvironment;
     execution_identity: ManagedresourceClaudeExecutionIdentity;
+    /**
+     * Expert kits attached to this agent version.
+     */
+    expert_kits?: Array<ManagedresourceMemberAgentExpertKit> | null;
     id: string;
+    /**
+     * Whether the current member has saved this agent.
+     */
+    is_favorited?: boolean;
     mcp_servers: Array<Item> | null;
     metadata: {
         [key: string]: string;
     };
     model: ManagedresourceModel;
     name: string;
-    skills: Array<ManagedresourceSkill> | null;
+    skills: Array<ManagedresourceClaudeSkill> | null;
     system: string | null;
     tools: Array<ManagedresourceClaudeTool> | null;
     type: 'agent';
@@ -961,12 +1475,67 @@ export type ManagedresourceClaudeAgent = {
     version: number;
 };
 
+export type ManagedresourceMemberAgentConnector = {
+    id: string;
+    name?: string;
+    /**
+     * Chinese name from the selected official connector version. Fall back to name when absent.
+     */
+    name_cn?: string;
+    /**
+     * English connector display name when available. Fall back to name when absent.
+     */
+    name_en?: string;
+    origin?: 'org' | 'official' | 'public' | 'builtin';
+    version?: string;
+};
+
+export type ManagedresourceMemberAgentEnvironment = {
+    id: string;
+    name: string;
+    revision: number;
+};
+
 export type ManagedresourceClaudeExecutionIdentity = {
     type: 'service_account';
 };
 
+export type ManagedresourceMemberAgentExpertKit = {
+    id: string;
+    name?: string;
+    /**
+     * Chinese name from the selected official kit version. Fall back to name when absent.
+     */
+    name_cn?: string;
+    /**
+     * English expert kit display name when available. Fall back to name when absent.
+     */
+    name_en?: string;
+    origin?: 'org' | 'official' | 'public';
+    version?: string;
+};
+
 export type Item = {
     [key: string]: never;
+};
+
+export type ManagedresourceClaudeSkill = {
+    /**
+     * Display name of the skill when available.
+     */
+    name?: string;
+    /**
+     * Chinese name from the selected official skill version. Fall back to name when absent.
+     */
+    name_cn?: string;
+    /**
+     * English skill display name when available. Fall back to name when absent.
+     */
+    name_en?: string;
+    resource_revision?: string;
+    skill_id: string;
+    type?: string;
+    version?: string;
 };
 
 export type ManagedresourceClaudeTool = {
@@ -1009,6 +1578,7 @@ export type QuotaPersonalQuotaResponse = {
 };
 
 export type WebassetsConnectionResponseWritable = {
+    attempt_expires_at?: string;
     attempt_id?: string;
     auth_revision: string;
     auth_type?: string;
@@ -1016,6 +1586,10 @@ export type WebassetsConnectionResponseWritable = {
      * Effective administrator-selected desktop DWS mode. In default mode, connected/can_use/can_authorize are false here; the host uses the existing default application flow. Enterprise connection state describes the shared server binding.
      */
     authorization_mode?: 'default' | 'independent';
+    /**
+     * Microsoft desktop authorization mode revision.
+     */
+    authorization_revision?: number;
     authorized_attempt_id?: string;
     can_authorize: boolean;
     can_use: boolean;
@@ -1023,6 +1597,10 @@ export type WebassetsConnectionResponseWritable = {
     configuration_revision?: number;
     connected: boolean;
     connection_id?: string;
+    /**
+     * Optional display icon for an authorized managed connector.
+     */
+    icon_url?: string;
     operation_id?: string;
     operation_pending: boolean;
     operation_status?: string;
@@ -1051,12 +1629,20 @@ export type OpenapiErrorResponseWritable = {
     error: string;
 };
 
-export type WebassetsCompleteAuthorizationRequestWritable = {
+export type WebassetsCompleteAuthorizationRequestOpenApiInputWritable = {
     api_key?: string;
     connection_id?: string;
+    /**
+     * Named personal credential field values keyed by credential_schema.fields[].field_key.
+     */
+    credentials?: {
+        [key: string]: string;
+    };
+    [key: string]: unknown;
 };
 
 export type WebassetsConnectResponseWritable = {
+    attempt_expires_at?: string;
     attempt_id: string;
     auth_revision: string;
     client_return_uri?: string;
@@ -1074,9 +1660,17 @@ export type ManagedresourcePageWritable = {
 };
 
 export type ManagedresourceViewWritable = {
+    /**
+     * Employee avatar. Resolve relative paths against the instance origin.
+     */
+    avatar_url?: string;
     config?: ManagedresourceCloudConfig;
     dependencies?: Array<ManagedresourceDependencySummary> | null;
     description: string;
+    /**
+     * Matching desktop companion. Resolve relative paths against the instance origin.
+     */
+    desktop_pet_url?: string;
     expert_kit_ids?: Array<string> | null;
     id: string;
     model?: ManagedresourceModel;
@@ -1113,11 +1707,12 @@ export type ErrorModelWritable = {
     type?: string;
 };
 
-export type WebassetsManagedSelectionWritable = {
+export type WebassetsManagedSelectionOpenApiInputWritable = {
     accepted_optional_digest?: string;
     agent_id: string;
     agent_version?: number;
     expected_bundle_digest?: string;
+    [key: string]: unknown;
 };
 
 export type WebassetsManagedPreflightWritable = {
@@ -1126,6 +1721,7 @@ export type WebassetsManagedPreflightWritable = {
     dependencies: Array<ManagedresourcePreflightDependency> | null;
     optional_confirmation_digest?: string;
     ready: boolean;
+    status?: 'ready' | 'user_required' | 'admin_required' | 'unsupported';
 };
 
 export type ConnectorAppBuiltinConnectorListWritable = {
@@ -1133,10 +1729,14 @@ export type ConnectorAppBuiltinConnectorListWritable = {
 };
 
 export type ConnectorAppBuiltinConnectorWritable = {
-    builtin_key: 'dws' | 'lark' | 'wecom' | 'taobao-flash-sale-retail' | 'taobao-flash-sale-cli' | 'taobao-open-platform';
+    builtin_key: 'ms365' | 'ms365-china' | 'dws' | 'lark' | 'wecom' | 'taobao-flash-sale-retail' | 'taobao-flash-sale-cli' | 'taobao-open-platform';
     capabilities: ConnectorAppBuiltinCapabilities;
     description: string;
     description_cn: string;
+    /**
+     * Public brand icon for this connector.
+     */
+    icon_url?: string;
     id: string;
     name: string;
     name_cn: string;
@@ -1147,9 +1747,10 @@ export type ConnectorAppBuiltinConnectorWritable = {
     surface_code: 'qwenwork_web';
 };
 
-export type WebassetsBuiltinConfigurationRequestWritable = {
+export type WebassetsBuiltinConfigurationRequestOpenApiInputWritable = {
     bot_id: string;
     bot_secret: string;
+    [key: string]: unknown;
 };
 
 export type WebassetsMutationResultWritable = {
@@ -1167,15 +1768,29 @@ export type EnterprisemarketAppAssetWritable = {
     auto_provided: boolean | null;
     capabilities: EnterprisemarketAppAssetCapabilities;
     category: string;
+    /**
+     * Stable enterprise category UUID; omitted for an uncategorized resource.
+     */
+    category_id?: string;
+    /**
+     * Enterprise category ordering; zero is included when a category is assigned.
+     */
+    category_sort_order?: number;
     connection_status: string;
     connector_update?: EnterprisemarketAppConnectorUpdate;
     /**
      * Creator nickname, or the same creator name when the nickname is empty.
      */
     creator_nickname?: string;
+    credential_mapping?: Array<ConnectorOfficialCredentialMapping> | null;
+    credential_schema?: ConnectorOfficialCredentialSchema;
     dependencies?: EnterprisemarketAppAssetDependencies;
     description: string;
     description_cn: string;
+    /**
+     * Custom enterprise marketplace display name for a skill or expert kit. Omitted when unset.
+     */
+    display_name_override?: string;
     icon_url: string;
     id: string;
     /**
@@ -1185,6 +1800,9 @@ export type EnterprisemarketAppAssetWritable = {
     manual_installed: string;
     market_item_id: string;
     name: string;
+    /**
+     * For skills and expert kits, the enterprise marketplace display name when set, otherwise the original Chinese name.
+     */
     name_cn: string;
     /**
      * English name of the skill or expert kit, when configured.
@@ -1316,11 +1934,11 @@ export type ConnectorprogramPackageWritable = {
     size_bytes: number;
 };
 
-export type SubmissionCompatiblePluginCreateRequestWritable = {
+export type SubmissionCompatiblePluginCreateRequestOpenApiInputWritable = {
     clients?: Array<string> | null;
-    commands?: Array<SubmissionCompatibleElement> | null;
+    commands?: Array<SubmissionCompatibleElementOpenApiInput> | null;
     connector_refs?: Array<string> | null;
-    connectors?: Array<SubmissionCompatibleElement> | null;
+    connectors?: Array<SubmissionCompatibleElementOpenApiInput> | null;
     description?: string;
     description_cn?: string;
     display_name?: string;
@@ -1331,11 +1949,12 @@ export type SubmissionCompatiblePluginCreateRequestWritable = {
     readme_content?: string;
     readme_content_cn?: string;
     size_bytes: number;
-    skills?: Array<SubmissionCompatibleElement> | null;
+    skills?: Array<SubmissionCompatibleElementOpenApiInput> | null;
     upgrade_notes?: string;
     upgrade_resource_id?: string;
     upload_id: string;
     version?: string;
+    [key: string]: unknown;
 };
 
 export type SubmissionCompatibleResponseWritable = {
@@ -1357,9 +1976,10 @@ export type SubmissionCompatibleResponseWritable = {
     version?: string;
 };
 
-export type UploadAppSubmissionCredentialsRequestWritable = {
+export type UploadAppSubmissionCredentialsRequestOpenApiInputWritable = {
     name: string;
     upgrade_resource_id?: string;
+    [key: string]: unknown;
 };
 
 export type UploadSubmissionCredentialsResponseWritable = {
@@ -1373,12 +1993,214 @@ export type UploadSubmissionCredentialsResponseWritable = {
     upload_url_expires_in_seconds: number;
 };
 
-export type WebassetsListResponseWritable = {
-    items: Array<WebassetsViewWritable>;
+export type EnterprisemarketAppExpertKitListResponseWritable = {
+    items: Array<EnterprisemarketAppExpertKitListItemWritable>;
+    page: CatalogsourcePage;
+};
+
+export type EnterprisemarketAppExpertKitListItemWritable = {
+    auth_type?: string;
+    auto_provided: boolean | null;
+    capabilities: EnterprisemarketAppAssetCapabilities;
+    category: string;
+    /**
+     * Stable enterprise category UUID; omitted for an uncategorized resource.
+     */
+    category_id?: string;
+    /**
+     * Enterprise category ordering; zero is included when a category is assigned.
+     */
+    category_sort_order?: number;
+    connection_status: string;
+    connector_update?: EnterprisemarketAppConnectorUpdate;
+    /**
+     * Creator nickname, or the same creator name when the nickname is empty.
+     */
+    creator_nickname?: string;
+    credential_mapping?: Array<ConnectorOfficialCredentialMapping> | null;
+    credential_schema?: ConnectorOfficialCredentialSchema;
+    dependencies?: EnterprisemarketAppAssetDependencies;
+    description: string;
+    description_cn: string;
+    /**
+     * Custom enterprise marketplace display name for a skill or expert kit. Omitted when unset.
+     */
+    display_name_override?: string;
+    icon_url: string;
+    id: string;
+    /**
+     * Cumulative successful installations in this organization across Web and Desktop; zero is included when available.
+     */
+    install_count?: number;
+    manual_installed: string;
+    market_item_id: string;
+    name: string;
+    /**
+     * For skills and expert kits, the enterprise marketplace display name when set, otherwise the original Chinese name.
+     */
+    name_cn: string;
+    /**
+     * English name of the skill or expert kit, when configured.
+     */
+    name_en?: string;
+    origin: 'org' | 'public';
+    preparation?: WebassetsPreparation;
+    requires_auth?: boolean;
+    resource_type: 'skill' | 'expert_kit' | 'connector';
+    state_etag?: string;
+    supported_surfaces: Array<string>;
+    surface_code: 'qwenwork_web';
+    unavailable_reason: string;
+    /**
+     * Release notes for the listed version. Empty when unavailable.
+     */
+    upgrade_notes?: string;
+    user_enabled: string;
+    version: string;
+};
+
+export type EnterprisemarketAppPackageDetailWritable = {
+    auth_type?: string;
+    auto_provided: boolean | null;
+    capabilities: EnterprisemarketAppAssetCapabilities;
+    category: string;
+    /**
+     * Stable enterprise category UUID; omitted for an uncategorized resource.
+     */
+    category_id?: string;
+    /**
+     * Enterprise category ordering; zero is included when a category is assigned.
+     */
+    category_sort_order?: number;
+    connection_status: string;
+    connector_update?: EnterprisemarketAppConnectorUpdate;
+    content?: EnterprisemarketResourcePageContent;
+    /**
+     * Creator nickname, or the same creator name when the nickname is empty.
+     */
+    creator_nickname?: string;
+    credential_mapping?: Array<ConnectorOfficialCredentialMapping> | null;
+    credential_schema?: ConnectorOfficialCredentialSchema;
+    dependencies?: EnterprisemarketAppAssetDependencies;
+    description: string;
+    description_cn: string;
+    /**
+     * Custom enterprise marketplace display name for a skill or expert kit. Omitted when unset.
+     */
+    display_name_override?: string;
+    icon_url: string;
+    id: string;
+    /**
+     * Cumulative successful installations in this organization across Web and Desktop; zero is included when available.
+     */
+    install_count?: number;
+    manual_installed: string;
+    market_item_id: string;
+    name: string;
+    /**
+     * For skills and expert kits, the enterprise marketplace display name when set, otherwise the original Chinese name.
+     */
+    name_cn: string;
+    /**
+     * English name of the skill or expert kit, when configured.
+     */
+    name_en?: string;
+    origin: 'org' | 'public';
+    preparation?: WebassetsPreparation;
+    requires_auth?: boolean;
+    resource_type: 'skill' | 'expert_kit' | 'connector';
+    state_etag?: string;
+    supported_surfaces: Array<string>;
+    surface_code: 'qwenwork_web';
+    unavailable_reason: string;
+    user_enabled: string;
+    version: string;
+};
+
+export type WebassetsAppInstallationListWritable = {
+    items: Array<WebassetsAppInstallationWritable>;
     page: number;
     page_size: number;
     state_etag: string;
     total: number;
+};
+
+export type WebassetsAppInstallationWritable = {
+    authorization?: WebassetsConnectionResponseWritable;
+    auto_provided: boolean;
+    available: boolean;
+    /**
+     * Validated field definitions for available registration-only connectors when include_display is requested.
+     */
+    connector_display?: ConnectorCredentialMetadata;
+    connector_update?: EnterprisemarketAppConnectorUpdate;
+    display?: EnterprisemarketPackageDisplay;
+    /**
+     * Enterprise market display name for a skill or expert kit. When set, name_cn uses this value; otherwise it uses the original Chinese name if available.
+     */
+    display_name_override?: string;
+    manual_installed: boolean;
+    name?: string;
+    name_cn?: string;
+    preparation?: WebassetsPreparation;
+    resource: WebassetsResource;
+    state_etag: string;
+    unavailable_reason: string;
+    user_enabled: boolean;
+};
+
+export type WebassetsInstallRequestOpenApiInputWritable = {
+    id: string;
+    market_item_id?: string;
+    origin: 'org' | 'public';
+    public_catalog_id?: string;
+    resource_type: 'skill' | 'expert_kit' | 'connector';
+    [key: string]: unknown;
+};
+
+export type PersonalskillListResponseWritable = {
+    items: Array<PersonalskillResponseWritable>;
+    page: number;
+    page_size: number;
+    total: number;
+};
+
+export type PersonalskillResponseWritable = {
+    created_at: string;
+    description: string;
+    display_name: string;
+    enabled: boolean;
+    id: string;
+    name: string;
+    preparation_state: 'unknown';
+    readme_content?: string;
+    revision: number;
+    scan_request_id?: string;
+    scan_status?: 'scanning' | 'passed';
+    unavailable_reason?: string;
+    updated_at: string;
+    version: string;
+};
+
+export type PersonalskillAppCreateRequestOpenApiInputWritable = {
+    display_name?: string;
+    name: string;
+    object_key: string;
+    size_bytes: number;
+    upload_id: string;
+    [key: string]: unknown;
+};
+
+export type PersonalskillUploadGrantWritable = {
+    expires_at: string;
+    headers: {
+        [key: string]: string;
+    };
+    max_size_bytes: number;
+    method: 'PUT';
+    object_key: string;
+    upload_id: string;
+    url: string;
 };
 
 export type WebassetsViewWritable = {
@@ -1396,19 +2218,12 @@ export type WebassetsViewWritable = {
     user_enabled: boolean;
 };
 
-export type WebassetsInstallRequestWritable = {
-    id: string;
-    market_item_id?: string;
-    origin: 'org' | 'public';
-    public_catalog_id?: string;
-    resource_type: 'skill' | 'expert_kit' | 'connector';
-};
-
-export type WebassetsPreferenceRequestWritable = {
+export type WebassetsPreferenceRequestOpenApiInputWritable = {
     enabled: boolean;
+    [key: string]: unknown;
 };
 
-export type SubmissionCompatibleSkillCreateRequestWritable = {
+export type SubmissionCompatibleSkillCreateRequestOpenApiInputWritable = {
     clients?: Array<string> | null;
     description?: string;
     description_cn?: string;
@@ -1422,6 +2237,87 @@ export type SubmissionCompatibleSkillCreateRequestWritable = {
     upgrade_resource_id?: string;
     upload_id: string;
     version?: string;
+    [key: string]: unknown;
+};
+
+export type EnterprisemarketAppSkillListResponseWritable = {
+    items: Array<EnterprisemarketAppSkillListItemWritable>;
+    page: CatalogsourcePage;
+};
+
+export type EnterprisemarketAppSkillListItemWritable = {
+    auth_type?: string;
+    auto_provided: boolean | null;
+    capabilities: EnterprisemarketAppAssetCapabilities;
+    category: string;
+    /**
+     * Stable enterprise category UUID; omitted for an uncategorized resource.
+     */
+    category_id?: string;
+    /**
+     * Enterprise category ordering; zero is included when a category is assigned.
+     */
+    category_sort_order?: number;
+    connection_status: string;
+    connector_update?: EnterprisemarketAppConnectorUpdate;
+    /**
+     * Creator nickname, or the same creator name when the nickname is empty.
+     */
+    creator_nickname?: string;
+    credential_mapping?: Array<ConnectorOfficialCredentialMapping> | null;
+    credential_schema?: ConnectorOfficialCredentialSchema;
+    dependencies?: EnterprisemarketAppAssetDependencies;
+    description: string;
+    description_cn: string;
+    /**
+     * Custom enterprise marketplace display name for a skill or expert kit. Omitted when unset.
+     */
+    display_name_override?: string;
+    icon_url: string;
+    id: string;
+    /**
+     * Cumulative successful installations in this organization across Web and Desktop; zero is included when available.
+     */
+    install_count?: number;
+    manual_installed: string;
+    market_item_id: string;
+    name: string;
+    /**
+     * For skills and expert kits, the enterprise marketplace display name when set, otherwise the original Chinese name.
+     */
+    name_cn: string;
+    /**
+     * English name of the skill or expert kit, when configured.
+     */
+    name_en?: string;
+    origin: 'org' | 'public';
+    preparation?: WebassetsPreparation;
+    requires_auth?: boolean;
+    resource_type: 'skill' | 'expert_kit' | 'connector';
+    /**
+     * Official market skill, including organization-imported copies. Omitted for organization-authored skills.
+     */
+    source_type?: 'official';
+    state_etag?: string;
+    supported_surfaces: Array<string>;
+    surface_code: 'qwenwork_web';
+    unavailable_reason: string;
+    /**
+     * Release notes for the listed version. Empty when unavailable.
+     */
+    upgrade_notes?: string;
+    user_enabled: string;
+    version: string;
+};
+
+export type OpenapiappAssetUpdateQueryOpenApiInputWritable = {
+    items: Array<WebassetsUpdateKeyOpenApiInput>;
+    [key: string]: unknown;
+};
+
+export type WebassetsUpdateResponseWritable = {
+    items: Array<WebassetsUpdateItem>;
+    state_etag: string;
 };
 
 export type BillingHistoryResponseWritable = {
@@ -1435,17 +2331,49 @@ export type ManagedresourceClaudeAgentPageWritable = {
 
 export type ManagedresourceClaudeAgentWritable = {
     archived_at: string | null;
+    /**
+     * Employee avatar. Resolve relative paths against the instance origin.
+     */
+    avatar_url?: string;
+    /**
+     * Current employee directory category name, omitted when uncategorized.
+     */
+    category?: string;
+    /**
+     * Current employee directory category ID.
+     */
+    category_id?: string;
+    /**
+     * Connectors attached to this agent version.
+     */
+    connectors?: Array<ManagedresourceMemberAgentConnector> | null;
     created_at: string;
     description: string | null;
+    /**
+     * Matching desktop companion. Resolve relative paths against the instance origin.
+     */
+    desktop_pet_url?: string;
+    /**
+     * Visible environment for new tasks on this agent version.
+     */
+    environment?: ManagedresourceMemberAgentEnvironment;
     execution_identity: ManagedresourceClaudeExecutionIdentity;
+    /**
+     * Expert kits attached to this agent version.
+     */
+    expert_kits?: Array<ManagedresourceMemberAgentExpertKit> | null;
     id: string;
+    /**
+     * Whether the current member has saved this agent.
+     */
+    is_favorited?: boolean;
     mcp_servers: Array<Item> | null;
     metadata: {
         [key: string]: string;
     };
     model: ManagedresourceModel;
     name: string;
-    skills: Array<ManagedresourceSkill> | null;
+    skills: Array<ManagedresourceClaudeSkill> | null;
     system: string | null;
     tools: Array<ManagedresourceClaudeTool> | null;
     type: 'agent';
@@ -1538,7 +2466,7 @@ export type AppCancelManagedConnectorAuthorizationResponses = {
 export type AppCancelManagedConnectorAuthorizationResponse = AppCancelManagedConnectorAuthorizationResponses[keyof AppCancelManagedConnectorAuthorizationResponses];
 
 export type AppCompleteManagedConnectorAuthorizationData = {
-    body: WebassetsCompleteAuthorizationRequestWritable;
+    body: WebassetsCompleteAuthorizationRequestOpenApiInputWritable;
     headers: {
         /**
          * Required for employee Cookie requests; not used for app user Bearer authentication.
@@ -1550,7 +2478,7 @@ export type AppCompleteManagedConnectorAuthorizationData = {
     path: {
         agent_id: string;
         agent_version: number;
-        origin: 'org';
+        origin: 'org' | 'public';
         id: string;
         attempt_id: string;
     };
@@ -1694,7 +2622,7 @@ export type AppGetManagedConnectorConnectionData = {
     path: {
         agent_id: string;
         agent_version: number;
-        origin: 'org';
+        origin: 'org' | 'public';
         id: string;
     };
     query?: {
@@ -1794,7 +2722,7 @@ export type AppListManagedAgentsResponses = {
 export type AppListManagedAgentsResponse = AppListManagedAgentsResponses[keyof AppListManagedAgentsResponses];
 
 export type AppPreflightManagedAgentData = {
-    body: WebassetsManagedSelectionWritable;
+    body: WebassetsManagedSelectionOpenApiInputWritable;
     headers?: {
         /**
          * Required for employee Cookie requests; not used for app user Bearer authentication.
@@ -1944,7 +2872,7 @@ export type AppGetBuiltinConnectorResponses = {
 export type AppGetBuiltinConnectorResponse = AppGetBuiltinConnectorResponses[keyof AppGetBuiltinConnectorResponses];
 
 export type AppConfigureBuiltinConnectorData = {
-    body: WebassetsBuiltinConfigurationRequestWritable;
+    body: WebassetsBuiltinConfigurationRequestOpenApiInputWritable;
     headers: {
         /**
          * Required for employee Cookie requests; not used for app user Bearer authentication.
@@ -2025,7 +2953,7 @@ export type AppUninstallBuiltinConnectorData = {
         'Idempotency-Key': string;
     };
     path: {
-        key: 'dws' | 'lark' | 'wecom' | 'taobao-flash-sale-retail' | 'taobao-flash-sale-cli' | 'taobao-open-platform';
+        key: 'ms365' | 'ms365-china' | 'dws' | 'lark' | 'wecom' | 'taobao-flash-sale-retail' | 'taobao-flash-sale-cli' | 'taobao-open-platform';
     };
     query?: never;
     url: '/api/openapi/app/v1/ai-assets/builtin-connectors/{key}/installations';
@@ -2096,7 +3024,7 @@ export type AppInstallBuiltinConnectorData = {
         'Idempotency-Key': string;
     };
     path: {
-        key: 'dws' | 'lark' | 'wecom' | 'taobao-flash-sale-retail' | 'taobao-flash-sale-cli' | 'taobao-open-platform';
+        key: 'ms365' | 'ms365-china' | 'dws' | 'lark' | 'wecom' | 'taobao-flash-sale-retail' | 'taobao-flash-sale-cli' | 'taobao-open-platform';
     };
     query?: never;
     url: '/api/openapi/app/v1/ai-assets/builtin-connectors/{key}/installations';
@@ -2160,6 +3088,14 @@ export type AppListAiAssetConnectorsData = {
     body?: never;
     path?: never;
     query?: {
+        /**
+         * Enterprise category UUID or uncategorized. Repeat for a union. Omit both category filters for all visible resources.
+         */
+        category?: Array<string> | null;
+        /**
+         * Single enterprise category UUID. Do not combine with category.
+         */
+        category_id?: string;
         /**
          * Name/description substring; curated order is preserved
          */
@@ -2309,7 +3245,7 @@ export type AppCancelConnectorAuthorizationResponses = {
 export type AppCancelConnectorAuthorizationResponse = AppCancelConnectorAuthorizationResponses[keyof AppCancelConnectorAuthorizationResponses];
 
 export type AppCompleteConnectorAuthorizationData = {
-    body: WebassetsCompleteAuthorizationRequestWritable;
+    body: WebassetsCompleteAuthorizationRequestOpenApiInputWritable;
     headers: {
         /**
          * Required for employee Cookie requests; not used for app user Bearer authentication.
@@ -2666,7 +3602,7 @@ export type AppListExpertKitSubmissionsResponses = {
 export type AppListExpertKitSubmissionsResponse = AppListExpertKitSubmissionsResponses[keyof AppListExpertKitSubmissionsResponses];
 
 export type AppCreateExpertKitSubmissionData = {
-    body: SubmissionCompatiblePluginCreateRequestWritable;
+    body: SubmissionCompatiblePluginCreateRequestOpenApiInputWritable;
     headers?: {
         /**
          * Required for employee Cookie requests; not used for app user Bearer authentication.
@@ -2729,7 +3665,7 @@ export type AppCreateExpertKitSubmissionResponses = {
 export type AppCreateExpertKitSubmissionResponse = AppCreateExpertKitSubmissionResponses[keyof AppCreateExpertKitSubmissionResponses];
 
 export type AppCreateExpertKitSubmissionUploadData = {
-    body: UploadAppSubmissionCredentialsRequestWritable;
+    body: UploadAppSubmissionCredentialsRequestOpenApiInputWritable;
     headers?: {
         /**
          * Required for employee Cookie requests; not used for app user Bearer authentication.
@@ -2920,6 +3856,14 @@ export type AppListAiAssetExpertKitsData = {
     path?: never;
     query?: {
         /**
+         * Enterprise category UUID or uncategorized. Repeat for a union. Omit both category filters for all visible resources.
+         */
+        category?: Array<string> | null;
+        /**
+         * Single enterprise category UUID. Do not combine with category.
+         */
+        category_id?: string;
+        /**
          * Name/description substring; curated order is preserved
          */
         keyword?: string;
@@ -2950,7 +3894,7 @@ export type AppListAiAssetExpertKitsResponses = {
     /**
      * OK
      */
-    200: EnterprisemarketAppAssetListResponse;
+    200: EnterprisemarketAppExpertKitListResponse;
 };
 
 export type AppListAiAssetExpertKitsResponse = AppListAiAssetExpertKitsResponses[keyof AppListAiAssetExpertKitsResponses];
@@ -2986,7 +3930,7 @@ export type AppGetAiAssetExpertKitsResponses = {
     /**
      * OK
      */
-    200: EnterprisemarketAppAsset;
+    200: EnterprisemarketAppPackageDetail;
 };
 
 export type AppGetAiAssetExpertKitsResponse = AppGetAiAssetExpertKitsResponses[keyof AppGetAiAssetExpertKitsResponses];
@@ -3002,6 +3946,10 @@ export type AppListAiAssetInstallationsData = {
         page?: number;
         page_size?: number;
         resource_type?: 'skill' | 'expert_kit' | 'connector';
+        /**
+         * Include authorized skill and expert-kit display metadata and available connector registration definitions.
+         */
+        include_display?: boolean;
     };
     url: '/api/openapi/app/v1/ai-assets/installations';
 };
@@ -3055,13 +4003,13 @@ export type AppListAiAssetInstallationsResponses = {
     /**
      * OK
      */
-    200: WebassetsListResponse;
+    200: WebassetsAppInstallationList;
 };
 
 export type AppListAiAssetInstallationsResponse = AppListAiAssetInstallationsResponses[keyof AppListAiAssetInstallationsResponses];
 
 export type AppInstallAiAssetData = {
-    body: WebassetsInstallRequestWritable;
+    body: WebassetsInstallRequestOpenApiInputWritable;
     headers: {
         /**
          * Required for employee Cookie requests; not used for app user Bearer authentication.
@@ -3202,6 +4150,312 @@ export type AppUninstallAiAssetResponses = {
 
 export type AppUninstallAiAssetResponse = AppUninstallAiAssetResponses[keyof AppUninstallAiAssetResponses];
 
+export type AppListPersonalSkillsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        keyword?: string;
+        page?: number;
+        page_size?: number;
+    };
+    url: '/api/openapi/app/v1/ai-assets/personal-skills';
+};
+
+export type AppListPersonalSkillsErrors = {
+    /**
+     * Bad Request
+     */
+    400: OpenapiErrorResponse;
+    /**
+     * Unauthorized
+     */
+    401: OpenapiErrorResponse;
+    /**
+     * Forbidden
+     */
+    403: OpenapiErrorResponse;
+    /**
+     * Unprocessable Entity
+     */
+    422: OpenapiErrorResponse;
+    /**
+     * Too Many Requests api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiErrorResponse;
+    /**
+     * Internal Server Error
+     */
+    500: OpenapiErrorResponse;
+    /**
+     * Service Unavailable rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiErrorResponse;
+};
+
+export type AppListPersonalSkillsError = AppListPersonalSkillsErrors[keyof AppListPersonalSkillsErrors];
+
+export type AppListPersonalSkillsResponses = {
+    /**
+     * OK
+     */
+    200: PersonalskillListResponse;
+};
+
+export type AppListPersonalSkillsResponse = AppListPersonalSkillsResponses[keyof AppListPersonalSkillsResponses];
+
+export type AppCreatePersonalSkillData = {
+    body: PersonalskillAppCreateRequestOpenApiInputWritable;
+    headers?: {
+        /**
+         * Required for employee Cookie requests; not used for app user Bearer authentication.
+         */
+        'X-QwenWork-CSRF'?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/api/openapi/app/v1/ai-assets/personal-skills';
+};
+
+export type AppCreatePersonalSkillErrors = {
+    /**
+     * Bad Request
+     */
+    400: OpenapiErrorResponse;
+    /**
+     * Unauthorized
+     */
+    401: OpenapiErrorResponse;
+    /**
+     * Forbidden
+     */
+    403: OpenapiErrorResponse;
+    /**
+     * Not Found
+     */
+    404: OpenapiErrorResponse;
+    /**
+     * Conflict
+     */
+    409: OpenapiErrorResponse;
+    /**
+     * Unprocessable Entity
+     */
+    422: OpenapiErrorResponse;
+    /**
+     * Too Many Requests api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiErrorResponse;
+    /**
+     * Internal Server Error
+     */
+    500: OpenapiErrorResponse;
+    /**
+     * Service Unavailable rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiErrorResponse;
+};
+
+export type AppCreatePersonalSkillError = AppCreatePersonalSkillErrors[keyof AppCreatePersonalSkillErrors];
+
+export type AppCreatePersonalSkillResponses = {
+    /**
+     * OK
+     */
+    200: PersonalskillResponse;
+    /**
+     * Accepted and pending security scanning. The response includes scan_status and scan_request_id.
+     */
+    202: PersonalskillResponse;
+};
+
+export type AppCreatePersonalSkillResponse = AppCreatePersonalSkillResponses[keyof AppCreatePersonalSkillResponses];
+
+export type AppUploadPersonalSkillData = {
+    body?: never;
+    headers: {
+        /**
+         * Required for employee Cookie requests; not used for app user Bearer authentication.
+         */
+        'X-QwenWork-CSRF'?: string;
+        'Idempotency-Key': string;
+    };
+    path?: never;
+    query?: never;
+    url: '/api/openapi/app/v1/ai-assets/personal-skills/upload-credentials';
+};
+
+export type AppUploadPersonalSkillErrors = {
+    /**
+     * Bad Request
+     */
+    400: OpenapiErrorResponse;
+    /**
+     * Unauthorized
+     */
+    401: OpenapiErrorResponse;
+    /**
+     * Forbidden
+     */
+    403: OpenapiErrorResponse;
+    /**
+     * Not Found
+     */
+    404: OpenapiErrorResponse;
+    /**
+     * Conflict
+     */
+    409: OpenapiErrorResponse;
+    /**
+     * Unprocessable Entity
+     */
+    422: OpenapiErrorResponse;
+    /**
+     * Too Many Requests api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiErrorResponse;
+    /**
+     * Internal Server Error
+     */
+    500: OpenapiErrorResponse;
+    /**
+     * Service Unavailable rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiErrorResponse;
+};
+
+export type AppUploadPersonalSkillError = AppUploadPersonalSkillErrors[keyof AppUploadPersonalSkillErrors];
+
+export type AppUploadPersonalSkillResponses = {
+    /**
+     * OK
+     */
+    200: PersonalskillUploadGrant;
+};
+
+export type AppUploadPersonalSkillResponse = AppUploadPersonalSkillResponses[keyof AppUploadPersonalSkillResponses];
+
+export type AppDeletePersonalSkillData = {
+    body?: never;
+    headers?: {
+        /**
+         * Required for employee Cookie requests; not used for app user Bearer authentication.
+         */
+        'X-QwenWork-CSRF'?: string;
+    };
+    path: {
+        id: string;
+    };
+    query: {
+        expected_revision: number;
+    };
+    url: '/api/openapi/app/v1/ai-assets/personal-skills/{id}';
+};
+
+export type AppDeletePersonalSkillErrors = {
+    /**
+     * Bad Request
+     */
+    400: OpenapiErrorResponse;
+    /**
+     * Unauthorized
+     */
+    401: OpenapiErrorResponse;
+    /**
+     * Forbidden
+     */
+    403: OpenapiErrorResponse;
+    /**
+     * Not Found
+     */
+    404: OpenapiErrorResponse;
+    /**
+     * Precondition Failed
+     */
+    412: OpenapiErrorResponse;
+    /**
+     * Unprocessable Entity
+     */
+    422: OpenapiErrorResponse;
+    /**
+     * Too Many Requests api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiErrorResponse;
+    /**
+     * Internal Server Error
+     */
+    500: OpenapiErrorResponse;
+    /**
+     * Service Unavailable rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiErrorResponse;
+};
+
+export type AppDeletePersonalSkillError = AppDeletePersonalSkillErrors[keyof AppDeletePersonalSkillErrors];
+
+export type AppDeletePersonalSkillResponses = {
+    /**
+     * No Content
+     */
+    204: void;
+};
+
+export type AppDeletePersonalSkillResponse = AppDeletePersonalSkillResponses[keyof AppDeletePersonalSkillResponses];
+
+export type AppGetPersonalSkillData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/api/openapi/app/v1/ai-assets/personal-skills/{id}';
+};
+
+export type AppGetPersonalSkillErrors = {
+    /**
+     * Bad Request
+     */
+    400: OpenapiErrorResponse;
+    /**
+     * Unauthorized
+     */
+    401: OpenapiErrorResponse;
+    /**
+     * Forbidden
+     */
+    403: OpenapiErrorResponse;
+    /**
+     * Not Found
+     */
+    404: OpenapiErrorResponse;
+    /**
+     * Unprocessable Entity
+     */
+    422: OpenapiErrorResponse;
+    /**
+     * Too Many Requests api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiErrorResponse;
+    /**
+     * Internal Server Error
+     */
+    500: OpenapiErrorResponse;
+    /**
+     * Service Unavailable rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiErrorResponse;
+};
+
+export type AppGetPersonalSkillError = AppGetPersonalSkillErrors[keyof AppGetPersonalSkillErrors];
+
+export type AppGetPersonalSkillResponses = {
+    /**
+     * OK
+     */
+    200: PersonalskillResponse;
+};
+
+export type AppGetPersonalSkillResponse = AppGetPersonalSkillResponses[keyof AppGetPersonalSkillResponses];
+
 export type AppGetAiAssetPreferenceData = {
     body?: never;
     path: {
@@ -3268,7 +4522,7 @@ export type AppGetAiAssetPreferenceResponses = {
 export type AppGetAiAssetPreferenceResponse = AppGetAiAssetPreferenceResponses[keyof AppGetAiAssetPreferenceResponses];
 
 export type AppSetAiAssetPreferenceData = {
-    body: WebassetsPreferenceRequestWritable;
+    body: WebassetsPreferenceRequestOpenApiInputWritable;
     headers: {
         /**
          * Required for employee Cookie requests; not used for app user Bearer authentication.
@@ -3405,7 +4659,7 @@ export type AppListSkillSubmissionsResponses = {
 export type AppListSkillSubmissionsResponse = AppListSkillSubmissionsResponses[keyof AppListSkillSubmissionsResponses];
 
 export type AppCreateSkillSubmissionData = {
-    body: SubmissionCompatibleSkillCreateRequestWritable;
+    body: SubmissionCompatibleSkillCreateRequestOpenApiInputWritable;
     headers?: {
         /**
          * Required for employee Cookie requests; not used for app user Bearer authentication.
@@ -3468,7 +4722,7 @@ export type AppCreateSkillSubmissionResponses = {
 export type AppCreateSkillSubmissionResponse = AppCreateSkillSubmissionResponses[keyof AppCreateSkillSubmissionResponses];
 
 export type AppCreateSkillSubmissionUploadData = {
-    body: UploadAppSubmissionCredentialsRequestWritable;
+    body: UploadAppSubmissionCredentialsRequestOpenApiInputWritable;
     headers?: {
         /**
          * Required for employee Cookie requests; not used for app user Bearer authentication.
@@ -3659,6 +4913,14 @@ export type AppListAiAssetSkillsData = {
     path?: never;
     query?: {
         /**
+         * Enterprise category UUID or uncategorized. Repeat for a union. Omit both category filters for all visible resources.
+         */
+        category?: Array<string> | null;
+        /**
+         * Single enterprise category UUID. Do not combine with category.
+         */
+        category_id?: string;
+        /**
          * Name/description substring; curated order is preserved
          */
         keyword?: string;
@@ -3689,7 +4951,7 @@ export type AppListAiAssetSkillsResponses = {
     /**
      * OK
      */
-    200: EnterprisemarketAppAssetListResponse;
+    200: EnterprisemarketAppSkillListResponse;
 };
 
 export type AppListAiAssetSkillsResponse = AppListAiAssetSkillsResponses[keyof AppListAiAssetSkillsResponses];
@@ -3725,16 +4987,71 @@ export type AppGetAiAssetSkillsResponses = {
     /**
      * OK
      */
-    200: EnterprisemarketAppAsset;
+    200: EnterprisemarketAppPackageDetail;
 };
 
 export type AppGetAiAssetSkillsResponse = AppGetAiAssetSkillsResponses[keyof AppGetAiAssetSkillsResponses];
+
+export type AppQueryAiAssetUpdatesData = {
+    body: OpenapiappAssetUpdateQueryOpenApiInputWritable;
+    headers?: {
+        /**
+         * Required for employee Cookie requests; not used for app user Bearer authentication.
+         */
+        'X-QwenWork-CSRF'?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/api/openapi/app/v1/ai-assets/updates/query';
+};
+
+export type AppQueryAiAssetUpdatesErrors = {
+    /**
+     * Bad Request
+     */
+    400: OpenapiErrorResponse;
+    /**
+     * Unauthorized
+     */
+    401: OpenapiErrorResponse;
+    /**
+     * Forbidden
+     */
+    403: OpenapiErrorResponse;
+    /**
+     * Unprocessable Entity
+     */
+    422: OpenapiErrorResponse;
+    /**
+     * api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiadmissionErrorBody;
+    /**
+     * Service Unavailable rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiErrorResponse;
+};
+
+export type AppQueryAiAssetUpdatesError = AppQueryAiAssetUpdatesErrors[keyof AppQueryAiAssetUpdatesErrors];
+
+export type AppQueryAiAssetUpdatesResponses = {
+    /**
+     * OK
+     */
+    200: WebassetsUpdateResponse;
+};
+
+export type AppQueryAiAssetUpdatesResponse = AppQueryAiAssetUpdatesResponses[keyof AppQueryAiAssetUpdatesResponses];
 
 export type AppListBillingHistoryData = {
     body?: never;
     path?: never;
     query?: {
         source?: 'all' | 'web' | 'desktop';
+        /**
+         * Single ledger. Defaults to byok-spi on K8s and official on VPC. The source parameter filters terminals only.
+         */
+        quota_domain?: 'official' | 'byok-spi';
     };
     url: '/api/openapi/app/v1/billings';
 };
@@ -3844,6 +5161,71 @@ export type AppClaudeListAgentsResponses = {
 
 export type AppClaudeListAgentsResponse = AppClaudeListAgentsResponses[keyof AppClaudeListAgentsResponses];
 
+export type AppClaudePreflightAgentData = {
+    body: WebassetsManagedSelectionOpenApiInputWritable;
+    headers: {
+        /**
+         * Required for employee Cookie requests; not used for app user Bearer authentication.
+         */
+        'X-QwenWork-CSRF'?: string;
+        'anthropic-version': '2026-10-21';
+        'anthropic-beta': string;
+    };
+    path?: never;
+    query?: never;
+    url: '/api/openapi/app/v1/managed-agent/v1/agents/preflight';
+};
+
+export type AppClaudePreflightAgentErrors = {
+    /**
+     * Claude error envelope
+     */
+    400: OpenapiclaudeAgentErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    401: OpenapiclaudeAgentErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    403: OpenapiclaudeAgentErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    404: OpenapiclaudeAgentErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    422: OpenapiclaudeAgentErrorResponse;
+    /**
+     * Claude error envelope api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.
+     */
+    429: OpenapiclaudeAgentErrorResponse;
+    /**
+     * Claude error envelope
+     */
+    500: OpenapiclaudeAgentErrorResponse;
+    /**
+     * Claude error envelope rate_limit_unavailable: admission configuration or dependency unavailable.
+     */
+    503: OpenapiclaudeAgentErrorResponse;
+    /**
+     * Error
+     */
+    default: OpenapiclaudeAgentErrorResponse;
+};
+
+export type AppClaudePreflightAgentError = AppClaudePreflightAgentErrors[keyof AppClaudePreflightAgentErrors];
+
+export type AppClaudePreflightAgentResponses = {
+    /**
+     * OK
+     */
+    200: WebassetsManagedPreflight;
+};
+
+export type AppClaudePreflightAgentResponse = AppClaudePreflightAgentResponses[keyof AppClaudePreflightAgentResponses];
+
 export type AppClaudeGetAgentData = {
     body?: never;
     headers: {
@@ -3908,7 +5290,12 @@ export type AppClaudeGetAgentResponse = AppClaudeGetAgentResponses[keyof AppClau
 export type ConsoleGetPersonalQuotaData = {
     body?: never;
     path?: never;
-    query?: never;
+    query?: {
+        /**
+         * Omit for legacy behavior. All retains the edition default at the top level.
+         */
+        quota_domain?: 'official' | 'byok-spi' | 'all';
+    };
     url: '/api/openapi/app/v1/quota';
 };
 

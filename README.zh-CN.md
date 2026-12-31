@@ -62,6 +62,21 @@ await app.sessions.events.send(session.id, {
 
 也支持 CommonJS：`const { QwenWorkApp } = require('qwenwork-enterprise-managed-agent-sdk/app')`。
 
+## 查看部署和运行记录
+
+用同一个用户 Token 查询当前智能体的部署，再通过部署 ID 查看运行记录。
+
+```ts
+const deployments = await app.deployments.list({ agent_id: agent.id, limit: 10 });
+const deployment = deployments.data?.[0];
+if (deployment) {
+  const runs = await app.deploymentRuns.list({ deployment_id: deployment.id, limit: 10 });
+  console.log(runs.data);
+}
+```
+
+创建会话、发送事件和手动运行部署时，可以在最后一个请求选项参数中传入 `{ idempotencyKey: crypto.randomUUID() }`。每次新操作生成一个 UUID，重试同一请求时复用原值。省略幂等键时，SDK 不会自动重试这些写入。
+
 ## 读取流式事件
 
 以下示例继续使用上面创建的 `app` 和 `session`：
@@ -80,7 +95,7 @@ try {
 
 事件流通过异步迭代器读取，未知事件类型会被保留。恢复检查点使用 `stream.lastEventId`，它与 `frame.data.id` 中的事件 ID 不同。处理完事件再继续迭代，按事件 ID 去重，并保存检查点，通过 `{ lastEventId: savedCheckpoint }` 重新打开订阅。
 
-SDK 不会自动重连或重发消息。退出循环、关闭流或中止 `signal` 只关闭订阅，不会取消服务端任务。正常 EOF 只表示订阅关闭，需要结合会话状态和事件判断任务结果。历史事件使用 `app.sessions.events.list`。[智能体示例](https://github.com/qwen-work/qwenwork-enterprise-sdk/blob/main/examples/managed-agent.ts)包含续聊、回答问题和恢复订阅。
+事件流断开时，SDK 不会自动重连或重发消息。退出循环、关闭流或中止 `signal` 只关闭订阅，不会取消服务端任务。正常 EOF 只表示订阅关闭，需要结合会话状态和事件判断任务结果。历史事件使用 `app.sessions.events.list`。[智能体示例](https://github.com/qwen-work/qwenwork-enterprise-sdk/blob/main/examples/managed-agent.ts)包含续聊、回答问题和恢复订阅。
 
 ## 使用 QwenWork 原生协议
 

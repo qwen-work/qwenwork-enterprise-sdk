@@ -32,13 +32,12 @@ export async function managedAgentChecks(ctx, admin, app, fixtures = {}) {
   await read('admin', 'managedAgentReleaseRequests.list', () =>
     admin.managedAgentReleaseRequests.list({ page_size: 2 }),
   );
-  let catalog, modes;
+  let modes;
   if (app) {
     await read('assets', 'aiAssets.agents.list', () => app.aiAssets.agents.list({ limit: 2 }));
     modes = await read('sessions', 'native.sessions.modes.list', () =>
       app.native.sessions.modes.list(),
     );
-    catalog = await read('assets', 'agents.list', () => app.agents.list({ limit: 2 }));
     await read('managedSessions', 'sessions.list', () => app.sessions.list({ limit: 2 }));
   }
 
@@ -161,6 +160,18 @@ export async function managedAgentChecks(ctx, admin, app, fixtures = {}) {
         'Agent model options unavailable; see the prerequisite failure',
       );
 
+    // Read all catalog pages before enabling the temporary allowlist. It can
+    // hide published Agents and invalidate the member's pagination cursor.
+    if (app) {
+      const catalog = await read('assets', 'agents.list', () => app.agents.list({ limit: 50 }));
+      sessionAgent = await selectAppAgent(ctx, app, {
+        catalog,
+        configured: fixtures.app,
+        admin,
+        memberModes,
+        fallback: agent,
+      });
+    }
     if (agent) {
       await step(
         'admin',
@@ -178,15 +189,29 @@ export async function managedAgentChecks(ctx, admin, app, fixtures = {}) {
       policy = ownedPolicy(ctx, admin, agent);
       await policy.enable();
       await ownedAgentBoundaries(ctx, admin, app, agent);
+      if (app && sessionAgent !== agent) {
+        await step(
+          'assets',
+          'aiAssets.agents.preflight',
+          () => app.aiAssets.agents.preflight({ agent_id: agent.id, agent_version: agent.version }),
+          (data) => assert.equal(data.ready, true, 'Owned Agent must be visible under its policy'),
+        );
+        // A failed removal leaves the member's effective access uncertain.
+        if (!(await policy.remove())) sessionAgent = undefined;
+        policy = undefined;
+      }
     }
-    // A test user can invoke a visible Agent even when the Admin key cannot create one.
-    sessionAgent = agent ?? (app && (await selectAppAgent(ctx, app, catalog, fixtures.app)));
     if (app && sessionAgent) await nativeSessionCheck(ctx, app, sessionAgent.id);
-    // The empty session locks V1 before an update creates V2.
+    // Only the owned Agent is updated. Keep shared sessions on the preflighted version.
+    const reference = sessionAgent && {
+      type: 'agent',
+      id: sessionAgent.id,
+      version: sessionAgent.version,
+    };
     const initial =
       app && sessionAgent
         ? await createSession({
-            agent: { type: 'agent', id: sessionAgent.id, version: sessionAgent.version },
+            agent: reference,
             title: fixture.name,
           })
         : undefined;
@@ -383,7 +408,7 @@ export async function managedAgentChecks(ctx, admin, app, fixtures = {}) {
       }
       const active = await createSession(
         {
-          agent: sessionAgent.id,
+          agent: sessionAgent === agent ? agent.id : reference,
           title: `${fixture.name}-initial`,
           initial_events: [
             textEvent(
@@ -428,7 +453,7 @@ export async function managedAgentChecks(ctx, admin, app, fixtures = {}) {
       }
       const interruptible = await createSession(
         {
-          agent: sessionAgent.id,
+          agent: sessionAgent === agent ? agent.id : reference,
           title: `${fixture.name}-interrupt`,
           initial_events: [textEvent('Count from 1 to 1000, writing every number.')],
         },
@@ -507,7 +532,7 @@ export async function managedAgentChecks(ctx, admin, app, fixtures = {}) {
   await connectorChecks(ctx, app, fixtures.connector);
   // Explicit dependency skips keep each missing positive path visible. A recorded
   // HTTP failure remains FAIL in operationCoverage even if dependent cases skip.
-  for (const op of ctx.operations.filter(isManagedOperation)) {
+  for (const op of ctx.operations.filter(hasManagedScenario)) {
     if (
       report.cases.some(
         (c) =>
@@ -524,7 +549,7 @@ export async function managedAgentChecks(ctx, admin, app, fixtures = {}) {
   }
 }
 
-async function selectAppAgent(ctx, app, catalog, configured) {
+async function selectAppAgent(ctx, app, { catalog, configured, admin, memberModes, fallback }) {
   if (!catalog && !configured?.agent_id) return;
   return ctx.run('managed-app-agent-selection', async (record) => {
     async function* candidates() {
@@ -535,33 +560,72 @@ async function selectAppAgent(ctx, app, catalog, configured) {
         return;
       }
       yield* catalog.data ?? [];
-      if (catalog.next_page) yield* app.agents.iterate({ limit: 20, page: catalog.next_page });
+      if (catalog.next_page) yield* app.agents.iterate({ limit: 50, page: catalog.next_page });
     }
     for await (const item of candidates()) {
       const marked =
         item.id === configured?.agent_id ||
         item.metadata?.sdk_integration_fixture === 'true' ||
         /(?:^|[\s._-])(?:test|demo|e2e)(?:$|[\s._-])|测试|验收/i.test(item.name);
-      if (!marked || item.tools?.length || item.skills?.length || item.mcp_servers?.length)
+      if (
+        !marked ||
+        item.archived_at ||
+        item.metadata?.sdk_integration_run ||
+        item.tools?.length ||
+        item.skills?.length ||
+        item.mcp_servers?.length ||
+        item.connectors?.length ||
+        item.expert_kits?.length
+      )
         continue;
+      if (fallback && !configured?.agent_id) {
+        // An automatically discovered fixture must be published, have no
+        // custom instructions or private dependencies, and use an accessible model.
+        if (item.system?.trim() || !memberModes.has(item.model?.id)) continue;
+        const detail = await admin.managedAgents.retrieve(item.id);
+        if (
+          detail.publish_status !== 'published' ||
+          !detail.owner_user_id ||
+          detail.ma_personal_skills?.length ||
+          detail.dependencies?.length
+        )
+          continue;
+      }
       const selection = await app.aiAssets.agents.preflight({
         agent_id: item.id,
         agent_version: item.version,
       });
       if (selection.ready && !selection.dependencies?.length) {
         record.found = true;
+        record.configured = Boolean(configured?.agent_id);
         return item;
       }
     }
     record.found = false;
     if (configured?.agent_id)
       assert.fail('Configured App fixture must be ready and dependency-free');
+    return fallback;
   });
 }
 
 export function isManagedOperation(op) {
   return (
     /managed-agent/.test(op.path) || /ai-assets\/(agents|agent-authorizations)(\/|$)/.test(op.path)
+  );
+}
+
+// Only operations exercised by this fixture can be blocked by its prerequisites.
+// Other managed routes stay NOT_RUN in the full operation coverage report.
+function hasManagedScenario({ resource }) {
+  return (
+    /^(managedAgentPolicies|managedAgentReleaseRequests|aiAssets\.(agents|agentAuthorizations))\./.test(
+      resource,
+    ) ||
+    /^managedAgents\.(list|create|retrieve|update|archive|options\.list|versions\.list|offlineRequests\.create|releaseRequests\.decisions\.create|rollbackRequests\.create)$/.test(
+      resource,
+    ) ||
+    /^agents\.(list|retrieve)$/.test(resource) ||
+    /^sessions\.(list|create|retrieve|update|delete|events\.(list|send|stream))$/.test(resource)
   );
 }
 
@@ -698,7 +762,7 @@ function ownedPolicy(ctx, admin, agent) {
     });
   }
   async function remove() {
-    await run('admin.managedAgentPolicies.delete', async () => {
+    return run('admin.managedAgentPolicies.delete', async () => {
       const page = await admin.managedAgentPolicies.list({ keyword: name, page_size: 100 });
       const matches = (page.items ?? []).filter(
         (p) =>
@@ -715,6 +779,7 @@ function ownedPolicy(ctx, admin, agent) {
       assert.ok(!(after.items ?? []).some((p) => p.name === name), 'Owned policy must be removed');
       fixture.status = 'PASS';
       fixture.deleted = matches.length;
+      return true;
     });
   }
   return { enable, remove };

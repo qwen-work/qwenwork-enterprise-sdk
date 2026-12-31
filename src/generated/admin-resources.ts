@@ -62,9 +62,9 @@ export type ConnectorPoliciesUpdateResponse = OpenResponse<adminTypes.OpenApiUpd
 export type ConnectorPoliciesDeleteResponse = void;
 export type ConnectorsListParams = NonNullable<adminTypes.OpenApiListConnectorsData['query']>;
 export type ConnectorsListResponse = OpenResponse<adminTypes.OpenApiListConnectorsResponse>;
-export type ConnectorsCreateParams = NonNullable<adminTypes.OpenApiCreateConnectorData['body']>;
+export type ConnectorsCreateParams = { body: NonNullable<adminTypes.OpenApiCreateConnectorData['body']>; query?: NonNullable<adminTypes.OpenApiCreateConnectorData['query']> } | (NonNullable<adminTypes.OpenApiCreateConnectorData['body']> & { body?: never; query?: never });
 export type ConnectorsCreateResponse = OpenResponse<adminTypes.OpenApiCreateConnectorResponse>;
-export type ConnectorsUpdateParams = NonNullable<adminTypes.OpenApiUpdateConnectorData['body']>;
+export type ConnectorsUpdateParams = { body: NonNullable<adminTypes.OpenApiUpdateConnectorData['body']>; query?: NonNullable<adminTypes.OpenApiUpdateConnectorData['query']> } | (NonNullable<adminTypes.OpenApiUpdateConnectorData['body']> & { body?: never; query?: never });
 export type ConnectorsUpdateResponse = OpenResponse<adminTypes.OpenApiUpdateConnectorResponse>;
 export type ConnectorsDeleteParams = NonNullable<adminTypes.OpenApiDeleteConnectorData['query']>;
 export type ConnectorsDeleteResponse = void;
@@ -160,9 +160,11 @@ export type IndividualQuotaConfigsListParams = NonNullable<adminTypes.OpenApiLis
 export type IndividualQuotaConfigsListResponse = OpenResponse<adminTypes.OpenApiListIndividualQuotasResponse>;
 export type IndividualQuotaConfigsCreateParams = NonNullable<adminTypes.OpenApiCreateIndividualQuotaData['body']>;
 export type IndividualQuotaConfigsCreateResponse = OpenResponse<adminTypes.OpenApiCreateIndividualQuotaResponse>;
+export type IndividualQuotaConfigsRetrieveParams = NonNullable<adminTypes.OpenApiGetIndividualQuotaData['query']>;
 export type IndividualQuotaConfigsRetrieveResponse = OpenResponse<adminTypes.OpenApiGetIndividualQuotaResponse>;
 export type IndividualQuotaConfigsUpdateParams = NonNullable<adminTypes.OpenApiUpdateIndividualQuotaData['body']>;
 export type IndividualQuotaConfigsUpdateResponse = OpenResponse<adminTypes.OpenApiUpdateIndividualQuotaResponse>;
+export type IndividualQuotaConfigsDeleteParams = NonNullable<adminTypes.OpenApiDeleteIndividualQuotaData['query']>;
 export type IndividualQuotaConfigsDeleteResponse = void;
 export type JoinRequestsListParams = NonNullable<adminTypes.OpenApiListJoinRequestsData['query']>;
 export type JoinRequestsListResponse = OpenResponse<adminTypes.OpenApiListJoinRequestsResponse>;
@@ -268,7 +270,7 @@ export type QuotaPoliciesCreateResponse = OpenResponse<adminTypes.OpenApiCreateQ
 export type QuotaPoliciesUpdateParams = NonNullable<adminTypes.OpenApiUpdateQuotaPolicyData['body']>;
 export type QuotaPoliciesUpdateResponse = OpenResponse<adminTypes.OpenApiUpdateQuotaPolicyResponse>;
 export type QuotaPoliciesDeleteResponse = void;
-export type ResolvedUserQuotaQueriesCreateParams = NonNullable<adminTypes.OpenApiBatchUserQuotasData['body']>;
+export type ResolvedUserQuotaQueriesCreateParams = { body: NonNullable<adminTypes.OpenApiBatchUserQuotasData['body']>; query?: NonNullable<adminTypes.OpenApiBatchUserQuotasData['query']> } | (NonNullable<adminTypes.OpenApiBatchUserQuotasData['body']> & { body?: never; query?: never });
 export type ResolvedUserQuotaQueriesCreateResponse = OpenResponse<adminTypes.OpenApiBatchUserQuotasResponse>;
 export type ResourceUploadsCreateParams = NonNullable<adminTypes.OpenApiCreateResourceUploadData['body']>;
 export type ResourceUploadsCreateResponse = OpenResponse<adminTypes.OpenApiCreateResourceUploadResponse>;
@@ -380,6 +382,166 @@ export type ManagedAgentsReleaseRequestsDecisionsCreateParams = NonNullable<admi
 export type ManagedAgentsReleaseRequestsDecisionsCreateResponse = OpenResponse<adminTypes.OpenApiReviewManagedAgentReleaseResponse>;
 export type ManagedAgentsRollbackRequestsCreateParams = NonNullable<adminTypes.OpenApiRequestManagedAgentRollbackData['body']>;
 export type ManagedAgentsRollbackRequestsCreateResponse = OpenResponse<adminTypes.OpenApiRequestManagedAgentRollbackResponse>;
+export type AdminRolesRetrieveResponse = OpenResponse<adminTypes.OpenApiGetAdminRoleResponse>;
+export type AdminRolesMembersListParams = NonNullable<adminTypes.OpenApiListAdminRoleMembersData['query']>;
+export type AdminRolesMembersListResponse = OpenResponse<adminTypes.OpenApiListAdminRoleMembersResponse>;
+export type AdminRolesPermissionsRetrieveResponse = OpenResponse<adminTypes.OpenApiGetAdminRolePermissionsResponse>;
+export type AdminRolesUserScopeRetrieveResponse = OpenResponse<adminTypes.OpenApiGetAdminRoleUserScopeResponse>;
+export type AdminRolesUserScopeUsersListParams = NonNullable<adminTypes.OpenApiListAdminRoleScopeUsersData['query']>;
+export type AdminRolesUserScopeUsersListResponse = OpenResponse<adminTypes.OpenApiListAdminRoleScopeUsersResponse>;
+export type ConnectorUploadReviewsListParams = NonNullable<adminTypes.OpenApiListConnectorUploadReviewsData['query']>;
+export type ConnectorUploadReviewsListResponse = OpenResponse<adminTypes.OpenApiListConnectorUploadReviewsResponse>;
+export type ConnectorUploadReviewsRetrieveResponse = OpenResponse<adminTypes.OpenApiGetConnectorUploadReviewResponse>;
+export type ConnectorUploadReviewsArtifactsDownloadRetrieveResponse = Response;
+export type ConnectorUploadReviewsDecisionParams = NonNullable<adminTypes.OpenApiDecideConnectorUploadReviewData['body']>;
+export type ConnectorUploadReviewsDecisionResponse = OpenResponse<adminTypes.OpenApiDecideConnectorUploadReviewResponse>;
+export type ManagedEnvironmentsListParams = NonNullable<adminTypes.OpenApiListManagedEnvironmentsData['query']>;
+export type ManagedEnvironmentsListResponse = OpenResponse<adminTypes.OpenApiListManagedEnvironmentsResponse>;
+export type ManagedEnvironmentsCreateParams = { body: NonNullable<adminTypes.OpenApiCreateManagedEnvironmentData['body']>; query?: NonNullable<adminTypes.OpenApiCreateManagedEnvironmentData['query']> };
+export type ManagedEnvironmentsCreateResponse = OpenResponse<adminTypes.OpenApiCreateManagedEnvironmentResponse>;
+export type ManagedEnvironmentsChoicesListParams = NonNullable<adminTypes.OpenApiListManagedEnvironmentChoicesData['query']>;
+export type ManagedEnvironmentsChoicesListResponse = OpenResponse<adminTypes.OpenApiListManagedEnvironmentChoicesResponse>;
+export type ManagedEnvironmentsRetrieveResponse = OpenResponse<adminTypes.OpenApiGetManagedEnvironmentResponse>;
+export type ManagedEnvironmentsUpdateParams = { body: NonNullable<adminTypes.OpenApiUpdateManagedEnvironmentData['body']>; query?: NonNullable<adminTypes.OpenApiUpdateManagedEnvironmentData['query']>; headers?: Pick<NonNullable<adminTypes.OpenApiUpdateManagedEnvironmentData['headers']>,"If-Match"> };
+export type ManagedEnvironmentsUpdateResponse = OpenResponse<adminTypes.OpenApiUpdateManagedEnvironmentResponse>;
+export type ManagedEnvironmentsArchiveParams = Pick<NonNullable<adminTypes.OpenApiArchiveManagedEnvironmentData['headers']>, "If-Match">;
+export type ManagedEnvironmentsArchiveResponse = OpenResponse<adminTypes.OpenApiArchiveManagedEnvironmentResponse>;
+export type ManagedEnvironmentsArchivesListParams = NonNullable<adminTypes.OpenApiListEnvironmentArchivesData['query']>;
+export type ManagedEnvironmentsArchivesListResponse = OpenResponse<adminTypes.OpenApiListEnvironmentArchivesResponse>;
+export type ManagedEnvironmentsArchivesUploadParams = NonNullable<adminTypes.OpenApiUploadEnvironmentArchiveData['body']>;
+export type ManagedEnvironmentsArchivesUploadResponse = OpenResponse<adminTypes.OpenApiUploadEnvironmentArchiveResponse>;
+export type ManagedEnvironmentsPublishParams = NonNullable<adminTypes.OpenApiPublishEnvironmentData['body']>;
+export type ManagedEnvironmentsPublishResponse = OpenResponse<adminTypes.OpenApiPublishEnvironmentResponse>;
+export type ManagedEnvironmentsVerificationRetrieveParams = NonNullable<adminTypes.OpenApiGetEnvironmentVerificationData['query']>;
+export type ManagedEnvironmentsVerificationRetrieveResponse = OpenResponse<adminTypes.OpenApiGetEnvironmentVerificationResponse>;
+export type ManagedEnvironmentsVerifyParams = NonNullable<adminTypes.OpenApiVerifyEnvironmentData['body']>;
+export type ManagedEnvironmentsVerifyResponse = OpenResponse<adminTypes.OpenApiVerifyEnvironmentResponse>;
+export type ManagedEnvironmentsVersionsListParams = NonNullable<adminTypes.OpenApiListManagedEnvironmentVersionsData['query']>;
+export type ManagedEnvironmentsVersionsListResponse = OpenResponse<adminTypes.OpenApiListManagedEnvironmentVersionsResponse>;
+export type ManagedEnvironmentsVersionsRetrieveResponse = OpenResponse<adminTypes.OpenApiGetManagedEnvironmentVersionResponse>;
+export type ExpertSuitePackagesDownloadRetrieveResponse = OpenResponse<adminTypes.OpenApiDownloadExpertSuitePackageResponse>;
+export type ExpertSuiteUploadReviewsRetrieveResponse = OpenResponse<adminTypes.OpenApiGetExpertSuiteUploadReviewResponse>;
+export type ExpertSuiteUploadReviewsContentRetrieveResponse = OpenResponse<adminTypes.OpenApiGetExpertSuiteUploadReviewContentResponse>;
+export type ExpertSuiteUploadReviewsDownloadRetrieveResponse = Response;
+export type ExpertSuitesRetrieveResponse = OpenResponse<adminTypes.OpenApiGetExpertSuiteResponse>;
+export type ManagedAgentFeaturePoliciesListResponse = OpenResponse<adminTypes.OpenApiListManagedAgentFeaturePoliciesResponse>;
+export type ManagedAgentFeaturePoliciesSaveParams = NonNullable<adminTypes.OpenApiSaveManagedAgentFeaturePolicyData['body']>;
+export type ManagedAgentFeaturePoliciesSaveResponse = OpenResponse<adminTypes.OpenApiSaveManagedAgentFeaturePolicyResponse>;
+export type ManagedAgentFeaturePoliciesMatchParams = NonNullable<adminTypes.OpenApiMatchManagedAgentFeaturePolicyData['query']>;
+export type ManagedAgentFeaturePoliciesMatchResponse = OpenResponse<adminTypes.OpenApiMatchManagedAgentFeaturePolicyResponse>;
+export type ManagedAgentFeaturePoliciesDeleteParams = NonNullable<adminTypes.OpenApiDeleteManagedAgentFeaturePolicyData['query']>;
+export type ManagedAgentFeaturePoliciesDeleteResponse = void;
+export type ManagedAgentTemplateReviewsListParams = NonNullable<adminTypes.OpenApiListManagedAgentTemplateReviewsData['query']>;
+export type ManagedAgentTemplateReviewsListResponse = OpenResponse<adminTypes.OpenApiListManagedAgentTemplateReviewsResponse>;
+export type ManagedAgentTemplateReviewsRetrieveResponse = OpenResponse<adminTypes.OpenApiGetManagedAgentTemplateReviewResponse>;
+export type ManagedAgentTemplateReviewsDecisionsCreateParams = NonNullable<adminTypes.OpenApiReviewManagedAgentTemplateData['body']>;
+export type ManagedAgentTemplateReviewsDecisionsCreateResponse = OpenResponse<adminTypes.OpenApiReviewManagedAgentTemplateResponse>;
+export type ManagedAgentTemplatesListParams = NonNullable<adminTypes.OpenApiListManagedAgentTemplatesData['query']>;
+export type ManagedAgentTemplatesListResponse = OpenResponse<adminTypes.OpenApiListManagedAgentTemplatesResponse>;
+export type ManagedAgentTemplatesCreateParams = NonNullable<adminTypes.OpenApiCreateManagedAgentTemplateData['body']>;
+export type ManagedAgentTemplatesCreateResponse = OpenResponse<adminTypes.OpenApiCreateManagedAgentTemplateResponse>;
+export type ManagedAgentTemplatesRetrieveParams = NonNullable<adminTypes.OpenApiGetManagedAgentTemplateData['query']>;
+export type ManagedAgentTemplatesRetrieveResponse = OpenResponse<adminTypes.OpenApiGetManagedAgentTemplateResponse>;
+export type ManagedAgentTemplatesUpdateParams = NonNullable<adminTypes.OpenApiUpdateManagedAgentTemplateData['body']>;
+export type ManagedAgentTemplatesUpdateResponse = OpenResponse<adminTypes.OpenApiUpdateManagedAgentTemplateResponse>;
+export type ManagedAgentTemplatesEnablementUpdateParams = NonNullable<adminTypes.OpenApiSetManagedAgentTemplateEnabledData['body']>;
+export type ManagedAgentTemplatesEnablementUpdateResponse = OpenResponse<adminTypes.OpenApiSetManagedAgentTemplateEnabledResponse>;
+export type ManagedAgentTemplatesOfflineRequestsCreateParams = NonNullable<adminTypes.OpenApiRequestManagedAgentTemplateOfflineData['body']>;
+export type ManagedAgentTemplatesOfflineRequestsCreateResponse = OpenResponse<adminTypes.OpenApiRequestManagedAgentTemplateOfflineResponse>;
+export type ManagedAgentTemplatesPublishRequestsCreateParams = NonNullable<adminTypes.OpenApiRequestManagedAgentTemplatePublishData['body']>;
+export type ManagedAgentTemplatesPublishRequestsCreateResponse = OpenResponse<adminTypes.OpenApiRequestManagedAgentTemplatePublishResponse>;
+export type ManagedAgentsPublishRequestsCreateParams = NonNullable<adminTypes.OpenApiRequestManagedAgentPublishData['body']>;
+export type ManagedAgentsPublishRequestsCreateResponse = OpenResponse<adminTypes.OpenApiRequestManagedAgentPublishResponse>;
+export type ManagedAgentsReleaseRequestsWithdrawalsCreateResponse = OpenResponse<adminTypes.OpenApiWithdrawManagedAgentReleaseResponse>;
+export type MarketsEnterpriseItemsRenameParams = NonNullable<adminTypes.OpenApiRenameMarketItemData['body']>;
+export type MarketsEnterpriseItemsRenameResponse = OpenResponse<adminTypes.OpenApiRenameMarketItemResponse>;
+export type MeteringSourcesAnalyticsDashboardLatestDsRetrieveResponse = OpenResponse<adminTypes.OpenApiMeteringGetAnalyticsDashboardLatestDsResponse>;
+export type MeteringSourcesAnalyticsDashboardOverviewRetrieveParams = NonNullable<adminTypes.OpenApiMeteringGetAnalyticsOrgOverviewData['query']>;
+export type MeteringSourcesAnalyticsDashboardOverviewRetrieveResponse = OpenResponse<adminTypes.OpenApiMeteringGetAnalyticsOrgOverviewResponse>;
+export type MeteringSourcesAnalyticsUsageDepartmentsListParams = NonNullable<adminTypes.OpenApiMeteringListAnalyticsDepartmentUsageData['query']>;
+export type MeteringSourcesAnalyticsUsageDepartmentsListResponse = OpenResponse<adminTypes.OpenApiMeteringListAnalyticsDepartmentUsageResponse>;
+export type MeteringSourcesAnalyticsUsageLatestDsRetrieveResponse = OpenResponse<adminTypes.OpenApiMeteringGetAnalyticsUsageLatestDsResponse>;
+export type MeteringSourcesAnalyticsUsageMemberExportCreateParams = NonNullable<adminTypes.OpenApiMeteringExportAnalyticsMemberUsageData['body']>;
+export type MeteringSourcesAnalyticsUsageMemberExportCreateResponse = Response;
+export type MeteringSourcesAnalyticsUsageMembersListParams = NonNullable<adminTypes.OpenApiMeteringListAnalyticsMemberUsageData['query']>;
+export type MeteringSourcesAnalyticsUsageMembersListResponse = OpenResponse<adminTypes.OpenApiMeteringListAnalyticsMemberUsageResponse>;
+export type MeteringSourcesAnalyticsUsageMembersDailyTrendRetrieveParams = NonNullable<adminTypes.OpenApiMeteringGetAnalyticsMemberDailyTrendData['query']>;
+export type MeteringSourcesAnalyticsUsageMembersDailyTrendRetrieveResponse = OpenResponse<adminTypes.OpenApiMeteringGetAnalyticsMemberDailyTrendResponse>;
+export type MeteringSourcesIndividualQuotaConfigsListParams = NonNullable<adminTypes.OpenApiMeteringListIndividualQuotasData['query']>;
+export type MeteringSourcesIndividualQuotaConfigsListResponse = OpenResponse<adminTypes.OpenApiMeteringListIndividualQuotasResponse>;
+export type MeteringSourcesIndividualQuotaConfigsCreateParams = NonNullable<adminTypes.OpenApiMeteringCreateIndividualQuotaData['body']>;
+export type MeteringSourcesIndividualQuotaConfigsCreateResponse = OpenResponse<adminTypes.OpenApiMeteringCreateIndividualQuotaResponse>;
+export type MeteringSourcesIndividualQuotaConfigsDeleteResponse = void;
+export type MeteringSourcesIndividualQuotaConfigsRetrieveResponse = OpenResponse<adminTypes.OpenApiMeteringGetIndividualQuotaResponse>;
+export type MeteringSourcesIndividualQuotaConfigsUpdateParams = NonNullable<adminTypes.OpenApiMeteringUpdateIndividualQuotaData['body']>;
+export type MeteringSourcesIndividualQuotaConfigsUpdateResponse = OpenResponse<adminTypes.OpenApiMeteringUpdateIndividualQuotaResponse>;
+export type MeteringSourcesMeteringPolicyRetrieveResponse = OpenResponse<adminTypes.OpenApiMeteringGetMeteringPolicyResponse>;
+export type MeteringSourcesQuotaBalanceRetrieveResponse = OpenResponse<adminTypes.OpenApiMeteringGetQuotaBalanceResponse>;
+export type MeteringSourcesQuotaPoliciesListParams = NonNullable<adminTypes.OpenApiMeteringListQuotaPoliciesData['query']>;
+export type MeteringSourcesQuotaPoliciesListResponse = OpenResponse<adminTypes.OpenApiMeteringListQuotaPoliciesResponse>;
+export type MeteringSourcesQuotaPoliciesCreateParams = NonNullable<adminTypes.OpenApiMeteringCreateQuotaPolicyData['body']>;
+export type MeteringSourcesQuotaPoliciesCreateResponse = OpenResponse<adminTypes.OpenApiMeteringCreateQuotaPolicyResponse>;
+export type MeteringSourcesQuotaPoliciesDeleteParams = NonNullable<adminTypes.OpenApiMeteringDeleteQuotaPolicyData['query']>;
+export type MeteringSourcesQuotaPoliciesDeleteResponse = void;
+export type MeteringSourcesQuotaPoliciesUpdateParams = NonNullable<adminTypes.OpenApiMeteringUpdateQuotaPolicyData['body']>;
+export type MeteringSourcesQuotaPoliciesUpdateResponse = OpenResponse<adminTypes.OpenApiMeteringUpdateQuotaPolicyResponse>;
+export type MeteringSourcesResolvedUserQuotaQueriesCreateParams = NonNullable<adminTypes.OpenApiMeteringBatchUserQuotasData['body']>;
+export type MeteringSourcesResolvedUserQuotaQueriesCreateResponse = OpenResponse<adminTypes.OpenApiMeteringBatchUserQuotasResponse>;
+export type PagesPublicationRequestsRetrieveResponse = OpenResponse<adminTypes.OpenApiGetPublicationRequestResponse>;
+export type PagesPublicationRequestsApprovalsCreateParams = NonNullable<adminTypes.OpenApiApprovePublicationRequestData['body']>;
+export type PagesPublicationRequestsApprovalsCreateResponse = OpenResponse<adminTypes.OpenApiApprovePublicationRequestResponse>;
+export type PagesPublicationRequestsFilesListParams = NonNullable<adminTypes.OpenApiListPublicationRequestFilesData['query']>;
+export type PagesPublicationRequestsFilesListResponse = OpenResponse<adminTypes.OpenApiListPublicationRequestFilesResponse>;
+export type PagesPublicationRequestsPreviewsCreateParams = NonNullable<adminTypes.OpenApiCreatePublicationRequestPreviewData['body']>;
+export type PagesPublicationRequestsPreviewsCreateResponse = OpenResponse<adminTypes.OpenApiCreatePublicationRequestPreviewResponse>;
+export type PagesPublicationRequestsRejectionsCreateParams = NonNullable<adminTypes.OpenApiRejectPublicationRequestData['body']>;
+export type PagesPublicationRequestsRejectionsCreateResponse = OpenResponse<adminTypes.OpenApiRejectPublicationRequestResponse>;
+export type PublicationPoliciesListParams = NonNullable<adminTypes.OpenApiListPublicationPoliciesData['query']>;
+export type PublicationPoliciesListResponse = OpenResponse<adminTypes.OpenApiListPublicationPoliciesResponse>;
+export type PublicationPoliciesCreateParams = NonNullable<adminTypes.OpenApiCreatePublicationPolicyData['body']>;
+export type PublicationPoliciesCreateResponse = OpenResponse<adminTypes.OpenApiCreatePublicationPolicyResponse>;
+export type PublicationPoliciesDeleteParams = NonNullable<adminTypes.OpenApiDeletePublicationPolicyData['query']>;
+export type PublicationPoliciesDeleteResponse = void;
+export type PublicationPoliciesRetrieveResponse = OpenResponse<adminTypes.OpenApiGetPublicationPolicyResponse>;
+export type PublicationPoliciesUpdateParams = NonNullable<adminTypes.OpenApiUpdatePublicationPolicyData['body']>;
+export type PublicationPoliciesUpdateResponse = OpenResponse<adminTypes.OpenApiUpdatePublicationPolicyResponse>;
+export type PublicationPolicyMatchesRetrieveParams = NonNullable<adminTypes.OpenApiGetPublicationPolicyMatchData['query']>;
+export type PublicationPolicyMatchesRetrieveResponse = OpenResponse<adminTypes.OpenApiGetPublicationPolicyMatchResponse>;
+export type PublicationRequestsListParams = NonNullable<adminTypes.OpenApiListPublicationRequestsData['query']>;
+export type PublicationRequestsListResponse = OpenResponse<adminTypes.OpenApiListPublicationRequestsResponse>;
+export type QuotaResetCalendarRetrieveResponse = OpenResponse<adminTypes.OpenApiGetQuotaCalendarResponse>;
+export type QuotaResetCalendarUpdateParams = NonNullable<adminTypes.OpenApiUpdateQuotaCalendarData['body']>;
+export type QuotaResetCalendarUpdateResponse = OpenResponse<adminTypes.OpenApiUpdateQuotaCalendarResponse>;
+export type QuotaResetCalendarPreviewParams = NonNullable<adminTypes.OpenApiPreviewQuotaCalendarData['body']>;
+export type QuotaResetCalendarPreviewResponse = OpenResponse<adminTypes.OpenApiPreviewQuotaCalendarResponse>;
+export type SessionTracesRetrieveParams = NonNullable<adminTypes.OpenApiGetSessionTraceData['query']>;
+export type SessionTracesRetrieveResponse = OpenResponse<adminTypes.OpenApiGetSessionTraceResponse>;
+export type SkillPackagesDownloadRetrieveResponse = OpenResponse<adminTypes.OpenApiDownloadSkillPackageResponse>;
+export type SkillUploadReviewsRetrieveResponse = OpenResponse<adminTypes.OpenApiGetSkillUploadReviewResponse>;
+export type SkillUploadReviewsContentRetrieveResponse = OpenResponse<adminTypes.OpenApiGetSkillUploadReviewContentResponse>;
+export type SkillUploadReviewsDownloadRetrieveResponse = Response;
+export type SkillsRetrieveResponse = OpenResponse<adminTypes.OpenApiGetSkillResponse>;
+export type SpacePolicyGroupsListResponse = OpenResponse<adminTypes.OpenApiListSpacePoliciesResponse>;
+export type SpacePolicyGroupsSaveParams = NonNullable<adminTypes.OpenApiSaveSpacePolicyData['body']>;
+export type SpacePolicyGroupsSaveResponse = OpenResponse<adminTypes.OpenApiSaveSpacePolicyResponse>;
+export type SpacePolicyGroupsDeleteParams = NonNullable<adminTypes.OpenApiDeleteSpacePolicyData['query']>;
+export type SpacePolicyGroupsDeleteResponse = void;
+export type SpacePolicyMatchesRetrieveParams = NonNullable<adminTypes.OpenApiGetSpacePolicyMatchData['query']>;
+export type SpacePolicyMatchesRetrieveResponse = OpenResponse<adminTypes.OpenApiGetSpacePolicyMatchResponse>;
+export type SpacesListParams = NonNullable<adminTypes.OpenApiListOrganizationSpacesData['query']>;
+export type SpacesListResponse = OpenResponse<adminTypes.OpenApiListOrganizationSpacesResponse>;
+export type SpacesCreateParams = NonNullable<adminTypes.OpenApiCreateSpaceForEmployeeData['body']>;
+export type SpacesCreateResponse = OpenResponse<adminTypes.OpenApiCreateSpaceForEmployeeResponse>;
+export type WebAccessPolicyGroupsListResponse = OpenResponse<adminTypes.OpenApiListWebPolicyGroupsResponse>;
+export type WebAccessPolicyGroupsCreateParams = NonNullable<adminTypes.OpenApiCreateWebPolicyGroupData['body']>;
+export type WebAccessPolicyGroupsCreateResponse = OpenResponse<adminTypes.OpenApiCreateWebPolicyGroupResponse>;
+export type WebAccessPolicyGroupsMatchParams = NonNullable<adminTypes.OpenApiMatchWebPolicyGroupData['body']>;
+export type WebAccessPolicyGroupsMatchResponse = OpenResponse<adminTypes.OpenApiMatchWebPolicyGroupResponse>;
+export type WebAccessPolicyGroupsDeleteParams = NonNullable<adminTypes.OpenApiDeleteWebPolicyGroupData['body']>;
+export type WebAccessPolicyGroupsDeleteResponse = OpenResponse<adminTypes.OpenApiDeleteWebPolicyGroupResponse>;
+export type WebAccessPolicyGroupsRetrieveResponse = OpenResponse<adminTypes.OpenApiGetWebPolicyGroupResponse>;
+export type WebAccessPolicyGroupsUpdateParams = NonNullable<adminTypes.OpenApiUpdateWebPolicyGroupData['body']>;
+export type WebAccessPolicyGroupsUpdateResponse = OpenResponse<adminTypes.OpenApiUpdateWebPolicyGroupResponse>;
 export interface AdminResources {
   "adminMenuPermissions": {
     "list": (options?: NoIdempotencyOptions) => SDKPromise<AdminMenuPermissionsListResponse>;
@@ -390,6 +552,21 @@ export interface AdminResources {
     "create": (params: AdminRolesCreateParams, options: IdempotentWriteOptions) => SDKPromise<AdminRolesCreateResponse>;
     "update": (p0: NonNullable<adminTypes.OpenApiUpdateAdminRoleData['path']>["roleId"], params: AdminRolesUpdateParams, options?: NoIdempotencyOptions) => SDKPromise<AdminRolesUpdateResponse>;
     "delete": (p0: NonNullable<adminTypes.OpenApiDeleteAdminRoleData['path']>["roleId"], options?: NoIdempotencyOptions) => SDKPromise<AdminRolesDeleteResponse>;
+    "retrieve": (p0: NonNullable<adminTypes.OpenApiGetAdminRoleData['path']>["roleId"], options?: NoIdempotencyOptions) => SDKPromise<AdminRolesRetrieveResponse>;
+    "members": {
+      "list": (p0: NonNullable<adminTypes.OpenApiListAdminRoleMembersData['path']>["roleId"], params?: AdminRolesMembersListParams, options?: NoIdempotencyOptions) => SDKPromise<AdminRolesMembersListResponse>;
+      "iterate": (p0: NonNullable<adminTypes.OpenApiListAdminRoleMembersData['path']>["roleId"], params?: AdminRolesMembersListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<AdminRolesMembersListResponse, "items">>;
+    };
+    "permissions": {
+      "retrieve": (p0: NonNullable<adminTypes.OpenApiGetAdminRolePermissionsData['path']>["roleId"], options?: NoIdempotencyOptions) => SDKPromise<AdminRolesPermissionsRetrieveResponse>;
+    };
+    "userScope": {
+      "retrieve": (p0: NonNullable<adminTypes.OpenApiGetAdminRoleUserScopeData['path']>["roleId"], options?: NoIdempotencyOptions) => SDKPromise<AdminRolesUserScopeRetrieveResponse>;
+      "users": {
+        "list": (p0: NonNullable<adminTypes.OpenApiListAdminRoleScopeUsersData['path']>["roleId"], params?: AdminRolesUserScopeUsersListParams, options?: NoIdempotencyOptions) => SDKPromise<AdminRolesUserScopeUsersListResponse>;
+        "iterate": (p0: NonNullable<adminTypes.OpenApiListAdminRoleScopeUsersData['path']>["roleId"], params?: AdminRolesUserScopeUsersListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<AdminRolesUserScopeUsersListResponse, "items">>;
+      };
+    };
   };
   "aiLogs": {
     "list": (params?: AiLogsListParams, options?: NoIdempotencyOptions) => SDKPromise<AiLogsListResponse>;
@@ -473,7 +650,7 @@ export interface AdminResources {
     "list": (params?: ConnectorsListParams, options?: NoIdempotencyOptions) => SDKPromise<ConnectorsListResponse>;
     "iterate": (params?: ConnectorsListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<ConnectorsListResponse, "items">>;
     "create": (params: ConnectorsCreateParams, options: IdempotentWriteOptions) => SDKPromise<ConnectorsCreateResponse>;
-    "update": (p0: NonNullable<adminTypes.OpenApiUpdateConnectorData['path']>["resourceId"], params: ConnectorsUpdateParams, options?: NoIdempotencyOptions) => SDKPromise<ConnectorsUpdateResponse>;
+    "update": (p0: NonNullable<adminTypes.OpenApiUpdateConnectorData['path']>["resourceId"], params: ConnectorsUpdateParams, options?: RequestOptions) => SDKPromise<ConnectorsUpdateResponse>;
     "delete": (p0: NonNullable<adminTypes.OpenApiDeleteConnectorData['path']>["resourceId"], params: ConnectorsDeleteParams, options?: NoIdempotencyOptions) => SDKPromise<ConnectorsDeleteResponse>;
   };
   "departments": {
@@ -541,6 +718,13 @@ export interface AdminResources {
     "list": (params?: ExpertSuiteUploadReviewsListParams, options?: NoIdempotencyOptions) => SDKPromise<ExpertSuiteUploadReviewsListResponse>;
     "iterate": (params?: ExpertSuiteUploadReviewsListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<ExpertSuiteUploadReviewsListResponse, "items">>;
     "decision": (p0: NonNullable<adminTypes.OpenApiDecideExpertSuiteUploadReviewData['path']>["reviewId"], params: ExpertSuiteUploadReviewsDecisionParams, options: IdempotentWriteOptions) => SDKPromise<ExpertSuiteUploadReviewsDecisionResponse>;
+    "retrieve": (p0: NonNullable<adminTypes.OpenApiGetExpertSuiteUploadReviewData['path']>["reviewId"], options?: NoIdempotencyOptions) => SDKPromise<ExpertSuiteUploadReviewsRetrieveResponse>;
+    "content": {
+      "retrieve": (p0: NonNullable<adminTypes.OpenApiGetExpertSuiteUploadReviewContentData['path']>["reviewId"], options?: NoIdempotencyOptions) => SDKPromise<ExpertSuiteUploadReviewsContentRetrieveResponse>;
+    };
+    "download": {
+      "retrieve": (p0: NonNullable<adminTypes.OpenApiDownloadExpertSuiteUploadReviewPackageData['path']>["reviewId"], options?: NoIdempotencyOptions) => SDKPromise<ExpertSuiteUploadReviewsDownloadRetrieveResponse>;
+    };
   };
   "expertSuites": {
     "list": (params?: ExpertSuitesListParams, options?: NoIdempotencyOptions) => SDKPromise<ExpertSuitesListResponse>;
@@ -548,6 +732,7 @@ export interface AdminResources {
     "create": (params: ExpertSuitesCreateParams, options: IdempotentWriteOptions) => SDKPromise<ExpertSuitesCreateResponse>;
     "update": (p0: NonNullable<adminTypes.OpenApiUpdateExpertSuiteData['path']>["resourceId"], params: ExpertSuitesUpdateParams, options?: NoIdempotencyOptions) => SDKPromise<ExpertSuitesUpdateResponse>;
     "delete": (p0: NonNullable<adminTypes.OpenApiDeleteExpertSuiteData['path']>["resourceId"], params: ExpertSuitesDeleteParams, options?: NoIdempotencyOptions) => SDKPromise<ExpertSuitesDeleteResponse>;
+    "retrieve": (p0: NonNullable<adminTypes.OpenApiGetExpertSuiteData['path']>["resourceId"], options?: NoIdempotencyOptions) => SDKPromise<ExpertSuitesRetrieveResponse>;
   };
   "forceLogoutTasks": {
     "list": (params?: ForceLogoutTasksListParams, options?: NoIdempotencyOptions) => SDKPromise<ForceLogoutTasksListResponse>;
@@ -581,9 +766,9 @@ export interface AdminResources {
     "list": (params?: IndividualQuotaConfigsListParams, options?: NoIdempotencyOptions) => SDKPromise<IndividualQuotaConfigsListResponse>;
     "iterate": (params?: IndividualQuotaConfigsListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<IndividualQuotaConfigsListResponse, "items">>;
     "create": (params: IndividualQuotaConfigsCreateParams, options?: NoIdempotencyOptions) => SDKPromise<IndividualQuotaConfigsCreateResponse>;
-    "retrieve": (p0: NonNullable<adminTypes.OpenApiGetIndividualQuotaData['path']>["user_id"], options?: NoIdempotencyOptions) => SDKPromise<IndividualQuotaConfigsRetrieveResponse>;
+    "retrieve": { (p0: NonNullable<adminTypes.OpenApiGetIndividualQuotaData['path']>["user_id"], options?: NoIdempotencyOptions): SDKPromise<IndividualQuotaConfigsRetrieveResponse>; (p0: NonNullable<adminTypes.OpenApiGetIndividualQuotaData['path']>["user_id"], params?: IndividualQuotaConfigsRetrieveParams, options?: NoIdempotencyOptions): SDKPromise<IndividualQuotaConfigsRetrieveResponse> };
     "update": (p0: NonNullable<adminTypes.OpenApiUpdateIndividualQuotaData['path']>["user_id"], params: IndividualQuotaConfigsUpdateParams, options?: NoIdempotencyOptions) => SDKPromise<IndividualQuotaConfigsUpdateResponse>;
-    "delete": (p0: NonNullable<adminTypes.OpenApiDeleteIndividualQuotaData['path']>["user_id"], options?: NoIdempotencyOptions) => SDKPromise<IndividualQuotaConfigsDeleteResponse>;
+    "delete": { (p0: NonNullable<adminTypes.OpenApiDeleteIndividualQuotaData['path']>["user_id"], options?: NoIdempotencyOptions): SDKPromise<IndividualQuotaConfigsDeleteResponse>; (p0: NonNullable<adminTypes.OpenApiDeleteIndividualQuotaData['path']>["user_id"], params?: IndividualQuotaConfigsDeleteParams, options?: NoIdempotencyOptions): SDKPromise<IndividualQuotaConfigsDeleteResponse> };
   };
   "joinRequests": {
     "list": (params?: JoinRequestsListParams, options?: NoIdempotencyOptions) => SDKPromise<JoinRequestsListResponse>;
@@ -623,7 +808,7 @@ export interface AdminResources {
       "list": (options?: NoIdempotencyOptions) => SDKPromise<ManagedAgentsOptionsListResponse>;
     };
     "retrieve": (p0: NonNullable<adminTypes.OpenApiGetManagedAgentData['path']>["id"], params?: ManagedAgentsRetrieveParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedAgentsRetrieveResponse>;
-    "update": (p0: NonNullable<adminTypes.OpenApiUpdateManagedAgentData['path']>["id"], params: ManagedAgentsUpdateParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedAgentsUpdateResponse>;
+    "update": (p0: NonNullable<adminTypes.OpenApiUpdateManagedAgentData['path']>["id"], params: ManagedAgentsUpdateParams, options?: RequestOptions) => SDKPromise<ManagedAgentsUpdateResponse>;
     "archive": (p0: NonNullable<adminTypes.OpenApiArchiveManagedAgentData['path']>["id"], options?: NoIdempotencyOptions) => SDKPromise<ManagedAgentsArchiveResponse>;
     "versions": {
       "list": (p0: NonNullable<adminTypes.OpenApiListManagedAgentVersionsData['path']>["id"], params?: ManagedAgentsVersionsListParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedAgentsVersionsListResponse>;
@@ -636,9 +821,15 @@ export interface AdminResources {
       "decisions": {
         "create": (p0: NonNullable<adminTypes.OpenApiReviewManagedAgentReleaseData['path']>["id"], p1: NonNullable<adminTypes.OpenApiReviewManagedAgentReleaseData['path']>["request_id"], params: ManagedAgentsReleaseRequestsDecisionsCreateParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedAgentsReleaseRequestsDecisionsCreateResponse>;
       };
+      "withdrawals": {
+        "create": (p0: NonNullable<adminTypes.OpenApiWithdrawManagedAgentReleaseData['path']>["id"], p1: NonNullable<adminTypes.OpenApiWithdrawManagedAgentReleaseData['path']>["request_id"], options?: NoIdempotencyOptions) => SDKPromise<ManagedAgentsReleaseRequestsWithdrawalsCreateResponse>;
+      };
     };
     "rollbackRequests": {
       "create": (p0: NonNullable<adminTypes.OpenApiRequestManagedAgentRollbackData['path']>["id"], params: ManagedAgentsRollbackRequestsCreateParams, options: IdempotentWriteOptions) => SDKPromise<ManagedAgentsRollbackRequestsCreateResponse>;
+    };
+    "publishRequests": {
+      "create": (p0: NonNullable<adminTypes.OpenApiRequestManagedAgentPublishData['path']>["id"], params: ManagedAgentsPublishRequestsCreateParams, options: IdempotentWriteOptions) => SDKPromise<ManagedAgentsPublishRequestsCreateResponse>;
     };
   };
   "meteringPolicy": {
@@ -775,6 +966,13 @@ export interface AdminResources {
     "list": (params?: SkillUploadReviewsListParams, options?: NoIdempotencyOptions) => SDKPromise<SkillUploadReviewsListResponse>;
     "iterate": (params?: SkillUploadReviewsListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<SkillUploadReviewsListResponse, "items">>;
     "decision": (p0: NonNullable<adminTypes.OpenApiDecideSkillUploadReviewData['path']>["reviewId"], params: SkillUploadReviewsDecisionParams, options: IdempotentWriteOptions) => SDKPromise<SkillUploadReviewsDecisionResponse>;
+    "retrieve": (p0: NonNullable<adminTypes.OpenApiGetSkillUploadReviewData['path']>["reviewId"], options?: NoIdempotencyOptions) => SDKPromise<SkillUploadReviewsRetrieveResponse>;
+    "content": {
+      "retrieve": (p0: NonNullable<adminTypes.OpenApiGetSkillUploadReviewContentData['path']>["reviewId"], options?: NoIdempotencyOptions) => SDKPromise<SkillUploadReviewsContentRetrieveResponse>;
+    };
+    "download": {
+      "retrieve": (p0: NonNullable<adminTypes.OpenApiDownloadSkillUploadReviewPackageData['path']>["reviewId"], options?: NoIdempotencyOptions) => SDKPromise<SkillUploadReviewsDownloadRetrieveResponse>;
+    };
   };
   "skills": {
     "list": (params?: SkillsListParams, options?: NoIdempotencyOptions) => SDKPromise<SkillsListResponse>;
@@ -782,6 +980,7 @@ export interface AdminResources {
     "create": (params: SkillsCreateParams, options: IdempotentWriteOptions) => SDKPromise<SkillsCreateResponse>;
     "update": (p0: NonNullable<adminTypes.OpenApiUpdateSkillData['path']>["resourceId"], params: SkillsUpdateParams, options?: NoIdempotencyOptions) => SDKPromise<SkillsUpdateResponse>;
     "delete": (p0: NonNullable<adminTypes.OpenApiDeleteSkillData['path']>["resourceId"], params: SkillsDeleteParams, options?: NoIdempotencyOptions) => SDKPromise<SkillsDeleteResponse>;
+    "retrieve": (p0: NonNullable<adminTypes.OpenApiGetSkillData['path']>["resourceId"], options?: NoIdempotencyOptions) => SDKPromise<SkillsRetrieveResponse>;
   };
   "trustedDevicePolicies": {
     "list": (params?: TrustedDevicePoliciesListParams, options?: NoIdempotencyOptions) => SDKPromise<TrustedDevicePoliciesListResponse>;
@@ -855,6 +1054,210 @@ export interface AdminResources {
     "list": (params?: ManagedAgentReleaseRequestsListParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedAgentReleaseRequestsListResponse>;
     "iterate": (params?: ManagedAgentReleaseRequestsListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<ManagedAgentReleaseRequestsListResponse, "items">>;
   };
+  "connectorUploadReviews": {
+    "list": (params?: ConnectorUploadReviewsListParams, options?: NoIdempotencyOptions) => SDKPromise<ConnectorUploadReviewsListResponse>;
+    "iterate": (params?: ConnectorUploadReviewsListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<ConnectorUploadReviewsListResponse, "items">>;
+    "retrieve": (p0: NonNullable<adminTypes.OpenApiGetConnectorUploadReviewData['path']>["reviewId"], options?: NoIdempotencyOptions) => SDKPromise<ConnectorUploadReviewsRetrieveResponse>;
+    "artifacts": {
+      "download": {
+        "retrieve": (p0: NonNullable<adminTypes.OpenApiDownloadConnectorUploadReviewPackageData['path']>["reviewId"], p1: NonNullable<adminTypes.OpenApiDownloadConnectorUploadReviewPackageData['path']>["artifactId"], options?: NoIdempotencyOptions) => SDKPromise<ConnectorUploadReviewsArtifactsDownloadRetrieveResponse>;
+      };
+    };
+    "decision": (p0: NonNullable<adminTypes.OpenApiDecideConnectorUploadReviewData['path']>["reviewId"], params: ConnectorUploadReviewsDecisionParams, options: IdempotentWriteOptions) => SDKPromise<ConnectorUploadReviewsDecisionResponse>;
+  };
+  "managedEnvironments": {
+    "list": (params?: ManagedEnvironmentsListParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedEnvironmentsListResponse>;
+    "iterate": (params?: ManagedEnvironmentsListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<ManagedEnvironmentsListResponse, "data">>;
+    "create": (params: ManagedEnvironmentsCreateParams, options?: RequestOptions) => SDKPromise<ManagedEnvironmentsCreateResponse>;
+    "choices": {
+      "list": (params?: ManagedEnvironmentsChoicesListParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedEnvironmentsChoicesListResponse>;
+      "iterate": (params?: ManagedEnvironmentsChoicesListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<ManagedEnvironmentsChoicesListResponse, "data">>;
+    };
+    "retrieve": (p0: NonNullable<adminTypes.OpenApiGetManagedEnvironmentData['path']>["id"], options?: NoIdempotencyOptions) => SDKPromise<ManagedEnvironmentsRetrieveResponse>;
+    "update": (p0: NonNullable<adminTypes.OpenApiUpdateManagedEnvironmentData['path']>["id"], params: ManagedEnvironmentsUpdateParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedEnvironmentsUpdateResponse>;
+    "archive": (p0: NonNullable<adminTypes.OpenApiArchiveManagedEnvironmentData['path']>["id"], params?: ManagedEnvironmentsArchiveParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedEnvironmentsArchiveResponse>;
+    "archives": {
+      "list": (p0: NonNullable<adminTypes.OpenApiListEnvironmentArchivesData['path']>["id"], params?: ManagedEnvironmentsArchivesListParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedEnvironmentsArchivesListResponse>;
+      "upload": (p0: NonNullable<adminTypes.OpenApiUploadEnvironmentArchiveData['path']>["id"], params: ManagedEnvironmentsArchivesUploadParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedEnvironmentsArchivesUploadResponse>;
+    };
+    "publish": (p0: NonNullable<adminTypes.OpenApiPublishEnvironmentData['path']>["id"], params: ManagedEnvironmentsPublishParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedEnvironmentsPublishResponse>;
+    "verification": {
+      "retrieve": (p0: NonNullable<adminTypes.OpenApiGetEnvironmentVerificationData['path']>["id"], params?: ManagedEnvironmentsVerificationRetrieveParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedEnvironmentsVerificationRetrieveResponse>;
+    };
+    "verify": (p0: NonNullable<adminTypes.OpenApiVerifyEnvironmentData['path']>["id"], params: ManagedEnvironmentsVerifyParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedEnvironmentsVerifyResponse>;
+    "versions": {
+      "list": (p0: NonNullable<adminTypes.OpenApiListManagedEnvironmentVersionsData['path']>["id"], params?: ManagedEnvironmentsVersionsListParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedEnvironmentsVersionsListResponse>;
+      "iterate": (p0: NonNullable<adminTypes.OpenApiListManagedEnvironmentVersionsData['path']>["id"], params?: ManagedEnvironmentsVersionsListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<ManagedEnvironmentsVersionsListResponse, "data">>;
+      "retrieve": (p0: NonNullable<adminTypes.OpenApiGetManagedEnvironmentVersionData['path']>["id"], p1: NonNullable<adminTypes.OpenApiGetManagedEnvironmentVersionData['path']>["revision"], options?: NoIdempotencyOptions) => SDKPromise<ManagedEnvironmentsVersionsRetrieveResponse>;
+    };
+  };
+  "expertSuitePackages": {
+    "download": {
+      "retrieve": (p0: NonNullable<adminTypes.OpenApiDownloadExpertSuitePackageData['path']>["resourceId"], options?: NoIdempotencyOptions) => SDKPromise<ExpertSuitePackagesDownloadRetrieveResponse>;
+    };
+  };
+  "managedAgentFeaturePolicies": {
+    "list": (options?: NoIdempotencyOptions) => SDKPromise<ManagedAgentFeaturePoliciesListResponse>;
+    "save": (params: ManagedAgentFeaturePoliciesSaveParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedAgentFeaturePoliciesSaveResponse>;
+    "match": (params: ManagedAgentFeaturePoliciesMatchParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedAgentFeaturePoliciesMatchResponse>;
+    "delete": (p0: NonNullable<adminTypes.OpenApiDeleteManagedAgentFeaturePolicyData['path']>["id"], params: ManagedAgentFeaturePoliciesDeleteParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedAgentFeaturePoliciesDeleteResponse>;
+  };
+  "managedAgentTemplateReviews": {
+    "list": (params?: ManagedAgentTemplateReviewsListParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedAgentTemplateReviewsListResponse>;
+    "iterate": (params?: ManagedAgentTemplateReviewsListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<ManagedAgentTemplateReviewsListResponse, "data">>;
+    "retrieve": (p0: NonNullable<adminTypes.OpenApiGetManagedAgentTemplateReviewData['path']>["id"], options?: NoIdempotencyOptions) => SDKPromise<ManagedAgentTemplateReviewsRetrieveResponse>;
+    "decisions": {
+      "create": (p0: NonNullable<adminTypes.OpenApiReviewManagedAgentTemplateData['path']>["id"], params: ManagedAgentTemplateReviewsDecisionsCreateParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedAgentTemplateReviewsDecisionsCreateResponse>;
+    };
+  };
+  "managedAgentTemplates": {
+    "list": (params?: ManagedAgentTemplatesListParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedAgentTemplatesListResponse>;
+    "iterate": (params?: ManagedAgentTemplatesListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<ManagedAgentTemplatesListResponse, "data">>;
+    "create": (params: ManagedAgentTemplatesCreateParams, options: IdempotentWriteOptions) => SDKPromise<ManagedAgentTemplatesCreateResponse>;
+    "retrieve": (p0: NonNullable<adminTypes.OpenApiGetManagedAgentTemplateData['path']>["id"], params?: ManagedAgentTemplatesRetrieveParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedAgentTemplatesRetrieveResponse>;
+    "update": (p0: NonNullable<adminTypes.OpenApiUpdateManagedAgentTemplateData['path']>["id"], params: ManagedAgentTemplatesUpdateParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedAgentTemplatesUpdateResponse>;
+    "enablement": {
+      "update": (p0: NonNullable<adminTypes.OpenApiSetManagedAgentTemplateEnabledData['path']>["id"], params: ManagedAgentTemplatesEnablementUpdateParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedAgentTemplatesEnablementUpdateResponse>;
+    };
+    "offlineRequests": {
+      "create": (p0: NonNullable<adminTypes.OpenApiRequestManagedAgentTemplateOfflineData['path']>["id"], params: ManagedAgentTemplatesOfflineRequestsCreateParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedAgentTemplatesOfflineRequestsCreateResponse>;
+    };
+    "publishRequests": {
+      "create": (p0: NonNullable<adminTypes.OpenApiRequestManagedAgentTemplatePublishData['path']>["id"], params: ManagedAgentTemplatesPublishRequestsCreateParams, options?: NoIdempotencyOptions) => SDKPromise<ManagedAgentTemplatesPublishRequestsCreateResponse>;
+    };
+  };
+  "markets": {
+    "enterprise": {
+      "items": {
+        "rename": (p0: NonNullable<adminTypes.OpenApiRenameMarketItemData['path']>["id"], params: MarketsEnterpriseItemsRenameParams, options?: NoIdempotencyOptions) => SDKPromise<MarketsEnterpriseItemsRenameResponse>;
+      };
+    };
+  };
+  "meteringSources": {
+    "analytics": {
+      "dashboard": {
+        "latestDs": {
+          "retrieve": (p0: NonNullable<adminTypes.OpenApiMeteringGetAnalyticsDashboardLatestDsData['path']>["metering_source"], options?: NoIdempotencyOptions) => SDKPromise<MeteringSourcesAnalyticsDashboardLatestDsRetrieveResponse>;
+        };
+        "overview": {
+          "retrieve": (p0: NonNullable<adminTypes.OpenApiMeteringGetAnalyticsOrgOverviewData['path']>["metering_source"], params: MeteringSourcesAnalyticsDashboardOverviewRetrieveParams, options?: NoIdempotencyOptions) => SDKPromise<MeteringSourcesAnalyticsDashboardOverviewRetrieveResponse>;
+        };
+      };
+      "usage": {
+        "departments": {
+          "list": (p0: NonNullable<adminTypes.OpenApiMeteringListAnalyticsDepartmentUsageData['path']>["metering_source"], params: MeteringSourcesAnalyticsUsageDepartmentsListParams, options?: NoIdempotencyOptions) => SDKPromise<MeteringSourcesAnalyticsUsageDepartmentsListResponse>;
+        };
+        "latestDs": {
+          "retrieve": (p0: NonNullable<adminTypes.OpenApiMeteringGetAnalyticsUsageLatestDsData['path']>["metering_source"], options?: NoIdempotencyOptions) => SDKPromise<MeteringSourcesAnalyticsUsageLatestDsRetrieveResponse>;
+        };
+        "memberExport": {
+          "create": (p0: NonNullable<adminTypes.OpenApiMeteringExportAnalyticsMemberUsageData['path']>["metering_source"], params: MeteringSourcesAnalyticsUsageMemberExportCreateParams, options?: NoIdempotencyOptions) => SDKPromise<MeteringSourcesAnalyticsUsageMemberExportCreateResponse>;
+        };
+        "members": {
+          "list": (p0: NonNullable<adminTypes.OpenApiMeteringListAnalyticsMemberUsageData['path']>["metering_source"], params: MeteringSourcesAnalyticsUsageMembersListParams, options?: NoIdempotencyOptions) => SDKPromise<MeteringSourcesAnalyticsUsageMembersListResponse>;
+          "iterate": (p0: NonNullable<adminTypes.OpenApiMeteringListAnalyticsMemberUsageData['path']>["metering_source"], params: MeteringSourcesAnalyticsUsageMembersListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<MeteringSourcesAnalyticsUsageMembersListResponse, "items">>;
+          "dailyTrend": {
+            "retrieve": (p0: NonNullable<adminTypes.OpenApiMeteringGetAnalyticsMemberDailyTrendData['path']>["metering_source"], p1: NonNullable<adminTypes.OpenApiMeteringGetAnalyticsMemberDailyTrendData['path']>["user_id"], params: MeteringSourcesAnalyticsUsageMembersDailyTrendRetrieveParams, options?: NoIdempotencyOptions) => SDKPromise<MeteringSourcesAnalyticsUsageMembersDailyTrendRetrieveResponse>;
+          };
+        };
+      };
+    };
+    "individualQuotaConfigs": {
+      "list": (p0: NonNullable<adminTypes.OpenApiMeteringListIndividualQuotasData['path']>["metering_source"], params?: MeteringSourcesIndividualQuotaConfigsListParams, options?: NoIdempotencyOptions) => SDKPromise<MeteringSourcesIndividualQuotaConfigsListResponse>;
+      "iterate": (p0: NonNullable<adminTypes.OpenApiMeteringListIndividualQuotasData['path']>["metering_source"], params?: MeteringSourcesIndividualQuotaConfigsListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<MeteringSourcesIndividualQuotaConfigsListResponse, "items">>;
+      "create": (p0: NonNullable<adminTypes.OpenApiMeteringCreateIndividualQuotaData['path']>["metering_source"], params: MeteringSourcesIndividualQuotaConfigsCreateParams, options: IdempotentWriteOptions) => SDKPromise<MeteringSourcesIndividualQuotaConfigsCreateResponse>;
+      "delete": (p0: NonNullable<adminTypes.OpenApiMeteringDeleteIndividualQuotaData['path']>["metering_source"], p1: NonNullable<adminTypes.OpenApiMeteringDeleteIndividualQuotaData['path']>["user_id"], options: IdempotentWriteOptions) => SDKPromise<MeteringSourcesIndividualQuotaConfigsDeleteResponse>;
+      "retrieve": (p0: NonNullable<adminTypes.OpenApiMeteringGetIndividualQuotaData['path']>["metering_source"], p1: NonNullable<adminTypes.OpenApiMeteringGetIndividualQuotaData['path']>["user_id"], options?: NoIdempotencyOptions) => SDKPromise<MeteringSourcesIndividualQuotaConfigsRetrieveResponse>;
+      "update": (p0: NonNullable<adminTypes.OpenApiMeteringUpdateIndividualQuotaData['path']>["metering_source"], p1: NonNullable<adminTypes.OpenApiMeteringUpdateIndividualQuotaData['path']>["user_id"], params: MeteringSourcesIndividualQuotaConfigsUpdateParams, options: IdempotentWriteOptions) => SDKPromise<MeteringSourcesIndividualQuotaConfigsUpdateResponse>;
+    };
+    "meteringPolicy": {
+      "retrieve": (p0: NonNullable<adminTypes.OpenApiMeteringGetMeteringPolicyData['path']>["metering_source"], options?: NoIdempotencyOptions) => SDKPromise<MeteringSourcesMeteringPolicyRetrieveResponse>;
+    };
+    "quotaBalance": {
+      "retrieve": (p0: NonNullable<adminTypes.OpenApiMeteringGetQuotaBalanceData['path']>["metering_source"], options?: NoIdempotencyOptions) => SDKPromise<MeteringSourcesQuotaBalanceRetrieveResponse>;
+    };
+    "quotaPolicies": {
+      "list": (p0: NonNullable<adminTypes.OpenApiMeteringListQuotaPoliciesData['path']>["metering_source"], params?: MeteringSourcesQuotaPoliciesListParams, options?: NoIdempotencyOptions) => SDKPromise<MeteringSourcesQuotaPoliciesListResponse>;
+      "iterate": (p0: NonNullable<adminTypes.OpenApiMeteringListQuotaPoliciesData['path']>["metering_source"], params?: MeteringSourcesQuotaPoliciesListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<MeteringSourcesQuotaPoliciesListResponse, "items">>;
+      "create": (p0: NonNullable<adminTypes.OpenApiMeteringCreateQuotaPolicyData['path']>["metering_source"], params: MeteringSourcesQuotaPoliciesCreateParams, options: IdempotentWriteOptions) => SDKPromise<MeteringSourcesQuotaPoliciesCreateResponse>;
+      "delete": (p0: NonNullable<adminTypes.OpenApiMeteringDeleteQuotaPolicyData['path']>["metering_source"], p1: NonNullable<adminTypes.OpenApiMeteringDeleteQuotaPolicyData['path']>["policyId"], params: MeteringSourcesQuotaPoliciesDeleteParams, options: IdempotentWriteOptions) => SDKPromise<MeteringSourcesQuotaPoliciesDeleteResponse>;
+      "update": (p0: NonNullable<adminTypes.OpenApiMeteringUpdateQuotaPolicyData['path']>["metering_source"], p1: NonNullable<adminTypes.OpenApiMeteringUpdateQuotaPolicyData['path']>["policyId"], params: MeteringSourcesQuotaPoliciesUpdateParams, options: IdempotentWriteOptions) => SDKPromise<MeteringSourcesQuotaPoliciesUpdateResponse>;
+    };
+    "resolvedUserQuotaQueries": {
+      "create": (p0: NonNullable<adminTypes.OpenApiMeteringBatchUserQuotasData['path']>["metering_source"], params: MeteringSourcesResolvedUserQuotaQueriesCreateParams, options?: NoIdempotencyOptions) => SDKPromise<MeteringSourcesResolvedUserQuotaQueriesCreateResponse>;
+    };
+  };
+  "pages": {
+    "publicationRequests": {
+      "retrieve": (p0: NonNullable<adminTypes.OpenApiGetPublicationRequestData['path']>["page_id"], p1: NonNullable<adminTypes.OpenApiGetPublicationRequestData['path']>["approval_id"], options?: NoIdempotencyOptions) => SDKPromise<PagesPublicationRequestsRetrieveResponse>;
+      "approvals": {
+        "create": (p0: NonNullable<adminTypes.OpenApiApprovePublicationRequestData['path']>["page_id"], p1: NonNullable<adminTypes.OpenApiApprovePublicationRequestData['path']>["approval_id"], params: PagesPublicationRequestsApprovalsCreateParams, options?: NoIdempotencyOptions) => SDKPromise<PagesPublicationRequestsApprovalsCreateResponse>;
+      };
+      "files": {
+        "list": (p0: NonNullable<adminTypes.OpenApiListPublicationRequestFilesData['path']>["page_id"], p1: NonNullable<adminTypes.OpenApiListPublicationRequestFilesData['path']>["approval_id"], params?: PagesPublicationRequestsFilesListParams, options?: NoIdempotencyOptions) => SDKPromise<PagesPublicationRequestsFilesListResponse>;
+        "iterate": (p0: NonNullable<adminTypes.OpenApiListPublicationRequestFilesData['path']>["page_id"], p1: NonNullable<adminTypes.OpenApiListPublicationRequestFilesData['path']>["approval_id"], params?: PagesPublicationRequestsFilesListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<PagesPublicationRequestsFilesListResponse, "items">>;
+      };
+      "previews": {
+        "create": (p0: NonNullable<adminTypes.OpenApiCreatePublicationRequestPreviewData['path']>["page_id"], p1: NonNullable<adminTypes.OpenApiCreatePublicationRequestPreviewData['path']>["approval_id"], params: PagesPublicationRequestsPreviewsCreateParams, options?: NoIdempotencyOptions) => SDKPromise<PagesPublicationRequestsPreviewsCreateResponse>;
+      };
+      "rejections": {
+        "create": (p0: NonNullable<adminTypes.OpenApiRejectPublicationRequestData['path']>["page_id"], p1: NonNullable<adminTypes.OpenApiRejectPublicationRequestData['path']>["approval_id"], params: PagesPublicationRequestsRejectionsCreateParams, options?: NoIdempotencyOptions) => SDKPromise<PagesPublicationRequestsRejectionsCreateResponse>;
+      };
+    };
+  };
+  "publicationPolicies": {
+    "list": (params?: PublicationPoliciesListParams, options?: NoIdempotencyOptions) => SDKPromise<PublicationPoliciesListResponse>;
+    "iterate": (params?: PublicationPoliciesListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<PublicationPoliciesListResponse, "items">>;
+    "create": (params: PublicationPoliciesCreateParams, options: IdempotentWriteOptions) => SDKPromise<PublicationPoliciesCreateResponse>;
+    "delete": (p0: NonNullable<adminTypes.OpenApiDeletePublicationPolicyData['path']>["policy_id"], params: PublicationPoliciesDeleteParams, options?: NoIdempotencyOptions) => SDKPromise<PublicationPoliciesDeleteResponse>;
+    "retrieve": (p0: NonNullable<adminTypes.OpenApiGetPublicationPolicyData['path']>["policy_id"], options?: NoIdempotencyOptions) => SDKPromise<PublicationPoliciesRetrieveResponse>;
+    "update": (p0: NonNullable<adminTypes.OpenApiUpdatePublicationPolicyData['path']>["policy_id"], params: PublicationPoliciesUpdateParams, options?: NoIdempotencyOptions) => SDKPromise<PublicationPoliciesUpdateResponse>;
+  };
+  "publicationPolicyMatches": {
+    "retrieve": (params: PublicationPolicyMatchesRetrieveParams, options?: NoIdempotencyOptions) => SDKPromise<PublicationPolicyMatchesRetrieveResponse>;
+  };
+  "publicationRequests": {
+    "list": (params?: PublicationRequestsListParams, options?: NoIdempotencyOptions) => SDKPromise<PublicationRequestsListResponse>;
+    "iterate": (params?: PublicationRequestsListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<PublicationRequestsListResponse, "items">>;
+  };
+  "quota": {
+    "resetCalendar": {
+      "retrieve": (options?: NoIdempotencyOptions) => SDKPromise<QuotaResetCalendarRetrieveResponse>;
+      "update": (params: QuotaResetCalendarUpdateParams, options?: NoIdempotencyOptions) => SDKPromise<QuotaResetCalendarUpdateResponse>;
+      "preview": (params: QuotaResetCalendarPreviewParams, options?: NoIdempotencyOptions) => SDKPromise<QuotaResetCalendarPreviewResponse>;
+    };
+  };
+  "sessionTraces": {
+    "retrieve": (params: SessionTracesRetrieveParams, options?: NoIdempotencyOptions) => SDKPromise<SessionTracesRetrieveResponse>;
+  };
+  "skillPackages": {
+    "download": {
+      "retrieve": (p0: NonNullable<adminTypes.OpenApiDownloadSkillPackageData['path']>["resourceId"], options?: NoIdempotencyOptions) => SDKPromise<SkillPackagesDownloadRetrieveResponse>;
+    };
+  };
+  "spacePolicyGroups": {
+    "list": (options?: NoIdempotencyOptions) => SDKPromise<SpacePolicyGroupsListResponse>;
+    "save": (params: SpacePolicyGroupsSaveParams, options?: NoIdempotencyOptions) => SDKPromise<SpacePolicyGroupsSaveResponse>;
+    "delete": (p0: NonNullable<adminTypes.OpenApiDeleteSpacePolicyData['path']>["id"], params: SpacePolicyGroupsDeleteParams, options?: NoIdempotencyOptions) => SDKPromise<SpacePolicyGroupsDeleteResponse>;
+  };
+  "spacePolicyMatches": {
+    "retrieve": (params: SpacePolicyMatchesRetrieveParams, options?: NoIdempotencyOptions) => SDKPromise<SpacePolicyMatchesRetrieveResponse>;
+  };
+  "spaces": {
+    "list": (params?: SpacesListParams, options?: NoIdempotencyOptions) => SDKPromise<SpacesListResponse>;
+    "iterate": (params?: SpacesListParams, options?: NoIdempotencyOptions) => AsyncIterable<ItemAt<SpacesListResponse, "items">>;
+    "create": (params: SpacesCreateParams, options: IdempotentWriteOptions) => SDKPromise<SpacesCreateResponse>;
+  };
+  "webAccess": {
+    "policyGroups": {
+      "list": (options?: NoIdempotencyOptions) => SDKPromise<WebAccessPolicyGroupsListResponse>;
+      "create": (params: WebAccessPolicyGroupsCreateParams, options: IdempotentWriteOptions) => SDKPromise<WebAccessPolicyGroupsCreateResponse>;
+      "match": (params: WebAccessPolicyGroupsMatchParams, options?: NoIdempotencyOptions) => SDKPromise<WebAccessPolicyGroupsMatchResponse>;
+      "delete": (p0: NonNullable<adminTypes.OpenApiDeleteWebPolicyGroupData['path']>["group_id"], params: WebAccessPolicyGroupsDeleteParams, options?: NoIdempotencyOptions) => SDKPromise<WebAccessPolicyGroupsDeleteResponse>;
+      "retrieve": (p0: NonNullable<adminTypes.OpenApiGetWebPolicyGroupData['path']>["group_id"], options?: NoIdempotencyOptions) => SDKPromise<WebAccessPolicyGroupsRetrieveResponse>;
+      "update": (p0: NonNullable<adminTypes.OpenApiUpdateWebPolicyGroupData['path']>["group_id"], params: WebAccessPolicyGroupsUpdateParams, options?: NoIdempotencyOptions) => SDKPromise<WebAccessPolicyGroupsUpdateResponse>;
+    };
+  };
 }
 export function createAdminResources(core: Transport): AdminResources {
   return {
@@ -867,6 +1270,21 @@ export function createAdminResources(core: Transport): AdminResources {
     "create": bindOperation(core, {"operationId":"openAPICreateAdminRole","method":"POST","path":"/api/openapi/v1/admin-roles","pathParams":[],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"required","retry":true,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiCreateAdminRole),
     "update": bindOperation(core, {"operationId":"openAPIUpdateAdminRole","method":"PATCH","path":"/api/openapi/v1/admin-roles/{roleId}","pathParams":["roleId"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiUpdateAdminRole),
     "delete": bindOperation(core, {"operationId":"openAPIDeleteAdminRole","method":"DELETE","path":"/api/openapi/v1/admin-roles/{roleId}","pathParams":["roleId"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":false,"media":[],"stream":false,"redirect":false}, adminOps.openApiDeleteAdminRole),
+    "retrieve": bindOperation(core, {"operationId":"openAPIGetAdminRole","method":"GET","path":"/api/openapi/v1/admin-roles/{roleId}","pathParams":["roleId"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiGetAdminRole),
+    "members": {
+      "list": bindOperation(core, {"operationId":"openAPIListAdminRoleMembers","method":"GET","path":"/api/openapi/v1/admin-roles/{roleId}/members","pathParams":["roleId"],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false},{"name":"search","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total_items"}}, adminOps.openApiListAdminRoleMembers),
+      "iterate": bindIterator(core, {"operationId":"openAPIListAdminRoleMembers","method":"GET","path":"/api/openapi/v1/admin-roles/{roleId}/members","pathParams":["roleId"],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false},{"name":"search","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total_items"}}, adminOps.openApiListAdminRoleMembers),
+    },
+    "permissions": {
+      "retrieve": bindOperation(core, {"operationId":"openAPIGetAdminRolePermissions","method":"GET","path":"/api/openapi/v1/admin-roles/{roleId}/permissions","pathParams":["roleId"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiGetAdminRolePermissions),
+    },
+    "userScope": {
+      "retrieve": bindOperation(core, {"operationId":"openAPIGetAdminRoleUserScope","method":"GET","path":"/api/openapi/v1/admin-roles/{roleId}/user-scope","pathParams":["roleId"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiGetAdminRoleUserScope),
+      "users": {
+        "list": bindOperation(core, {"operationId":"openAPIListAdminRoleScopeUsers","method":"GET","path":"/api/openapi/v1/admin-roles/{roleId}/user-scope/users","pathParams":["roleId"],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false},{"name":"search","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total_items"}}, adminOps.openApiListAdminRoleScopeUsers),
+        "iterate": bindIterator(core, {"operationId":"openAPIListAdminRoleScopeUsers","method":"GET","path":"/api/openapi/v1/admin-roles/{roleId}/user-scope/users","pathParams":["roleId"],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false},{"name":"search","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total_items"}}, adminOps.openApiListAdminRoleScopeUsers),
+      },
+    },
   },
   "aiLogs": {
     "list": bindOperation(core, {"operationId":"openAPIListAILogs","method":"GET","path":"/api/openapi/v1/ai-logs","pathParams":[],"query":[{"name":"source","required":false,"style":"form","explode":false},{"name":"user_name","required":false,"style":"form","explode":false},{"name":"auxiliary_identifier","required":false,"style":"form","explode":false},{"name":"auxiliary_value","required":false,"style":"form","explode":false},{"name":"session_id","required":false,"style":"form","explode":false},{"name":"turn_id","required":false,"style":"form","explode":false},{"name":"conversation_title","required":false,"style":"form","explode":false},{"name":"q","required":false,"style":"form","explode":false},{"name":"result","required":false,"style":"form","explode":false},{"name":"range","required":false,"style":"form","explode":false},{"name":"from","required":false,"style":"form","explode":false},{"name":"to","required":false,"style":"form","explode":false},{"name":"department_id","required":false,"style":"form","explode":false},{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false},{"name":"timezone","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total"}}, adminOps.openApiListAiLogs),
@@ -947,10 +1365,10 @@ export function createAdminResources(core: Transport): AdminResources {
     "delete": bindOperation(core, {"operationId":"openAPIDeleteConnectorPolicy","method":"DELETE","path":"/api/openapi/v1/connector-policies/{policyId}","pathParams":["policyId"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":false,"media":[],"stream":false,"redirect":false}, adminOps.openApiDeleteConnectorPolicy),
   },
   "connectors": {
-    "list": bindOperation(core, {"operationId":"openAPIListConnectors","method":"GET","path":"/api/openapi/v1/connectors","pathParams":[],"query":[{"name":"keyword","required":false,"style":"form","explode":false},{"name":"status","required":false,"style":"form","explode":false},{"name":"origin","required":false,"style":"form","explode":false},{"name":"category_id","required":false,"style":"form","explode":false},{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total_rows"}}, adminOps.openApiListConnectors),
-    "iterate": bindIterator(core, {"operationId":"openAPIListConnectors","method":"GET","path":"/api/openapi/v1/connectors","pathParams":[],"query":[{"name":"keyword","required":false,"style":"form","explode":false},{"name":"status","required":false,"style":"form","explode":false},{"name":"origin","required":false,"style":"form","explode":false},{"name":"category_id","required":false,"style":"form","explode":false},{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total_rows"}}, adminOps.openApiListConnectors),
-    "create": bindOperation(core, {"operationId":"openAPICreateConnector","method":"POST","path":"/api/openapi/v1/connectors","pathParams":[],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"required","retry":true,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiCreateConnector),
-    "update": bindOperation(core, {"operationId":"openAPIUpdateConnector","method":"PATCH","path":"/api/openapi/v1/connectors/{resourceId}","pathParams":["resourceId"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiUpdateConnector),
+    "list": bindOperation(core, {"operationId":"openAPIListConnectors","method":"GET","path":"/api/openapi/v1/connectors","pathParams":[],"query":[{"name":"include_programs","required":false,"style":"form","explode":false},{"name":"shared_credential","required":false,"style":"form","explode":false},{"name":"include_builtin","required":false,"style":"form","explode":false},{"name":"keyword","required":false,"style":"form","explode":false},{"name":"status","required":false,"style":"form","explode":false},{"name":"origin","required":false,"style":"form","explode":false},{"name":"category_id","required":false,"style":"form","explode":false},{"name":"market_enabled","required":false,"style":"form","explode":false},{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total_rows"}}, adminOps.openApiListConnectors),
+    "iterate": bindIterator(core, {"operationId":"openAPIListConnectors","method":"GET","path":"/api/openapi/v1/connectors","pathParams":[],"query":[{"name":"include_programs","required":false,"style":"form","explode":false},{"name":"shared_credential","required":false,"style":"form","explode":false},{"name":"include_builtin","required":false,"style":"form","explode":false},{"name":"keyword","required":false,"style":"form","explode":false},{"name":"status","required":false,"style":"form","explode":false},{"name":"origin","required":false,"style":"form","explode":false},{"name":"category_id","required":false,"style":"form","explode":false},{"name":"market_enabled","required":false,"style":"form","explode":false},{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total_rows"}}, adminOps.openApiListConnectors),
+    "create": bindOperation(core, {"operationId":"openAPICreateConnector","previousInput":"body","method":"POST","path":"/api/openapi/v1/connectors","pathParams":[],"query":[{"name":"shared_credential","required":false,"style":"form","explode":false}],"headers":[],"mode":"grouped","parts":["body","query"],"required":true,"bodyRequired":true,"idempotency":"required","retry":true,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiCreateConnector),
+    "update": bindOperation(core, {"operationId":"openAPIUpdateConnector","previousInput":"body","method":"PATCH","path":"/api/openapi/v1/connectors/{resourceId}","pathParams":["resourceId"],"query":[{"name":"shared_credential","required":false,"style":"form","explode":false}],"headers":[],"mode":"grouped","parts":["body","query"],"required":true,"bodyRequired":true,"idempotency":"optional","retry":true,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiUpdateConnector),
     "delete": bindOperation(core, {"operationId":"openAPIDeleteConnector","method":"DELETE","path":"/api/openapi/v1/connectors/{resourceId}","pathParams":["resourceId"],"query":[{"name":"revision","required":true,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":true,"bodyRequired":false,"idempotency":"none","retry":false,"media":[],"stream":false,"redirect":false}, adminOps.openApiDeleteConnector),
   },
   "departments": {
@@ -1018,6 +1436,13 @@ export function createAdminResources(core: Transport): AdminResources {
     "list": bindOperation(core, {"operationId":"openAPIListExpertSuiteUploadReviews","method":"GET","path":"/api/openapi/v1/expert-suite-upload-reviews","pathParams":[],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false},{"name":"keyword","required":false,"style":"form","explode":false},{"name":"status","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total_rows"}}, adminOps.openApiListExpertSuiteUploadReviews),
     "iterate": bindIterator(core, {"operationId":"openAPIListExpertSuiteUploadReviews","method":"GET","path":"/api/openapi/v1/expert-suite-upload-reviews","pathParams":[],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false},{"name":"keyword","required":false,"style":"form","explode":false},{"name":"status","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total_rows"}}, adminOps.openApiListExpertSuiteUploadReviews),
     "decision": bindOperation(core, {"operationId":"openAPIDecideExpertSuiteUploadReview","method":"POST","path":"/api/openapi/v1/expert-suite-upload-reviews/{reviewId}/decision","pathParams":["reviewId"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"required","retry":true,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiDecideExpertSuiteUploadReview),
+    "retrieve": bindOperation(core, {"operationId":"openAPIGetExpertSuiteUploadReview","method":"GET","path":"/api/openapi/v1/expert-suite-upload-reviews/{reviewId}","pathParams":["reviewId"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiGetExpertSuiteUploadReview),
+    "content": {
+      "retrieve": bindOperation(core, {"operationId":"openAPIGetExpertSuiteUploadReviewContent","method":"GET","path":"/api/openapi/v1/expert-suite-upload-reviews/{reviewId}/content","pathParams":["reviewId"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiGetExpertSuiteUploadReviewContent),
+    },
+    "download": {
+      "retrieve": bindOperation(core, {"operationId":"openAPIDownloadExpertSuiteUploadReviewPackage","method":"GET","path":"/api/openapi/v1/expert-suite-upload-reviews/{reviewId}/download","pathParams":["reviewId"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/octet-stream"],"stream":false,"redirect":false}, adminOps.openApiDownloadExpertSuiteUploadReviewPackage),
+    },
   },
   "expertSuites": {
     "list": bindOperation(core, {"operationId":"openAPIListExpertSuites","method":"GET","path":"/api/openapi/v1/expert-suites","pathParams":[],"query":[{"name":"keyword","required":false,"style":"form","explode":false},{"name":"status","required":false,"style":"form","explode":false},{"name":"origin","required":false,"style":"form","explode":false},{"name":"category_id","required":false,"style":"form","explode":false},{"name":"market_enabled","required":false,"style":"form","explode":false},{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total_rows"}}, adminOps.openApiListExpertSuites),
@@ -1025,6 +1450,7 @@ export function createAdminResources(core: Transport): AdminResources {
     "create": bindOperation(core, {"operationId":"openAPICreateExpertSuite","method":"POST","path":"/api/openapi/v1/expert-suites","pathParams":[],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"required","retry":true,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiCreateExpertSuite),
     "update": bindOperation(core, {"operationId":"openAPIUpdateExpertSuite","method":"PATCH","path":"/api/openapi/v1/expert-suites/{resourceId}","pathParams":["resourceId"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiUpdateExpertSuite),
     "delete": bindOperation(core, {"operationId":"openAPIDeleteExpertSuite","method":"DELETE","path":"/api/openapi/v1/expert-suites/{resourceId}","pathParams":["resourceId"],"query":[{"name":"revision","required":true,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":true,"bodyRequired":false,"idempotency":"none","retry":false,"media":[],"stream":false,"redirect":false}, adminOps.openApiDeleteExpertSuite),
+    "retrieve": bindOperation(core, {"operationId":"openAPIGetExpertSuite","method":"GET","path":"/api/openapi/v1/expert-suites/{resourceId}","pathParams":["resourceId"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiGetExpertSuite),
   },
   "forceLogoutTasks": {
     "list": bindOperation(core, {"operationId":"openAPIListForceLogoutTasks","method":"GET","path":"/api/openapi/v1/force-logout-tasks","pathParams":[],"query":[{"name":"keyword","required":false,"style":"form","explode":false},{"name":"status","required":false,"style":"form","explode":false},{"name":"created_from","required":false,"style":"form","explode":false},{"name":"created_to","required":false,"style":"form","explode":false},{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total"}}, adminOps.openApiListForceLogoutTasks),
@@ -1055,12 +1481,12 @@ export function createAdminResources(core: Transport): AdminResources {
     "update": bindOperation(core, {"operationId":"openAPIUpdateIMChannel","method":"PATCH","path":"/api/openapi/v1/im-channels/{channelId}","pathParams":["channelId"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiUpdateImChannel),
   },
   "individualQuotaConfigs": {
-    "list": bindOperation(core, {"operationId":"openAPIListIndividualQuotas","method":"GET","path":"/api/openapi/v1/individual-quota-configs","pathParams":[],"query":[{"name":"keyword","required":false,"style":"form","explode":false},{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total"}}, adminOps.openApiListIndividualQuotas),
-    "iterate": bindIterator(core, {"operationId":"openAPIListIndividualQuotas","method":"GET","path":"/api/openapi/v1/individual-quota-configs","pathParams":[],"query":[{"name":"keyword","required":false,"style":"form","explode":false},{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total"}}, adminOps.openApiListIndividualQuotas),
+    "list": bindOperation(core, {"operationId":"openAPIListIndividualQuotas","method":"GET","path":"/api/openapi/v1/individual-quota-configs","pathParams":[],"query":[{"name":"keyword","required":false,"style":"form","explode":false},{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false},{"name":"quota_domain","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total"}}, adminOps.openApiListIndividualQuotas),
+    "iterate": bindIterator(core, {"operationId":"openAPIListIndividualQuotas","method":"GET","path":"/api/openapi/v1/individual-quota-configs","pathParams":[],"query":[{"name":"keyword","required":false,"style":"form","explode":false},{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false},{"name":"quota_domain","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total"}}, adminOps.openApiListIndividualQuotas),
     "create": bindOperation(core, {"operationId":"openAPICreateIndividualQuota","method":"POST","path":"/api/openapi/v1/individual-quota-configs","pathParams":[],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiCreateIndividualQuota),
-    "retrieve": bindOperation(core, {"operationId":"openAPIGetIndividualQuota","method":"GET","path":"/api/openapi/v1/individual-quota-configs/{user_id}","pathParams":["user_id"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiGetIndividualQuota),
+    "retrieve": bindOperation(core, {"operationId":"openAPIGetIndividualQuota","previousInput":"options","method":"GET","path":"/api/openapi/v1/individual-quota-configs/{user_id}","pathParams":["user_id"],"query":[{"name":"quota_domain","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiGetIndividualQuota),
     "update": bindOperation(core, {"operationId":"openAPIUpdateIndividualQuota","method":"PATCH","path":"/api/openapi/v1/individual-quota-configs/{user_id}","pathParams":["user_id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiUpdateIndividualQuota),
-    "delete": bindOperation(core, {"operationId":"openAPIDeleteIndividualQuota","method":"DELETE","path":"/api/openapi/v1/individual-quota-configs/{user_id}","pathParams":["user_id"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":false,"media":[],"stream":false,"redirect":false}, adminOps.openApiDeleteIndividualQuota),
+    "delete": bindOperation(core, {"operationId":"openAPIDeleteIndividualQuota","previousInput":"options","method":"DELETE","path":"/api/openapi/v1/individual-quota-configs/{user_id}","pathParams":["user_id"],"query":[{"name":"quota_domain","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":false,"media":[],"stream":false,"redirect":false}, adminOps.openApiDeleteIndividualQuota),
   },
   "joinRequests": {
     "list": bindOperation(core, {"operationId":"openAPIListJoinRequests","method":"GET","path":"/api/openapi/v1/join-requests","pathParams":[],"query":[{"name":"keyword","required":false,"style":"form","explode":false},{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total_items"}}, adminOps.openApiListJoinRequests),
@@ -1100,7 +1526,7 @@ export function createAdminResources(core: Transport): AdminResources {
       "list": bindOperation(core, {"operationId":"openAPIListManagedAgentOptions","method":"GET","path":"/api/openapi/v1/managed-agents/options","pathParams":[],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiListManagedAgentOptions),
     },
     "retrieve": bindOperation(core, {"operationId":"openAPIGetManagedAgent","method":"GET","path":"/api/openapi/v1/managed-agents/{id}","pathParams":["id"],"query":[{"name":"version","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiGetManagedAgent),
-    "update": bindOperation(core, {"operationId":"openAPIUpdateManagedAgent","method":"POST","path":"/api/openapi/v1/managed-agents/{id}","pathParams":["id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiUpdateManagedAgent),
+    "update": bindOperation(core, {"operationId":"openAPIUpdateManagedAgent","method":"POST","path":"/api/openapi/v1/managed-agents/{id}","pathParams":["id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"optional","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiUpdateManagedAgent),
     "archive": bindOperation(core, {"operationId":"openAPIArchiveManagedAgent","method":"POST","path":"/api/openapi/v1/managed-agents/{id}/archive","pathParams":["id"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":false,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiArchiveManagedAgent),
     "versions": {
       "list": bindOperation(core, {"operationId":"openAPIListManagedAgentVersions","method":"GET","path":"/api/openapi/v1/managed-agents/{id}/versions","pathParams":["id"],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"data","cursor":"page","next":"next_page"}}, adminOps.openApiListManagedAgentVersions),
@@ -1113,9 +1539,15 @@ export function createAdminResources(core: Transport): AdminResources {
       "decisions": {
         "create": bindOperation(core, {"operationId":"openAPIReviewManagedAgentRelease","method":"POST","path":"/api/openapi/v1/managed-agents/{id}/release-requests/{request_id}/decisions","pathParams":["id","request_id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiReviewManagedAgentRelease),
       },
+      "withdrawals": {
+        "create": bindOperation(core, {"operationId":"openAPIWithdrawManagedAgentRelease","method":"POST","path":"/api/openapi/v1/managed-agents/{id}/release-requests/{request_id}/withdrawals","pathParams":["id","request_id"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":false,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiWithdrawManagedAgentRelease),
+      },
     },
     "rollbackRequests": {
       "create": bindOperation(core, {"operationId":"openAPIRequestManagedAgentRollback","method":"POST","path":"/api/openapi/v1/managed-agents/{id}/rollback-requests","pathParams":["id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"required","retry":true,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiRequestManagedAgentRollback),
+    },
+    "publishRequests": {
+      "create": bindOperation(core, {"operationId":"openAPIRequestManagedAgentPublish","method":"POST","path":"/api/openapi/v1/managed-agents/{id}/publish-requests","pathParams":["id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"required","retry":true,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiRequestManagedAgentPublish),
     },
   },
   "meteringPolicy": {
@@ -1202,14 +1634,14 @@ export function createAdminResources(core: Transport): AdminResources {
     "retrieve": bindOperation(core, {"operationId":"openAPIGetQuotaBalance","method":"GET","path":"/api/openapi/v1/quota-balance","pathParams":[],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiGetQuotaBalance),
   },
   "quotaPolicies": {
-    "list": bindOperation(core, {"operationId":"openAPIListQuotaPolicies","method":"GET","path":"/api/openapi/v1/quota-policies","pathParams":[],"query":[{"name":"keyword","required":false,"style":"form","explode":false},{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total_items"}}, adminOps.openApiListQuotaPolicies),
-    "iterate": bindIterator(core, {"operationId":"openAPIListQuotaPolicies","method":"GET","path":"/api/openapi/v1/quota-policies","pathParams":[],"query":[{"name":"keyword","required":false,"style":"form","explode":false},{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total_items"}}, adminOps.openApiListQuotaPolicies),
+    "list": bindOperation(core, {"operationId":"openAPIListQuotaPolicies","method":"GET","path":"/api/openapi/v1/quota-policies","pathParams":[],"query":[{"name":"keyword","required":false,"style":"form","explode":false},{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false},{"name":"quota_domain","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total_items"}}, adminOps.openApiListQuotaPolicies),
+    "iterate": bindIterator(core, {"operationId":"openAPIListQuotaPolicies","method":"GET","path":"/api/openapi/v1/quota-policies","pathParams":[],"query":[{"name":"keyword","required":false,"style":"form","explode":false},{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false},{"name":"quota_domain","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total_items"}}, adminOps.openApiListQuotaPolicies),
     "create": bindOperation(core, {"operationId":"openAPICreateQuotaPolicy","method":"POST","path":"/api/openapi/v1/quota-policies","pathParams":[],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiCreateQuotaPolicy),
     "update": bindOperation(core, {"operationId":"openAPIUpdateQuotaPolicy","method":"PATCH","path":"/api/openapi/v1/quota-policies/{policyId}","pathParams":["policyId"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiUpdateQuotaPolicy),
     "delete": bindOperation(core, {"operationId":"openAPIDeleteQuotaPolicy","method":"DELETE","path":"/api/openapi/v1/quota-policies/{policyId}","pathParams":["policyId"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":false,"media":[],"stream":false,"redirect":false}, adminOps.openApiDeleteQuotaPolicy),
   },
   "resolvedUserQuotaQueries": {
-    "create": bindOperation(core, {"operationId":"openAPIBatchUserQuotas","method":"POST","path":"/api/openapi/v1/resolved-user-quota-queries","pathParams":[],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":true,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiBatchUserQuotas),
+    "create": bindOperation(core, {"operationId":"openAPIBatchUserQuotas","previousInput":"body","method":"POST","path":"/api/openapi/v1/resolved-user-quota-queries","pathParams":[],"query":[{"name":"quota_domain","required":false,"style":"form","explode":false}],"headers":[],"mode":"grouped","parts":["body","query"],"required":true,"bodyRequired":true,"idempotency":"none","retry":true,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiBatchUserQuotas),
   },
   "resourceUploads": {
     "create": bindOperation(core, {"operationId":"openAPICreateResourceUpload","method":"POST","path":"/api/openapi/v1/resource-uploads","pathParams":[],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"required","retry":true,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiCreateResourceUpload),
@@ -1249,9 +1681,16 @@ export function createAdminResources(core: Transport): AdminResources {
     "delete": bindOperation(core, {"operationId":"openAPIDeleteSkillPolicy","method":"DELETE","path":"/api/openapi/v1/skill-policies/{policyId}","pathParams":["policyId"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":false,"media":[],"stream":false,"redirect":false}, adminOps.openApiDeleteSkillPolicy),
   },
   "skillUploadReviews": {
-    "list": bindOperation(core, {"operationId":"openAPIListSkillUploadReviews","method":"GET","path":"/api/openapi/v1/skill-upload-reviews","pathParams":[],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total_rows"}}, adminOps.openApiListSkillUploadReviews),
-    "iterate": bindIterator(core, {"operationId":"openAPIListSkillUploadReviews","method":"GET","path":"/api/openapi/v1/skill-upload-reviews","pathParams":[],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total_rows"}}, adminOps.openApiListSkillUploadReviews),
+    "list": bindOperation(core, {"operationId":"openAPIListSkillUploadReviews","method":"GET","path":"/api/openapi/v1/skill-upload-reviews","pathParams":[],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false},{"name":"keyword","required":false,"style":"form","explode":false},{"name":"status","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total_rows"}}, adminOps.openApiListSkillUploadReviews),
+    "iterate": bindIterator(core, {"operationId":"openAPIListSkillUploadReviews","method":"GET","path":"/api/openapi/v1/skill-upload-reviews","pathParams":[],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false},{"name":"keyword","required":false,"style":"form","explode":false},{"name":"status","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total_rows"}}, adminOps.openApiListSkillUploadReviews),
     "decision": bindOperation(core, {"operationId":"openAPIDecideSkillUploadReview","method":"POST","path":"/api/openapi/v1/skill-upload-reviews/{reviewId}/decision","pathParams":["reviewId"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"required","retry":true,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiDecideSkillUploadReview),
+    "retrieve": bindOperation(core, {"operationId":"openAPIGetSkillUploadReview","method":"GET","path":"/api/openapi/v1/skill-upload-reviews/{reviewId}","pathParams":["reviewId"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiGetSkillUploadReview),
+    "content": {
+      "retrieve": bindOperation(core, {"operationId":"openAPIGetSkillUploadReviewContent","method":"GET","path":"/api/openapi/v1/skill-upload-reviews/{reviewId}/content","pathParams":["reviewId"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiGetSkillUploadReviewContent),
+    },
+    "download": {
+      "retrieve": bindOperation(core, {"operationId":"openAPIDownloadSkillUploadReviewPackage","method":"GET","path":"/api/openapi/v1/skill-upload-reviews/{reviewId}/download","pathParams":["reviewId"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/octet-stream"],"stream":false,"redirect":false}, adminOps.openApiDownloadSkillUploadReviewPackage),
+    },
   },
   "skills": {
     "list": bindOperation(core, {"operationId":"openAPIListSkills","method":"GET","path":"/api/openapi/v1/skills","pathParams":[],"query":[{"name":"keyword","required":false,"style":"form","explode":false},{"name":"status","required":false,"style":"form","explode":false},{"name":"origin","required":false,"style":"form","explode":false},{"name":"category_id","required":false,"style":"form","explode":false},{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total_rows"}}, adminOps.openApiListSkills),
@@ -1259,6 +1698,7 @@ export function createAdminResources(core: Transport): AdminResources {
     "create": bindOperation(core, {"operationId":"openAPICreateSkill","method":"POST","path":"/api/openapi/v1/skills","pathParams":[],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"required","retry":true,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiCreateSkill),
     "update": bindOperation(core, {"operationId":"openAPIUpdateSkill","method":"PATCH","path":"/api/openapi/v1/skills/{resourceId}","pathParams":["resourceId"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiUpdateSkill),
     "delete": bindOperation(core, {"operationId":"openAPIDeleteSkill","method":"DELETE","path":"/api/openapi/v1/skills/{resourceId}","pathParams":["resourceId"],"query":[{"name":"revision","required":true,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":true,"bodyRequired":false,"idempotency":"none","retry":false,"media":[],"stream":false,"redirect":false}, adminOps.openApiDeleteSkill),
+    "retrieve": bindOperation(core, {"operationId":"openAPIGetSkill","method":"GET","path":"/api/openapi/v1/skills/{resourceId}","pathParams":["resourceId"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiGetSkill),
   },
   "trustedDevicePolicies": {
     "list": bindOperation(core, {"operationId":"openAPIListTrustedDevicePolicies","method":"GET","path":"/api/openapi/v1/trusted-device-policies","pathParams":[],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total"}}, adminOps.openApiListTrustedDevicePolicies),
@@ -1331,6 +1771,210 @@ export function createAdminResources(core: Transport): AdminResources {
   "managedAgentReleaseRequests": {
     "list": bindOperation(core, {"operationId":"openAPIListManagedAgentReleaseRequests","method":"GET","path":"/api/openapi/v1/managed-agent-release-requests","pathParams":[],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false},{"name":"status","required":false,"style":"form","explode":false},{"name":"kind","required":false,"style":"form","explode":false},{"name":"agent_id","required":false,"style":"form","explode":false},{"name":"requested_by","required":false,"style":"form","explode":false},{"name":"search","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total"}}, adminOps.openApiListManagedAgentReleaseRequests),
     "iterate": bindIterator(core, {"operationId":"openAPIListManagedAgentReleaseRequests","method":"GET","path":"/api/openapi/v1/managed-agent-release-requests","pathParams":[],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false},{"name":"status","required":false,"style":"form","explode":false},{"name":"kind","required":false,"style":"form","explode":false},{"name":"agent_id","required":false,"style":"form","explode":false},{"name":"requested_by","required":false,"style":"form","explode":false},{"name":"search","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total"}}, adminOps.openApiListManagedAgentReleaseRequests),
+  },
+  "connectorUploadReviews": {
+    "list": bindOperation(core, {"operationId":"openAPIListConnectorUploadReviews","method":"GET","path":"/api/openapi/v1/connector-upload-reviews","pathParams":[],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false},{"name":"keyword","required":false,"style":"form","explode":false},{"name":"status","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total_rows"}}, adminOps.openApiListConnectorUploadReviews),
+    "iterate": bindIterator(core, {"operationId":"openAPIListConnectorUploadReviews","method":"GET","path":"/api/openapi/v1/connector-upload-reviews","pathParams":[],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false},{"name":"keyword","required":false,"style":"form","explode":false},{"name":"status","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total_rows"}}, adminOps.openApiListConnectorUploadReviews),
+    "retrieve": bindOperation(core, {"operationId":"openAPIGetConnectorUploadReview","method":"GET","path":"/api/openapi/v1/connector-upload-reviews/{reviewId}","pathParams":["reviewId"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiGetConnectorUploadReview),
+    "artifacts": {
+      "download": {
+        "retrieve": bindOperation(core, {"operationId":"openAPIDownloadConnectorUploadReviewPackage","method":"GET","path":"/api/openapi/v1/connector-upload-reviews/{reviewId}/artifacts/{artifactId}/download","pathParams":["reviewId","artifactId"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/octet-stream"],"stream":false,"redirect":false}, adminOps.openApiDownloadConnectorUploadReviewPackage),
+      },
+    },
+    "decision": bindOperation(core, {"operationId":"openAPIDecideConnectorUploadReview","method":"POST","path":"/api/openapi/v1/connector-upload-reviews/{reviewId}/decision","pathParams":["reviewId"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"required","retry":true,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiDecideConnectorUploadReview),
+  },
+  "managedEnvironments": {
+    "list": bindOperation(core, {"operationId":"openAPIListManagedEnvironments","method":"GET","path":"/api/openapi/v1/environments","pathParams":[],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false},{"name":"include_archived","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"data","cursor":"page","next":"next_page"}}, adminOps.openApiListManagedEnvironments),
+    "iterate": bindIterator(core, {"operationId":"openAPIListManagedEnvironments","method":"GET","path":"/api/openapi/v1/environments","pathParams":[],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false},{"name":"include_archived","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"data","cursor":"page","next":"next_page"}}, adminOps.openApiListManagedEnvironments),
+    "create": bindOperation(core, {"operationId":"openAPICreateManagedEnvironment","method":"POST","path":"/api/openapi/v1/environments","pathParams":[],"query":[{"name":"mode","required":false,"style":"form","explode":false}],"headers":[],"mode":"grouped","parts":["body","query"],"required":true,"bodyRequired":true,"idempotency":"optional","retry":true,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiCreateManagedEnvironment),
+    "choices": {
+      "list": bindOperation(core, {"operationId":"openAPIListManagedEnvironmentChoices","method":"GET","path":"/api/openapi/v1/environments/choices","pathParams":[],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"data","cursor":"page","next":"next_page"}}, adminOps.openApiListManagedEnvironmentChoices),
+      "iterate": bindIterator(core, {"operationId":"openAPIListManagedEnvironmentChoices","method":"GET","path":"/api/openapi/v1/environments/choices","pathParams":[],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"data","cursor":"page","next":"next_page"}}, adminOps.openApiListManagedEnvironmentChoices),
+    },
+    "retrieve": bindOperation(core, {"operationId":"openAPIGetManagedEnvironment","method":"GET","path":"/api/openapi/v1/environments/{id}","pathParams":["id"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiGetManagedEnvironment),
+    "update": bindOperation(core, {"operationId":"openAPIUpdateManagedEnvironment","method":"POST","path":"/api/openapi/v1/environments/{id}","pathParams":["id"],"query":[{"name":"mode","required":false,"style":"form","explode":false},{"name":"generation","required":false,"style":"form","explode":false}],"headers":[{"name":"If-Match","required":false}],"mode":"grouped","parts":["body","query","headers"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiUpdateManagedEnvironment),
+    "archive": bindOperation(core, {"operationId":"openAPIArchiveManagedEnvironment","method":"POST","path":"/api/openapi/v1/environments/{id}/archive","pathParams":["id"],"query":[],"headers":[{"name":"If-Match","required":false}],"mode":"headers","parts":["headers"],"required":false,"bodyRequired":false,"idempotency":"none","retry":false,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiArchiveManagedEnvironment),
+    "archives": {
+      "list": bindOperation(core, {"operationId":"openAPIListEnvironmentArchives","method":"GET","path":"/api/openapi/v1/environments/{id}/archives","pathParams":["id"],"query":[{"name":"view","required":false,"style":"form","explode":false},{"name":"revision","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiListEnvironmentArchives),
+      "upload": bindOperation(core, {"operationId":"openAPIUploadEnvironmentArchive","method":"POST","path":"/api/openapi/v1/environments/{id}/archives","pathParams":["id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"multipart/form-data","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiUploadEnvironmentArchive),
+    },
+    "publish": bindOperation(core, {"operationId":"openAPIPublishEnvironment","method":"POST","path":"/api/openapi/v1/environments/{id}/publish","pathParams":["id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiPublishEnvironment),
+    "verification": {
+      "retrieve": bindOperation(core, {"operationId":"openAPIGetEnvironmentVerification","method":"GET","path":"/api/openapi/v1/environments/{id}/verification","pathParams":["id"],"query":[{"name":"generation","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiGetEnvironmentVerification),
+    },
+    "verify": bindOperation(core, {"operationId":"openAPIVerifyEnvironment","method":"POST","path":"/api/openapi/v1/environments/{id}/verify","pathParams":["id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiVerifyEnvironment),
+    "versions": {
+      "list": bindOperation(core, {"operationId":"openAPIListManagedEnvironmentVersions","method":"GET","path":"/api/openapi/v1/environments/{id}/versions","pathParams":["id"],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"data","cursor":"page","next":"next_page"}}, adminOps.openApiListManagedEnvironmentVersions),
+      "iterate": bindIterator(core, {"operationId":"openAPIListManagedEnvironmentVersions","method":"GET","path":"/api/openapi/v1/environments/{id}/versions","pathParams":["id"],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"data","cursor":"page","next":"next_page"}}, adminOps.openApiListManagedEnvironmentVersions),
+      "retrieve": bindOperation(core, {"operationId":"openAPIGetManagedEnvironmentVersion","method":"GET","path":"/api/openapi/v1/environments/{id}/versions/{revision}","pathParams":["id","revision"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiGetManagedEnvironmentVersion),
+    },
+  },
+  "expertSuitePackages": {
+    "download": {
+      "retrieve": bindOperation(core, {"operationId":"openAPIDownloadExpertSuitePackage","method":"GET","path":"/api/openapi/v1/expert-suite-packages/{resourceId}/download","pathParams":["resourceId"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiDownloadExpertSuitePackage),
+    },
+  },
+  "managedAgentFeaturePolicies": {
+    "list": bindOperation(core, {"operationId":"openAPIListManagedAgentFeaturePolicies","method":"GET","path":"/api/openapi/v1/managed-agent-feature-policies","pathParams":[],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiListManagedAgentFeaturePolicies),
+    "save": bindOperation(core, {"operationId":"openAPISaveManagedAgentFeaturePolicy","method":"PUT","path":"/api/openapi/v1/managed-agent-feature-policies","pathParams":[],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiSaveManagedAgentFeaturePolicy),
+    "match": bindOperation(core, {"operationId":"openAPIMatchManagedAgentFeaturePolicy","method":"GET","path":"/api/openapi/v1/managed-agent-feature-policies/match","pathParams":[],"query":[{"name":"user_id","required":true,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":true,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiMatchManagedAgentFeaturePolicy),
+    "delete": bindOperation(core, {"operationId":"openAPIDeleteManagedAgentFeaturePolicy","method":"DELETE","path":"/api/openapi/v1/managed-agent-feature-policies/{id}","pathParams":["id"],"query":[{"name":"revision","required":true,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":true,"bodyRequired":false,"idempotency":"none","retry":false,"media":[],"stream":false,"redirect":false}, adminOps.openApiDeleteManagedAgentFeaturePolicy),
+  },
+  "managedAgentTemplateReviews": {
+    "list": bindOperation(core, {"operationId":"openAPIListManagedAgentTemplateReviews","method":"GET","path":"/api/openapi/v1/managed-agent-template-reviews","pathParams":[],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false},{"name":"status","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"data","cursor":"page","next":"next_page"}}, adminOps.openApiListManagedAgentTemplateReviews),
+    "iterate": bindIterator(core, {"operationId":"openAPIListManagedAgentTemplateReviews","method":"GET","path":"/api/openapi/v1/managed-agent-template-reviews","pathParams":[],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false},{"name":"status","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"data","cursor":"page","next":"next_page"}}, adminOps.openApiListManagedAgentTemplateReviews),
+    "retrieve": bindOperation(core, {"operationId":"openAPIGetManagedAgentTemplateReview","method":"GET","path":"/api/openapi/v1/managed-agent-template-reviews/{id}","pathParams":["id"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiGetManagedAgentTemplateReview),
+    "decisions": {
+      "create": bindOperation(core, {"operationId":"openAPIReviewManagedAgentTemplate","method":"POST","path":"/api/openapi/v1/managed-agent-template-reviews/{id}/decisions","pathParams":["id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiReviewManagedAgentTemplate),
+    },
+  },
+  "managedAgentTemplates": {
+    "list": bindOperation(core, {"operationId":"openAPIListManagedAgentTemplates","method":"GET","path":"/api/openapi/v1/managed-agent-templates","pathParams":[],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false},{"name":"origin","required":false,"style":"form","explode":false},{"name":"industry","required":false,"style":"form","explode":false},{"name":"search","required":false,"style":"form","explode":false},{"name":"selectable","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"data","cursor":"page","next":"next_page"}}, adminOps.openApiListManagedAgentTemplates),
+    "iterate": bindIterator(core, {"operationId":"openAPIListManagedAgentTemplates","method":"GET","path":"/api/openapi/v1/managed-agent-templates","pathParams":[],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false},{"name":"origin","required":false,"style":"form","explode":false},{"name":"industry","required":false,"style":"form","explode":false},{"name":"search","required":false,"style":"form","explode":false},{"name":"selectable","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"data","cursor":"page","next":"next_page"}}, adminOps.openApiListManagedAgentTemplates),
+    "create": bindOperation(core, {"operationId":"openAPICreateManagedAgentTemplate","method":"POST","path":"/api/openapi/v1/managed-agent-templates","pathParams":[],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"required","retry":true,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiCreateManagedAgentTemplate),
+    "retrieve": bindOperation(core, {"operationId":"openAPIGetManagedAgentTemplate","method":"GET","path":"/api/openapi/v1/managed-agent-templates/{id}","pathParams":["id"],"query":[{"name":"published","required":false,"style":"form","explode":false},{"name":"selectable","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiGetManagedAgentTemplate),
+    "update": bindOperation(core, {"operationId":"openAPIUpdateManagedAgentTemplate","method":"PUT","path":"/api/openapi/v1/managed-agent-templates/{id}","pathParams":["id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiUpdateManagedAgentTemplate),
+    "enablement": {
+      "update": bindOperation(core, {"operationId":"openAPISetManagedAgentTemplateEnabled","method":"PUT","path":"/api/openapi/v1/managed-agent-templates/{id}/enablement","pathParams":["id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiSetManagedAgentTemplateEnabled),
+    },
+    "offlineRequests": {
+      "create": bindOperation(core, {"operationId":"openAPIRequestManagedAgentTemplateOffline","method":"POST","path":"/api/openapi/v1/managed-agent-templates/{id}/offline-requests","pathParams":["id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiRequestManagedAgentTemplateOffline),
+    },
+    "publishRequests": {
+      "create": bindOperation(core, {"operationId":"openAPIRequestManagedAgentTemplatePublish","method":"POST","path":"/api/openapi/v1/managed-agent-templates/{id}/publish-requests","pathParams":["id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiRequestManagedAgentTemplatePublish),
+    },
+  },
+  "markets": {
+    "enterprise": {
+      "items": {
+        "rename": bindOperation(core, {"operationId":"openAPIRenameMarketItem","method":"PATCH","path":"/api/openapi/v1/markets/enterprise/items/{id}","pathParams":["id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiRenameMarketItem),
+      },
+    },
+  },
+  "meteringSources": {
+    "analytics": {
+      "dashboard": {
+        "latestDs": {
+          "retrieve": bindOperation(core, {"operationId":"openAPIMeteringGetAnalyticsDashboardLatestDS","method":"GET","path":"/api/openapi/v1/metering-sources/{metering_source}/analytics/dashboard/latest-ds","pathParams":["metering_source"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiMeteringGetAnalyticsDashboardLatestDs),
+        },
+        "overview": {
+          "retrieve": bindOperation(core, {"operationId":"openAPIMeteringGetAnalyticsOrgOverview","method":"GET","path":"/api/openapi/v1/metering-sources/{metering_source}/analytics/dashboard/overview","pathParams":["metering_source"],"query":[{"name":"ds","required":true,"style":"form","explode":false},{"name":"period","required":true,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":true,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiMeteringGetAnalyticsOrgOverview),
+        },
+      },
+      "usage": {
+        "departments": {
+          "list": bindOperation(core, {"operationId":"openAPIMeteringListAnalyticsDepartmentUsage","method":"GET","path":"/api/openapi/v1/metering-sources/{metering_source}/analytics/usage/departments","pathParams":["metering_source"],"query":[{"name":"ds","required":true,"style":"form","explode":false},{"name":"period","required":true,"style":"form","explode":false},{"name":"department_id","required":true,"style":"form","explode":true}],"headers":[],"mode":"query","parts":["query"],"required":true,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiMeteringListAnalyticsDepartmentUsage),
+        },
+        "latestDs": {
+          "retrieve": bindOperation(core, {"operationId":"openAPIMeteringGetAnalyticsUsageLatestDS","method":"GET","path":"/api/openapi/v1/metering-sources/{metering_source}/analytics/usage/latest-ds","pathParams":["metering_source"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiMeteringGetAnalyticsUsageLatestDs),
+        },
+        "memberExport": {
+          "create": bindOperation(core, {"operationId":"openAPIMeteringExportAnalyticsMemberUsage","method":"POST","path":"/api/openapi/v1/metering-sources/{metering_source}/analytics/usage/member-export","pathParams":["metering_source"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["text/csv"],"stream":false,"redirect":false}, adminOps.openApiMeteringExportAnalyticsMemberUsage),
+        },
+        "members": {
+          "list": bindOperation(core, {"operationId":"openAPIMeteringListAnalyticsMemberUsage","method":"GET","path":"/api/openapi/v1/metering-sources/{metering_source}/analytics/usage/members","pathParams":["metering_source"],"query":[{"name":"ds","required":true,"style":"form","explode":false},{"name":"period","required":true,"style":"form","explode":false},{"name":"keyword","required":false,"style":"form","explode":false},{"name":"department_id","required":false,"style":"form","explode":false},{"name":"sort","required":false,"style":"form","explode":false},{"name":"order","required":false,"style":"form","explode":false},{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false},{"name":"version","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":true,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total"}}, adminOps.openApiMeteringListAnalyticsMemberUsage),
+          "iterate": bindIterator(core, {"operationId":"openAPIMeteringListAnalyticsMemberUsage","method":"GET","path":"/api/openapi/v1/metering-sources/{metering_source}/analytics/usage/members","pathParams":["metering_source"],"query":[{"name":"ds","required":true,"style":"form","explode":false},{"name":"period","required":true,"style":"form","explode":false},{"name":"keyword","required":false,"style":"form","explode":false},{"name":"department_id","required":false,"style":"form","explode":false},{"name":"sort","required":false,"style":"form","explode":false},{"name":"order","required":false,"style":"form","explode":false},{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false},{"name":"version","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":true,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total"}}, adminOps.openApiMeteringListAnalyticsMemberUsage),
+          "dailyTrend": {
+            "retrieve": bindOperation(core, {"operationId":"openAPIMeteringGetAnalyticsMemberDailyTrend","method":"GET","path":"/api/openapi/v1/metering-sources/{metering_source}/analytics/usage/members/{user_id}/daily-trend","pathParams":["metering_source","user_id"],"query":[{"name":"ds","required":true,"style":"form","explode":false},{"name":"days","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":true,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiMeteringGetAnalyticsMemberDailyTrend),
+          },
+        },
+      },
+    },
+    "individualQuotaConfigs": {
+      "list": bindOperation(core, {"operationId":"openAPIMeteringListIndividualQuotas","method":"GET","path":"/api/openapi/v1/metering-sources/{metering_source}/individual-quota-configs","pathParams":["metering_source"],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total"}}, adminOps.openApiMeteringListIndividualQuotas),
+      "iterate": bindIterator(core, {"operationId":"openAPIMeteringListIndividualQuotas","method":"GET","path":"/api/openapi/v1/metering-sources/{metering_source}/individual-quota-configs","pathParams":["metering_source"],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total"}}, adminOps.openApiMeteringListIndividualQuotas),
+      "create": bindOperation(core, {"operationId":"openAPIMeteringCreateIndividualQuota","method":"POST","path":"/api/openapi/v1/metering-sources/{metering_source}/individual-quota-configs","pathParams":["metering_source"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"required","retry":true,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiMeteringCreateIndividualQuota),
+      "delete": bindOperation(core, {"operationId":"openAPIMeteringDeleteIndividualQuota","method":"DELETE","path":"/api/openapi/v1/metering-sources/{metering_source}/individual-quota-configs/{user_id}","pathParams":["metering_source","user_id"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"required","retry":true,"media":[],"stream":false,"redirect":false}, adminOps.openApiMeteringDeleteIndividualQuota),
+      "retrieve": bindOperation(core, {"operationId":"openAPIMeteringGetIndividualQuota","method":"GET","path":"/api/openapi/v1/metering-sources/{metering_source}/individual-quota-configs/{user_id}","pathParams":["metering_source","user_id"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiMeteringGetIndividualQuota),
+      "update": bindOperation(core, {"operationId":"openAPIMeteringUpdateIndividualQuota","method":"PATCH","path":"/api/openapi/v1/metering-sources/{metering_source}/individual-quota-configs/{user_id}","pathParams":["metering_source","user_id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"required","retry":true,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiMeteringUpdateIndividualQuota),
+    },
+    "meteringPolicy": {
+      "retrieve": bindOperation(core, {"operationId":"openAPIMeteringGetMeteringPolicy","method":"GET","path":"/api/openapi/v1/metering-sources/{metering_source}/metering-policy","pathParams":["metering_source"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiMeteringGetMeteringPolicy),
+    },
+    "quotaBalance": {
+      "retrieve": bindOperation(core, {"operationId":"openAPIMeteringGetQuotaBalance","method":"GET","path":"/api/openapi/v1/metering-sources/{metering_source}/quota-balance","pathParams":["metering_source"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiMeteringGetQuotaBalance),
+    },
+    "quotaPolicies": {
+      "list": bindOperation(core, {"operationId":"openAPIMeteringListQuotaPolicies","method":"GET","path":"/api/openapi/v1/metering-sources/{metering_source}/quota-policies","pathParams":["metering_source"],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false},{"name":"keyword","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total"}}, adminOps.openApiMeteringListQuotaPolicies),
+      "iterate": bindIterator(core, {"operationId":"openAPIMeteringListQuotaPolicies","method":"GET","path":"/api/openapi/v1/metering-sources/{metering_source}/quota-policies","pathParams":["metering_source"],"query":[{"name":"page","required":false,"style":"form","explode":false},{"name":"page_size","required":false,"style":"form","explode":false},{"name":"keyword","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"page","items":"items","page":"page","size":"page_size","total":"total"}}, adminOps.openApiMeteringListQuotaPolicies),
+      "create": bindOperation(core, {"operationId":"openAPIMeteringCreateQuotaPolicy","method":"POST","path":"/api/openapi/v1/metering-sources/{metering_source}/quota-policies","pathParams":["metering_source"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"required","retry":true,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiMeteringCreateQuotaPolicy),
+      "delete": bindOperation(core, {"operationId":"openAPIMeteringDeleteQuotaPolicy","method":"DELETE","path":"/api/openapi/v1/metering-sources/{metering_source}/quota-policies/{policyId}","pathParams":["metering_source","policyId"],"query":[{"name":"revision","required":true,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":true,"bodyRequired":false,"idempotency":"required","retry":true,"media":[],"stream":false,"redirect":false}, adminOps.openApiMeteringDeleteQuotaPolicy),
+      "update": bindOperation(core, {"operationId":"openAPIMeteringUpdateQuotaPolicy","method":"PATCH","path":"/api/openapi/v1/metering-sources/{metering_source}/quota-policies/{policyId}","pathParams":["metering_source","policyId"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"required","retry":true,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiMeteringUpdateQuotaPolicy),
+    },
+    "resolvedUserQuotaQueries": {
+      "create": bindOperation(core, {"operationId":"openAPIMeteringBatchUserQuotas","method":"POST","path":"/api/openapi/v1/metering-sources/{metering_source}/resolved-user-quota-queries","pathParams":["metering_source"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiMeteringBatchUserQuotas),
+    },
+  },
+  "pages": {
+    "publicationRequests": {
+      "retrieve": bindOperation(core, {"operationId":"openAPIGetPublicationRequest","method":"GET","path":"/api/openapi/v1/pages/{page_id}/publication-requests/{approval_id}","pathParams":["page_id","approval_id"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiGetPublicationRequest),
+      "approvals": {
+        "create": bindOperation(core, {"operationId":"openAPIApprovePublicationRequest","method":"POST","path":"/api/openapi/v1/pages/{page_id}/publication-requests/{approval_id}/approvals","pathParams":["page_id","approval_id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiApprovePublicationRequest),
+      },
+      "files": {
+        "list": bindOperation(core, {"operationId":"openAPIListPublicationRequestFiles","method":"GET","path":"/api/openapi/v1/pages/{page_id}/publication-requests/{approval_id}/files","pathParams":["page_id","approval_id"],"query":[{"name":"directory","required":false,"style":"form","explode":false},{"name":"offset","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"offset","items":"items","offset":"offset","size":"limit"}}, adminOps.openApiListPublicationRequestFiles),
+        "iterate": bindIterator(core, {"operationId":"openAPIListPublicationRequestFiles","method":"GET","path":"/api/openapi/v1/pages/{page_id}/publication-requests/{approval_id}/files","pathParams":["page_id","approval_id"],"query":[{"name":"directory","required":false,"style":"form","explode":false},{"name":"offset","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"offset","items":"items","offset":"offset","size":"limit"}}, adminOps.openApiListPublicationRequestFiles),
+      },
+      "previews": {
+        "create": bindOperation(core, {"operationId":"openAPICreatePublicationRequestPreview","method":"POST","path":"/api/openapi/v1/pages/{page_id}/publication-requests/{approval_id}/previews","pathParams":["page_id","approval_id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiCreatePublicationRequestPreview),
+      },
+      "rejections": {
+        "create": bindOperation(core, {"operationId":"openAPIRejectPublicationRequest","method":"POST","path":"/api/openapi/v1/pages/{page_id}/publication-requests/{approval_id}/rejections","pathParams":["page_id","approval_id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiRejectPublicationRequest),
+      },
+    },
+  },
+  "publicationPolicies": {
+    "list": bindOperation(core, {"operationId":"openAPIListPublicationPolicies","method":"GET","path":"/api/openapi/v1/publication-policies","pathParams":[],"query":[{"name":"state","required":false,"style":"form","explode":false},{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"items","cursor":"cursor","next":"next_cursor"}}, adminOps.openApiListPublicationPolicies),
+    "iterate": bindIterator(core, {"operationId":"openAPIListPublicationPolicies","method":"GET","path":"/api/openapi/v1/publication-policies","pathParams":[],"query":[{"name":"state","required":false,"style":"form","explode":false},{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"items","cursor":"cursor","next":"next_cursor"}}, adminOps.openApiListPublicationPolicies),
+    "create": bindOperation(core, {"operationId":"openAPICreatePublicationPolicy","method":"POST","path":"/api/openapi/v1/publication-policies","pathParams":[],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"required","retry":true,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiCreatePublicationPolicy),
+    "delete": bindOperation(core, {"operationId":"openAPIDeletePublicationPolicy","method":"DELETE","path":"/api/openapi/v1/publication-policies/{policy_id}","pathParams":["policy_id"],"query":[{"name":"expected_revision","required":true,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":true,"bodyRequired":false,"idempotency":"none","retry":false,"media":[],"stream":false,"redirect":false}, adminOps.openApiDeletePublicationPolicy),
+    "retrieve": bindOperation(core, {"operationId":"openAPIGetPublicationPolicy","method":"GET","path":"/api/openapi/v1/publication-policies/{policy_id}","pathParams":["policy_id"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiGetPublicationPolicy),
+    "update": bindOperation(core, {"operationId":"openAPIUpdatePublicationPolicy","method":"PUT","path":"/api/openapi/v1/publication-policies/{policy_id}","pathParams":["policy_id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiUpdatePublicationPolicy),
+  },
+  "publicationPolicyMatches": {
+    "retrieve": bindOperation(core, {"operationId":"openAPIGetPublicationPolicyMatch","method":"GET","path":"/api/openapi/v1/publication-policy-matches","pathParams":[],"query":[{"name":"user_id","required":true,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":true,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiGetPublicationPolicyMatch),
+  },
+  "publicationRequests": {
+    "list": bindOperation(core, {"operationId":"openAPIListPublicationRequests","method":"GET","path":"/api/openapi/v1/publication-requests","pathParams":[],"query":[{"name":"state","required":false,"style":"form","explode":false},{"name":"page_id","required":false,"style":"form","explode":false},{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"items","cursor":"cursor","next":"next_cursor"}}, adminOps.openApiListPublicationRequests),
+    "iterate": bindIterator(core, {"operationId":"openAPIListPublicationRequests","method":"GET","path":"/api/openapi/v1/publication-requests","pathParams":[],"query":[{"name":"state","required":false,"style":"form","explode":false},{"name":"page_id","required":false,"style":"form","explode":false},{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"cursor","items":"items","cursor":"cursor","next":"next_cursor"}}, adminOps.openApiListPublicationRequests),
+  },
+  "quota": {
+    "resetCalendar": {
+      "retrieve": bindOperation(core, {"operationId":"openAPIGetQuotaCalendar","method":"GET","path":"/api/openapi/v1/quota/reset-calendar","pathParams":[],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiGetQuotaCalendar),
+      "update": bindOperation(core, {"operationId":"openAPIUpdateQuotaCalendar","method":"PUT","path":"/api/openapi/v1/quota/reset-calendar","pathParams":[],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiUpdateQuotaCalendar),
+      "preview": bindOperation(core, {"operationId":"openAPIPreviewQuotaCalendar","method":"POST","path":"/api/openapi/v1/quota/reset-calendar/preview","pathParams":[],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiPreviewQuotaCalendar),
+    },
+  },
+  "sessionTraces": {
+    "retrieve": bindOperation(core, {"operationId":"openAPIGetSessionTrace","method":"GET","path":"/api/openapi/v1/session-traces","pathParams":[],"query":[{"name":"user_id","required":true,"style":"form","explode":false},{"name":"session_id","required":true,"style":"form","explode":false},{"name":"turn_id","required":true,"style":"form","explode":false},{"name":"cursor","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":true,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiGetSessionTrace),
+  },
+  "skillPackages": {
+    "download": {
+      "retrieve": bindOperation(core, {"operationId":"openAPIDownloadSkillPackage","method":"GET","path":"/api/openapi/v1/skill-packages/{resourceId}/download","pathParams":["resourceId"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiDownloadSkillPackage),
+    },
+  },
+  "spacePolicyGroups": {
+    "list": bindOperation(core, {"operationId":"openAPIListSpacePolicies","method":"GET","path":"/api/openapi/v1/space-policy-groups","pathParams":[],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiListSpacePolicies),
+    "save": bindOperation(core, {"operationId":"openAPISaveSpacePolicy","method":"PUT","path":"/api/openapi/v1/space-policy-groups","pathParams":[],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiSaveSpacePolicy),
+    "delete": bindOperation(core, {"operationId":"openAPIDeleteSpacePolicy","method":"DELETE","path":"/api/openapi/v1/space-policy-groups/{id}","pathParams":["id"],"query":[{"name":"revision","required":true,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":true,"bodyRequired":false,"idempotency":"none","retry":false,"media":[],"stream":false,"redirect":false}, adminOps.openApiDeleteSpacePolicy),
+  },
+  "spacePolicyMatches": {
+    "retrieve": bindOperation(core, {"operationId":"openAPIGetSpacePolicyMatch","method":"GET","path":"/api/openapi/v1/space-policy-matches","pathParams":[],"query":[{"name":"employee_id","required":true,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":true,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiGetSpacePolicyMatch),
+  },
+  "spaces": {
+    "list": bindOperation(core, {"operationId":"openAPIListOrganizationSpaces","method":"GET","path":"/api/openapi/v1/spaces","pathParams":[],"query":[{"name":"offset","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"offset","items":"items","offset":"offset","size":"limit","total":"total"}}, adminOps.openApiListOrganizationSpaces),
+    "iterate": bindIterator(core, {"operationId":"openAPIListOrganizationSpaces","method":"GET","path":"/api/openapi/v1/spaces","pathParams":[],"query":[{"name":"offset","required":false,"style":"form","explode":false},{"name":"limit","required":false,"style":"form","explode":false}],"headers":[],"mode":"query","parts":["query"],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false,"pagination":{"kind":"offset","items":"items","offset":"offset","size":"limit","total":"total"}}, adminOps.openApiListOrganizationSpaces),
+    "create": bindOperation(core, {"operationId":"openAPICreateSpaceForEmployee","method":"POST","path":"/api/openapi/v1/spaces","pathParams":[],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"required","retry":true,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiCreateSpaceForEmployee),
+  },
+  "webAccess": {
+    "policyGroups": {
+      "list": bindOperation(core, {"operationId":"openAPIListWebPolicyGroups","method":"GET","path":"/api/openapi/v1/web-access/policy-groups","pathParams":[],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiListWebPolicyGroups),
+      "create": bindOperation(core, {"operationId":"openAPICreateWebPolicyGroup","method":"POST","path":"/api/openapi/v1/web-access/policy-groups","pathParams":[],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"required","retry":true,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiCreateWebPolicyGroup),
+      "match": bindOperation(core, {"operationId":"openAPIMatchWebPolicyGroup","method":"POST","path":"/api/openapi/v1/web-access/policy-groups/match","pathParams":[],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiMatchWebPolicyGroup),
+      "delete": bindOperation(core, {"operationId":"openAPIDeleteWebPolicyGroup","method":"DELETE","path":"/api/openapi/v1/web-access/policy-groups/{group_id}","pathParams":["group_id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiDeleteWebPolicyGroup),
+      "retrieve": bindOperation(core, {"operationId":"openAPIGetWebPolicyGroup","method":"GET","path":"/api/openapi/v1/web-access/policy-groups/{group_id}","pathParams":["group_id"],"query":[],"headers":[],"mode":"none","parts":[],"required":false,"bodyRequired":false,"idempotency":"none","retry":true,"media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiGetWebPolicyGroup),
+      "update": bindOperation(core, {"operationId":"openAPIUpdateWebPolicyGroup","method":"PATCH","path":"/api/openapi/v1/web-access/policy-groups/{group_id}","pathParams":["group_id"],"query":[],"headers":[],"mode":"body","parts":["body"],"required":true,"bodyRequired":true,"idempotency":"none","retry":false,"bodyMedia":"application/json","media":["application/json"],"stream":false,"redirect":false}, adminOps.openApiUpdateWebPolicyGroup),
+    },
   },
 } as AdminResources;
 }

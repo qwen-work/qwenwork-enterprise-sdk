@@ -62,6 +62,21 @@ For applications that manage changing credentials, replace `accessToken` with `t
 
 CommonJS is also supported: `const { QwenWorkApp } = require('qwenwork-enterprise-managed-agent-sdk/app')`.
 
+## Inspect deployments and runs
+
+Use the same user token to list deployments for the Agent and look up recent runs by deployment ID.
+
+```ts
+const deployments = await app.deployments.list({ agent_id: agent.id, limit: 10 });
+const deployment = deployments.data?.[0];
+if (deployment) {
+  const runs = await app.deploymentRuns.list({ deployment_id: deployment.id, limit: 10 });
+  console.log(runs.data);
+}
+```
+
+Session creation, event submission and manual deployment runs accept `{ idempotencyKey: crypto.randomUUID() }` as the final options argument. Generate a UUID once per operation and reuse it when retrying the same request. The SDK skips automatic retries for these writes when the key is absent.
+
 ## Read streamed events
 
 Using the `app` and `session` created above:
@@ -80,7 +95,7 @@ try {
 
 Streams are asynchronous iterators. Unknown event types are preserved. Use `stream.lastEventId` as the resume checkpoint, which is distinct from the event ID in `frame.data.id`. Process events before advancing the iterator, deduplicate by event ID, and persist the checkpoint to reopen with `{ lastEventId: savedCheckpoint }`.
 
-The SDK does not reconnect or resend messages automatically. Breaking iteration, closing the stream, or aborting its `signal` closes the subscription without cancelling server-side work. A clean EOF only means the subscription closed; inspect session state and events to determine the task outcome. Use `app.sessions.events.list` for history. The [Agent examples](https://github.com/qwen-work/qwenwork-enterprise-sdk/blob/main/examples/managed-agent.ts) cover follow-up messages, answering questions, and recovery.
+A stream disconnection does not trigger reconnection or message replay. Breaking iteration, closing the stream, or aborting its `signal` closes the subscription without cancelling server-side work. A clean EOF only means the subscription closed; inspect session state and events to determine the task outcome. Use `app.sessions.events.list` for history. The [Agent examples](https://github.com/qwen-work/qwenwork-enterprise-sdk/blob/main/examples/managed-agent.ts) cover follow-up messages, answering questions, and recovery.
 
 ## Use the QwenWork native protocol
 

@@ -331,7 +331,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/WebassetsCompleteAuthorizationRequest"
+                "$ref": "#/components/schemas/WebassetsCompleteAuthorizationRequestOpenAPIInput"
               }
             }
           },
@@ -1264,7 +1264,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/WebassetsManagedSelection"
+                "$ref": "#/components/schemas/WebassetsManagedSelectionOpenAPIInput"
               }
             }
           },
@@ -1803,7 +1803,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/WebassetsBuiltinConfigurationRequest"
+                "$ref": "#/components/schemas/WebassetsBuiltinConfigurationRequestOpenAPIInput"
               }
             }
           },
@@ -2064,6 +2064,8 @@
             "required": true,
             "schema": {
               "enum": [
+                "ms365",
+                "ms365-china",
                 "dws",
                 "lark",
                 "wecom",
@@ -2346,6 +2348,8 @@
             "required": true,
             "schema": {
               "enum": [
+                "ms365",
+                "ms365-china",
                 "dws",
                 "lark",
                 "wecom",
@@ -2617,6 +2621,33 @@
         "operationId": "appListAIAssetConnectors",
         "parameters": [
           {
+            "description": "Enterprise category UUID or uncategorized. Repeat for a union. Omit both category filters for all visible resources.",
+            "explode": true,
+            "in": "query",
+            "name": "category",
+            "schema": {
+              "description": "Enterprise category UUID or uncategorized. Repeat for a union. Omit both category filters for all visible resources.",
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            }
+          },
+          {
+            "description": "Single enterprise category UUID. Do not combine with category.",
+            "explode": false,
+            "in": "query",
+            "name": "category_id",
+            "schema": {
+              "description": "Single enterprise category UUID. Do not combine with category.",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
             "description": "Name/description substring; curated order is preserved",
             "explode": false,
             "in": "query",
@@ -2764,7 +2795,7 @@
     },
     "/api/openapi/app/v1/ai-assets/connectors/{origin}/{id}": {
       "get": {
-        "description": "Rechecks DISCOVER, market validity and Web compatibility. Denied, absent and incompatible assets return 404. Dependencies contain counts only, not restricted resource metadata.",
+        "description": "Rechecks DISCOVER, market validity and Web compatibility. Denied, absent and incompatible assets return 404. Installed organization skills and expert kits report the selected Web version. Use the market list for update comparisons.",
         "operationId": "appGetAIAssetConnectors",
         "parameters": [
           {
@@ -3273,7 +3304,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/WebassetsCompleteAuthorizationRequest"
+                "$ref": "#/components/schemas/WebassetsCompleteAuthorizationRequestOpenAPIInput"
               }
             }
           },
@@ -4705,7 +4736,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SubmissionCompatiblePluginCreateRequest"
+                "$ref": "#/components/schemas/SubmissionCompatiblePluginCreateRequestOpenAPIInput"
               }
             }
           },
@@ -4947,7 +4978,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UploadAppSubmissionCredentialsRequest"
+                "$ref": "#/components/schemas/UploadAppSubmissionCredentialsRequestOpenAPIInput"
               }
             }
           },
@@ -5651,6 +5682,33 @@
         "operationId": "appListAIAssetExpertKits",
         "parameters": [
           {
+            "description": "Enterprise category UUID or uncategorized. Repeat for a union. Omit both category filters for all visible resources.",
+            "explode": true,
+            "in": "query",
+            "name": "category",
+            "schema": {
+              "description": "Enterprise category UUID or uncategorized. Repeat for a union. Omit both category filters for all visible resources.",
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            }
+          },
+          {
+            "description": "Single enterprise category UUID. Do not combine with category.",
+            "explode": false,
+            "in": "query",
+            "name": "category_id",
+            "schema": {
+              "description": "Single enterprise category UUID. Do not combine with category.",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
             "description": "Name/description substring; curated order is preserved",
             "explode": false,
             "in": "query",
@@ -5691,7 +5749,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/EnterprisemarketAppAssetListResponse"
+                  "$ref": "#/components/schemas/EnterprisemarketAppExpertKitListResponse"
                 }
               }
             },
@@ -5798,7 +5856,7 @@
     },
     "/api/openapi/app/v1/ai-assets/expert-kits/{origin}/{id}": {
       "get": {
-        "description": "Rechecks DISCOVER, market validity and Web compatibility. Denied, absent and incompatible assets return 404. Dependencies contain counts only, not restricted resource metadata.",
+        "description": "Rechecks DISCOVER, market validity and Web compatibility. Denied, absent and incompatible assets return 404. Installed organization skills and expert kits report the selected Web version. Use the market list for update comparisons. Content previews the selected package README and kit components when available.",
         "operationId": "appGetAIAssetExpertKits",
         "parameters": [
           {
@@ -5828,7 +5886,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/EnterprisemarketAppAsset"
+                  "$ref": "#/components/schemas/EnterprisemarketAppPackageDetail"
                 }
               }
             },
@@ -5935,7 +5993,7 @@
     },
     "/api/openapi/app/v1/ai-assets/installations": {
       "get": {
-        "description": "PostgreSQL-backed user/org/Web control state. Installation intent is independent of package preparation and OAuth. Writes require one opaque state If-Match and a stable Idempotency-Key. Desktop and customer API-key APIs are unchanged.",
+        "description": "PostgreSQL-backed user/org/Web control state. Installation intent is independent of package preparation and OAuth. Writes require one opaque state If-Match and a stable Idempotency-Key. Desktop and customer API-key APIs are unchanged. Lists the deduplicated union of manual Web registrations and currently authorized, visible automatic provision in VPC and K8s. Resource type and keyword filters apply before total and pagination. Disabled resources remain listed. Automatic entries retain auto_provided=true and manual_installed=false unless also manually installed; reads do not install or enable resources. Unavailable manual registrations remain as minimal records for cleanup.",
         "operationId": "appListAIAssetInstallations",
         "parameters": [
           {
@@ -5985,6 +6043,16 @@
               ],
               "type": "string"
             }
+          },
+          {
+            "description": "Include authorized skill and expert-kit display metadata and available connector registration definitions.",
+            "explode": false,
+            "in": "query",
+            "name": "include_display",
+            "schema": {
+              "description": "Include authorized skill and expert-kit display metadata and available connector registration definitions.",
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -5992,7 +6060,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/WebassetsListResponse"
+                  "$ref": "#/components/schemas/WebassetsAppInstallationList"
                 }
               }
             },
@@ -6257,7 +6325,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/WebassetsInstallRequest"
+                "$ref": "#/components/schemas/WebassetsInstallRequestOpenAPIInput"
               }
             }
           },
@@ -6801,6 +6869,1183 @@
         "x-resource-owner": "qwenwork-biz-service"
       }
     },
+    "/api/openapi/app/v1/ai-assets/personal-skills": {
+      "get": {
+        "description": "Lists personal skills for the authenticated organization and member, including when personal uploads are disabled. Requires an employee Web session or app-issued user token.",
+        "operationId": "appListPersonalSkills",
+        "parameters": [
+          {
+            "explode": false,
+            "in": "query",
+            "name": "keyword",
+            "schema": {
+              "maxLength": 200,
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "default": 1,
+              "format": "int64",
+              "maximum": 1000000,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "default": 20,
+              "format": "int64",
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonalskillListResponse"
+                }
+              }
+            },
+            "description": "OK",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Admission rejections use no-store.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Minimum retry delay in seconds.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable rate_limit_unavailable: admission configuration or dependency unavailable.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Admission rejections use no-store.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "webSession": []
+          },
+          {
+            "appUserToken": []
+          }
+        ],
+        "summary": "List the current member's personal skills",
+        "tags": [
+          "appAIAssets"
+        ],
+        "x-audience": "client",
+        "x-idempotency": "none",
+        "x-orchestration": false,
+        "x-resource-owner": "qwenwork-biz-service"
+      },
+      "post": {
+        "description": "Personal skill installation for the authenticated organization and member. Requires an employee Web session or app-issued user token and the organization personal upload setting.",
+        "operationId": "appCreatePersonalSkill",
+        "parameters": [
+          {
+            "description": "Required for employee Cookie requests; not used for app user Bearer authentication.",
+            "in": "header",
+            "name": "X-QwenWork-CSRF",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonalskillAppCreateRequestOpenAPIInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonalskillResponse"
+                }
+              }
+            },
+            "description": "OK",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonalskillResponse"
+                }
+              }
+            },
+            "description": "Accepted and pending security scanning. The response includes scan_status and scan_request_id.",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Admission rejections use no-store.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Minimum retry delay in seconds.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable rate_limit_unavailable: admission configuration or dependency unavailable.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Admission rejections use no-store.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "webSession": []
+          },
+          {
+            "appUserToken": []
+          }
+        ],
+        "summary": "Install an uploaded personal skill",
+        "tags": [
+          "appAIAssets"
+        ],
+        "x-audience": "client",
+        "x-idempotency": "none",
+        "x-orchestration": false,
+        "x-resource-owner": "qwenwork-biz-service"
+      }
+    },
+    "/api/openapi/app/v1/ai-assets/personal-skills/upload-credentials": {
+      "post": {
+        "description": "Personal skill installation for the authenticated organization and member. Requires an employee Web session or app-issued user token and the organization personal upload setting.",
+        "operationId": "appUploadPersonalSkill",
+        "parameters": [
+          {
+            "description": "Required for employee Cookie requests; not used for app user Bearer authentication.",
+            "in": "header",
+            "name": "X-QwenWork-CSRF",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "maxLength": 128,
+              "minLength": 1,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonalskillUploadGrant"
+                }
+              }
+            },
+            "description": "OK",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Admission rejections use no-store.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Minimum retry delay in seconds.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable rate_limit_unavailable: admission configuration or dependency unavailable.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Admission rejections use no-store.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "webSession": []
+          },
+          {
+            "appUserToken": []
+          }
+        ],
+        "summary": "Create a personal skill package upload grant",
+        "tags": [
+          "appAIAssets"
+        ],
+        "x-audience": "client",
+        "x-idempotency": "required",
+        "x-orchestration": false,
+        "x-resource-owner": "qwenwork-biz-service"
+      }
+    },
+    "/api/openapi/app/v1/ai-assets/personal-skills/{id}": {
+      "get": {
+        "description": "Returns metadata and SKILL.md content for an installation owned by the authenticated organization and member, including when personal uploads are disabled.",
+        "operationId": "appGetPersonalSkill",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonalskillResponse"
+                }
+              }
+            },
+            "description": "OK",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Admission rejections use no-store.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Minimum retry delay in seconds.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable rate_limit_unavailable: admission configuration or dependency unavailable.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Admission rejections use no-store.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "webSession": []
+          },
+          {
+            "appUserToken": []
+          }
+        ],
+        "summary": "Get one personal skill installed by the current member",
+        "tags": [
+          "appAIAssets"
+        ],
+        "x-audience": "client",
+        "x-idempotency": "none",
+        "x-orchestration": false,
+        "x-resource-owner": "qwenwork-biz-service"
+      },
+      "delete": {
+        "description": "Soft-deletes the member-owned installation at the expected revision. An exact retry of the completed removal also returns no content. Available when personal uploads are disabled.",
+        "operationId": "appDeletePersonalSkill",
+        "parameters": [
+          {
+            "description": "Required for employee Cookie requests; not used for app user Bearer authentication.",
+            "in": "header",
+            "name": "X-QwenWork-CSRF",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "explode": false,
+            "in": "query",
+            "name": "expected_revision",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "412": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Precondition Failed",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Too Many Requests api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Admission rejections use no-store.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Minimum retry delay in seconds.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable rate_limit_unavailable: admission configuration or dependency unavailable.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Admission rejections use no-store.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "webSession": []
+          },
+          {
+            "appUserToken": []
+          }
+        ],
+        "summary": "Remove a personal skill installed by the current member",
+        "tags": [
+          "appAIAssets"
+        ],
+        "x-audience": "client",
+        "x-idempotency": "none",
+        "x-orchestration": false,
+        "x-resource-owner": "qwenwork-biz-service"
+      }
+    },
     "/api/openapi/app/v1/ai-assets/preferences/{resource_type}/{origin}/{id}": {
       "get": {
         "description": "PostgreSQL-backed user/org/Web control state. Installation intent is independent of package preparation and OAuth. Writes require one opaque state If-Match and a stable Idempotency-Key. Desktop and customer API-key APIs are unchanged.",
@@ -7145,7 +8390,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/WebassetsPreferenceRequest"
+                "$ref": "#/components/schemas/WebassetsPreferenceRequestOpenAPIInput"
               }
             }
           },
@@ -7691,7 +8936,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SubmissionCompatibleSkillCreateRequest"
+                "$ref": "#/components/schemas/SubmissionCompatibleSkillCreateRequestOpenAPIInput"
               }
             }
           },
@@ -7933,7 +9178,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UploadAppSubmissionCredentialsRequest"
+                "$ref": "#/components/schemas/UploadAppSubmissionCredentialsRequestOpenAPIInput"
               }
             }
           },
@@ -8637,6 +9882,33 @@
         "operationId": "appListAIAssetSkills",
         "parameters": [
           {
+            "description": "Enterprise category UUID or uncategorized. Repeat for a union. Omit both category filters for all visible resources.",
+            "explode": true,
+            "in": "query",
+            "name": "category",
+            "schema": {
+              "description": "Enterprise category UUID or uncategorized. Repeat for a union. Omit both category filters for all visible resources.",
+              "items": {
+                "type": "string"
+              },
+              "type": [
+                "array",
+                "null"
+              ]
+            }
+          },
+          {
+            "description": "Single enterprise category UUID. Do not combine with category.",
+            "explode": false,
+            "in": "query",
+            "name": "category_id",
+            "schema": {
+              "description": "Single enterprise category UUID. Do not combine with category.",
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
             "description": "Name/description substring; curated order is preserved",
             "explode": false,
             "in": "query",
@@ -8677,7 +9949,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/EnterprisemarketAppAssetListResponse"
+                  "$ref": "#/components/schemas/EnterprisemarketAppSkillListResponse"
                 }
               }
             },
@@ -8784,7 +10056,7 @@
     },
     "/api/openapi/app/v1/ai-assets/skills/{origin}/{id}": {
       "get": {
-        "description": "Rechecks DISCOVER, market validity and Web compatibility. Denied, absent and incompatible assets return 404. Dependencies contain counts only, not restricted resource metadata.",
+        "description": "Rechecks DISCOVER, market validity and Web compatibility. Denied, absent and incompatible assets return 404. Installed organization skills and expert kits report the selected Web version. Use the market list for update comparisons. Content previews the selected package README and kit components when available.",
         "operationId": "appGetAIAssetSkills",
         "parameters": [
           {
@@ -8814,7 +10086,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/EnterprisemarketAppAsset"
+                  "$ref": "#/components/schemas/EnterprisemarketAppPackageDetail"
                 }
               }
             },
@@ -8919,6 +10191,194 @@
         "x-resource-owner": "qwenwork-biz-service"
       }
     },
+    "/api/openapi/app/v1/ai-assets/updates/query": {
+      "post": {
+        "description": "Submit 1 to 100 unique resource_type and resource_id pairs. Use the resource id, not the market item id. Results follow request order and use the current member's Web installation records. Only release.can_update enables a manual update. This query does not install or download resources.",
+        "operationId": "appQueryAIAssetUpdates",
+        "parameters": [
+          {
+            "description": "Required for employee Cookie requests; not used for app user Bearer authentication.",
+            "in": "header",
+            "name": "X-QwenWork-CSRF",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenapiappAssetUpdateQueryOpenAPIInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebassetsUpdateResponse"
+                }
+              }
+            },
+            "description": "OK",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiadmissionErrorBody"
+                }
+              }
+            },
+            "description": "api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Admission rejections use no-store.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Minimum retry delay in seconds.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable rate_limit_unavailable: admission configuration or dependency unavailable.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Admission rejections use no-store.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "webSession": []
+          },
+          {
+            "appUserToken": []
+          }
+        ],
+        "summary": "Check installed Web enterprise skills and expert kits for updates",
+        "tags": [
+          "appAIAssets"
+        ],
+        "x-audience": "client",
+        "x-idempotency": "none",
+        "x-orchestration": false,
+        "x-resource-owner": "qwenwork-biz-service"
+      }
+    },
     "/api/openapi/app/v1/billings": {
       "get": {
         "description": "Current user's mixed billing history for both received and used credits. Preserves positive, negative and zero amounts and upstream types, including expiration records. This endpoint has no cursor pagination.",
@@ -8934,6 +10394,20 @@
                 "all",
                 "web",
                 "desktop"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Single ledger. Defaults to byok-spi on K8s and official on VPC. The source parameter filters terminals only.",
+            "explode": false,
+            "in": "query",
+            "name": "quota_domain",
+            "schema": {
+              "description": "Single ledger. Defaults to byok-spi on K8s and official on VPC. The source parameter filters terminals only.",
+              "enum": [
+                "official",
+                "byok-spi"
               ],
               "type": "string"
             }
@@ -9449,6 +10923,326 @@
         "x-resource-owner": "qwenwork-biz-service"
       }
     },
+    "/api/openapi/app/v1/managed-agent/v1/agents/preflight": {
+      "post": {
+        "operationId": "appClaudePreflightAgent",
+        "parameters": [
+          {
+            "description": "Required for employee Cookie requests; not used for app user Bearer authentication.",
+            "in": "header",
+            "name": "X-QwenWork-CSRF",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "anthropic-version",
+            "required": true,
+            "schema": {
+              "enum": [
+                "2026-10-21"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "anthropic-beta",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WebassetsManagedSelectionOpenAPIInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebassetsManagedPreflight"
+                }
+              }
+            },
+            "description": "OK",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "request-id": {
+                "description": "Same correlation ID as X-Request-Id and request_id in error responses; exposed by the Claude SDK.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiclaudeAgentErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "request-id": {
+                "description": "Same correlation ID as X-Request-Id and request_id in error responses; exposed by the Claude SDK.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiclaudeAgentErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "request-id": {
+                "description": "Same correlation ID as X-Request-Id and request_id in error responses; exposed by the Claude SDK.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiclaudeAgentErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "request-id": {
+                "description": "Same correlation ID as X-Request-Id and request_id in error responses; exposed by the Claude SDK.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiclaudeAgentErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "request-id": {
+                "description": "Same correlation ID as X-Request-Id and request_id in error responses; exposed by the Claude SDK.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiclaudeAgentErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "request-id": {
+                "description": "Same correlation ID as X-Request-Id and request_id in error responses; exposed by the Claude SDK.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiclaudeAgentErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope api_rate_limited: organization, operation or caller request budget exhausted. Wait at least Retry-After seconds before retrying.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Admission rejections use no-store.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Retry-After": {
+                "description": "Minimum retry delay in seconds.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "request-id": {
+                "description": "Same correlation ID as X-Request-Id and request_id in error responses; exposed by the Claude SDK.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiclaudeAgentErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "request-id": {
+                "description": "Same correlation ID as X-Request-Id and request_id in error responses; exposed by the Claude SDK.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiclaudeAgentErrorResponse"
+                }
+              }
+            },
+            "description": "Claude error envelope rate_limit_unavailable: admission configuration or dependency unavailable.",
+            "headers": {
+              "Cache-Control": {
+                "description": "Admission rejections use no-store.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "request-id": {
+                "description": "Same correlation ID as X-Request-Id and request_id in error responses; exposed by the Claude SDK.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenapiclaudeAgentErrorResponse"
+                }
+              }
+            },
+            "description": "Error",
+            "headers": {
+              "X-Request-Id": {
+                "description": "Always returned; correlates this request with backend request_id logs.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "request-id": {
+                "description": "Same correlation ID as X-Request-Id and request_id in error responses; exposed by the Claude SDK.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "webSession": []
+          },
+          {
+            "appUserToken": []
+          }
+        ],
+        "summary": "Check an Agent's connector readiness before submitting a task",
+        "tags": [
+          "appAIAssets"
+        ],
+        "x-audience": "client",
+        "x-idempotency": "none",
+        "x-orchestration": false,
+        "x-resource-owner": "qwenwork-biz-service"
+      }
+    },
     "/api/openapi/app/v1/managed-agent/v1/agents/{agent_id}": {
       "get": {
         "operationId": "appClaudeGetAgent",
@@ -9747,8 +11541,25 @@
     },
     "/api/openapi/app/v1/quota": {
       "get": {
-        "description": "Reads live personal quota using trusted IAM user, organization and team identity. No query parameters, enterprise balance, administrative permission or cached fallback. Decimal integer strings preserve minor units (10000 per Credit); remaining is clamped to zero. Missing quota and upstream failures return 503. Cache-Control: no-store.",
+        "description": "Returns the original three decimal strings in minor units (10000 per Credit). Without a selector this is the original response. For compatibility, a single quota_domain of official, byok-spi or all uses the quota-details response including limits, warnings and nullable balances. Missing quota or upstream failure returns 503. Cache-Control: no-store.",
         "operationId": "consoleGetPersonalQuota",
+        "parameters": [
+          {
+            "description": "Omit for legacy behavior. All retains the edition default at the top level.",
+            "explode": false,
+            "in": "query",
+            "name": "quota_domain",
+            "schema": {
+              "description": "Omit for legacy behavior. All retains the edition default at the top level.",
+              "enum": [
+                "official",
+                "byok-spi",
+                "all"
+              ],
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "content": {
@@ -9931,6 +11742,10 @@
             "readOnly": true,
             "type": "string"
           },
+          "attempt_expires_at": {
+            "format": "date-time",
+            "type": "string"
+          },
           "attempt_id": {
             "type": "string"
           },
@@ -9947,6 +11762,12 @@
               "independent"
             ],
             "type": "string"
+          },
+          "authorization_revision": {
+            "description": "Microsoft desktop authorization mode revision.",
+            "format": "int64",
+            "minimum": 1,
+            "type": "integer"
           },
           "authorized_attempt_id": {
             "type": "string"
@@ -9969,6 +11790,10 @@
             "type": "boolean"
           },
           "connection_id": {
+            "type": "string"
+          },
+          "icon_url": {
+            "description": "Optional display icon for an authorized managed connector.",
             "type": "string"
           },
           "operation_id": {
@@ -10082,8 +11907,8 @@
         ],
         "type": "object"
       },
-      "WebassetsCompleteAuthorizationRequest": {
-        "additionalProperties": false,
+      "WebassetsCompleteAuthorizationRequestOpenAPIInput": {
+        "additionalProperties": true,
         "properties": {
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
@@ -10101,6 +11926,14 @@
           },
           "connection_id": {
             "type": "string"
+          },
+          "credentials": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Named personal credential field values keyed by credential_schema.fields[].field_key.",
+            "type": "object",
+            "writeOnly": true
           }
         },
         "type": "object"
@@ -10115,6 +11948,10 @@
             ],
             "format": "uri",
             "readOnly": true,
+            "type": "string"
+          },
+          "attempt_expires_at": {
+            "format": "date-time",
             "type": "string"
           },
           "attempt_id": {
@@ -10204,6 +12041,10 @@
             "readOnly": true,
             "type": "string"
           },
+          "avatar_url": {
+            "description": "Employee avatar. Resolve relative paths against the instance origin.",
+            "type": "string"
+          },
           "config": {
             "$ref": "#/components/schemas/ManagedresourceCloudConfig"
           },
@@ -10217,6 +12058,10 @@
             ]
           },
           "description": {
+            "type": "string"
+          },
+          "desktop_pet_url": {
+            "description": "Matching desktop companion. Resolve relative paths against the instance origin.",
             "type": "string"
           },
           "expert_kit_ids": {
@@ -10343,6 +12188,14 @@
           "name": {
             "type": "string"
           },
+          "release_seq": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "resource_revision": {
+            "format": "uuid",
+            "type": "string"
+          },
           "version": {
             "type": "string"
           }
@@ -10370,6 +12223,10 @@
       "ManagedresourceSkill": {
         "additionalProperties": false,
         "properties": {
+          "resource_revision": {
+            "format": "uuid",
+            "type": "string"
+          },
           "skill_id": {
             "type": "string"
           },
@@ -10535,8 +12392,8 @@
         },
         "type": "object"
       },
-      "WebassetsManagedSelection": {
-        "additionalProperties": false,
+      "WebassetsManagedSelectionOpenAPIInput": {
+        "additionalProperties": true,
         "properties": {
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
@@ -10599,6 +12456,15 @@
           },
           "ready": {
             "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "ready",
+              "user_required",
+              "admin_required",
+              "unsupported"
+            ],
+            "type": "string"
           }
         },
         "required": [
@@ -10615,12 +12481,25 @@
           "auth_type": {
             "type": "string"
           },
+          "authorization_mode": {
+            "enum": [
+              "self",
+              "shared"
+            ],
+            "type": "string"
+          },
+          "authorization_policy": {
+            "$ref": "#/components/schemas/ManagedresourceConnectorAuthorizationPolicy"
+          },
           "can_authorize": {
             "type": "boolean"
           },
           "connector_id": {
             "format": "uuid",
             "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
           },
           "identity_mode": {
             "enum": [
@@ -10636,6 +12515,13 @@
           "name": {
             "type": "string"
           },
+          "native_definition_revision": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "native_state": {
+            "type": "string"
+          },
           "origin": {
             "type": "string"
           },
@@ -10643,6 +12529,17 @@
             "type": "boolean"
           },
           "reason": {
+            "type": "string"
+          },
+          "release_seq": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "repair_actor": {
+            "enum": [
+              "current_user",
+              "administrator"
+            ],
             "type": "string"
           },
           "required_permissions": {
@@ -10665,6 +12562,10 @@
           "resource_ref": {
             "type": "string"
           },
+          "resource_revision": {
+            "format": "uuid",
+            "type": "string"
+          },
           "revision": {
             "format": "int64",
             "type": "integer"
@@ -10677,6 +12578,9 @@
               "array",
               "null"
             ]
+          },
+          "version": {
+            "type": "string"
           }
         },
         "required": [
@@ -10690,6 +12594,34 @@
           "connector_id",
           "ready",
           "can_authorize"
+        ],
+        "type": "object"
+      },
+      "ManagedresourceConnectorAuthorizationPolicy": {
+        "additionalProperties": false,
+        "properties": {
+          "allowed_modes": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 2,
+            "minItems": 1,
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "selection_strategy": {
+            "enum": [
+              "fixed",
+              "explicit"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "allowed_modes",
+          "selection_strategy"
         ],
         "type": "object"
       },
@@ -10757,6 +12689,8 @@
           },
           "builtin_key": {
             "enum": [
+              "ms365",
+              "ms365-china",
               "dws",
               "lark",
               "wecom",
@@ -10773,6 +12707,10 @@
             "type": "string"
           },
           "description_cn": {
+            "type": "string"
+          },
+          "icon_url": {
+            "description": "Public brand icon for this connector.",
             "type": "string"
           },
           "id": {
@@ -10923,8 +12861,8 @@
         ],
         "type": "object"
       },
-      "WebassetsBuiltinConfigurationRequest": {
-        "additionalProperties": false,
+      "WebassetsBuiltinConfigurationRequestOpenAPIInput": {
+        "additionalProperties": true,
         "properties": {
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
@@ -11102,6 +13040,16 @@
           "category": {
             "type": "string"
           },
+          "category_id": {
+            "description": "Stable enterprise category UUID; omitted for an uncategorized resource.",
+            "format": "uuid",
+            "type": "string"
+          },
+          "category_sort_order": {
+            "description": "Enterprise category ordering; zero is included when a category is assigned.",
+            "format": "int64",
+            "type": "integer"
+          },
           "connection_status": {
             "type": "string"
           },
@@ -11112,6 +13060,18 @@
             "description": "Creator nickname, or the same creator name when the nickname is empty.",
             "type": "string"
           },
+          "credential_mapping": {
+            "items": {
+              "$ref": "#/components/schemas/ConnectorOfficialCredentialMapping"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "credential_schema": {
+            "$ref": "#/components/schemas/ConnectorOfficialCredentialSchema"
+          },
           "dependencies": {
             "$ref": "#/components/schemas/EnterprisemarketAppAssetDependencies"
           },
@@ -11119,6 +13079,10 @@
             "type": "string"
           },
           "description_cn": {
+            "type": "string"
+          },
+          "display_name_override": {
+            "description": "Custom enterprise marketplace display name for a skill or expert kit. Omitted when unset.",
             "type": "string"
           },
           "icon_url": {
@@ -11143,6 +13107,7 @@
             "type": "string"
           },
           "name_cn": {
+            "description": "For skills and expert kits, the enterprise marketplace display name when set, otherwise the original Chinese name.",
             "type": "string"
           },
           "name_en": {
@@ -11282,6 +13247,10 @@
             "format": "int64",
             "type": "integer"
           },
+          "upgrade_notes": {
+            "description": "Release notes for the target release.",
+            "type": "string"
+          },
           "version": {
             "type": "string"
           }
@@ -11290,6 +13259,80 @@
           "release_id",
           "version",
           "revision"
+        ],
+        "type": "object"
+      },
+      "ConnectorOfficialCredentialMapping": {
+        "additionalProperties": false,
+        "properties": {
+          "encoding": {
+            "type": "string"
+          },
+          "header_name": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "prefix": {
+            "type": "string"
+          },
+          "value_template": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "location",
+          "header_name",
+          "value_template",
+          "encoding"
+        ],
+        "type": "object"
+      },
+      "ConnectorOfficialCredentialSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "fields": {
+            "items": {
+              "$ref": "#/components/schemas/ConnectorOfficialCredentialField"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "fields"
+        ],
+        "type": "object"
+      },
+      "ConnectorOfficialCredentialField": {
+        "additionalProperties": false,
+        "properties": {
+          "field_key": {
+            "type": "string"
+          },
+          "help_text": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "placeholder": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "sensitive": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "field_key",
+          "required",
+          "sensitive"
         ],
         "type": "object"
       },
@@ -12513,8 +14556,8 @@
         ],
         "type": "object"
       },
-      "SubmissionCompatiblePluginCreateRequest": {
-        "additionalProperties": false,
+      "SubmissionCompatiblePluginCreateRequestOpenAPIInput": {
+        "additionalProperties": true,
         "properties": {
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
@@ -12536,7 +14579,7 @@
           },
           "commands": {
             "items": {
-              "$ref": "#/components/schemas/SubmissionCompatibleElement"
+              "$ref": "#/components/schemas/SubmissionCompatibleElementOpenAPIInput"
             },
             "type": [
               "array",
@@ -12554,7 +14597,7 @@
           },
           "connectors": {
             "items": {
-              "$ref": "#/components/schemas/SubmissionCompatibleElement"
+              "$ref": "#/components/schemas/SubmissionCompatibleElementOpenAPIInput"
             },
             "type": [
               "array",
@@ -12594,7 +14637,7 @@
           },
           "skills": {
             "items": {
-              "$ref": "#/components/schemas/SubmissionCompatibleElement"
+              "$ref": "#/components/schemas/SubmissionCompatibleElementOpenAPIInput"
             },
             "type": [
               "array",
@@ -12622,8 +14665,8 @@
         ],
         "type": "object"
       },
-      "SubmissionCompatibleElement": {
-        "additionalProperties": false,
+      "SubmissionCompatibleElementOpenAPIInput": {
+        "additionalProperties": true,
         "properties": {
           "argument_hint": {
             "type": "string"
@@ -12731,8 +14774,8 @@
         ],
         "type": "object"
       },
-      "UploadAppSubmissionCredentialsRequest": {
-        "additionalProperties": false,
+      "UploadAppSubmissionCredentialsRequestOpenAPIInput": {
+        "additionalProperties": true,
         "properties": {
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
@@ -12802,13 +14845,13 @@
         ],
         "type": "object"
       },
-      "WebassetsListResponse": {
+      "EnterprisemarketAppExpertKitListResponse": {
         "additionalProperties": false,
         "properties": {
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
             "examples": [
-              "https://example.com/schemas/WebassetsListResponse.json"
+              "https://example.com/schemas/EnterprisemarketAppExpertKitListResponse.json"
             ],
             "format": "uri",
             "readOnly": true,
@@ -12816,7 +14859,466 @@
           },
           "items": {
             "items": {
-              "$ref": "#/components/schemas/WebassetsView"
+              "$ref": "#/components/schemas/EnterprisemarketAppExpertKitListItem"
+            },
+            "type": "array"
+          },
+          "page": {
+            "$ref": "#/components/schemas/CatalogsourcePage"
+          }
+        },
+        "required": [
+          "items",
+          "page"
+        ],
+        "type": "object"
+      },
+      "EnterprisemarketAppExpertKitListItem": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/EnterprisemarketAppAsset.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "auth_type": {
+            "type": "string"
+          },
+          "auto_provided": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "capabilities": {
+            "$ref": "#/components/schemas/EnterprisemarketAppAssetCapabilities"
+          },
+          "category": {
+            "type": "string"
+          },
+          "category_id": {
+            "description": "Stable enterprise category UUID; omitted for an uncategorized resource.",
+            "format": "uuid",
+            "type": "string"
+          },
+          "category_sort_order": {
+            "description": "Enterprise category ordering; zero is included when a category is assigned.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "connection_status": {
+            "type": "string"
+          },
+          "connector_update": {
+            "$ref": "#/components/schemas/EnterprisemarketAppConnectorUpdate"
+          },
+          "creator_nickname": {
+            "description": "Creator nickname, or the same creator name when the nickname is empty.",
+            "type": "string"
+          },
+          "credential_mapping": {
+            "items": {
+              "$ref": "#/components/schemas/ConnectorOfficialCredentialMapping"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "credential_schema": {
+            "$ref": "#/components/schemas/ConnectorOfficialCredentialSchema"
+          },
+          "dependencies": {
+            "$ref": "#/components/schemas/EnterprisemarketAppAssetDependencies"
+          },
+          "description": {
+            "type": "string"
+          },
+          "description_cn": {
+            "type": "string"
+          },
+          "display_name_override": {
+            "description": "Custom enterprise marketplace display name for a skill or expert kit. Omitted when unset.",
+            "type": "string"
+          },
+          "icon_url": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "install_count": {
+            "description": "Cumulative successful installations in this organization across Web and Desktop; zero is included when available.",
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "manual_installed": {
+            "type": "string"
+          },
+          "market_item_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_cn": {
+            "description": "For skills and expert kits, the enterprise marketplace display name when set, otherwise the original Chinese name.",
+            "type": "string"
+          },
+          "name_en": {
+            "description": "English name of the skill or expert kit, when configured.",
+            "type": "string"
+          },
+          "origin": {
+            "enum": [
+              "org",
+              "public"
+            ],
+            "type": "string"
+          },
+          "preparation": {
+            "$ref": "#/components/schemas/WebassetsPreparation"
+          },
+          "requires_auth": {
+            "type": "boolean"
+          },
+          "resource_type": {
+            "enum": [
+              "skill",
+              "expert_kit",
+              "connector"
+            ],
+            "type": "string"
+          },
+          "state_etag": {
+            "type": "string"
+          },
+          "supported_surfaces": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "surface_code": {
+            "enum": [
+              "qwenwork_web"
+            ],
+            "type": "string"
+          },
+          "unavailable_reason": {
+            "type": "string"
+          },
+          "upgrade_notes": {
+            "description": "Release notes for the listed version. Empty when unavailable.",
+            "type": "string"
+          },
+          "user_enabled": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "resource_type",
+          "origin",
+          "id",
+          "market_item_id",
+          "name",
+          "name_cn",
+          "description",
+          "description_cn",
+          "icon_url",
+          "version",
+          "category",
+          "supported_surfaces",
+          "surface_code",
+          "auto_provided",
+          "manual_installed",
+          "user_enabled",
+          "connection_status",
+          "capabilities",
+          "unavailable_reason"
+        ],
+        "type": "object"
+      },
+      "EnterprisemarketAppPackageDetail": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/EnterprisemarketAppPackageDetail.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "auth_type": {
+            "type": "string"
+          },
+          "auto_provided": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "capabilities": {
+            "$ref": "#/components/schemas/EnterprisemarketAppAssetCapabilities"
+          },
+          "category": {
+            "type": "string"
+          },
+          "category_id": {
+            "description": "Stable enterprise category UUID; omitted for an uncategorized resource.",
+            "format": "uuid",
+            "type": "string"
+          },
+          "category_sort_order": {
+            "description": "Enterprise category ordering; zero is included when a category is assigned.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "connection_status": {
+            "type": "string"
+          },
+          "connector_update": {
+            "$ref": "#/components/schemas/EnterprisemarketAppConnectorUpdate"
+          },
+          "content": {
+            "$ref": "#/components/schemas/EnterprisemarketResourcePageContent"
+          },
+          "creator_nickname": {
+            "description": "Creator nickname, or the same creator name when the nickname is empty.",
+            "type": "string"
+          },
+          "credential_mapping": {
+            "items": {
+              "$ref": "#/components/schemas/ConnectorOfficialCredentialMapping"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "credential_schema": {
+            "$ref": "#/components/schemas/ConnectorOfficialCredentialSchema"
+          },
+          "dependencies": {
+            "$ref": "#/components/schemas/EnterprisemarketAppAssetDependencies"
+          },
+          "description": {
+            "type": "string"
+          },
+          "description_cn": {
+            "type": "string"
+          },
+          "display_name_override": {
+            "description": "Custom enterprise marketplace display name for a skill or expert kit. Omitted when unset.",
+            "type": "string"
+          },
+          "icon_url": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "install_count": {
+            "description": "Cumulative successful installations in this organization across Web and Desktop; zero is included when available.",
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "manual_installed": {
+            "type": "string"
+          },
+          "market_item_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_cn": {
+            "description": "For skills and expert kits, the enterprise marketplace display name when set, otherwise the original Chinese name.",
+            "type": "string"
+          },
+          "name_en": {
+            "description": "English name of the skill or expert kit, when configured.",
+            "type": "string"
+          },
+          "origin": {
+            "enum": [
+              "org",
+              "public"
+            ],
+            "type": "string"
+          },
+          "preparation": {
+            "$ref": "#/components/schemas/WebassetsPreparation"
+          },
+          "requires_auth": {
+            "type": "boolean"
+          },
+          "resource_type": {
+            "enum": [
+              "skill",
+              "expert_kit",
+              "connector"
+            ],
+            "type": "string"
+          },
+          "state_etag": {
+            "type": "string"
+          },
+          "supported_surfaces": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "surface_code": {
+            "enum": [
+              "qwenwork_web"
+            ],
+            "type": "string"
+          },
+          "unavailable_reason": {
+            "type": "string"
+          },
+          "user_enabled": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "resource_type",
+          "origin",
+          "id",
+          "market_item_id",
+          "name",
+          "name_cn",
+          "description",
+          "description_cn",
+          "icon_url",
+          "version",
+          "category",
+          "supported_surfaces",
+          "surface_code",
+          "auto_provided",
+          "manual_installed",
+          "user_enabled",
+          "connection_status",
+          "capabilities",
+          "unavailable_reason"
+        ],
+        "type": "object"
+      },
+      "EnterprisemarketResourcePageContent": {
+        "additionalProperties": false,
+        "properties": {
+          "commands": {
+            "items": {
+              "$ref": "#/components/schemas/EnterprisemarketResourcePageComponent"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "readme_content": {
+            "type": "string"
+          },
+          "readme_content_cn": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "revision_id": {
+            "type": "string"
+          },
+          "skills": {
+            "items": {
+              "$ref": "#/components/schemas/EnterprisemarketResourcePageComponent"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "ready",
+              "unavailable"
+            ],
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "version"
+        ],
+        "type": "object"
+      },
+      "EnterprisemarketResourcePageComponent": {
+        "additionalProperties": false,
+        "properties": {
+          "argument_hint": {
+            "type": "string"
+          },
+          "argument_hint_cn": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "description_cn": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_cn": {
+            "type": "string"
+          },
+          "user_invocable": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object"
+      },
+      "WebassetsAppInstallationList": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/WebassetsAppInstallationList.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/WebassetsAppInstallation"
             },
             "type": "array"
           },
@@ -12842,6 +15344,407 @@
           "page_size",
           "total",
           "state_etag"
+        ],
+        "type": "object"
+      },
+      "WebassetsAppInstallation": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "authorization": {
+            "$ref": "#/components/schemas/WebassetsConnectionResponse"
+          },
+          "auto_provided": {
+            "type": "boolean"
+          },
+          "available": {
+            "type": "boolean"
+          },
+          "connector_display": {
+            "$ref": "#/components/schemas/ConnectorCredentialMetadata",
+            "description": "Validated field definitions for available registration-only connectors when include_display is requested."
+          },
+          "connector_update": {
+            "$ref": "#/components/schemas/EnterprisemarketAppConnectorUpdate"
+          },
+          "display": {
+            "$ref": "#/components/schemas/EnterprisemarketPackageDisplay"
+          },
+          "display_name_override": {
+            "description": "Enterprise market display name for a skill or expert kit. When set, name_cn uses this value; otherwise it uses the original Chinese name if available.",
+            "type": "string"
+          },
+          "manual_installed": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_cn": {
+            "type": "string"
+          },
+          "preparation": {
+            "$ref": "#/components/schemas/WebassetsPreparation"
+          },
+          "resource": {
+            "$ref": "#/components/schemas/WebassetsResource"
+          },
+          "state_etag": {
+            "type": "string"
+          },
+          "unavailable_reason": {
+            "type": "string"
+          },
+          "user_enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "resource",
+          "auto_provided",
+          "manual_installed",
+          "user_enabled",
+          "available",
+          "unavailable_reason",
+          "state_etag"
+        ],
+        "type": "object"
+      },
+      "ConnectorCredentialMetadata": {
+        "additionalProperties": false,
+        "properties": {
+          "credential_mapping": {
+            "items": {
+              "$ref": "#/components/schemas/ConnectorOfficialCredentialMapping"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "credential_schema": {
+            "$ref": "#/components/schemas/ConnectorOfficialCredentialSchema"
+          }
+        },
+        "type": "object"
+      },
+      "EnterprisemarketPackageDisplay": {
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "description_cn": {
+            "type": "string"
+          },
+          "icon_url": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "market_item_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_cn": {
+            "type": "string"
+          },
+          "origin": {
+            "type": "string"
+          },
+          "resource_type": {
+            "type": "string"
+          },
+          "runtime_name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "market_item_id",
+          "resource_type",
+          "origin",
+          "runtime_name",
+          "name",
+          "name_cn",
+          "description",
+          "description_cn",
+          "icon_url",
+          "category",
+          "version"
+        ],
+        "type": "object"
+      },
+      "WebassetsInstallRequestOpenAPIInput": {
+        "additionalProperties": true,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/WebassetsInstallRequest.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "market_item_id": {
+            "type": "string"
+          },
+          "origin": {
+            "enum": [
+              "org",
+              "public"
+            ],
+            "type": "string"
+          },
+          "public_catalog_id": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "resource_type": {
+            "enum": [
+              "skill",
+              "expert_kit",
+              "connector"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "resource_type",
+          "origin",
+          "id"
+        ],
+        "type": "object"
+      },
+      "PersonalskillListResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/PersonalskillListResponse.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/PersonalskillResponse"
+            },
+            "type": "array"
+          },
+          "page": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "page_size": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "total": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "type": "object"
+      },
+      "PersonalskillResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/PersonalskillResponse.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "preparation_state": {
+            "enum": [
+              "unknown"
+            ],
+            "type": "string"
+          },
+          "readme_content": {
+            "type": "string"
+          },
+          "revision": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "scan_request_id": {
+            "type": "string"
+          },
+          "scan_status": {
+            "enum": [
+              "scanning",
+              "passed"
+            ],
+            "type": "string"
+          },
+          "unavailable_reason": {
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "display_name",
+          "description",
+          "version",
+          "enabled",
+          "revision",
+          "preparation_state",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "PersonalskillAppCreateRequestOpenAPIInput": {
+        "additionalProperties": true,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/PersonalskillAppCreateRequest.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "display_name": {
+            "maxLength": 255,
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 64,
+            "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
+            "type": "string"
+          },
+          "object_key": {
+            "maxLength": 1024,
+            "type": "string"
+          },
+          "size_bytes": {
+            "format": "int64",
+            "maximum": 52428800,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "upload_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "upload_id",
+          "object_key",
+          "size_bytes"
+        ],
+        "type": "object"
+      },
+      "PersonalskillUploadGrant": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/PersonalskillUploadGrant.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "headers": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "max_size_bytes": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "method": {
+            "enum": [
+              "PUT"
+            ],
+            "type": "string"
+          },
+          "object_key": {
+            "type": "string"
+          },
+          "upload_id": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "upload_id",
+          "object_key",
+          "url",
+          "method",
+          "headers",
+          "max_size_bytes",
+          "expires_at"
         ],
         "type": "object"
       },
@@ -12905,53 +15808,8 @@
         ],
         "type": "object"
       },
-      "WebassetsInstallRequest": {
-        "additionalProperties": false,
-        "properties": {
-          "$schema": {
-            "description": "A URL to the JSON Schema for this object.",
-            "examples": [
-              "https://example.com/schemas/WebassetsInstallRequest.json"
-            ],
-            "format": "uri",
-            "readOnly": true,
-            "type": "string"
-          },
-          "id": {
-            "type": "string"
-          },
-          "market_item_id": {
-            "type": "string"
-          },
-          "origin": {
-            "enum": [
-              "org",
-              "public"
-            ],
-            "type": "string"
-          },
-          "public_catalog_id": {
-            "maxLength": 200,
-            "type": "string"
-          },
-          "resource_type": {
-            "enum": [
-              "skill",
-              "expert_kit",
-              "connector"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "resource_type",
-          "origin",
-          "id"
-        ],
-        "type": "object"
-      },
-      "WebassetsPreferenceRequest": {
-        "additionalProperties": false,
+      "WebassetsPreferenceRequestOpenAPIInput": {
+        "additionalProperties": true,
         "properties": {
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
@@ -12971,8 +15829,8 @@
         ],
         "type": "object"
       },
-      "SubmissionCompatibleSkillCreateRequest": {
-        "additionalProperties": false,
+      "SubmissionCompatibleSkillCreateRequestOpenAPIInput": {
+        "additionalProperties": true,
         "properties": {
           "$schema": {
             "description": "A URL to the JSON Schema for this object.",
@@ -13038,6 +15896,362 @@
         ],
         "type": "object"
       },
+      "EnterprisemarketAppSkillListResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/EnterprisemarketAppSkillListResponse.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/EnterprisemarketAppSkillListItem"
+            },
+            "type": "array"
+          },
+          "page": {
+            "$ref": "#/components/schemas/CatalogsourcePage"
+          }
+        },
+        "required": [
+          "items",
+          "page"
+        ],
+        "type": "object"
+      },
+      "EnterprisemarketAppSkillListItem": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/EnterprisemarketAppAsset.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "auth_type": {
+            "type": "string"
+          },
+          "auto_provided": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "capabilities": {
+            "$ref": "#/components/schemas/EnterprisemarketAppAssetCapabilities"
+          },
+          "category": {
+            "type": "string"
+          },
+          "category_id": {
+            "description": "Stable enterprise category UUID; omitted for an uncategorized resource.",
+            "format": "uuid",
+            "type": "string"
+          },
+          "category_sort_order": {
+            "description": "Enterprise category ordering; zero is included when a category is assigned.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "connection_status": {
+            "type": "string"
+          },
+          "connector_update": {
+            "$ref": "#/components/schemas/EnterprisemarketAppConnectorUpdate"
+          },
+          "creator_nickname": {
+            "description": "Creator nickname, or the same creator name when the nickname is empty.",
+            "type": "string"
+          },
+          "credential_mapping": {
+            "items": {
+              "$ref": "#/components/schemas/ConnectorOfficialCredentialMapping"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "credential_schema": {
+            "$ref": "#/components/schemas/ConnectorOfficialCredentialSchema"
+          },
+          "dependencies": {
+            "$ref": "#/components/schemas/EnterprisemarketAppAssetDependencies"
+          },
+          "description": {
+            "type": "string"
+          },
+          "description_cn": {
+            "type": "string"
+          },
+          "display_name_override": {
+            "description": "Custom enterprise marketplace display name for a skill or expert kit. Omitted when unset.",
+            "type": "string"
+          },
+          "icon_url": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "install_count": {
+            "description": "Cumulative successful installations in this organization across Web and Desktop; zero is included when available.",
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "manual_installed": {
+            "type": "string"
+          },
+          "market_item_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_cn": {
+            "description": "For skills and expert kits, the enterprise marketplace display name when set, otherwise the original Chinese name.",
+            "type": "string"
+          },
+          "name_en": {
+            "description": "English name of the skill or expert kit, when configured.",
+            "type": "string"
+          },
+          "origin": {
+            "enum": [
+              "org",
+              "public"
+            ],
+            "type": "string"
+          },
+          "preparation": {
+            "$ref": "#/components/schemas/WebassetsPreparation"
+          },
+          "requires_auth": {
+            "type": "boolean"
+          },
+          "resource_type": {
+            "enum": [
+              "skill",
+              "expert_kit",
+              "connector"
+            ],
+            "type": "string"
+          },
+          "source_type": {
+            "description": "Official market skill, including organization-imported copies. Omitted for organization-authored skills.",
+            "enum": [
+              "official"
+            ],
+            "type": "string"
+          },
+          "state_etag": {
+            "type": "string"
+          },
+          "supported_surfaces": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "surface_code": {
+            "enum": [
+              "qwenwork_web"
+            ],
+            "type": "string"
+          },
+          "unavailable_reason": {
+            "type": "string"
+          },
+          "upgrade_notes": {
+            "description": "Release notes for the listed version. Empty when unavailable.",
+            "type": "string"
+          },
+          "user_enabled": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "resource_type",
+          "origin",
+          "id",
+          "market_item_id",
+          "name",
+          "name_cn",
+          "description",
+          "description_cn",
+          "icon_url",
+          "version",
+          "category",
+          "supported_surfaces",
+          "surface_code",
+          "auto_provided",
+          "manual_installed",
+          "user_enabled",
+          "connection_status",
+          "capabilities",
+          "unavailable_reason"
+        ],
+        "type": "object"
+      },
+      "OpenapiappAssetUpdateQueryOpenAPIInput": {
+        "additionalProperties": true,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/OpenapiappAssetUpdateQuery.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/WebassetsUpdateKeyOpenAPIInput"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "WebassetsUpdateKeyOpenAPIInput": {
+        "additionalProperties": true,
+        "properties": {
+          "resource_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "resource_type": {
+            "enum": [
+              "skill",
+              "expert_kit"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "resource_type",
+          "resource_id"
+        ],
+        "type": "object"
+      },
+      "WebassetsUpdateResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "$schema": {
+            "description": "A URL to the JSON Schema for this object.",
+            "examples": [
+              "https://example.com/schemas/WebassetsUpdateResponse.json"
+            ],
+            "format": "uri",
+            "readOnly": true,
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/WebassetsUpdateItem"
+            },
+            "type": "array"
+          },
+          "state_etag": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "state_etag",
+          "items"
+        ],
+        "type": "object"
+      },
+      "WebassetsUpdateItem": {
+        "additionalProperties": false,
+        "properties": {
+          "release": {
+            "$ref": "#/components/schemas/EnterprisemarketWebPackageUpdate"
+          },
+          "resource_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "resource_type": {
+            "enum": [
+              "skill",
+              "expert_kit"
+            ],
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "available",
+              "unavailable"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "resource_type",
+          "resource_id"
+        ],
+        "type": "object"
+      },
+      "EnterprisemarketWebPackageUpdate": {
+        "additionalProperties": false,
+        "properties": {
+          "can_update": {
+            "type": "boolean"
+          },
+          "force_upgrade_required": {
+            "type": "boolean"
+          },
+          "has_update": {
+            "type": "boolean"
+          },
+          "installed_version": {
+            "type": "string"
+          },
+          "market_item_id": {
+            "type": "string"
+          },
+          "revision_id": {
+            "type": "string"
+          },
+          "upgrade_notes": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "market_item_id",
+          "installed_version",
+          "revision_id",
+          "version",
+          "upgrade_notes",
+          "has_update",
+          "force_upgrade_required",
+          "can_update"
+        ],
+        "type": "object"
+      },
       "BillingHistoryResponse": {
         "additionalProperties": false,
         "properties": {
@@ -13078,6 +16292,10 @@
           },
           "detail": {
             "$ref": "#/components/schemas/BillingDetail"
+          },
+          "is_byok": {
+            "description": "Web turn used a BYOK model. Omitted when attribution is unavailable.",
+            "type": "boolean"
           },
           "session_id": {
             "type": "string"
@@ -13162,6 +16380,28 @@
               "null"
             ]
           },
+          "avatar_url": {
+            "description": "Employee avatar. Resolve relative paths against the instance origin.",
+            "type": "string"
+          },
+          "category": {
+            "description": "Current employee directory category name, omitted when uncategorized.",
+            "type": "string"
+          },
+          "category_id": {
+            "description": "Current employee directory category ID.",
+            "type": "string"
+          },
+          "connectors": {
+            "description": "Connectors attached to this agent version.",
+            "items": {
+              "$ref": "#/components/schemas/ManagedresourceMemberAgentConnector"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
           "created_at": {
             "format": "date-time",
             "type": "string"
@@ -13172,11 +16412,33 @@
               "null"
             ]
           },
+          "desktop_pet_url": {
+            "description": "Matching desktop companion. Resolve relative paths against the instance origin.",
+            "type": "string"
+          },
+          "environment": {
+            "$ref": "#/components/schemas/ManagedresourceMemberAgentEnvironment",
+            "description": "Visible environment for new tasks on this agent version."
+          },
           "execution_identity": {
             "$ref": "#/components/schemas/ManagedresourceClaudeExecutionIdentity"
           },
+          "expert_kits": {
+            "description": "Expert kits attached to this agent version.",
+            "items": {
+              "$ref": "#/components/schemas/ManagedresourceMemberAgentExpertKit"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
           "id": {
             "type": "string"
+          },
+          "is_favorited": {
+            "description": "Whether the current member has saved this agent.",
+            "type": "boolean"
           },
           "mcp_servers": {
             "items": {
@@ -13201,7 +16463,7 @@
           },
           "skills": {
             "items": {
-              "$ref": "#/components/schemas/ManagedresourceSkill"
+              "$ref": "#/components/schemas/ManagedresourceClaudeSkill"
             },
             "type": [
               "array",
@@ -13257,6 +16519,62 @@
         ],
         "type": "object"
       },
+      "ManagedresourceMemberAgentConnector": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_cn": {
+            "description": "Chinese name from the selected official connector version. Fall back to name when absent.",
+            "type": "string"
+          },
+          "name_en": {
+            "description": "English connector display name when available. Fall back to name when absent.",
+            "type": "string"
+          },
+          "origin": {
+            "enum": [
+              "org",
+              "official",
+              "public",
+              "builtin"
+            ],
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "ManagedresourceMemberAgentEnvironment": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "revision": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "revision"
+        ],
+        "type": "object"
+      },
       "ManagedresourceClaudeExecutionIdentity": {
         "additionalProperties": false,
         "properties": {
@@ -13272,8 +16590,76 @@
         ],
         "type": "object"
       },
+      "ManagedresourceMemberAgentExpertKit": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "name_cn": {
+            "description": "Chinese name from the selected official kit version. Fall back to name when absent.",
+            "type": "string"
+          },
+          "name_en": {
+            "description": "English expert kit display name when available. Fall back to name when absent.",
+            "type": "string"
+          },
+          "origin": {
+            "enum": [
+              "org",
+              "official",
+              "public"
+            ],
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
       "Item": {
         "additionalProperties": false,
+        "type": "object"
+      },
+      "ManagedresourceClaudeSkill": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "description": "Display name of the skill when available.",
+            "type": "string"
+          },
+          "name_cn": {
+            "description": "Chinese name from the selected official skill version. Fall back to name when absent.",
+            "type": "string"
+          },
+          "name_en": {
+            "description": "English skill display name when available. Fall back to name when absent.",
+            "type": "string"
+          },
+          "resource_revision": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "skill_id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "skill_id"
+        ],
         "type": "object"
       },
       "ManagedresourceClaudeTool": {
